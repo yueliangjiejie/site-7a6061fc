@@ -43,9 +43,15 @@ export default function ScanStudio({ language }: { language: string }) {
   const [pdfInfo, setPdfInfo] = useState<string | null>(null);
   const [dragOver, setDragOver] = useState(false);
   const [openMore, setOpenMore] = useState(false);
+  // 输出设置在放入页面后自动展开：它们从这一刻起才影响结果；放入前首屏保持收拢。
+  useEffect(() => {
+    if (pages.length > 0) setOpenMore(true);
+  }, [pages.length]);
   const inputRef = useRef<HTMLInputElement>(null);
   const composing = pdfPhase === "working";
 
+  // 已处理文件的指纹：同一张照片只生成一页，重复的 change/拖放事件不再追加第二遍。
+  const seenRef = useRef(new Set<string>());
   const addFiles = useCallback(
     async (fileList: FileList | File[]) => {
       const list = Array.from(fileList).filter((f) => /image\/(jpeg|png|webp)/.test(f.type));
@@ -59,19 +65,26 @@ export default function ScanStudio({ language }: { language: string }) {
         setScanPhase("error");
         return;
       }
+      const fresh = list.filter((f) => {
+        const key = `${f.name}:${f.size}:${f.lastModified}`;
+        if (seenRef.current.has(key)) return false;
+        seenRef.current.add(key);
+        return true;
+      });
+      if (fresh.length === 0) return;
       setError(null);
       setPdfInfo(null);
       setPdfPhase("idle");
       // The settings change the output; show them as soon as the visitor has pages.
       setOpenMore(true);
       setScanPhase("working");
-      track("task_start", { tool: "scan-enhance-export", pages: list.length });
-      setScanTotal(list.length);
+      track("task_start", { tool: "scan-enhance-export", pages: fresh.length });
+      setScanTotal(fresh.length);
       setScanDone(0);
-      for (let i = 0; i < list.length; i++) {
-        setScanLabel(`${t.detecting} ${t.pageOf(i + 1, list.length)}`);
+      for (let i = 0; i < fresh.length; i++) {
+        setScanLabel(`${t.detecting} ${t.pageOf(i + 1, fresh.length)}`);
         try {
-          const page = await renderPage(list[i]);
+          const page = await renderPage(fresh[i]);
           setPages((prev) => [...prev, page]);
         } catch {
           setError(t.errUnsupported);
@@ -83,7 +96,7 @@ export default function ScanStudio({ language }: { language: string }) {
       }
       setScanPhase("success");
       setScanTotal(0);
-      track("task_complete", { tool: "scan-enhance-export", pages: list.length });
+      track("task_complete", { tool: "scan-enhance-export", pages: fresh.length });
     },
     [t]
   );
@@ -91,7 +104,10 @@ export default function ScanStudio({ language }: { language: string }) {
   const removePage = (index: number) => {
     setPages((prev) => {
       const gone = prev[index];
-      if (gone) URL.revokeObjectURL(gone.blobUrl);
+      if (gone) {
+        URL.revokeObjectURL(gone.blobUrl);
+        seenRef.current.delete(`${gone.name}:${gone.size}:${gone.lastModified}`);
+      }
       const next = prev.filter((_, i) => i !== index);
       if (next.length === 0) {
         setScanPhase("idle");
@@ -184,7 +200,7 @@ export default function ScanStudio({ language }: { language: string }) {
           className="file-input"
           onChange={(e) => {
             if (e.target.files) addFiles(e.target.files);
-            e.target.value = "";
+            // keep the selection: the file list stays readable afterwards and a re-pick of the same files fires again
           }}
         />
         <svg className="dropzone-icon" width="30" height="30" viewBox="0 0 26 26" fill="none" aria-hidden="true">
@@ -209,7 +225,7 @@ export default function ScanStudio({ language }: { language: string }) {
         </p>
       ) : null}
 
-      <div data-capability="scan-enhance-export" data-operation="tool-spec" data-state={scanPhase}>
+      <div data-capability="scan-enhance-export" data-operation="tool-spec" data-state={scanPhase} className="scan-result">
         {pages.length > 0 ? (
           <ul className="thumb-grid" data-tool-output="">
             {pages.map((p, i) => (
@@ -232,7 +248,9 @@ export default function ScanStudio({ language }: { language: string }) {
               </li>
             ))}
           </ul>
-        ) : null}
+        ) : (
+          <p className="result-wait">{t.resultWait}</p>
+        )}
         {scanPhase === "working" ? (
           <div className="tool-progress">
             <div
@@ -269,14 +287,14 @@ export default function ScanStudio({ language }: { language: string }) {
           <div className="settings-row">
             <label>
               {t.order}
-              <select data-tool-input="forder" value={order} onChange={(e) => setOrder(e.target.value)}>
+              <select data-tool-input="forder" title={`${t.order} (forder)`} value={order} onChange={(e) => setOrder(e.target.value)}>
                 <option value="asc">{t.orderAsc}</option>
                 <option value="desc">{t.orderDesc}</option>
               </select>
             </label>
             <label>
               {t.orientation}
-              <select data-tool-input="fori" value={orientation} onChange={(e) => setOrientation(e.target.value)}>
+              <select data-tool-input="fori" title={`${t.orientation} (fori)`} value={orientation} onChange={(e) => setOrientation(e.target.value)}>
                 <option value="auto">{t.oriAuto}</option>
                 <option value="portrait">{t.oriPortrait}</option>
                 <option value="landscape">{t.oriLandscape}</option>
@@ -284,7 +302,7 @@ export default function ScanStudio({ language }: { language: string }) {
             </label>
             <label>
               {t.margin}
-              <select data-tool-input="fmar" value={margin} onChange={(e) => setMargin(e.target.value)}>
+              <select data-tool-input="fmar" title={`${t.margin} (fmar)`} value={margin} onChange={(e) => setMargin(e.target.value)}>
                 <option value="0">{t.marginNone}</option>
                 <option value="10">{t.marginS}</option>
                 <option value="20">{t.marginM}</option>

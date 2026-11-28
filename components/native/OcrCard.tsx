@@ -205,7 +205,7 @@ export default function OcrCard({ language }: { language: string }) {
             className="file-input"
             onChange={(e) => {
               pick(e.target.files?.[0]);
-              e.target.value = "";
+              // keep the selection: the file list stays readable afterwards and a re-pick of the same file fires again
             }}
           />
           <svg className="dropzone-icon" width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">

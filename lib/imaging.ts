@@ -9,6 +9,8 @@ export type RenderedPage = {
   jpeg: Uint8Array;
   blobUrl: string;
   thumbUrl: string;
+  size: number;
+  lastModified: number;
 };
 
 const EDGE_SAMPLE = 480; // working size for edge detection
@@ -318,5 +320,7 @@ export async function renderPage(
     jpeg,
     blobUrl,
     thumbUrl,
+    size: file.size,
+    lastModified: file.lastModified,
   };
 }

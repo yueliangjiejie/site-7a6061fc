@@ -159,8 +159,8 @@ a {
   background: var(--surface);
   color: var(--ink);
   padding: 10px 16px;
+  border: 1.5px solid var(--line-strong);
   border-radius: var(--radius-ctl);
-  box-shadow: 0 6px 18px rgba(14, 34, 48, 0.18);
 }
 
 .skip-link:focus {
@@ -234,6 +234,17 @@ a {
 
 .btn-primary[aria-disabled="true"]:active {
   background: #7fa9b6;
+}
+
+.btn-secondary[aria-disabled="true"] {
+  background: var(--surface);
+  color: var(--ink-muted);
+  border-color: var(--line-strong);
+}
+
+.btn-secondary[aria-disabled="true"]:hover {
+  background: var(--surface);
+  border-color: var(--line-strong);
 }
 
 .btn-sm {
@@ -521,6 +532,13 @@ textarea.field {
   color: var(--accent);
 }
 
+.brand-logo {
+  display: block;
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
 .site-nav {
   display: flex;
   align-items: center;
@@ -576,8 +594,8 @@ textarea.field {
   right: var(--pad-x);
   z-index: 50;
   background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: var(--radius-card);
-  box-shadow: 0 10px 28px rgba(14, 34, 48, 0.16);
   padding: var(--sp-3);
   display: none;
 }

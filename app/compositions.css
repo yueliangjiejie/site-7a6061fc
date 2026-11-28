@@ -159,7 +159,7 @@
 .price-unit { font-size: 16px; color: var(--ink-muted); }
 .tier-sub { margin: var(--sp-1) 0 0; font-size: var(--fs-small); color: var(--ink-soft); }
 .tier-body { margin: var(--sp-4) 0 0; font-size: 15px; line-height: 1.7; color: var(--ink-muted); }
-.tier-cta-note { margin: var(--sp-5) 0 0; padding-top: var(--sp-4); border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-soft); }
+.tier-cta-note { margin: var(--sp-5) 0 0; padding-top: var(--sp-4); border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-muted); }
 
 /* ---- contact ---- */
 .contact-page { margin-top: var(--sp-8); padding-bottom: var(--sp-9); }
@@ -206,4 +206,14 @@
   .contact-grid { grid-template-columns: 1fr; }
   .settings-row { grid-template-columns: 1fr; }
   .thumb-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+}
+
+/* The scan capability's result area: before any input it waits here. */
+.result-wait {
+  margin: 0;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-ctl);
+  color: var(--ink-muted);
+  font-size: var(--fs-small);
 }

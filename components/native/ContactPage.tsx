@@ -21,6 +21,7 @@ export default function ContactPage({ content, config }: Props) {
     <>
       <SiteHeader config={chrome} />
       <main id="main" className="container contact-page">
+        <article>
         <header className="page-head">
           <h1>{content.h1}</h1>
           {content.heroText ? <p className="lead">{content.heroText}</p> : null}
@@ -47,6 +48,7 @@ export default function ContactPage({ content, config }: Props) {
             <FaqList faq={content.faq} />
           </section>
         ) : null}
+        </article>
       </main>
       <SiteFooter config={chrome} />
     </>

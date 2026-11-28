@@ -31,6 +31,7 @@ export type UiStrings = {
   composeReady: string;
   composeWorking: string;
   downloadAll: string;
+  resultWait: string;
   scanCardTitle: string;
   pdfCardTitle: string;
   moreOptions: string;
@@ -70,6 +71,7 @@ export type UiStrings = {
   billingYearly: string;
   billedYearly: (usd: number) => string;
   salesPaused: string;
+  comingSoon: string;
   tierFreeSub: string;
   tierProSub: string;
   contactEmail: string;
@@ -121,6 +123,7 @@ const zh: UiStrings = {
   composeReady: "合成 PDF",
   composeWorking: "正在合成…",
   downloadAll: "下载全部 JPG",
+  resultWait: "增强后的页面会出现在这里",
   scanCardTitle: "扫描成 PDF / JPG",
   pdfCardTitle: "图片转 PDF",
   moreOptions: "更多选项",
@@ -160,6 +163,7 @@ const zh: UiStrings = {
   billingYearly: "年付",
   billedYearly: (usd) => `按年 ${usd.toFixed(2)} 计费`,
   salesPaused: "订阅入口暂未开放；价格与权益先放在这里，供你参考。",
+  comingSoon: "即将上线",
   tierFreeSub: "无需注册",
   tierProSub: "随时取消",
   contactEmail: "你的邮箱",
@@ -210,6 +214,7 @@ const en: UiStrings = {
   composeReady: "Compose PDF",
   composeWorking: "Composing…",
   downloadAll: "Download all JPG",
+  resultWait: "Enhanced pages will appear here",
   scanCardTitle: "Scan to PDF / JPG",
   pdfCardTitle: "Images to PDF",
   moreOptions: "More options",
@@ -249,6 +254,7 @@ const en: UiStrings = {
   billingYearly: "Yearly",
   billedYearly: (usd) => `Billed ${usd.toFixed(2)} yearly`,
   salesPaused: "Checkout is not open yet — prices and plans are listed for reference.",
+  comingSoon: "Coming soon",
   tierFreeSub: "No sign-up needed",
   tierProSub: "Cancel anytime",
   contactEmail: "Your email",

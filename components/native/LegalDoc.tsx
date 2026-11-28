@@ -19,12 +19,12 @@ export default function LegalDoc({ content, config }: Props) {
           <h1>{content.h1}</h1>
           {content.heroText ? <p className="lead">{content.heroText}</p> : null}
         </header>
-        <div className="prose-col">
+        <article className="prose-col">
           {content.sections.map((s) => (
             <ProseSection key={s.id} id={s.id} title={s.title} body={s.body} items={s.items} />
           ))}
           <CtaRow ctas={content.ctas} routes={config.routes} />
-        </div>
+        </article>
       </main>
       <SiteFooter config={chrome} />
     </>

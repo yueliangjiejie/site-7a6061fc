@@ -1,12 +1,12 @@
 "use client";
 
-// The site's shared chrome: header (brand, grouped nav, main action, sign-in,
+// The site's shared chrome: header (brand logo, grouped nav, main action,
 // phone menu) and footer (groups, note, smallprint). Styled from the design
-// tokens in app/globals.css. The sign-in control talks to the site's own
-// Worker (/api/auth/google/start); while sign-in is not connected it answers
-// in words here instead of sending the visitor to a raw error page. The
-// header also fires the page_view event once per page and mounts the owner's
-// analytics tags (production only).
+// tokens in app/globals.css. The site launches free first — free use needs no
+// account and nothing is for sale yet, so the chrome carries neither a
+// sign-in nor a buy control; a later change turns sign-in and payments on.
+// The header also fires the page_view event once per page and mounts the
+// owner's analytics tags (production only).
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -52,49 +52,25 @@ export function BrandMark({ size = 26 }: { size?: number }) {
   );
 }
 
-export function SiteHeader({ config }: { config: ChromeConfig }) {
+export function SiteHeader({
+  config,
+  currentPath,
+}: {
+  config: ChromeConfig;
+  // The path to mark as current in the nav. Server-rendered callers
+  // (FrozenCopy, NativeToolHome) pass it instead of relying on usePathname().
+  currentPath?: string;
+}) {
   const t = uiStringsFor(config.language ?? "zh");
-  const pathname = usePathname() || "/";
+  const pathname = currentPath ?? (usePathname() || "/");
   const [open, setOpen] = useState(false);
-  const [email, setEmail] = useState<string | null>(null);
-  const [loginNote, setLoginNote] = useState<string | null>(null);
 
   useEffect(() => {
     trackPageView();
   }, []);
 
-  useEffect(() => {
-    let alive = true;
-    fetch("/api/auth/me")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (alive && data && typeof data.email === "string" && data.email) setEmail(data.email);
-      })
-      .catch(() => {
-        /* not signed in / offline: the Sign in control stays */
-      });
-    return () => {
-      alive = false;
-    };
-  }, []);
-
   const isCurrent = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href.replace(/\/$/, ""));
-
-  const start = `/api/auth/google/start?next=${encodeURIComponent(pathname)}`;
-  const signIn = async () => {
-    setLoginNote(null);
-    try {
-      const res = await fetch(start, { redirect: "manual" });
-      if (res.type === "opaqueredirect" || res.ok) {
-        window.location.href = start;
-        return;
-      }
-      setLoginNote(t.loginUnavailable);
-    } catch {
-      setLoginNote(t.loginUnavailable);
-    }
-  };
 
   return (
     <>
@@ -105,7 +81,17 @@ export function SiteHeader({ config }: { config: ChromeConfig }) {
       <header className="site-header">
         <div className="container header-bar">
           <a className="brand" href="/" aria-label={config.brandName}>
-            <BrandMark />
+            {config.brandLogo ? (
+              <img
+                className="brand-logo"
+                src={config.brandLogo}
+                alt=""
+                width={26}
+                height={26}
+              />
+            ) : (
+              <BrandMark />
+            )}
             <span>{config.brandName}</span>
           </a>
           <nav className="site-nav" aria-label="主导航">
@@ -120,15 +106,6 @@ export function SiteHeader({ config }: { config: ChromeConfig }) {
             ))}
           </nav>
           <span className="header-cta">
-            {email ? (
-              <a className="quiet-link" href="/api/pay/portal">
-                {t.managePlan}
-              </a>
-            ) : (
-              <button type="button" className="quiet-link" data-shipsite-google-login="" onClick={signIn}>
-                {t.signIn}
-              </button>
-            )}
             <a className="btn btn-primary btn-sm" href="/">
               {t.headerCta}
             </a>
@@ -159,11 +136,6 @@ export function SiteHeader({ config }: { config: ChromeConfig }) {
               )}
             </svg>
           </button>
-          {loginNote ? (
-            <p className="header-note" role="status">
-              {loginNote}
-            </p>
-          ) : null}
           <div id="site-menu" className={`menu-panel${open ? " is-open" : ""}`}>
             {config.nav.map((link) => (
               <a

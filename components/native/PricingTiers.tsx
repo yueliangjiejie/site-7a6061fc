@@ -1,14 +1,14 @@
 "use client";
 
 // The pricing page's tier cards with the monthly/yearly toggle. The big
-// figure is always what the buyer pays today: monthly shows $3.99/月; yearly
-// shows the $3.33/月 equivalent with the billed-yearly line and the share
-// saved beside it. Every paid card carries its own checkout link
-// (data-shipsite-checkout, one per tier), and plan management sits below the
-// cards (data-shipsite-billing-portal).
+// figure is the price per period: monthly shows $3.99/月; yearly shows the
+// $3.33/月 equivalent with the billed-yearly line and the share saved beside
+// it. The site launches free first — payments are not connected yet — so the
+// paid tier carries a "coming soon" state with nothing to buy today, the
+// free tier holds the one strong action, and the note below the cards says
+// prices stand for reference.
 
 import { useState } from "react";
-import { track, landingPath } from "@/lib/analytics";
 
 type TierView = { name: string; priceBig: string; unit: string; sub: string; body: string };
 
@@ -16,10 +16,9 @@ export default function PricingTiers({
   free,
   proMonthly,
   proYearly,
-  buyMonthly,
-  buyYearly,
+  comingSoonLabel,
+  salesNote,
   freeCtaLabel,
-  portalLabel,
   monthlyLabel,
   yearlyLabel,
   recommendedLabel,
@@ -30,10 +29,9 @@ export default function PricingTiers({
   free: TierView;
   proMonthly: TierView;
   proYearly: TierView;
-  buyMonthly: string;
-  buyYearly: string;
+  comingSoonLabel: string;
+  salesNote: string;
   freeCtaLabel: string;
-  portalLabel: string;
   monthlyLabel: string;
   yearlyLabel: string;
   recommendedLabel: string;
@@ -44,15 +42,7 @@ export default function PricingTiers({
   const [annual, setAnnual] = useState(false);
   const pro = annual ? proYearly : proMonthly;
 
-  const checkout = (plan: string) => () => {
-    track("checkout", { plan, landing: landingPath() });
-  };
-
-  const card = (
-    view: TierView,
-    featured: boolean,
-    cta?: { href: string; label: string; plan: string }
-  ) => (
+  const card = (view: TierView, featured: boolean) => (
     <article className={`tier-card${featured ? " tier-featured" : ""}`}>
       <h2>
         {view.name}
@@ -64,18 +54,12 @@ export default function PricingTiers({
       </p>
       <p className="tier-sub">{view.sub}</p>
       <p className="tier-body">{view.body}</p>
-      {cta ? (
-        <a
-          className={featured ? "btn btn-primary tier-cta" : "btn btn-secondary tier-cta"}
-          href={cta.href}
-          data-shipsite-checkout=""
-          data-product={cta.plan}
-          onClick={checkout(cta.plan)}
-        >
-          {cta.label}
-        </a>
+      {featured ? (
+        <span className="btn btn-secondary tier-cta" aria-disabled="true">
+          {comingSoonLabel}
+        </span>
       ) : (
-        <a className="btn btn-secondary tier-cta" href="/">
+        <a className="btn btn-primary tier-cta" href="/">
           {freeCtaLabel}
         </a>
       )}
@@ -96,19 +80,9 @@ export default function PricingTiers({
       </div>
       <div className="tier-cards">
         {card(free, false)}
-        {card(
-          pro,
-          true,
-          annual
-            ? { href: "/api/pay/checkout?plan=pro-annual", label: buyYearly, plan: "pro-annual" }
-            : { href: "/api/pay/checkout?plan=pro", label: buyMonthly, plan: "pro" }
-        )}
+        {card(pro, true)}
       </div>
-      <p className="portal-row">
-        <a className="quiet-link" href="/api/pay/portal" data-shipsite-billing-portal="">
-          {portalLabel}
-        </a>
-      </p>
+      <p className="tier-cta-note">{salesNote}</p>
     </div>
   );
 }

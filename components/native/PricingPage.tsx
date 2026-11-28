@@ -1,7 +1,8 @@
 // 定价页: tier cards with the billing toggle, the comparison table from the
-// approved copy, and the FAQ. Every paid card carries its own checkout link
-// (data-shipsite-checkout); /api/pay/plan still carries each tier's
-// entitlements and /api/pay/portal manages the buyer's plan.
+// approved copy, and the FAQ. The site launches free first — payments are
+// not connected yet — so the paid tier carries a coming-soon state with
+// nothing to buy today; /api/pay/plan keeps each tier's entitlements for
+// when checkout turns on.
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { chromeConfigOf } from "../site/chrome-config";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -58,10 +59,9 @@ export default function PricingPage({ content, config }: Props) {
             sub: `${t.billedYearly(ANNUAL_USD)} · ${t.saveYearly}`,
             body: annualItem?.body ?? "",
           }}
-          buyMonthly={t.buyMonthly}
-          buyYearly={t.buyYearly}
+          comingSoonLabel={t.comingSoon}
+          salesNote={t.salesPaused}
           freeCtaLabel={t.freeCta}
-          portalLabel={t.portalLabel}
           monthlyLabel={t.billingMonthly}
           yearlyLabel={t.billingYearly}
           recommendedLabel={t.recommended}

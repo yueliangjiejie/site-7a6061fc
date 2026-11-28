@@ -1,0 +1,206 @@
+{
+  "title": "定价 - 扫描工具专业版 $3.99/月 — 扫描工具收费",
+  "description": "免费层扫描、无水印导出；专业版 $3.99/月（年付 $39.99，折算 $3.33/月）：每月 300 页云端高精度中文识别、单次批量 100 页、可编辑文本与双层 PDF。随时可取消。",
+  "h1": "扫描工具专业版定价",
+  "heroText": "偶尔交一份扫描件，免费层就够；每周都要交、要批量处理、要高精度中文识别的，选专业版。",
+  "ctas": [
+    {
+      "label": "免费开始",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "订阅专业版（月付）",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro"
+    },
+    {
+      "label": "订阅专业版（年付）",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "选择你的方案",
+      "body": "三个选择：免费层随时可用；专业版月付无年度承诺；年付折算下来更省。",
+      "items": [
+        {
+          "title": "免费",
+          "body": "适合偶尔交一份扫描件、只需要干净无水印 PDF/JPG 的用户。包含：拍照或上传图片、自动裁边与增强；无水印导出 PDF/JPG；基础文字识别与纯文本导出。"
+        },
+        {
+          "title": "专业版",
+          "body": "适合每周都要交扫描件、需要高精度中文识别和批量的人（学生、上班族、小商家）。与年付同权益，月付无年度承诺，适合用量不确定的人。包含：云端高精度中文识别每月 300 页；可编辑文本与双层 PDF 导出；单次批量处理最多 100 页；优先处理队列。"
+        },
+        {
+          "title": "专业版（年付）",
+          "body": "与月付同权益。折算 $3.33/月，按年计费 $39.99，比月付省 17%，相当于两个月免费。"
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "两个方案差在哪",
+      "body": "下表只列两档不同的地方。",
+      "table": {
+        "caption": "免费层与专业版的差异",
+        "columns": [
+          "功能或额度",
+          "免费",
+          "专业版（月付与年付相同）"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "云端高精度中文识别",
+              "无（仅基础文字识别）",
+              "每月 300 页"
+            ],
+            "status": "working",
+            "recordKey": "cmp-cloud-ocr",
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "可编辑文本与双层 PDF 导出",
+              "无",
+              "有"
+            ],
+            "status": "working",
+            "recordKey": "cmp-editable-export",
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "单次批量处理",
+              "逐张处理",
+              "最多 100 页"
+            ],
+            "status": "working",
+            "recordKey": "cmp-batch",
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "优先处理队列",
+              "无",
+              "有"
+            ],
+            "status": "working",
+            "recordKey": "cmp-priority",
+            "observedAt": "2026-11-28"
+          }
+        ],
+        "lastCheckedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "常见问题",
+      "body": "计费、取消与退款的问题在这里。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "怎么计费？",
+      "answer": "按订阅计费：月付 $3.99 每月扣一次，年付 $39.99 每年扣一次。经托管支付方结算，站内不经手卡号。云端识别额度按自然月重置，不滚存到下月。"
+    },
+    {
+      "question": "怎么取消订阅？",
+      "answer": "随时可取消：在账号设置里取消后，当月剩余额度仍可用到期末，之后不再扣费。取消的具体步骤见[退款政策](/refund/)。"
+    },
+    {
+      "question": "可以退款吗？",
+      "answer": "订阅支持先用免费层再决定是否付费；退款按退款政策页写明的规则执行，见[退款政策](/refund/)。"
+    },
+    {
+      "question": "免费层和付费层的界限是什么？",
+      "answer": "免费层给的是扫描导出本身；专业版在它上面加三样能力：更高精度的中文识别、可编辑与双层 PDF 导出、以及批量与优先处理。用量到上限时会明确提示，等下月重置或升级。"
+    },
+    {
+      "question": "对账单或订阅有疑问找谁？",
+      "answer": "写通过[联系页面](/contact/)的表单，说明订阅邮箱和遇到的问题（扣款、额度、取消），我们会回复。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "扫描工具专业版",
+        "description": "每月 300 页云端高精度中文识别、可编辑文本与双层 PDF 导出、单次批量 100 页、优先处理队列。",
+        "brand": {
+          "@type": "Brand",
+          "name": "扫描工具"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "专业版月付",
+            "price": "3.99",
+            "priceCurrency": "USD",
+            "category": "subscription"
+          },
+          {
+            "@type": "Offer",
+            "name": "专业版年付",
+            "price": "39.99",
+            "priceCurrency": "USD",
+            "category": "subscription"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "怎么计费？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "专业版按订阅计费：月付 $3.99 每月扣一次，年付 $39.99 每年扣一次。经托管支付方结算，站内不经手卡号。额度按自然月重置，不滚存到下月。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "怎么取消订阅？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "随时可取消：在账号设置里取消后，当月剩余额度仍可用到期末，之后不再扣费。取消的具体步骤见退款政策页。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "可以退款吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "订阅支持先用免费层再决定是否付费；退款按退款政策页写明的规则执行。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "免费层和付费层的界限是什么？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "免费层覆盖扫描导出的全流程：拍照上传、自动裁边增强、无水印 PDF/JPG 和基础文字识别。专业版加的是云端高精度中文识别、可编辑与双层 PDF 导出、批量与优先处理，这些需要订阅。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "对账单或订阅有疑问找谁？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "写通过联系页面的表单，说明订阅邮箱和遇到的问题（扣款、额度、取消），我们会回复。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

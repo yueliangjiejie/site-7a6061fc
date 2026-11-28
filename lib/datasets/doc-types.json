@@ -1,0 +1,63 @@
+{
+ "collection": "doc-types",
+ "observedAt": "2026-11-28T13:36:08.248Z",
+ "recordCount": 8,
+ "records": [
+  {
+   "name": "docs",
+   "fields": {
+    "name": "docs"
+   },
+   "sourceUrl": "https://github.com/ColonelParrot/jscanify"
+  },
+  {
+   "name": "src",
+   "fields": {
+    "name": "src"
+   },
+   "sourceUrl": "https://github.com/ColonelParrot/jscanify"
+  },
+  {
+   "name": "test",
+   "fields": {
+    "name": "test"
+   },
+   "sourceUrl": "https://github.com/ColonelParrot/jscanify"
+  },
+  {
+   "name": ".gitignore",
+   "fields": {
+    "name": ".gitignore"
+   },
+   "sourceUrl": "https://github.com/ColonelParrot/jscanify"
+  },
+  {
+   "name": "LICENSE",
+   "fields": {
+    "name": "LICENSE"
+   },
+   "sourceUrl": "https://github.com/ColonelParrot/jscanify"
+  },
+  {
+   "name": "README.md",
+   "fields": {
+    "name": "README.md"
+   },
+   "sourceUrl": "https://github.com/ColonelParrot/jscanify"
+  },
+  {
+   "name": "package-lock.json",
+   "fields": {
+    "name": "package-lock.json"
+   },
+   "sourceUrl": "https://github.com/ColonelParrot/jscanify"
+  },
+  {
+   "name": "package.json",
+   "fields": {
+    "name": "package.json"
+   },
+   "sourceUrl": "https://github.com/ColonelParrot/jscanify"
+  }
+ ]
+}

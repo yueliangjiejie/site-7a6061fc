@@ -105,7 +105,7 @@ const zh: UiStrings = {
   footerDeviceNote: "免费层的扫描与识别都在你的浏览器内完成，文件不上传；专业版云端识别会把页面图像发送至服务器",
   chooseFiles: "选择图片",
   dropTitle: "拖放照片到这里，或点击选择",
-  dropHint: "支持 JPG / PNG，可多选。免费层工具全程在浏览器内完成、文件不上传；专业版云端识别会将页面图像发送至服务器",
+  dropHint: "支持 JPG / PNG，可多选。免费层的扫描全程在浏览器内完成，文件不上传",
   rechoose: "重新选择",
   filesChosen: (n) => `已选 ${n} 张图片`,
   settingsTitle: "输出设置",
@@ -198,7 +198,7 @@ const en: UiStrings = {
   chooseFiles: "Choose images",
   dropTitle: "Drop photos here, or click to choose",
   dropHint:
-    "JPG / PNG, multiple files; free-tier tools run entirely in your browser and files are never uploaded — Pro cloud OCR sends page images to a server",
+    "JPG / PNG, multiple files; free-tier scanning runs entirely in your browser and files are never uploaded",
   rechoose: "Choose again",
   filesChosen: (n) => `${n} image${n === 1 ? "" : "s"} chosen`,
   settingsTitle: "Output settings",

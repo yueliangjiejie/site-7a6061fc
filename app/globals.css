@@ -15,6 +15,7 @@
   --ink-muted: #4f626b; /* secondary text (4.5:1+ on white) */
   --ink-soft: #64767f; /* tertiary text on white */
   --accent: #0c6e86; /* the one brand colour */
+  --on-accent: #ffffff; /* text on the accent fill (5.8:1 on --accent) */
   --accent-deep: #09576b; /* hover */
   --accent-press: #074759; /* active */
   --accent-soft: #e2eef2; /* tint fill */
@@ -63,6 +64,9 @@
   --color-surface: var(--surface);
   --color-ink: var(--ink);
   --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-ink: var(--accent);
+  --color-accent-line: var(--accent);
   --color-dark: var(--dark);
   --font-sans: var(--font-sans);
   --radius-card: var(--radius-card);
@@ -101,8 +105,20 @@ figcaption {
   text-wrap: pretty;
 }
 
-a {
-  color: var(--accent);
+/* Element defaults live in @layer base: unlayered CSS would beat every
+   Tailwind utility layer, so text-on-accent etc. could never override it. */
+@layer base {
+  a {
+    color: var(--accent);
+  }
+
+  /* Inline links inside running text must be distinguishable without colour
+     (WCAG 1.4.1): underline everything renderCopy emits inside prose. */
+  p a,
+  li a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
 
 :focus-visible {

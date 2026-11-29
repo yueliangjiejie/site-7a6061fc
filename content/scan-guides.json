@@ -9,6 +9,7 @@
     "@type": "CollectionPage",
     "name": "扫描件制作指南",
     "url": "https://site.example/scan-guides/",
+    "dateModified": "2026-11-28",
     "mainEntity": {
       "@type": "ItemList",
       "itemListElement": [

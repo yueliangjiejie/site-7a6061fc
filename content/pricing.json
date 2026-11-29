@@ -118,6 +118,12 @@
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebPage",
+        "name": "扫描工具专业版定价",
+        "url": "https://site.example/pricing/",
+        "dateModified": "2026-11-28"
+      },
+      {
         "@type": "Product",
         "name": "扫描工具专业版",
         "description": "每月 300 页云端高精度中文识别、可编辑文本与双层 PDF 导出、单次批量 100 页、优先处理队列。",

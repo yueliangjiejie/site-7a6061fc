@@ -49,6 +49,7 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "服务条款",
-    "url": "https://site.example/terms/"
+    "url": "https://site.example/terms/",
+    "dateModified": "2026-11-28"
   }
 }

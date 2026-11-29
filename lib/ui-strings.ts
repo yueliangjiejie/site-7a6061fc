@@ -140,7 +140,7 @@ const zh: UiStrings = {
   ariaRemove: (name) => `移除 ${name}`,
   ocrChoose: "选择文件",
   ocrDropTitle: "拖入要识别的扫描件或照片",
-  ocrDropHint: "支持 JPG / PNG，中文与英文；识别在浏览器内完成，图片不上传",
+  ocrDropHint: "支持 JPG / PNG，中文与英文；免费层识别在浏览器内完成，图片不上传",
   ocrStartIdle: "先放入图片",
   ocrStartReady: "识别文字",
   ocrHint: "识别出的文字会出现在这里，可直接编辑、复制。",

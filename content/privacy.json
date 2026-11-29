@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "上传的文件",
-          "body": "你为扫描成PDF、图片转PDF或OCR文字识别提交的图片，会发送到本站服务器完成当次处理。付费订阅按页计数的用量记录只保存当月的页数合计，不保存图片内容本身。"
+          "body": "免费层的扫描成PDF、图片转PDF和OCR文字识别全程在你的浏览器内完成，文件不上传；只有专业版云端识别会把页面图像发送到本站服务器完成当次识别，识别完成后即删除，不留副本。付费订阅按页计数的用量记录只保存当月的页数合计，不保存图片内容本身。"
         },
         {
           "title": "基本访问记录",
@@ -47,6 +47,7 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "隐私政策",
-    "url": "https://site.example/privacy/"
+    "url": "https://site.example/privacy/",
+    "dateModified": "2026-11-28"
   }
 }

@@ -110,7 +110,7 @@ export default function HomePage({ content, config }: Props) {
                   height={720}
                   loading="lazy"
                 />
-                <figcaption>处理全程在浏览器里完成，文件不上传</figcaption>
+                <figcaption>免费层处理全程在浏览器里完成，文件不上传</figcaption>
               </figure>
             </div>
           </section>

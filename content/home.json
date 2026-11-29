@@ -1,0 +1,174 @@
+{
+  "title": "扫描工具 - 免费在线文档扫描，无水印导出 PDF/JPG",
+  "description": "打开网页就能做手机扫描：自动裁边、去斜、增强，免费无水印导出 PDF/JPG，无需注册、无需安装 App。",
+  "h1": "免费在线扫描工具，拍照出无水印扫描件",
+  "heroText": "把纸质文件和图片当场变成干净、可提交的扫描件：自动裁边、去斜、增强，导出无水印的 PDF 或 JPG。不用装 App，不用注册，打开网页就能扫。",
+  "ctas": [
+    {
+      "label": "开始免费扫描",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "查看专业版",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "四步出扫描件",
+      "body": "从拍照到导出，一次做完，不需要在多个 App 之间倒文件。",
+      "steps": [
+        {
+          "title": "1. 拍照或上传",
+          "body": "用手机对准文件拍一张，或从相册选图片。支持 JPG 和 PNG。"
+        },
+        {
+          "title": "2. 自动裁边与增强",
+          "body": "工具自动找出纸面边缘，自动裁边、校正歪斜、增强清晰度，把阴影和灰底压下去。"
+        },
+        {
+          "title": "3. 多页合并",
+          "body": "需要多页时一次多选要扫的页面，按顺序排好，合成一份 PDF；拍照转PDF 就在这一步完成。"
+        },
+        {
+          "title": "4. 无水印导出",
+          "body": "导出多页 PDF 或逐页 JPG，文件上没有任何水印，可以直接交作业、报账或发给别人。"
+        }
+      ]
+    },
+    {
+      "id": "local-processing",
+      "title": "不用装任何本地处理软件",
+      "body": "老办法要在电脑上装桌面扫描软件，手机上还得装带广告的扫描 App。这里打开网页就能扫，省掉安装这一步。",
+      "items": [
+        {
+          "title": "头部 App 的做法作对照",
+          "body": "CamScanner（扫描全能王）的[商店页](https://play.google.com/store/apps/details?id=com.intsig.camscanner)明标含广告、含内购，4.6 星、507 万条评论、5 亿次以上下载（截至 2026-11-23）；Genius Scan 的[定价页](https://www.thegrizzlylabs.com/genius-scan/pricing/)写明免费层无水印，但文字识别、云盘导出和加密锁在 $39.99/年 的 ULTRA 档（2026-11-23 读自其定价页）。"
+        }
+      ]
+    },
+    {
+      "id": "use-cases",
+      "title": "什么人在用它",
+      "body": "凡是别人向你要「扫描件」的场合，都可以在这里当场交出来。",
+      "items": [
+        {
+          "title": "上班族交报销票据",
+          "body": "发票、行程单逐张扫描，批量扫描成按报销要求命名的一份份 PDF，提交报销票据。"
+        },
+        {
+          "title": "学生交作业与报名表",
+          "body": "手写作业、报名表拍照后裁边增强，当天交出一份干净的 PDF。"
+        },
+        {
+          "title": "小商家签合同",
+          "body": "纸质合同扫成清晰 PDF，双方签字归档都够用。"
+        },
+        {
+          "title": "证件与证明材料",
+          "body": "证件照扫描后边缘整齐、底色干净，方便打印或线上提交。"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "扫描工具是免费的吗？",
+      "answer": "免费。扫描导出的核心功能免费使用，无需注册；专业版卖的是它上面加的云端高精度中文识别、可编辑文本导出和批量处理，按月订阅。"
+    },
+    {
+      "question": "和扫描全能王（CamScanner）有什么区别？",
+      "answer": "本站是网页工具，不用装 App，免费导出无水印，页面里也不插广告；本站独立运营，与其无隶属关系。"
+    },
+    {
+      "question": "怎么把照片转成 PDF？",
+      "answer": "一次多选拍好的照片或图片，自动裁边增强后按顺序排好，合成一份 PDF 导出，页序你来定。"
+    },
+    {
+      "question": "能识别扫描件里的文字吗？",
+      "answer": "能。专业版做云端高精度中文识别，结果以可编辑文本返回，也能导出双层 PDF；免费层可用基础的文字识别提取纯文本。"
+    },
+    {
+      "question": "我的文件数据是怎么处理的？",
+      "answer": "本站不需要注册就能完成扫描导出；哪些数据在哪些功能里处理、保存多久，隐私政策按功能逐项写明，见[隐私政策](/privacy/)。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "扫描工具",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "扫描工具",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "免费",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "专业版",
+            "price": "3.99",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "扫描工具是免费的吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "免费。拍照或上传、自动裁边与增强、无水印导出 PDF/JPG，这些核心功能免费使用，无需注册。专业版卖的是云端高精度中文识别、可编辑文本导出和批量处理，按月订阅。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "和扫描全能王（CamScanner）有什么区别？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "本站是网页工具，不用装 App。CamScanner 的商店页明标含广告与内购（截至 2026-11-23）；本站免费导出无水印，页面里也不插广告。本站独立运营，与其无隶属关系。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "怎么把照片转成 PDF？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "一次多选拍好的照片或图片，工具自动裁边增强后，把多页按顺序排好，合成一份 PDF 导出。页序你来定，一份文件扫完即得。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "能识别扫描件里的文字吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "能。专业版提供云端高精度中文识别，每月 300 页，识别结果以可编辑文本返回，也能导出双层 PDF。免费层可用基础的文字识别提取纯文本。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "我的文件数据是怎么处理的？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "本站不需要注册就能完成扫描导出；哪些数据在哪些功能里处理、保存多久，隐私政策按功能逐项写明。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

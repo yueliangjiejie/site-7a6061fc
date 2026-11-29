@@ -1,0 +1,15 @@
+{
+  "available": [
+    "/images/browser-workspace.jpg",
+    "/images/hero-scan-desk.jpg",
+    "/images/paper-stack.jpg",
+    "/images/receipts-flatlay.jpg",
+    "/images/student-study.jpg",
+    "/images/vision-manifest.json",
+    "/images/entities/cmp-cloud-ocr.svg",
+    "/images/entities/cmp-editable-export.svg",
+    "/images/entities/cmp-batch.svg",
+    "/images/entities/cmp-priority.svg"
+  ],
+  "missing": []
+}

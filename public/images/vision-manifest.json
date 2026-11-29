@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-28T13:34:54.194Z",
+  "assets": {
+    "/images/browser-workspace.jpg": {
+      "path": "/images/browser-workspace.jpg",
+      "width": 1880,
+      "height": 1255,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "俯视视角下，一双手正在使用木桌上的笔记本电脑，屏幕显示网页，旁边摊着手绘的界面线框草图和鼠标。",
+      "subjectTags": [
+        "laptop",
+        "workspace",
+        "website",
+        "wireframes",
+        "desk",
+        "hands"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T13:34:54.194Z",
+      "sourceEtag": "62d732b81406d73f29628960407fdb8d"
+    },
+    "/images/hero-scan-desk.jpg": {
+      "path": "/images/hero-scan-desk.jpg",
+      "width": 1880,
+      "height": 1255,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "一位女性坐在办公室办公桌前，手持纸质文件，旁边是一台打印扫描一体机，背景有绿植架和笔记本电脑。",
+      "subjectTags": [
+        "office",
+        "scanner",
+        "printer",
+        "documents",
+        "woman",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T13:34:54.194Z",
+      "sourceEtag": "b28aac7d856990b9c396d46cca329993"
+    },
+    "/images/paper-stack.jpg": {
+      "path": "/images/paper-stack.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "白色桌面上叠放的票据、发票和文件，用金属长尾夹夹着，旁边有铅笔、笔、便利贴和蓝色笔记本。",
+      "subjectTags": [
+        "receipts",
+        "paperwork",
+        "desk",
+        "invoices",
+        "binder-clips",
+        "stationery"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T13:34:54.194Z",
+      "sourceEtag": "9a0329503eecba5ddbbda69d0d871283"
+    },
+    "/images/receipts-flatlay.jpg": {
+      "path": "/images/receipts-flatlay.jpg",
+      "width": 1733,
+      "height": 1300,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "波兰发票表格上叠放着数张100兹罗提纸币，左侧有一个黑色收银计算器键盘的特写。",
+      "subjectTags": [
+        "invoices",
+        "banknotes",
+        "polish-zloty",
+        "accounting",
+        "calculator",
+        "finance"
+      ],
+      "composition": "full-scene",
+      "textDensity": "heavy",
+      "qualityScore": 84,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "reference-only",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T13:34:54.194Z",
+      "sourceEtag": "833fc0395e15327a560011e0ed04fa3e"
+    },
+    "/images/student-study.jpg": {
+      "path": "/images/student-study.jpg",
+      "width": 1880,
+      "height": 1111,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "一名戴眼镜的男生坐在木书桌前，低头用笔在纸质笔记本和表格上书写，手腕戴智能手表，桌上有一杯饮料。",
+      "subjectTags": [
+        "学生",
+        "书写",
+        "笔记本",
+        "书桌",
+        "学习",
+        "手表"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T13:34:54.194Z",
+      "sourceEtag": "5b0d102c7a4677655f73c84a3b517b32"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-11-28T13:34:54.194Z"
+  }
+}

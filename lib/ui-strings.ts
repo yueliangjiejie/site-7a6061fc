@@ -48,6 +48,7 @@ export type UiStrings = {
   downloadPdf: string;
   resultNote: string;
   errUnsupported: string;
+  errNoPages: string;
   errTooLarge: string;
   ariaRemove: (name: string) => string;
   // ocr card
@@ -146,6 +147,7 @@ const zh: UiStrings = {
   downloadPdf: "下载 PDF",
   resultNote: "PDF 已自动开始下载；需要逐页图片时点「下载全部 JPG」。",
   errUnsupported: "暂不支持这种文件，请选择 JPG 或 PNG 图片",
+  errNoPages: "先选择要扫描的图片，再合成 PDF。",
   errTooLarge: "图片过大，请选择 30 MB 以内的图片",
   ariaRemove: (name) => `移除 ${name}`,
   ocrChoose: "选择文件",
@@ -244,6 +246,7 @@ const en: UiStrings = {
   downloadPdf: "Download PDF",
   resultNote: "The PDF downloads automatically; use “Download all JPG” for per-page images.",
   errUnsupported: "That file type is not supported — choose a JPG or PNG image",
+  errNoPages: "Choose the images first, then compose the PDF.",
   errTooLarge: "Image too large — choose images under 30 MB",
   ariaRemove: (name) => `Remove ${name}`,
   ocrChoose: "Choose file",

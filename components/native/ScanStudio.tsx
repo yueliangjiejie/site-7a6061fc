@@ -152,8 +152,14 @@ export default function ScanStudio({ language }: { language: string }) {
   };
 
   const compose = async () => {
-    if (pages.length === 0 || composing) {
-      if (pages.length === 0) inputRef.current?.focus();
+    if (composing) return;
+    if (pages.length === 0) {
+      // 空态按主按钮不静默：给一行看得见的提示、记一次任务失败，并把焦点送到选图入口。
+      setError(t.errNoPages);
+      setPdfResult(null);
+      setPdfPhase("idle");
+      track("task_error", { tool: "images-to-pdf", reason: "no_input" });
+      inputRef.current?.focus();
       return;
     }
     setError(null);

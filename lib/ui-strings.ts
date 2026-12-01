@@ -19,6 +19,11 @@ export type UiStrings = {
   order: string;
   orderAsc: string;
   orderDesc: string;
+  orderWordAsc: string;
+  orderWordDesc: string;
+  orderCaptionAsc: string;
+  orderCaptionDesc: string;
+  orderFirst: (n: number) => string;
   orientation: string;
   oriAuto: string;
   oriPortrait: string;
@@ -112,6 +117,11 @@ const zh: UiStrings = {
   order: "页序",
   orderAsc: "上传顺序",
   orderDesc: "倒序",
+  orderWordAsc: "正序（asc）",
+  orderWordDesc: "倒序（desc）",
+  orderCaptionAsc: "页序：正序 — 导出的 PDF 按放入顺序排列（asc）",
+  orderCaptionDesc: "页序：倒序 — 导出的 PDF 从最后放入的图片开始（desc）",
+  orderFirst: (n) => `第 ${n} 页在前`,
   orientation: "方向",
   oriAuto: "自动",
   oriPortrait: "纵向",
@@ -205,6 +215,11 @@ const en: UiStrings = {
   order: "Page order",
   orderAsc: "Upload order",
   orderDesc: "Reverse",
+  orderWordAsc: "Upload order (asc)",
+  orderWordDesc: "Reverse (desc)",
+  orderCaptionAsc: "Page order: upload order — the PDF follows the order you added the images (asc)",
+  orderCaptionDesc: "Page order: reverse — the PDF starts with the last image you added (desc)",
+  orderFirst: (n) => `Page ${n} first`,
   orientation: "Orientation",
   oriAuto: "Auto",
   oriPortrait: "Portrait",

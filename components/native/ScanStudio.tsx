@@ -43,7 +43,13 @@ export default function ScanStudio({ language }: { language: string }) {
   const [scanLabel, setScanLabel] = useState("");
   const [scanDone, setScanDone] = useState(0);
   const [scanTotal, setScanTotal] = useState(0);
-  const [pdfInfo, setPdfInfo] = useState<string | null>(null);
+  const [pdfResult, setPdfResult] = useState<{
+    pages: number;
+    order: string;
+    oriLabel: string;
+    margin: string;
+    kb: number;
+  } | null>(null);
   const [dragOver, setDragOver] = useState(false);
   // 输出设置面板默认展开：页序/方向/页边距随时可改，收起只是访客主动折叠。
   const [openMore, setOpenMore] = useState(true);
@@ -99,7 +105,7 @@ export default function ScanStudio({ language }: { language: string }) {
         return;
       }
       setError(null);
-      setPdfInfo(null);
+      setPdfResult(null);
       setPdfPhase("idle");
       setPages((prev) => {
         for (const p of prev) URL.revokeObjectURL(p.blobUrl);
@@ -139,7 +145,7 @@ export default function ScanStudio({ language }: { language: string }) {
       if (next.length === 0) {
         setScanPhase("idle");
         setPdfPhase("idle");
-        setPdfInfo(null);
+        setPdfResult(null);
       }
       return next;
     });
@@ -154,7 +160,7 @@ export default function ScanStudio({ language }: { language: string }) {
     setPdfPhase("working");
     await new Promise((r) => window.setTimeout(r, 30));
     try {
-      const ordered = order === "desc" ? [...pages].reverse() : pages;
+      const ordered = orderedEntries.map((entry) => entry.page);
       const bytes = composePdf(
         ordered.map((p) => ({ jpeg: p.jpeg, width: p.width, height: p.height })),
         { marginMm: Number(margin), orientation: orientation as Orientation }
@@ -165,9 +171,7 @@ export default function ScanStudio({ language }: { language: string }) {
       const kb = Math.max(1, Math.round(blob.size / 1024));
       const ori =
         orientation === "landscape" ? t.oriLandscape : orientation === "portrait" ? t.oriPortrait : t.oriAuto;
-      setPdfInfo(
-        `${t.pagesReady(ordered.length)} · A4 ${ori} · ${t.margin} ${margin}mm · ${t.sizeNote(kb)}`
-      );
+      setPdfResult({ pages: ordered.length, order, oriLabel: ori, margin, kb });
       setPdfPhase("success");
     } catch {
       setError(t.errUnsupported);
@@ -177,7 +181,7 @@ export default function ScanStudio({ language }: { language: string }) {
 
   const downloadAll = async () => {
     if (pages.length === 0) return;
-    const ordered = order === "desc" ? [...pages].reverse() : pages;
+    const ordered = orderedEntries.map((entry) => entry.page);
     track("export", { tool: "scan-enhance-export", format: "jpg", pages: ordered.length });
     for (let i = 0; i < ordered.length; i++) {
       downloadBlob(new Blob([ordered[i].jpeg.slice()], { type: "image/jpeg" }), `page-${i + 1}.jpg`);
@@ -197,6 +201,11 @@ export default function ScanStudio({ language }: { language: string }) {
           : "idle";
   const primaryLabel = composing ? t.composeWorking : pages.length === 0 ? t.composeIdle : t.composeReady;
   const progressPct = scanTotal > 0 ? Math.round((scanDone / scanTotal) * 100) : 0;
+  // The export order is the page order a visitor sees: with 倒序 the grid is
+  // reversed and 第 1/N 页 is the first page of the PDF; each entry keeps its
+  // index in `pages` so removing a thumbnail still removes the right page.
+  const orderedEntries = pages.map((page, index) => ({ page, index }));
+  if (order === "desc") orderedEntries.reverse();
 
   return (
     <form
@@ -266,27 +275,32 @@ export default function ScanStudio({ language }: { language: string }) {
 
           <div className="scan-result">
             {pages.length > 0 ? (
-              <ul className="thumb-grid" data-tool-output="">
-                {pages.map((p, i) => (
-                  <li className="thumb" key={`${p.name}-${i}`}>
-                    <img
-                      src={p.thumbUrl}
-                      alt={t.pageOf(i + 1, pages.length)}
-                      width={320}
-                      height={Math.max(1, Math.round((320 / p.width) * p.height))}
-                    />
-                    <span className="thumb-label">{t.pageOf(i + 1, pages.length)}</span>
-                    <button
-                      type="button"
-                      className="thumb-remove"
-                      aria-label={t.ariaRemove(p.name)}
-                      onClick={() => removePage(i)}
-                    >
-                      ×
-                    </button>
-                  </li>
-                ))}
-              </ul>
+              <div className="scan-pages" data-tool-output="" data-export-order={order}>
+                <p className="thumb-order">
+                  {order === "desc" ? t.orderCaptionDesc : t.orderCaptionAsc}
+                </p>
+                <ul className="thumb-grid">
+                  {orderedEntries.map(({ page: p, index }, i) => (
+                    <li className="thumb" key={`${p.name}-${index}`}>
+                      <img
+                        src={p.thumbUrl}
+                        alt={t.pageOf(i + 1, pages.length)}
+                        width={320}
+                        height={Math.max(1, Math.round((320 / p.width) * p.height))}
+                      />
+                      <span className="thumb-label">{t.pageOf(i + 1, pages.length)}</span>
+                      <button
+                        type="button"
+                        className="thumb-remove"
+                        aria-label={t.ariaRemove(p.name)}
+                        onClick={() => removePage(index)}
+                      >
+                        ×
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ) : (
               <p className="result-wait">{t.resultWait}</p>
             )}
@@ -373,9 +387,20 @@ export default function ScanStudio({ language }: { language: string }) {
                 <span>{t.composeWorking}</span>
               </div>
             ) : null}
-            {pdfInfo ? (
-              <p className="tool-result" data-tool-output="">
-                {pdfInfo}
+            {pdfResult ? (
+              <p
+                className="tool-result"
+                data-tool-output=""
+                data-export-order={pdfResult.order}
+              >
+                {[
+                  t.pagesReady(pdfResult.pages),
+                  t.orderFirst(pdfResult.order === "desc" ? pdfResult.pages : 1),
+                  pdfResult.order === "desc" ? t.orderWordDesc : t.orderWordAsc,
+                  `A4 ${pdfResult.oriLabel}`,
+                  `${t.margin} ${pdfResult.margin}mm`,
+                  t.sizeNote(pdfResult.kb),
+                ].join(" · ")}
               </p>
             ) : null}
             {pdfPhase === "success" ? <p className="tool-hint">{t.resultNote}</p> : null}

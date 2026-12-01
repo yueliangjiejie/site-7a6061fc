@@ -18,7 +18,9 @@ _(none yet)_
 - 2026-11-28 · 隐私措辞必须分层：免费层（扫描/图片转PDF/端上OCR）全程在浏览器内完成、文件不上传；只有专业版云端识别会把页面图像发送到服务器。禁止全站统一的「文件全程留在你的设备上，不上传」 blanket 说法。 — why: 批准计划 prd.md 第27/29节与 mon-accept-2：免费层零上传是站点的最强差异点（ev_056 反向设定），但专业版云端识别确有服务器数据流，夸大说法构成 content:site-fact-conflict，SEO 评审条件三要求隐私卖点技术属实。 (from run_4890f646-9c6-infra-qa)
 
 ## Open issues
-_(none yet)_
+- 2026-11-30 · QA keeps finding: route-1:jtbd-e2e-failed:tool-spec,tool-spec,tool-spec:images-to-pdf:sample:compose-with-margin:acceptance_failed:images-to-pdf:compose-with-margin: "[data-tool-output]" reads "已合成 4 页 · A4 纵向 · 页边距 10mm — why: it blocked 5 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 5×] (from run_81075725-053)
+- 2026-11-29 · QA keeps finding: jtbd-e2e:no-tool-route-completed-a-real-browser-action — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_6b1e3d4e-498)
+- 2026-11-29 · QA keeps finding: content:site-fact-conflict:/:/ says "拖放照片到这里，或点击选择 支持 JPG / PNG，可多选；文件全程留在你的设备上，不上传 选择图片", but the site fact sheet (the approved plan) says otherwise: one says nothing leaves the visitor's device, the o — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_3c711fff-6a8-infra-qa)
 
 ## Lessons
 - 2026-11-28 · QA's driver sets selects via script (el.value + dispatched change), which React's value tracker can suppress as «no change» — controlled selects alone fail the control checks. ScanStudio therefore attaches native change/ — why: Findings real-use-control:images-to-pdf (choosing auto/0/desc left the old value in both Chromium and WebKit) traced to this mechanism, not to missing handlers; fix shipped in the B8-B15 repair on run_4890f646. (from run_23e0df24-9ef)

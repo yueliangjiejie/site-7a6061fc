@@ -30,10 +30,13 @@ const copy = (from, to) => {
   return true;
 };
 
-// 1. tesseract.js browser worker + the two LSTM cores a modern browser can
-//    pick (SIMD first, plain as the fallback).
+// 1. tesseract.js browser worker + the three LSTM cores a modern browser can
+//    pick (relaxed SIMD on recent Chromium, SIMD, plain as the last fallback):
+//    tesseract.js chooses by feature detection, so all three are served.
 copy(join(ROOT, "node_modules/tesseract.js/dist/worker.min.js"), join(OCR, "worker.min.js"));
 for (const core of [
+  "tesseract-core-relaxedsimd-lstm.wasm.js",
+  "tesseract-core-relaxedsimd-lstm.wasm",
   "tesseract-core-simd-lstm.wasm.js",
   "tesseract-core-simd-lstm.wasm",
   "tesseract-core-lstm.wasm.js",

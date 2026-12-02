@@ -98,6 +98,9 @@ export default function OcrCard({ language }: { language: string }) {
     setPreviewUrl(url);
     fileRef.current = file;
     setChosen({ name: file.name, size: file.size });
+    // 选好图就把识别模型按需取来：访客已经决定要识别，引擎边下边等，
+    // 按「开始识别」时模型通常已就绪。失败不在这里报，运行时会给出错误行。
+    void getWorker().catch(() => {});
   };
 
   const run = async () => {
@@ -178,7 +181,6 @@ export default function OcrCard({ language }: { language: string }) {
       data-operation="tool-spec"
       data-state={phase}
     >
-      <h2 className="ocr-heading">{t.ocrTitle}</h2>
       <div className="ocr-input-col">
         <label
           className={`dropzone dropzone-slim${dragOver ? " is-over" : ""}${chosen ? " has-file" : ""}`}
@@ -197,7 +199,7 @@ export default function OcrCard({ language }: { language: string }) {
             ref={inputRef}
             type="file"
             accept="image/jpeg,image/png,image/webp"
-            data-tool-input="image"
+            data-tool-input="scan-ocr-file"
             className="file-input"
             onChange={(e) => {
               pick(e.target.files?.[0]);
@@ -265,7 +267,7 @@ export default function OcrCard({ language }: { language: string }) {
       </div>
 
       <div className="ocr-output-col">
-        <div className="ocr-output" data-tool-output="">
+        <div className="ocr-output" data-tool-output="" data-state={phase}>
           {previewUrl ? (
             <figure className="ocr-page-frame">
               <img src={previewUrl} alt={t.ocrPageOf(1, 1)} />
@@ -280,6 +282,11 @@ export default function OcrCard({ language }: { language: string }) {
             rows={10}
             spellCheck={false}
           />
+          {phase === "success" ? (
+            <p className="ocr-status" data-ocr-status="">
+              {t.ocrDone(text.length)}
+            </p>
+          ) : null}
           {text ? (
             <div className="ocr-actions">
               <button type="button" className="btn btn-secondary btn-sm" onClick={copy}>
@@ -288,7 +295,6 @@ export default function OcrCard({ language }: { language: string }) {
               <button type="button" className="btn btn-secondary btn-sm" onClick={downloadTxt}>
                 {t.ocrDownloadTxt}
               </button>
-              {phase === "success" ? <span className="ocr-count">{t.ocrDone(text.length)}</span> : null}
             </div>
           ) : null}
         </div>

@@ -1,33 +1,39 @@
-// Shared document-reader layout for the legal pages (privacy, terms, refund):
-// a centred reading column, the approved sections in order, then the page's
-// CTAs as quiet actions.
-import { SiteHeader, SiteFooter } from "../site/SiteChrome";
-import { chromeConfigOf } from "../site/chrome-config";
-import { renderCopy } from "../site/copy";
-import type { Route, SiteConfig } from "@/lib/site-config";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { PageContent } from "@/lib/content";
-import { CtaRow, ProseSection } from "./parts";
+import type { Route, SiteConfig } from "@/lib/site-config";
+
+import { PageHead, ProseSections } from "./blocks";
 
 type Props = { route: Route; content: PageContent; config: SiteConfig };
 
-export default function LegalDoc({ content, config }: Props) {
-  const chrome = chromeConfigOf(config);
+export default function LegalDoc({ route, content, config }: Props) {
+  const ctas = (content.ctas ?? []) as { label: string; href: string; primary?: boolean }[];
+
   return (
     <>
-      <SiteHeader config={chrome} />
-      <main id="main" className="container legal-page">
-        <header className="page-head">
-          <h1>{content.h1}</h1>
-          {content.heroText ? <p className="lead">{renderCopy(content.heroText)}</p> : null}
-        </header>
-        <article className="prose-col">
-          {content.sections.map((s) => (
-            <ProseSection key={s.id} id={s.id} title={s.title} body={s.body} items={s.items} />
-          ))}
-          <CtaRow ctas={content.ctas} routes={config.routes} />
-        </article>
+      <SiteHeader config={config} currentPath={route.path} />
+      <main id="main" className="legal-page">
+        <div className="page">
+          <PageHead title={content.h1} lead={content.heroText} />
+          <div className="legal-body">
+            <ProseSections sections={content.sections} />
+            {ctas.length > 0 ? (
+              <p className="legal-ctas">
+                {ctas.map((cta) => (
+                  <a
+                    key={cta.href}
+                    className={cta.primary ? "btn btn-primary" : "quiet-link"}
+                    href={cta.href}
+                  >
+                    {cta.label}
+                  </a>
+                ))}
+              </p>
+            ) : null}
+          </div>
+        </div>
       </main>
-      <SiteFooter config={chrome} />
+      <SiteFooter config={config} />
     </>
   );
 }

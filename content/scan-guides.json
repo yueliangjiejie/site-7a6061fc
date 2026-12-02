@@ -104,112 +104,38 @@
     },
     {
       "id": "doc-types-directory",
-      "title": "扫描件指南",
-      "body": "",
+      "title": "三类材料对照：最容易退回的地方",
+      "body": "同一份材料被退回，原因往往只有一个。先看自己交的是哪一类，再按那一篇的要求拍。",
       "table": {
         "columns": [
-          "名称",
-          "name"
+          "材料",
+          "最常被退回的原因",
+          "怎么做"
         ],
         "rows": [
           {
             "cells": [
-              "docs",
-              "docs"
-            ],
-            "recordKey": "rec_docs",
-            "evidenceRefs": [
-              "ev_064"
-            ],
-            "sourceUrl": "https://github.com/ColonelParrot/jscanify",
-            "observedAt": "2026-11-28T13:36:08.248Z"
+              "身份证扫描件",
+              "缺角、边缘反光",
+              "正反面放进同一份，四角留出桌面，靠窗拍"
+            ]
           },
           {
             "cells": [
-              "src",
-              "src"
-            ],
-            "recordKey": "rec_src",
-            "evidenceRefs": [
-              "ev_064"
-            ],
-            "sourceUrl": "https://github.com/ColonelParrot/jscanify",
-            "observedAt": "2026-11-28T13:36:08.248Z"
+              "发票扫描件",
+              "字迹发虚、折痕压住金额",
+              "票据先压平，光从侧面来，一张一页"
+            ]
           },
           {
             "cells": [
-              "test",
-              "test"
-            ],
-            "recordKey": "rec_test",
-            "evidenceRefs": [
-              "ev_064"
-            ],
-            "sourceUrl": "https://github.com/ColonelParrot/jscanify",
-            "observedAt": "2026-11-28T13:36:08.248Z"
-          },
-          {
-            "cells": [
-              ".gitignore",
-              ".gitignore"
-            ],
-            "recordKey": "rec_gitignore",
-            "evidenceRefs": [
-              "ev_064"
-            ],
-            "sourceUrl": "https://github.com/ColonelParrot/jscanify",
-            "observedAt": "2026-11-28T13:36:08.248Z"
-          },
-          {
-            "cells": [
-              "LICENSE",
-              "LICENSE"
-            ],
-            "recordKey": "rec_license",
-            "evidenceRefs": [
-              "ev_064"
-            ],
-            "sourceUrl": "https://github.com/ColonelParrot/jscanify",
-            "observedAt": "2026-11-28T13:36:08.248Z"
-          },
-          {
-            "cells": [
-              "README.md",
-              "README.md"
-            ],
-            "recordKey": "rec_readme-md",
-            "evidenceRefs": [
-              "ev_064"
-            ],
-            "sourceUrl": "https://github.com/ColonelParrot/jscanify",
-            "observedAt": "2026-11-28T13:36:08.248Z"
-          },
-          {
-            "cells": [
-              "package-lock.json",
-              "package-lock.json"
-            ],
-            "recordKey": "rec_package-lock-json",
-            "evidenceRefs": [
-              "ev_064"
-            ],
-            "sourceUrl": "https://github.com/ColonelParrot/jscanify",
-            "observedAt": "2026-11-28T13:36:08.248Z"
-          },
-          {
-            "cells": [
-              "package.json",
-              "package.json"
-            ],
-            "recordKey": "rec_package-json",
-            "evidenceRefs": [
-              "ev_064"
-            ],
-            "sourceUrl": "https://github.com/ColonelParrot/jscanify",
-            "observedAt": "2026-11-28T13:36:08.248Z"
+              "作业扫描件",
+              "页序散乱、漏了最后一页",
+              "按题目顺序排好，导出前从头翻一遍"
+            ]
           }
         ],
-        "lastCheckedAt": "2026-11-28T13:36:08.248Z"
+        "caption": "三类材料各自的关卡"
       }
     }
   ],

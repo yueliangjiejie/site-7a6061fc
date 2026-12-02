@@ -1,0 +1,343 @@
+/* ---------- shared page pieces ----------
+   The blocks the pages built around the tool are composed from: the page
+   container, the page-head lede, section stacks, numbered steps, item lists,
+   the FAQ and the article figure. One look for all of them, so a guide, a legal
+   page and the pricing page read as one site. */
+
+.page {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 32px);
+}
+
+.page-head .page-lede {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.section-stack {
+  display: grid;
+  gap: var(--s7);
+}
+
+.prose-section > h2 {
+  margin: 0 0 var(--s3);
+  font-size: clamp(22px, 2.2vw, 26px);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.reading-col {
+  max-width: 72ch;
+  margin-inline: auto;
+}
+
+/* numbered steps */
+.step-list {
+  list-style: none;
+  margin: var(--s4) 0 0;
+  padding: 0;
+  counter-reset: step;
+  display: grid;
+  gap: var(--s4);
+}
+.step-list > li {
+  position: relative;
+  padding-inline-start: 46px;
+}
+.step-list > li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--paper-2);
+  color: var(--edge);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.step-title {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.step-body {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+/* plain item lists */
+.item-list {
+  list-style: none;
+  margin: var(--s4) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s4);
+  max-width: 68ch;
+}
+.item-list--columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s5) var(--s6);
+  max-width: none;
+}
+.item-title {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.item-body {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+/* article figures */
+.fig {
+  margin: 0 0 var(--s6);
+}
+.fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-lg);
+  background: var(--paper-2);
+}
+.fig figcaption {
+  margin-top: var(--s3);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.guide-hero {
+  max-width: 860px;
+  margin: 0 auto var(--s7);
+}
+
+/* FAQ in the details form the shared block draws */
+.faq-block {
+  padding-block: var(--s6) 0;
+  max-width: 76ch;
+}
+.faq-block > h2 {
+  margin: 0 0 var(--s4);
+  font-size: clamp(22px, 2.2vw, 26px);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.faq {
+  display: grid;
+  gap: var(--s2);
+}
+.faq details {
+  background: var(--paper-2);
+  border-radius: var(--r-lg);
+  padding: 2px var(--s4);
+}
+.faq summary {
+  cursor: pointer;
+  padding: var(--s3) 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.faq details > p {
+  margin: 0 0 var(--s3);
+  max-width: 66ch;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+.faq-item + .faq-item {
+  margin-top: var(--s2);
+}
+.faq-title {
+  margin: 0;
+  font-size: clamp(22px, 2.2vw, 26px);
+  line-height: 1.3;
+}
+
+/* a closing band that sends the visitor back to the tool */
+.cta-band {
+  display: grid;
+  gap: var(--s4);
+  justify-items: start;
+  background: var(--paper-2);
+  border-radius: var(--r-lg);
+  padding: var(--s6);
+}
+.cta-band h2 {
+  margin: 0;
+  font-size: clamp(22px, 2.2vw, 26px);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.cta-band .lead {
+  margin: 0;
+  max-width: 60ch;
+}
+
+/* legal pages: a section jump list beside the reading column */
+.legal-body {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  gap: var(--s7);
+  align-items: start;
+}
+.legal-toc {
+  position: sticky;
+  top: var(--s5);
+  display: grid;
+  gap: var(--s2);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.legal-toc a {
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+.legal-toc a:hover {
+  color: var(--edge);
+  text-decoration: underline;
+}
+.legal-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  margin-top: var(--s6);
+}
+
+@media (max-width: 900px) {
+  .legal-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s5);
+  }
+  .legal-toc {
+    position: static;
+  }
+  .item-list--columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cta-band {
+    padding: var(--s5);
+  }
+}
+
+/* ---- the tool card hugs its own content: no stretched rows ---- */
+.stage-grid { align-items: start; }
+.tool-card, .scan-card, .tool-body { align-content: start; }
+.tool-card > *, .scan-card > * { flex: 0 0 auto; }
+.tool-row { margin-top: var(--s7); }
+.dropzone { max-height: none; }
+
+/* the comparison table's first column keeps room for its words */
+.table th:first-child, .table td:first-child { min-width: 7.5em; }
+.table caption { text-align: left; }
+.table-note { margin: var(--s2) 0 0; font-size: 14px; color: var(--muted); }
+
+/* a phone reads the table as labelled rows, not five crushed columns */
+@media (max-width: 640px) {
+  .table thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  .table table, .table tbody, .table tr, .table th, .table td { display: block; width: auto; }
+  .table tr { padding-block: var(--s3); border-bottom: 1px solid var(--hair); }
+  .table th, .table td { border: 0; padding: 2px 0; text-align: left; min-width: 0; }
+  .table td::before { content: attr(data-label) "："; color: var(--muted); }
+}
+
+/* ---------- the upload area: its mark is an icon, not a picture ---------- */
+.dropzone > .dropzone-icon { width: 30px; height: 30px; flex: none; }
+.dropzone { grid-auto-rows: max-content; }
+
+/* the tool's primary keeps one shape and hue: solid teal ready, quieter while it waits */
+.btn-primary[aria-disabled="true"],
+.btn-primary:disabled {
+  background: #5C9691;
+  border-color: #5C9691;
+  color: #0E1A19;
+  cursor: pointer;
+}
+.btn-primary[aria-disabled="true"]:hover,
+.btn-primary:disabled:hover { background: #54918C; }
+
+/* one content edge: the tool row sits on the page's own edge */
+.tool-row { padding-inline: 0; }
+
+/* ---------- chrome: the ink band's words are paper ---------- */
+.site-header, .site-footer { color: var(--paper); }
+.site-header a, .site-footer a { color: var(--paper); }
+.site-header .brand, .site-header .brand span, .site-header .brand strong,
+.site-footer h2, .site-footer h3, .site-footer .foot-title, .site-footer strong { color: var(--paper); }
+.site-footer { color: #E8EEEC; }
+.site-footer a { color: #E8EEEC; }
+.site-footer .fineprint, .site-footer .fine-print, .site-footer small { color: #C6D2D0; }
+.head-signin { border-color: rgba(251,250,247,.45); color: var(--paper); }
+.head-signin:hover { background: rgba(251,250,247,.12); }
+/* a price row never pushes the page sideways */
+.tier, .tier-price, .price-row, .price-unit { min-width: 0; }
+.tier-price, .price-row { flex-wrap: wrap; }
+
+/* ---------- the ink chrome reads, and the one primary stays solid ----------
+   The header and footer sit on --ink, so their words are paper tones measured
+   against it (>= 4.5:1); the phone menu opens a paper panel, so its links flip
+   back to ink. The upload's Choose-file control and the run button keep a
+   solid fill: the run button is the page's one accent button in every state,
+   only a step quieter while it waits for an image. */
+html .site-header .bar .nav-links a { color: #C3CDCB; }
+html .site-header .bar .nav-links a:hover { color: var(--paper); border-bottom-color: #C3CDCB; }
+html .site-header .bar .nav-links a[aria-current="page"] { color: var(--paper); }
+html .site-header .head-actions .head-signin { color: #C3CDCB; }
+html .site-header .head-actions .head-signin:hover { color: var(--paper); }
+html .site-header .phone-menu > summary { color: var(--paper); border-color: #C3CDCB; }
+html .site-header .phone-menu-nav { background: var(--paper); }
+html .site-header .phone-menu-nav a { color: var(--ink); }
+html .site-header .phone-menu-nav a:hover { background: var(--well); color: var(--ink); }
+html .dropzone .choose-file {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1.5px solid var(--accent);
+}
+html .dropzone:hover .choose-file { background: var(--well); border-color: var(--ink); color: var(--ink); }
+html .btn.btn-primary[aria-disabled="true"],
+html .btn.btn-primary:disabled { background: #36716E; border-color: #36716E; color: var(--paper); }
+
+/* ---------- chrome reads on the ink ground ---------- */
+html .site-header .bar .nav-links a { color: #C3CDCB; }
+html .site-header .bar .nav-links a:hover { color: var(--paper); border-bottom-color: #C3CDCB; }
+html .site-header .bar .nav-links a[aria-current="page"] { color: var(--paper); border-bottom-color: #C3CDCB; }
+html .site-header .head-actions .head-signin { color: #C3CDCB; border-color: #C3CDCB; }
+html .site-header .head-actions .head-signin:hover { color: var(--paper); border-color: var(--paper); }
+html .site-header .phone-menu > summary { color: var(--paper); }
+html .site-header .phone-menu-nav { background: var(--paper); }
+html .site-header .phone-menu-nav a { color: var(--ink); }
+html .site-header .phone-menu-nav a:hover { background: var(--well); color: var(--ink); }
+/* the upload control is a button a visitor can see and press */
+html .dropzone .choose-file { background: var(--paper); color: var(--ink); border: 1.5px solid var(--accent); }
+html .dropzone:hover .choose-file { background: var(--well); border-color: var(--ink); color: var(--ink); }
+/* the one primary action keeps a solid accent fill in every state */
+html .btn.btn-primary[aria-disabled="true"],
+html .btn.btn-primary:disabled { background: #36716E; border-color: #36716E; color: #FBFAF7; }

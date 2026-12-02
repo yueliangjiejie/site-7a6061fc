@@ -1,90 +1,99 @@
 "use client";
 
-// The pricing page's tier cards with the monthly/yearly toggle. The big
-// figure is the price per period: monthly shows $3.99/月; yearly shows the
-// $3.33/月 equivalent with the billed-yearly line and the share saved beside
-// it. The site launches free first — payments are not connected yet — so the
-// paid tier carries a "coming soon" state with nothing to buy today, the
-// free tier holds the one strong action, and the note below the cards says
-// prices stand for reference.
-
 import { useState } from "react";
 
-import { renderCopy } from "../site/copy";
+import { uiStringsFor } from "@/lib/ui-strings";
 
-type TierView = { name: string; priceBig: string; unit: string; sub: string; body: string };
+/** The pricing contract's numbers live here, in the site's own code: the free
+ *  tier, the monthly plan and the yearly plan (billed yearly, shown as its
+ *  monthly equivalent). The billing toggle opens on monthly, the contract's
+ *  price_display default. Sales are paused until the owner opens checkout, so
+ *  the call to action states that instead of linking to a checkout. */
+const FREE = {
+  id: "free",
+  name: "免费",
+  priceLine: "$0",
+  lead: "手机拍的纸张，在本机裁好、导出。",
+  specs: ["找纸边、拉直、自动增强", "导出无水印 PDF / 逐页 JPG", "不限页数，不注册"],
+};
 
-export default function PricingTiers({
-  free,
-  proMonthly,
-  proYearly,
-  comingSoonLabel,
-  salesNote,
-  freeCtaLabel,
-  monthlyLabel,
-  yearlyLabel,
-  recommendedLabel,
-  sectionTitle,
-  sectionBody,
-  id,
-}: {
-  free: TierView;
-  proMonthly: TierView;
-  proYearly: TierView;
-  comingSoonLabel: string;
-  salesNote: string;
-  freeCtaLabel: string;
-  monthlyLabel: string;
-  yearlyLabel: string;
-  recommendedLabel: string;
-  sectionTitle?: string;
-  sectionBody?: string;
-  id?: string;
-}) {
-  const [annual, setAnnual] = useState(false);
-  const pro = annual ? proYearly : proMonthly;
+const PRO = {
+  monthly: { price: 3.99, unit: "/月" },
+  yearly: { price: 39.99, pricePerMonth: 3.33, savePct: 17 },
+  lead: "每月 300 页高精度中文识别，报账和交作业不用再手打。",
+  specs: ["免费层的全部功能", "每月 300 页高精度中文识别", "识别结果可编辑、可复制"],
+};
 
-  const card = (view: TierView, featured: boolean) => (
-    <article className={`tier-card${featured ? " tier-featured" : ""}`}>
-      <h2>
-        {view.name}
-        {featured ? <span className="tier-tag">{recommendedLabel}</span> : null}
-      </h2>
-      <p className="tier-price">
-        <span className="price-big">{view.priceBig}</span>
-        {view.unit ? <span className="price-unit">{view.unit}</span> : null}
-      </p>
-      <p className="tier-sub">{renderCopy(view.sub)}</p>
-      <p className="tier-body">{renderCopy(view.body)}</p>
-      {featured ? (
-        <span className="btn btn-secondary tier-cta" aria-disabled="true">
-          {comingSoonLabel}
-        </span>
-      ) : (
-        <a className="btn btn-primary tier-cta" href="/">
-          {freeCtaLabel}
-        </a>
-      )}
-    </article>
-  );
+export default function PricingTiers({ language }: { language: string }) {
+  const t = uiStringsFor(language);
+  const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
+  const yearly = billing === "yearly";
 
   return (
-    <div className="pricing-tiers" id={id}>
-      {sectionTitle ? <h2 className="tiers-heading">{sectionTitle}</h2> : null}
-      {sectionBody ? <p className="tiers-body">{renderCopy(sectionBody)}</p> : null}
-      <div className="billing-toggle" role="group" aria-label={`${monthlyLabel} / ${yearlyLabel}`}>
-        <button type="button" className={annual ? "" : "is-active"} aria-pressed={!annual} onClick={() => setAnnual(false)}>
-          {monthlyLabel}
+    <div className="pricing">
+      <div className="billing-toggle" role="group" aria-label="计费周期">
+        <button
+          type="button"
+          className="billing-option"
+          aria-pressed={!yearly}
+          onClick={() => setBilling("monthly")}
+        >
+          {t.billingMonthly}
         </button>
-        <button type="button" className={annual ? "is-active" : ""} aria-pressed={annual} onClick={() => setAnnual(true)}>
-          {yearlyLabel}
+        <button
+          type="button"
+          className="billing-option"
+          aria-pressed={yearly}
+          onClick={() => setBilling("yearly")}
+        >
+          {t.billingYearly}
         </button>
       </div>
-      <div className="tier-cards">
-        {card(free, false)}
-        {card(pro, true)}
+
+      <div className="pricing-tiers">
+        <section className="tier-card" aria-labelledby="tier-free">
+          <h2 className="tier-name" id="tier-free">
+            {FREE.name}
+          </h2>
+          <p className="tier-lead">{FREE.lead}</p>
+          <p className="tier-price">
+            <span className="price-big">{FREE.priceLine}</span>
+          </p>
+          <ul className="tier-specs">
+            {FREE.specs.map((spec) => (
+              <li key={spec}>{spec}</li>
+            ))}
+          </ul>
+          <p className="tier-cta-note">不用注册，打开页面就能用。</p>
+        </section>
+
+        <section className="tier-card tier-featured" aria-labelledby="tier-pro">
+          <p className="tier-tag">{t.recommended}</p>
+          <h2 className="tier-name" id="tier-pro">
+            专业版
+          </h2>
+          <p className="tier-lead">{PRO.lead}</p>
+          <p className="tier-price">
+            <span className="price-big">
+              ${yearly ? PRO.yearly.pricePerMonth.toFixed(2) : PRO.monthly.price.toFixed(2)}
+            </span>
+            <span className="price-unit">/月</span>
+          </p>
+          <p className="tier-sub">
+            {yearly
+              ? `${t.billedYearly(PRO.yearly.price)} · 省 ${PRO.yearly.savePct}%`
+              : "按月计费，随时取消"}
+          </p>
+          <ul className="tier-specs">
+            {PRO.specs.map((spec) => (
+              <li key={spec}>{spec}</li>
+            ))}
+          </ul>
+          <p className="tier-cta-note" data-shipsite-plan-note>
+            {t.salesPaused}
+          </p>
+        </section>
       </div>
-      <p className="tier-cta-note">{salesNote}</p>
     </div>
   );
 }

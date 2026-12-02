@@ -100,6 +100,11 @@ export type UiStrings = {
   freeCta: string;
   saveYearly: string;
   portalLabel: string;
+  scanModeLabel: string;  scanModeAuto: string;  scanModeBw: string;  scanModeColor: string;  scanRun: string;  scanNotReady: string;  scanWorking: string;  scanPageWorking: (i: number, n: number) => string;  scanResult: (n: number, mode: string) => string;  scanExportPdf: string;  scanExportJpg: string;  scanError: string;  mergeRun: string;  mergeNotReady: string;  mergeWorking: string;  mergePageWorking: (i: number, n: number) => string;  mergeResult: (n: number, orient: string, margin: string) => string;  mergeFileNote: (n: number) => string;  mergeError: string;  marginWordNone: string;  marginWordSmall: string;  marginWordMedium: string;  marginWordLarge: string;  contactEmailLabel: string;
+  contactMessageLabel: string;
+  contactFailed: string;
+  margins: string;
+
 };
 
 const zh: UiStrings = {
@@ -153,7 +158,7 @@ const zh: UiStrings = {
   ocrChoose: "选择文件",
   ocrDropTitle: "拖入要识别的扫描件或照片",
   ocrDropHint: "支持 JPG / PNG，中文与英文；免费层识别在浏览器内完成，图片不上传",
-  ocrStartIdle: "先放入图片",
+  ocrStartIdle: "放入图片后识别",
   ocrStartReady: "识别文字",
   ocrHint: "识别出的文字会出现在这里，可直接编辑、复制。",
   ocrLoadingEngine: "正在载入本地识别引擎（首次约 8 MB，之后有缓存）…",
@@ -198,6 +203,11 @@ const zh: UiStrings = {
   freeCta: "免费开始",
   saveYearly: "比月付省 17%",
   portalLabel: "管理或取消订阅",
+  scanModeLabel: "增强方式",  scanModeAuto: "自动增强",  scanModeBw: "黑白（去掉灰底）",  scanModeColor: "保留原色",  scanRun: "扫描这些图片",  scanNotReady: "放入图片后开始扫描",  scanWorking: "正在找出纸边并拉直",  scanPageWorking: (i, n) => `正在扫描第 ${i} / ${n} 页`,  scanResult: (n, mode) => `已处理 ${n} 页 · 增强：${mode}`,  scanExportPdf: "导出多页 PDF",  scanExportJpg: "逐页导出 JPG",  scanError: "这张图片读不出来，换一张再试。",  mergeRun: "生成并下载 PDF",  mergeNotReady: "放入图片后生成 PDF",  mergeWorking: "正在按 A4 排版",  mergePageWorking: (i, n) => `正在排版第 ${i} / ${n} 张`,  mergeResult: (n, orient, margin) => `已合成 ${n} 页 PDF · ${orient} · 页边距 ${margin}`,  mergeFileNote: (n) => `已选 ${n} 张图片，按选择的顺序合成`,  mergeError: "有图片读不出来，换一张再试。",  marginWordNone: "无",  marginWordSmall: "小",  marginWordMedium: "中",  marginWordLarge: "大",  contactEmailLabel: "你的邮箱（用来回信）",
+  contactMessageLabel: "出了什么问题",
+  contactFailed: "没发出去，请再试一次。",
+  margins: "页边距",
+
 };
 
 const en: UiStrings = {
@@ -252,7 +262,7 @@ const en: UiStrings = {
   ocrChoose: "Choose file",
   ocrDropTitle: "Drop the document photo here",
   ocrDropHint: "JPG / PNG, Chinese and English; recognition runs in your browser and images never upload",
-  ocrStartIdle: "Add an image first",
+  ocrStartIdle: "Recognise once an image is in",
   ocrStartReady: "Recognize text",
   ocrHint: "Recognized text appears here — edit and copy it directly.",
   ocrLoadingEngine: "Loading the local recognition engine (about 8 MB the first time)…",
@@ -297,6 +307,11 @@ const en: UiStrings = {
   freeCta: "Start free",
   saveYearly: "Save 17% versus monthly",
   portalLabel: "Manage or cancel your plan",
+  scanModeLabel: "Enhancement",  scanModeAuto: "Auto enhance",  scanModeBw: "Black and white",  scanModeColor: "Keep colours",  scanRun: "Scan these photos",  scanNotReady: "Start scanning once photos are in",  scanWorking: "Finding the paper edges",  scanPageWorking: (i, n) => `Scanning page ${i} of ${n}`,  scanResult: (n, mode) => `Processed ${n} page(s) · Enhancement: ${mode}`,  scanExportPdf: "Export multi-page PDF",  scanExportJpg: "Export each page as JPG",  scanError: "That photo could not be read. Try another one.",  mergeRun: "Make the PDF",  mergeNotReady: "Make the PDF once photos are in",  mergeWorking: "Laying out A4 pages",  mergePageWorking: (i, n) => `Laying out image ${i} of ${n}`,  mergeResult: (n, orient, margin) => `PDF made from ${n} page(s) · ${orient} · Margin ${margin}`,  mergeFileNote: (n) => `${n} photo(s) chosen, in this order`,  mergeError: "One of the photos could not be read.",  marginWordNone: "none",  marginWordSmall: "small",  marginWordMedium: "medium",  marginWordLarge: "large",  contactEmailLabel: "Your email (for the reply)",
+  contactMessageLabel: "What went wrong",
+  contactFailed: "It did not send. Please try again.",
+  margins: "Page margin",
+
 };
 
 const definitions: Record<string, UiStrings> = { zh, en };

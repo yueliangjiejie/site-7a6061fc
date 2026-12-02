@@ -847,6 +847,7 @@ export async function handleApi(request, env) {
     if (path === "/api/pay/plan" && method === "GET") return payPlan(request, env);
     if (path === "/api/usage" && method === "GET") return usage(request, env);
     if (path === "/api/ocr" && method === "POST") return ocr(request, env);
+    if (path === "/api/auth/config" && method === "GET") return json({ sign_in_ready: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) });
     if (path === "/api/auth/google/start") return authStart(request, env);
     if (path === "/api/auth/google/callback") return authCallback(request, env);
     if (path === "/api/auth/me") return authMe(request, env);

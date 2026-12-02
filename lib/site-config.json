@@ -1,0 +1,1812 @@
+{
+  "title": "扫描工具 - 免费在线扫描，无水印导出 PDF/JPG",
+  "description": "打开网页就能把纸质文件和图片变成干净的扫描件：自动裁边、去斜、增强，免费导出无水印 PDF/JPG。免费功能全程在浏览器内处理，文件不上传，不用注册。",
+  "brandName": "扫描工具",
+  "domain": "site-7a6061fc.shipsite-preview.dev",
+  "language": "zh",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "扫描工具 - 免费手机扫描，无水印导出 PDF/JPG",
+    "description": "把手机拍的纸张变成干净、无水印的多页 PDF 或 JPG：自动找纸边、裁边、拉直、增强。免费扫描在浏览器里完成，打开就用，不用注册。",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "扫描工具",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "69dc6b36250265e56e10e5056934531e1d46950bd1eeadbcc3ac67b21d1c1f19",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:56815e2547f5362448c4a73b37241b4c4d41666c7dc7f96a6598890a00058224",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "扫描工具价格与收费 - 免费本机扫描，专业版 $3.99/月 — 扫描工具收费",
+    "description": "免费在浏览器里扫描并导出无水印 PDF/JPG，不用注册；专业版按月 $3.99 或按年 $39.99，订阅后每月 300 页浏览器内高精度中文识别。权益、取消与退款写在下面。",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "价格",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "42246ba843d26ca7d93ad43e2c25130279c785e57557217e6c3f481323cf7149",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:97da366288fea237baa11305439ea7ae3d19d1949a5c7a8ebc185e7c52d93510",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "联系我们 - 扫描工具：来信写什么、怎么回信",
+    "description": "扫描工具的联系页面：用表单写一条消息，说明你的设备、走到的哪一步和期望的结果；结果不对、专业版账单、隐私删除和缺少的功能都从这里开始。",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "联系我们",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "a285849f42bef5db9b5b3e4e4eed35a27ef150856c7000a3def268ec088010e6",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:7abb733d876dbf6665c34b0639ab58a4f9657e8aa125d5b1b0e2950a8b8aa1a3",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "隐私政策 - 扫描工具：文件怎么处理、怎么删除",
+    "description": "扫描工具会接触到的东西、文件在哪里处理、专业版的订单信息放在哪，以及想删除账户时怎么写一条消息给我们。",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "隐私政策",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "43cc8425b794e0e2f74b2eec5b9934cc7aafe0856a3432da1cb5ecaf7f27b968",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:4665b0232ceb2f0012afde996bdda1121642b40f44ee31cdf7d3a40b1339d321",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "服务条款 - 扫描工具：使用规则与独立性说明",
+    "description": "使用扫描工具的规则：工具做什么、文件归谁、哪些用途不允许、识别结果能信到什么程度，以及这个站点与别的扫描应用是什么关系。",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "服务条款",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "4d4a68b6aeaa79bf35b74b085fea435dd95f07ad9109fdd4c8e3145c483ef03f",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:2a7101309ba82e9debdc3a20b78ee598f5656eedf0bb3cf1de4e5690832889ad",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "退款与取消 - 扫描工具：专业版订阅怎么退",
+    "description": "扫描工具专业版是按月或按年自动续费的订阅。这页写清怎么取消、取消之后还能用到哪天、什么情况会退款，以及不用付钱就能用的那条路。",
+    "index": true,
+    "canonical": "/refund/",
+    "navLabel": "退款与取消",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "1811d4dd54e3268e913f38350e607e5b5a0c3bd0288002113ba757f9a95e6de2",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:e1d338582895bcb1e1390b3a2c402d91344981607654f1cbee5ad2e2188d6920",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  },
+  {
+    "path": "/scan-guides/",
+    "contentKey": "scan-guides",
+    "title": "扫描工具 - 文档扫描指南：身份证、发票、作业扫描件怎么做",
+    "description": "文档扫描件怎么做才合格：身份证、发票、作业三类常见材料逐篇讲清尺寸、清晰度与提交要求，另有拍照、裁边、增强到导出 PDF 的通用要点。",
+    "index": true,
+    "canonical": "/scan-guides/",
+    "navLabel": "扫描件指南",
+    "role": "directory",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/scan-guides/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "c382af9ad338e397e0e35f39a6cd8aa47e2ee85d40cfb219e8dcf356349c237e",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:c9fe63e6d49c5af21b6156c5a8ad977371d9da9cdc0522e53af02b13d170a1e2",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  },
+  {
+    "path": "/scan-guides/shenfen-zheng/",
+    "contentKey": "scan-guide-shenfen-zheng",
+    "title": "身份证扫描件：尺寸、清晰度与提交要求 - 扫描工具",
+    "description": "身份证扫描件要多大、多清晰、正反面怎么排：一份能直接提交的文件应满足的条件，以及用手机拍好并导出 PDF 的做法。",
+    "index": true,
+    "canonical": "/scan-guides/shenfen-zheng/",
+    "navLabel": "身份证扫描件",
+    "role": "article",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/scan-guides/shenfen-zheng/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "0cb7a9948a2172e070980ee2c13f134e8827a73a825882d9494632d7df49ce2d",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:a1dce20f7732abe395411031746c96bd2b3da138859f9345a982457738f4ba39",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  },
+  {
+    "path": "/scan-guides/fapiao/",
+    "contentKey": "scan-guide-fapiao",
+    "title": "发票扫描件：报账要的清晰度与提交要求 - 扫描工具",
+    "description": "纸质发票怎么扫成能报账的发票扫描件：票面完整、号码金额清楚、多张合成一份 PDF，以及报销时最常被退回的细节。",
+    "index": true,
+    "canonical": "/scan-guides/fapiao/",
+    "navLabel": "发票扫描件",
+    "role": "article",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/scan-guides/fapiao/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "d7f9f4d3ad0eb829e8cd866f2eab20e7d22ebbb8c04984a92927941fdc17b6b4",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:5f096751f8df82494b082e92b267a95af9739773617082f5bce2a2a600056521",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  },
+  {
+    "path": "/scan-guides/zuoye/",
+    "contentKey": "scan-guide-zuoye",
+    "title": "作业扫描件：拍照转 PDF，清晰可交 - 扫描工具",
+    "description": "作业扫描件怎么做：一页一张、顺序正确、字迹清楚，用手机拍照转成一份 PDF 交作业，以及双面、作图和多页作业的处理办法。",
+    "index": true,
+    "canonical": "/scan-guides/zuoye/",
+    "navLabel": "作业扫描件",
+    "role": "article",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/scan-guides/zuoye/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "5ff4e4634bb21a419500f041e9fd3b84865df5b6e5482ba9be8ed6b20ad0e6c7",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:38f388c2de15b947e7e8cdc9075b013a81e5ca8ad6b6a1a424b294168ed6a7de",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  }
+],
+  "nav": [
+  {
+    "label": "价格",
+    "href": "/pricing/"
+  },
+  {
+    "label": "扫描件指南",
+    "href": "/scan-guides/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#e7edee",
+  "surface": "#fbfaf7",
+  "text": "#17191a",
+  "accent": "#0f6e6b",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "工作台式：墨色页眉带＋首屏左标题右工作台卡＋下方以纸页为单位的逐段展开；内页用窄栏相关链接与阅读栏的两栏秩序。",
+  "navigationModel": "页眉左侧纸白小方块里嵌角标徽记与「扫描工具」字标，三枚链接成组紧随其后靠左，右端一枚纸白描边按钮回到工具；页脚分三组补齐",
+  "heroComposition": "首屏是一张扫描床：墨色带铺满到页眉以下，左栏宋体标题两行＋一段导语＋两枚带下划线的文字链接，右栏纸白工作台卡（投放井→设",
+  "radiusFamily": "纸与刀口：卡片 6px、控件 6px、按钮 6px、图片 4px，不做胶囊",
+  "buttonGeometry": "实心矩形，48px 高、6px 圆角、左右 22px 内边距；主按钮唯一青色填充、纸白字 600；次按钮纸白底＋1.5p",
+  "surfaceTreatment": "纸页：面板是比地面亮一阶的纸白 #FBFAF7，压在复印蓝灰地面 #E7EDEE 上；不描边不投影，靠明度分层；卡内的工",
+  "backgroundTexture": "无纹理：地面是平净的复印蓝灰；唯一的质地是代码画出的角标与页面托盘里的纸片缩略图。",
+  "dataDisplay": "数字用等宽数字（tabular-nums）；页数以「已处理 N 页」的行文出现，不摆计数器卡片；比较表只在价格页出现，首",
+  "iconLanguage": "1.75px 描边线性图标（24 栅格）：相纸、角标、页、下载、文字、箭头；没有彩色底块，也不给每张卡配图标。",
+  "sectionSequence": [
+    "pdf"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "角标在检测到纸面时从 12px 外收拢贴住纸边（160ms ease-out）",
+    "页面托盘里的纸片自下 8px 浮入并淡入（180ms）",
+    "导出完成后按钮图标描一次对勾（120ms），其余状态不动"
+  ],
+  "typeScale": 1.5,
+  "headingWeight": 700,
+  "headingCase": "none",
+  "contentMeasure": 48,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#e7edee",
+    "surface": "#fbfaf7",
+    "text": "#17191a",
+    "accent": "#0f6e6b",
+    "secondary": "#5a6462",
+    "gradient": {
+      "angle": 180,
+      "from": "#cddede",
+      "to": "#a6c7c7"
+    },
+    "font": "\"Noto Serif SC\",\"Songti SC\",serif",
+    "headingFont": "\"Noto Sans SC\",\"PingFang SC\",\"Hiragino Sans GB\",system-ui,sans-serif"
+  },
+  "variantDefaults": {
+    "hero": "墨色带上的黑体标题：clamp(30px,3.4vw,44px)/1.16、字重 700、纸白 #FBFAF7、两行以内",
+    "tool": "工作台卡：纸白 #FBFAF7、6px 圆角、clamp(16px,2vw,24px) 内边距，压在墨带上并越过下缘 3",
+    "upload": "投放井：2px 实线 #5A6462 边、6px 圆角、#EFF2F0 底、内边距 20px；四角各一枚 16px 青色",
+    "button": "主按钮：青 #0F6E6B 实心、纸白字 600 黑体、48px 高、6px 圆角、左右 22px；hover #0B5",
+    "select": "下拉：48px 高、2px #5A6462 边、6px 圆角、纸白底、17px 黑体、appearance:none、右",
+    "cards": "条目列表而非卡片盒：每一项是纸白面上的一条，标题 19px 黑体、正文 17px/1.9 宋体、项与项之间 24px；不",
+    "steps": "序号用正文同字号的普通数字（1.—4.），不做徽章；每步 h3 19px 黑体＋一段 17px/1.9 宋体说明，步与步",
+    "table": "真表格：黑体 16px、首列行标签左对齐，其余列等宽，数字 tabular-nums；行间明度交替（#FBFAF7 /",
+    "faq": "单列问答：问句 19px 黑体 600、答句 17px/1.9 宋体正文色；问答之间 8px、两组之间 22px；不画线",
+    "media": "照片一律 4px 圆角、饱和度 .9、亮度 .97，不加投影与描边；图注 14px 黑体 #5A6462，单行限 30",
+    "plancard": "方案卡：纸白面、6px 圆角、内边距 24px；名称 19px 黑体、大字价格 44px 黑体 700＋13px 周期、",
+    "footer": "墨色地面反白：三组链接用黑体 15px、字标 17px、一行小字 14px 黑体；不画分隔线，靠 56px 间距分组。"
+  },
+  "aestheticDirection": "扫描床·白纸青角标",
+  "customDialect": {
+    "space": {
+      "related": 0.9,
+      "group": 1,
+      "section": 1.15
+    },
+    "displayFloorBoost": 1.05,
+    "textureOpacity": 0.06,
+    "motion": {
+      "duration": 0.9,
+      "distance": 0.8,
+      "ease": "cubic-bezier(0.2,0.7,0.3,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "四角入镜，纸就正了。",
+    "lede": "把纸放平拍一张，页面自己找边、拉直、去阴影，导出无水印 PDF，不用注册。"
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav",
+        "label": "页眉：纸白小方块里嵌四角标徽记＋「扫描工具」字标靠左，扫描件指南／价格／联系我们三枚链接成组紧随，右端一枚纸白描边按钮「开始扫描」指向本页工具"
+      },
+      {
+        "type": "row",
+        "variant": "首屏扫描床：左标题栏 5 栏、右工作台卡 7 栏，同一顶线；卡下缘越过墨带 32px；≤900px 上下堆叠，卡不再压带",
+        "children": [
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "hero",
+                "variant": "墨带上的宋体标题两行＋一段导语＋两枚带下划线的文字链接；唯一实心按钮留给工具",
+                "emphasis": "lead"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "tool",
+                "variant": "纸白工作台卡：投放井→设置行与主按钮→结果行→页面托盘与导出；未输入时卡底就是投放井与主按钮，不画空结果框",
+                "label": "扫描并导出",
+                "capability": "scan-enhance-export"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "variant": "四步竖排，序号用正文同字号的普通数字；第一步右侧贴 /images/paper-stack.jpg",
+        "source": "how-it-works"
+      },
+      {
+        "type": "row",
+        "variant": "另外两件事：两张独立工具卡并列，各带标题与一句说明；≤900px 上下堆叠",
+        "children": [
+          {
+            "type": "group",
+            "span": 6,
+            "children": [
+              {
+                "type": "tool",
+                "label": "图片转 PDF",
+                "capability": "images-to-pdf"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 6,
+            "children": [
+              {
+                "type": "tool",
+                "label": "文字识别",
+                "capability": "ocr-text"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "variant": "四条条目列表而非卡片盒，每条 h3＋一段；段右侧贴 /images/browser-workspace.jpg",
+        "source": "local-processing"
+      },
+      {
+        "type": "cards",
+        "variant": "三条场景条目，每条结尾带一篇指南的链接；段左贴 /images/student-study.jpg",
+        "source": "use-cases"
+      },
+      {
+        "type": "cards",
+        "variant": "两条：云端高精度识别、价格与周期；只有到价格页的一条链接",
+        "source": "when-to-upgrade"
+      },
+      {
+        "type": "faq",
+        "variant": "单列问答，问句宋体 19px、答句正文色；不画线不折叠",
+        "source": "faq"
+      },
+      {
+        "type": "prose",
+        "variant": "收尾：一句大字＋一枚主按钮样式的页内链接（href=#scan-tool）回到本页工具；/images/phone-sc",
+        "source": "start-scanning",
+        "emphasis": "lead"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "label": "页眉：纸白小方块里嵌角标徽记＋「扫描工具」字标靠左，扫描件指南／价格／联系我们三枚链接成组紧随，右端一枚纸白描边按钮「开始扫描」指向本页工具"
+        },
+        {
+          "type": "row",
+          "variant": "首屏扫描床：左标题栏 5 栏、右工作台卡 7 栏，同一顶线；卡下缘越过墨带 32px；≤900px 上下堆叠，卡不再压带",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "墨带上的宋体标题两行＋一段导语＋两枚带下划线的文字链接；唯一实心按钮留给工具",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "纸白工作台卡：投放井→设置行与主按钮→结果行→页面托盘与导出；未输入时卡底就是投放井与主按钮",
+                  "label": "扫描并导出",
+                  "capability": "scan-enhance-export"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "variant": "四步竖排，序号用正文同字号的普通数字；第一步右侧贴 /images/paper-stack.jpg",
+          "source": "how-it-works"
+        },
+        {
+          "type": "row",
+          "variant": "另外两件事：两张独立工具卡并列，各带标题与一句说明；≤900px 上下堆叠",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "tool",
+                  "label": "图片转 PDF",
+                  "capability": "images-to-pdf"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "tool",
+                  "label": "文字识别",
+                  "capability": "ocr-text"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "variant": "四条条目列表而非卡片盒，每条 h3＋一段；段右侧贴 /images/browser-workspace.jpg",
+          "source": "local-processing"
+        },
+        {
+          "type": "cards",
+          "variant": "三条场景条目，每条结尾带一篇指南的链接；段左贴 /images/student-study.jpg",
+          "source": "use-cases"
+        },
+        {
+          "type": "cards",
+          "variant": "两条：云端高精度识别、价格与周期；只有到价格页的一条链接",
+          "source": "when-to-upgrade"
+        },
+        {
+          "type": "faq",
+          "variant": "单列问答，问句宋体 19px、答句正文色；不画线不折叠",
+          "source": "faq"
+        },
+        {
+          "type": "prose",
+          "variant": "收尾：一句大字＋一枚主按钮样式的页内链接（href=#scan-tool）回到本页工具；/images/phone-sc",
+          "source": "start-scanning",
+          "emphasis": "lead"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "价格页抬头：左对齐宋体标题＋一段开场，宽度收在 8 栏；开场里的三个跳转做成安静的文字链接，大字价格只出现在卡片上",
+          "emphasis": "lead"
+        },
+        {
+          "type": "cards",
+          "variant": "三张纸白方案卡并列，各承担名称、大字价格与周期、额度与权益、一枚按钮；「专业版（月付）· 最多人选」那张反白为墨色并加一",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "variant": "四行对照表，两档各一列，首列行标签左对齐",
+          "source": "comparison"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "prose",
+          "source": "checkout-trust",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "联系页抬头：一句说清留言表单能把消息交到运营者手上",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "variant": "表单是本页主路：左栏四类来信分流，右栏留言表单",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "四条可点条目，每条一句话说明该走哪一页",
+                  "source": "four-kinds"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "what-to-include"
+        },
+        {
+          "type": "cards",
+          "variant": "三条条目",
+          "source": "what-we-cannot-do"
+        },
+        {
+          "type": "prose",
+          "source": "after-you-send"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "法律页抬头：标题＋一句本页讲哪几件事",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-we-touch"
+                },
+                {
+                  "type": "prose",
+                  "source": "where-files-are-processed"
+                },
+                {
+                  "type": "prose",
+                  "source": "paid-plan"
+                },
+                {
+                  "type": "prose",
+                  "source": "deletion"
+                },
+                {
+                  "type": "prose",
+                  "source": "what-we-do-not-do"
+                },
+                {
+                  "type": "prose",
+                  "source": "related"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "法律页抬头：标题＋一句本页讲哪几件事",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-it-does"
+                },
+                {
+                  "type": "prose",
+                  "source": "free-and-paid"
+                },
+                {
+                  "type": "prose",
+                  "source": "your-documents"
+                },
+                {
+                  "type": "prose",
+                  "source": "not-allowed"
+                },
+                {
+                  "type": "prose",
+                  "source": "limits-of-the-tool"
+                },
+                {
+                  "type": "prose",
+                  "source": "independent-site"
+                },
+                {
+                  "type": "prose",
+                  "source": "changes"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "法律页抬头：标题＋一句本页讲哪几件事",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "cancel"
+                },
+                {
+                  "type": "prose",
+                  "source": "refund-when"
+                },
+                {
+                  "type": "prose",
+                  "source": "where-money-goes"
+                },
+                {
+                  "type": "prose",
+                  "source": "free-path"
+                }
+              ]
+            },
+            {
+              "type": "aside",
+              "span": 4,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "窄栏：指向服务条款、隐私政策与价格页的安静链接",
+                  "source": "related",
+                  "label": "相关页面",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/scan-guides/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "指南抬头：左栏标题与一句导语，右栏 /images/hero-scan-desk.jpg 横向出血",
+          "emphasis": "lead"
+        },
+        {
+          "type": "cards",
+          "variant": "按材料类型分的条目：每条给收件方、最常被退回的原因与入口，可整条点击",
+          "source": "doc-type-list"
+        },
+        {
+          "type": "steps",
+          "variant": "从一张纸到一份 PDF 的五步，序号用普通数字",
+          "source": "how-to-scan"
+        },
+        {
+          "type": "cards",
+          "variant": "五条通用要点，每条 h3＋一段，其中两条带出口链接",
+          "source": "general-tips"
+        },
+        {
+          "type": "prose",
+          "source": "scan-now",
+          "emphasis": "lead"
+        },
+        {
+          "type": "faq",
+          "variant": "单列问答",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/scan-guides/shenfen-zheng/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "文章抬头：宋体标题＋两行导语＋一枚回工具的链接",
+          "emphasis": "lead"
+        },
+        {
+          "type": "cards",
+          "variant": "四条条目：A4 上放几张、分辨率、文件格式、页面大小",
+          "source": "size-and-format"
+        },
+        {
+          "type": "steps",
+          "variant": "五个拍摄动作，序号用普通数字；段右贴 /images/id-photo.jpg",
+          "source": "how-to-shoot"
+        },
+        {
+          "type": "cards",
+          "variant": "四条排版做法",
+          "source": "front-and-back"
+        },
+        {
+          "type": "cards",
+          "variant": "三条识别相关条目，其中一条指向价格页",
+          "source": "type-the-number"
+        },
+        {
+          "type": "cards",
+          "variant": "四条交前检查",
+          "source": "before-submit"
+        },
+        {
+          "type": "prose",
+          "source": "start-scanning",
+          "emphasis": "lead"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/scan-guides/fapiao/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "文章抬头：宋体标题＋导语＋一枚回工具的链接",
+          "emphasis": "lead"
+        },
+        {
+          "type": "cards",
+          "variant": "哪些要拍的条目；段右贴 /images/invoice-paper.jpg",
+          "source": "which-need-scanning"
+        },
+        {
+          "type": "steps",
+          "variant": "拍摄步骤，序号用普通数字",
+          "source": "how-to-shoot"
+        },
+        {
+          "type": "cards",
+          "variant": "退单细节条目",
+          "source": "reimbursement-checks"
+        },
+        {
+          "type": "cards",
+          "variant": "多张整理的条目，其中一条指向价格页",
+          "source": "multi-invoice"
+        },
+        {
+          "type": "prose",
+          "source": "start-scanning",
+          "emphasis": "lead"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/scan-guides/zuoye/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "文章抬头：宋体标题＋导语＋一枚回工具的链接",
+          "emphasis": "lead"
+        },
+        {
+          "type": "cards",
+          "variant": "老师收的四件事",
+          "source": "what-to-submit"
+        },
+        {
+          "type": "steps",
+          "variant": "三个拍摄动作；段右贴 /images/homework-page.jpg",
+          "source": "how-to-shoot"
+        },
+        {
+          "type": "steps",
+          "variant": "四步把多页排成一份 PDF",
+          "source": "multi-page-order"
+        },
+        {
+          "type": "cards",
+          "variant": "四条手写与作图的处理",
+          "source": "handwriting-and-drawings"
+        },
+        {
+          "type": "cards",
+          "variant": "三条交前检查，其中一条指向价格页",
+          "source": "before-submit"
+        },
+        {
+          "type": "prose",
+          "source": "start-scanning",
+          "emphasis": "lead"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "scan-enhance-export",
+    "title": "扫描并导出（找边 · 裁边 · 拉直 · 增强 · 无水印 PDF/JPG）",
+    "jtbd": "对访客拍摄或上传的一张或多张图片，在浏览器内检测每页纸面边缘，裁边、去斜、增强，输出无水印的多页 PDF 或 JPG，文件不上传。",
+    "inputs": [
+      {
+        "id": "scan-file",
+        "kind": "file",
+        "label": "选择或拍摄图片",
+        "required": true,
+        "multiple": true,
+        "typical": {
+          "kind": "photo",
+          "profile": "手机拍的 A4 纸面 JPEG，约 1200 万像素、3–6 MB，一次 1–10 张"
+        }
+      },
+      {
+        "id": "scan-mode",
+        "kind": "select",
+        "label": "增强方式",
+        "required": true,
+        "options": [
+          {
+            "value": "auto",
+            "label": "自动增强"
+          },
+          {
+            "value": "bw",
+            "label": "黑白"
+          },
+          {
+            "value": "color",
+            "label": "原色增强"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "页面托盘与导出",
+      "description": "每张图片在托盘里成为一页：缩略图、页码、方向；结果区 [data-tool-output] 完成后带 data-state=\"success\"，写「已处理 2 页 · 增强：自动增强」（页数随图片数变，增强方式写所选的中文名）；下方「导出多页 PDF」与「逐页导出 JPG」两枚按钮，下载的文件不带水印。主按钮未选图时写「先选择图片」并 aria-disabled=\"true\"，已选图后写「扫描这一"
+    },
+    "acceptance": [
+      {
+        "id": "scan-two-pages",
+        "given": {
+          "scan-mode": "auto"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "自动增强"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait-for",
+            "target": "[data-tool-output]",
+            "attr": "data-state",
+            "value": "success",
+            "timeoutMs": 8000
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "已处理 2 页"
+          }
+        ],
+        "files": {
+          "scan-file": {
+            "name": "page-1.png",
+            "mimeType": "image/png",
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+          }
+        }
+      },
+      {
+        "id": "scan-bw-export-pdf",
+        "given": {
+          "scan-mode": "bw"
+        },
+        "expect": [],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait-for",
+            "target": "[data-tool-output]",
+            "attr": "data-state",
+            "value": "success",
+            "timeoutMs": 8000
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "黑白"
+          },
+          {
+            "do": "download",
+            "target": "导出多页 PDF",
+            "minBytes": 1000,
+            "type": "pdf"
+          }
+        ],
+        "files": {
+          "scan-file": {
+            "name": "page-1.png",
+            "mimeType": "image/png",
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+          }
+        }
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "找纸边、裁边、拉直、增强与 PDF/JPG 合成都在访客的浏览器里完成，页面图片不上传，也不需要账号；只有专业版的云端高精度识别会把页面送到本站服务器并按页计费。"
+  },
+  {
+    "id": "images-to-pdf",
+    "title": "图片转 PDF（页序 · 方向 · 页边距）",
+    "jtbd": "把访客上传的多张 JPG/PNG 图片在浏览器内合成为一个 PDF，页序、方向与边距由访客选择，文件不上传。",
+    "inputs": [
+      {
+        "id": "merge-file",
+        "kind": "file",
+        "label": "选择要合成 PDF 的图片",
+        "required": true,
+        "multiple": true,
+        "typical": {
+          "kind": "photo",
+          "profile": "手机相册里的 JPEG 页面图，3–6 MB 一张，一次 2–20 张"
+        }
+      },
+      {
+        "id": "merge-orient",
+        "kind": "select",
+        "label": "页面方向",
+        "required": true,
+        "options": [
+          {
+            "value": "auto",
+            "label": "自动"
+          },
+          {
+            "value": "portrait",
+            "label": "纵向"
+          },
+          {
+            "value": "landscape",
+            "label": "横向"
+          }
+        ]
+      },
+      {
+        "id": "merge-margin",
+        "kind": "select",
+        "label": "页边距",
+        "required": true,
+        "options": [
+          {
+            "value": "none",
+            "label": "无"
+          },
+          {
+            "value": "small",
+            "label": "小"
+          },
+          {
+            "value": "medium",
+            "label": "中"
+          },
+          {
+            "value": "large",
+            "label": "大"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "合成好的 PDF",
+      "description": "结果区 [data-tool-output] 在生成后带 data-state=\"success\"，写「已合成 2 页 PDF · 纵向 · 页边距 中」（方向写 纵向/横向，边距写 无/小/中/大）；页面上的主按钮「生成并下载 PDF」生成并下载合成的 PDF。"
+    },
+    "acceptance": [
+      {
+        "id": "compose-with-margin",
+        "given": {
+          "merge-orient": "portrait",
+          "merge-margin": "medium"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "纵向"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait-for",
+            "target": "[data-tool-output]",
+            "attr": "data-state",
+            "value": "success",
+            "timeoutMs": 8000
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "已合成 2 页 PDF"
+          }
+        ],
+        "files": {
+          "merge-file": {
+            "name": "page-1.png",
+            "mimeType": "image/png",
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+          }
+        }
+      },
+      {
+        "id": "compose-landscape-no-margin",
+        "given": {
+          "merge-orient": "landscape",
+          "merge-margin": "none"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "横向"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait-for",
+            "target": "[data-tool-output]",
+            "attr": "data-state",
+            "value": "success",
+            "timeoutMs": 8000
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "已合成 2 页 PDF"
+          },
+          {
+            "do": "download",
+            "target": "生成并下载 PDF",
+            "minBytes": 1000,
+            "type": "pdf"
+          }
+        ],
+        "files": {
+          "merge-file": {
+            "name": "page-1.png",
+            "mimeType": "image/png",
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+          }
+        }
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "图片只在访客的浏览器里读取、按所选页序与边距合成 PDF，文件不上传。"
+  },
+  {
+    "id": "ocr-text",
+    "title": "文字识别（端上简体中文与英文）",
+    "jtbd": "在浏览器内识别访客文档图片中的简体中文与英文文字，在页面图像旁返回可编辑文本，文件不上传。",
+    "inputs": [
+      {
+        "id": "scan-ocr-file",
+        "kind": "file",
+        "label": "选择要识别的页面图片",
+        "required": true,
+        "multiple": true,
+        "typical": {
+          "kind": "document",
+          "profile": "拍下来的 A4 页面 JPEG，3–6 MB 一张，一次 1–5 张"
+        }
+      }
+    ],
+    "output": {
+      "label": "页面图像旁的可编辑文本",
+      "description": "左列页面缩略图，右列可编辑文本框；识别中显示进度条与「正在准备识别模型（约 20 MB，只需一次）」，之后按页显示「第 2 / 3 页」；完成后 [data-tool-output] 带 data-state=\"success\"，写「识别完成 · N 个字」。主按钮未选图时写「先选择图片」并 aria-disabled=\"true\"，已选图后写「开始识别」。"
+    },
+    "acceptance": [
+      {
+        "id": "ocr-blank-page",
+        "given": {},
+        "expect": [
+          {
+            "kind": "non-empty"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait-for",
+            "target": "[data-tool-output]",
+            "attr": "data-state",
+            "value": "success",
+            "timeoutMs": 8000
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "识别完成"
+          }
+        ],
+        "files": {
+          "scan-ocr-file": {
+            "name": "page-1.png",
+            "mimeType": "image/png",
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+          }
+        }
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "识别在访客的浏览器里完成，页面图片不上传；首次识别时按需下载约 20 MB 的语言模型，之后使用缓存。"
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["对访客拍摄或上传的一张或多张图片，在浏览器内检测每页纸面边缘，裁边、去斜、增强，输出无水印的多页 PDF 或 JPG，文件不上传。","把访客上传的多张 JPG/PNG 图片在浏览器内合成为一个 PDF，页序、方向与边距由访客选择，文件不上传。","在浏览器内识别访客文档图片中的简体中文与英文文字，在页面图像旁返回可编辑文本，文件不上传。"],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "b618356dfe02aeed8e97f4d726eddfebd78af6daa1226fc02a6ca3370c112330",
+  "assetPlan": [
+  {
+    "path": "/images/paper-stack.jpg",
+    "subject": "",
+    "purpose": "",
+    "alt": "section media",
+    "source": "https://images.pexels.com/photos/7680681/pexels-photo-7680681.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/receipts-and-documents-on-top-of-a-desk-7680681/",
+    "license": "pexels-license",
+    "attribution": "kaboompics via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "how-it-works",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "方形小图压在四步序列右侧，与第一步文字同顶线；饱和度 .9、亮度 .97，4px 圆角，下方一行 14px 图注沿内容边线起排。",
+    "shape": "方形 1:1，右侧四栏宽，圆角 4px"
+  },
+  {
+    "path": "/images/browser-workspace.jpg",
+    "subject": "",
+    "purpose": "",
+    "alt": "section media",
+    "source": "https://images.pexels.com/photos/1181307/pexels-photo-1181307.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/person-s-hands-on-top-of-macbook-air-1181307/",
+    "license": "pexels-license",
+    "attribution": "Christina Morillo via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "local-processing",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "横幅小图压在「哪些在本地处理」段右侧，与第一条文字同顶线；饱和度 .9、亮度 .97，圆角 4px，图注一行。",
+    "shape": "横向 4:3，右侧五栏宽"
+  },
+  {
+    "path": "/images/student-study.jpg",
+    "subject": "",
+    "purpose": "",
+    "alt": "section media",
+    "source": "https://images.pexels.com/photos/771317/pexels-photo-771317.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/man-in-black-shirt-sitting-and-writing-771317/",
+    "license": "pexels-license",
+    "attribution": "Min An via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "use-cases",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "竖幅照片贴在场景段左侧，与第一条文字同顶线；饱和度 .9、亮度 .96，圆角 4px，图注在图片下方一行。",
+    "shape": "竖幅 3:4，左侧四栏宽"
+  },
+  {
+    "path": "/images/phone-scan.jpg",
+    "subject": "",
+    "purpose": "",
+    "alt": "gallery media",
+    "source": "https://images.pexels.com/photos/6282081/pexels-photo-6282081.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/a-person-holding-a-smartphone-6282081/",
+    "license": "pexels-license",
+    "attribution": "Yaroslav Shuraev via Pexels",
+    "kind": "decorative",
+    "role": "gallery-media",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "窄幅横带压在收尾段上方，左右与内容边线齐平；饱和度 .9、亮度 .97，圆角 4px，图注右下角一行。",
+    "shape": "横向 21:9 窄带，通栏"
+  },
+  {
+    "path": "/images/hero-scan-desk.jpg",
+    "subject": "",
+    "purpose": "",
+    "alt": "hero subject",
+    "source": "https://images.pexels.com/photos/7654172/pexels-photo-7654172.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/woman-sitting-on-office-chair-while-working-7654172/",
+    "license": "pexels-license",
+    "attribution": "Pavel Danilyuk via Pexels",
+    "kind": "decorative",
+    "role": "hero-subject",
+    "route": "/scan-guides/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "横向出血在指南页首屏右侧，左缘与标题栏切齐、右缘出血到视口边；饱和度 .9、亮度 .97，不加投影，图注省略（标题已说明它是什么）。",
+    "shape": "横向 16:9 出血，左缘与内容边线齐"
+  },
+  {
+    "path": "/images/pricing-workload.jpg",
+    "subject": "",
+    "purpose": "",
+    "alt": "section media",
+    "source": "https://images.pexels.com/photos/3927131/pexels-photo-3927131.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/stack-of-papers-on-the-shelf-3927131/",
+    "license": "pexels-license",
+    "attribution": "Muhammad Jawadur Rahman via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/pricing/",
+    "sectionId": "comparison",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "窄幅横带压在对照表上方，左右与内容边线齐平；饱和度 .9、亮度 .97，圆角 4px，图注一行靠左。",
+    "shape": "横向 3:1 窄带，通栏"
+  },
+  {
+    "path": "/images/contact-message.jpg",
+    "subject": "",
+    "purpose": "",
+    "alt": "section media",
+    "source": "https://images.pexels.com/photos/7504756/pexels-photo-7504756.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/photo-of-a-person-s-hands-writing-with-a-black-pen-7504756/",
+    "license": "pexels-license",
+    "attribution": "cottonbro studio via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/contact/",
+    "sectionId": "what-to-include",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "小幅照片压在该段右侧；饱和度 .9、亮度 .97，圆角 4px，图注一行。",
+    "shape": "横向 4:3，右侧四栏宽"
+  },
+  {
+    "path": "/images/id-photo.jpg",
+    "subject": "",
+    "purpose": "",
+    "alt": "section media",
+    "source": "https://images.pexels.com/photos/8730981/pexels-photo-8730981.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/a-close-up-shot-of-people-reviewing-documents-8730981/",
+    "license": "pexels-license",
+    "attribution": "Mikhail Nilov via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/scan-guides/shenfen-zheng/",
+    "sectionId": "how-to-shoot",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "小幅照片贴在拍摄步骤右侧，与第二步文字同顶线；饱和度 .9、亮度 .97，圆角 4px，图注一行。",
+    "shape": "横向 4:3，右侧四栏宽"
+  },
+  {
+    "path": "/images/invoice-paper.jpg",
+    "subject": "",
+    "purpose": "",
+    "alt": "section media",
+    "source": "https://images.pexels.com/photos/7680681/pexels-photo-7680681.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/receipts-and-documents-on-top-of-a-desk-7680681/",
+    "license": "pexels-license",
+    "attribution": "kaboompics via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/scan-guides/fapiao/",
+    "sectionId": "which-need-scanning",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "小幅照片贴在该段右侧；饱和度 .9、亮度 .97，圆角 4px，图注一行。",
+    "shape": "横向 4:3，右侧四栏宽"
+  },
+  {
+    "path": "/images/homework-page.jpg",
+    "subject": "",
+    "purpose": "",
+    "alt": "section media",
+    "source": "https://images.pexels.com/photos/8617992/pexels-photo-8617992.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/a-kid-holding-a-notebook-on-a-wooden-desk-8617992/",
+    "license": "pexels-license",
+    "attribution": "Yan Krukau via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/scan-guides/zuoye/",
+    "sectionId": "how-to-shoot",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "小幅照片贴在拍摄步骤右侧；饱和度 .9、亮度 .97，圆角 4px，图注一行。",
+    "shape": "横向 4:3，右侧四栏宽"
+  },
+  {
+    "path": "/images/entities/rec-docs.svg",
+    "subject": "docs",
+    "purpose": "",
+    "alt": "docs",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_docs",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-src.svg",
+    "subject": "src",
+    "purpose": "",
+    "alt": "src",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_src",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-test.svg",
+    "subject": "test",
+    "purpose": "",
+    "alt": "test",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_test",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-gitignore.svg",
+    "subject": ".gitignore",
+    "purpose": "",
+    "alt": ".gitignore",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_gitignore",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-license.svg",
+    "subject": "LICENSE",
+    "purpose": "",
+    "alt": "LICENSE",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_license",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-readme-md.svg",
+    "subject": "README.md",
+    "purpose": "",
+    "alt": "README.md",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_readme-md",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-package-lock-json.svg",
+    "subject": "package-lock.json",
+    "purpose": "",
+    "alt": "package-lock.json",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_package-lock-json",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-package-json.svg",
+    "subject": "package.json",
+    "purpose": "",
+    "alt": "package.json",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_package-json",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#E7EDEE;--surface:#FBFAF7;--text:#17191A;--accent:#0F6E6B;--secondary:#5A6462;--desk:#E7EDEE;--paper:#FBFAF7;--ink:#17191A;--edge:#0F6E6B;--edge-hover:#0B5654;--edge-active:#08413F;--muted:#5A6462;--well:#EFF2F0;--well-over:#E8F1F0;--tint:#F3F6F4;--quiet-bg:#DAE4E2;--quiet-ink:#4E5D5B;--space-1:6px;--space-2:10px;--space-3:16px;--space-4:24px;--space-5:36px;--space-6:56px;--space-7:84px;--r-card:6px;--r-ctl:6px;--r-media:4px;--font-display:\"Noto Sans SC\",\"PingFang SC\",\"Hiragino Sans GB\",system-ui,sans-serif;--font-body:\"Noto Serif SC\",\"Songti SC\",serif;--font-ui:\"Noto Sans SC\",\"PingFang SC\",system-ui,sans-serif;--step-display:clamp(30px,3.4vw,44px);--step-h2:27px;--step-h3:19px;--step-body:17px;--step-small:14px;--container:1200px;--ease:cubic-bezier(.2,.7,.3,1)}\n*,*::before,*::after{box-sizing:border-box}\nhtml{-webkit-text-size-adjust:100%;scroll-behavior:smooth}\nbody{margin:0;background:var(--desk);color:var(--ink);font-family:var(--font-body);font-size:var(--step-body);line-height:1.9;overflow-x:clip}\nimg{display:block;max-width:100%;height:auto;border-radius:var(--r-media)}\nh1,h2,h3{font-family:var(--font-display);font-weight:700;text-wrap:balance;margin:0}\nh1{font-size:var(--step-display);line-height:1.16}\nh2{font-size:var(--step-h2);line-height:1.4;margin-bottom:var(--space-3)}\nh3{font-size:var(--step-h3);line-height:1.55}\np,li,dd{text-wrap:pretty;overflow-wrap:break-word}\np{margin:0 0 var(--space-3)}\na{color:var(--edge);text-underline-offset:3px}\na:hover{color:var(--edge-hover)}\n:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:3px}\n.page{max-width:var(--container);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}\n.measure{max-width:46ch}\n.site-header,.btn,.field,.nav-links,.brand,th,figcaption,.step-num,.fineprint,.plate,.tag,.hint,.result-line,.stage-links,.drop-title,.chosen,.working-note{font-family:var(--font-ui)}\n.site-header{background:var(--ink);color:var(--paper)}\n.bar{display:flex;align-items:center;gap:var(--space-4);min-height:64px}\n.brand{display:inline-flex;align-items:center;gap:10px;color:var(--paper);text-decoration:none;font-weight:700;font-size:17px;min-height:44px}\n.brand-mark{width:28px;height:28px;border-radius:6px;background:var(--paper);display:grid;place-items:center;flex:none}\n.nav-links{display:flex;gap:var(--space-4);margin-left:var(--space-3)}\n.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;color:var(--paper);opacity:.86;text-decoration:none;font-size:16px;border-bottom:2px solid transparent}\n.nav-links a:hover{opacity:1;border-bottom-color:var(--paper)}\n.nav-links a:focus-visible{outline:3px solid var(--paper);outline-offset:-4px}\n.header-cta{margin-left:auto}\n.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:var(--r-ctl);font-size:17px;font-weight:600;line-height:1;text-decoration:none;cursor:pointer;border:1.5px solid transparent;transition:background-color .16s var(--ease),color .16s var(--ease),border-color .16s var(--ease)}\n.btn-primary{background:var(--edge);color:#FFFFFF;border-color:var(--edge)}\n.btn-primary:hover{background:var(--edge-hover);border-color:var(--edge-hover)}\n.btn-primary:active{background:var(--edge-active);border-color:var(--edge-active)}\n.btn-primary[aria-disabled=\"true\"],.btn-primary:disabled{background:var(--quiet-bg);color:var(--quiet-ink);border-color:var(--quiet-bg);cursor:not-allowed}\n.btn-secondary{background:transparent;color:var(--paper);border-color:var(--paper)}\n.btn-secondary:hover{background:var(--paper);color:var(--ink)}\n.btn-secondary:active{background:#DDE3E2;border-color:#DDE3E2;color:var(--ink)}\n.btn-quiet{background:var(--paper);color:var(--ink);border-color:var(--ink)}\n.btn-quiet:hover{background:var(--ink);color:var(--paper)}\n.btn-quiet:active{background:#000000;color:var(--paper);border-color:#000000}\n.btn:focus-visible{outline:3px solid var(--edge);outline-offset:3px}\n.site-header .btn:focus-visible{outline-color:var(--paper)}\n.stage{background:var(--ink);color:var(--paper);padding-block:clamp(20px,3vw,40px) 0}\n.stage-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}\n.stage h1{color:var(--paper);font-size:var(--step-display);line-height:1.16;margin-bottom:var(--space-3)}\n.stage-lede{max-width:32em;margin:0 0 var(--space-4);color:var(--paper);opacity:.88;font-size:17px;line-height:1.9}\n.stage-links a{color:var(--paper);text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:24px;margin-right:var(--space-4);font-size:16px}\n.stage-links a:hover{color:#D7E4E2}\n.tool-card{background:var(--paper);color:var(--ink);border-radius:var(--r-card);padding:clamp(16px,2vw,24px);margin-bottom:-32px;position:relative}\n.tool-card h2{font-size:var(--step-h3);margin-bottom:var(--space-2);line-height:1.4}\n.drop{position:relative;border:2px solid var(--muted);border-radius:var(--r-ctl);background:var(--well);padding:clamp(14px,2vw,20px);display:grid;gap:var(--space-2);transition:border-color .16s var(--ease),background-color .16s var(--ease)}\n.drop:hover{border-color:var(--ink);background:var(--well-over)}\n.drop.is-over{border-color:var(--edge);background:var(--well-over)}\n.drop-corner{position:absolute;width:16px;height:16px;border:2px solid var(--edge);transition:transform .18s var(--ease)}\n.drop-corner.tl{top:-2px;left:-2px;border-right:0;border-bottom:0}\n.drop-corner.tr{top:-2px;right:-2px;border-left:0;border-bottom:0}\n.drop-corner.bl{bottom:-2px;left:-2px;border-right:0;border-top:0}\n.drop-corner.br{bottom:-2px;right:-2px;border-left:0;border-top:0}\n.drop:hover .drop-corner.tl,.drop:hover .drop-corner.tr,.drop.is-over .drop-corner.tl,.drop.is-over .drop-corner.tr{transform:translate(-4px,-4px)}\n.drop:hover .drop-corner.bl,.drop:hover .drop-corner.br,.drop.is-over .drop-corner.bl,.drop.is-over .drop-corner.br{transform:translate(-4px,4px)}\n.drop-title{font-size:17px;font-weight:600;line-height:1.5;margin:0}\n.chosen{font-size:16px;font-weight:600;margin:0;display:none;font-variant-numeric:tabular-nums}\n.hint{font-size:14px;color:var(--muted);line-height:1.6;margin:0}\n.pick{justify-self:start;min-width:180px}\n.settings{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--space-3);margin-top:var(--space-3)}\n.settings .grow{flex:1 1 200px;min-width:0}\n.settings label{font-size:14px;color:var(--muted);display:block;margin-bottom:var(--space-1)}\n.field-wrap{position:relative}\nselect.field,input.field,textarea.field{width:100%;min-height:48px;border:2px solid var(--muted);border-radius:var(--r-ctl);background:var(--paper);color:var(--ink);font-size:17px;line-height:1.4;padding:0 44px 0 14px;appearance:none}\ntextarea.field{padding:12px 14px;min-height:120px;resize:vertical}\ninput.field,textarea.field{padding-right:14px}\nselect.field:hover,input.field:hover,textarea.field:hover{border-color:var(--ink)}\nselect.field:focus-visible,input.field:focus-visible,textarea.field:focus-visible{outline:3px solid var(--edge);outline-offset:2px;border-color:var(--edge)}\n.field-wrap::after{content:\"\";position:absolute;right:16px;bottom:19px;width:9px;height:9px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);pointer-events:none}\n.field-wrap.no-arrow::after{content:none}\n.field-error{border-color:#8C2A2A}\n.example{display:inline-flex;align-items:center;min-height:24px;font-size:14px;color:var(--secondary);margin-top:var(--space-2);text-decoration:underline;text-underline-offset:3px}\n.example:hover{color:var(--ink)}\n.progress{height:8px;border-radius:4px;background:#DDE3E2;overflow:hidden;margin-top:var(--space-3)}\n.progress>span{display:block;height:100%;background:var(--edge);transition:width .3s var(--ease)}\n.working-note{display:none;align-items:center;gap:8px;font-size:14px;color:var(--secondary);margin:var(--space-2) 0 0}\n.result{display:none;border-top:2px solid #E3E9E8;margin-top:var(--space-3);padding-top:var(--space-3)}\n.tray{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 6px;scrollbar-width:thin}\n.plate{position:relative;flex:none;width:96px;height:130px;background:#FFFFFF;border-radius:2px;display:grid;place-items:center;font-size:14px;color:var(--muted)}\n.plate .tick{position:absolute;width:10px;height:10px;border:2px solid var(--edge)}\n.plate .tick.tl{top:0;left:0;border-right:0;border-bottom:0}\n.plate .tick.br{bottom:0;right:0;border-left:0;border-top:0}\n.result-line{display:none;flex-wrap:wrap;align-items:center;gap:var(--space-3);margin:var(--space-2) 0 0;font-size:15px;font-variant-numeric:tabular-nums}\n.export-row{display:none;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-2)}\n.cards{display:grid;gap:var(--space-4)}\n.cards .item h3{margin-bottom:var(--space-1)}\n.cards .item p{margin:0}\n.steps{list-style:none;margin:0;padding:0;display:grid;gap:28px;max-width:46em}\n.steps li{display:grid;grid-template-columns:auto 1fr;gap:var(--space-3)}\n.steps h3{margin-bottom:var(--space-1)}\n.steps p{margin:0}\n.step-num{font-size:17px;font-weight:600;color:var(--secondary);font-variant-numeric:tabular-nums}\n.table-wrap{overflow-x:auto}\ntable{width:100%;border-collapse:collapse;font-family:var(--font-ui);font-size:16px;font-variant-numeric:tabular-nums;background:var(--surface)}\ncaption{text-align:left;color:var(--muted);font-size:14px;padding-bottom:var(--space-2)}\nth,td{text-align:left;padding:14px 16px}\nthead th{border-bottom:2px solid var(--ink);font-weight:700}\ntbody tr:nth-child(even){background:var(--tint)}\n.faq dt{font-family:var(--font-display);font-size:19px;font-weight:600;margin-top:var(--space-4)}\n.faq dd{margin:var(--space-1) 0 0}\nfigure{margin:0}\nfigcaption{font-size:var(--step-small);color:var(--muted);margin-top:var(--space-2);max-width:30em;overflow-wrap:break-word}\n.site-footer{background:var(--ink);color:var(--paper);margin-top:var(--space-7);padding-block:var(--space-6)}\n.footer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-5)}\n.site-footer a{color:var(--paper);opacity:.86;text-decoration:none;display:inline-flex;align-items:center;min-height:36px}\n.site-footer a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}\n.fineprint{color:#D5DDDC;font-size:var(--step-small);margin-top:var(--space-5);max-width:70em}\n@media (max-width:900px){\n.stage{padding-block:20px 0}\n.stage-grid{display:flex;flex-direction:column;gap:var(--space-4)}\n.stage-copy{display:contents}\n.stage h1{order:1;font-size:clamp(26px,7.4vw,34px)}\n.tool-card{order:2;margin-bottom:0;width:100%}\n.stage-lede{order:3;margin-bottom:var(--space-3)}\n.stage-links{order:4;margin-bottom:var(--space-5)}\n.bar{flex-wrap:wrap;gap:var(--space-2);min-height:60px}\n.nav-links{margin-left:auto;gap:var(--space-3)}\n.nav-links a{font-size:15px}\n.header-cta{display:none}\n.footer-grid{grid-template-columns:minmax(0,1fr)}\n.settings{flex-direction:column;align-items:stretch}\n.settings .btn{width:100%}\n.pick{width:100%;justify-self:stretch}\n.pick{min-width:0}\n}\n@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "scan-enhance-export",
+    "images-to-pdf",
+    "ocr-text"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap"],
+  "ogImage": "/images/hero-scan-desk.jpg",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "工具",
+    "links": [
+      {
+        "label": "扫描工具",
+        "href": "/"
+      },
+      {
+        "label": "价格",
+        "href": "/pricing/"
+      }
+    ]
+  },
+  {
+    "title": "扫描件指南",
+    "links": [
+      {
+        "label": "扫描件指南",
+        "href": "/scan-guides/"
+      },
+      {
+        "label": "身份证扫描件",
+        "href": "/scan-guides/shenfen-zheng/"
+      },
+      {
+        "label": "发票扫描件",
+        "href": "/scan-guides/fapiao/"
+      },
+      {
+        "label": "作业扫描件",
+        "href": "/scan-guides/zuoye/"
+      }
+    ]
+  },
+  {
+    "title": "联系我们与条款",
+    "links": [
+      {
+        "label": "联系我们",
+        "href": "/contact/"
+      },
+      {
+        "label": "隐私政策",
+        "href": "/privacy/"
+      },
+      {
+        "label": "服务条款",
+        "href": "/terms/"
+      },
+      {
+        "label": "退款与取消",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "扫描工具是独立站点，与 CamScanner（扫描全能王）、Genius Scan 等产品没有隶属或合作关系。专业版按月或按年自动续费，取消与退款写在退款与取消页；扫描件是否合格最终以收件方的要求为准。"
+}

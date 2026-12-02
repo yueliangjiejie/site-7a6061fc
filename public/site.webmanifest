@@ -1,0 +1,16 @@
+{
+  "name": "扫描工具",
+  "short_name": "扫描工具",
+  "description": "打开网页就能把纸质文件和图片变成干净的扫描件：自动裁边、去斜、增强，免费导出无水印 PDF/JPG。免费功能全程在浏览器内处理，文件不上传，不用注册。",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#e7edee",
+  "theme_color": "#e7edee",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

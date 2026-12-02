@@ -1,0 +1,25 @@
+{
+  "available": [
+    "/images/browser-workspace.jpg",
+    "/images/contact-message.jpg",
+    "/images/hero-scan-desk.jpg",
+    "/images/homework-page.jpg",
+    "/images/id-photo.jpg",
+    "/images/invoice-paper.jpg",
+    "/images/paper-stack.jpg",
+    "/images/phone-scan.jpg",
+    "/images/pricing-workload.jpg",
+    "/images/receipts-flatlay.jpg",
+    "/images/student-study.jpg",
+    "/images/vision-manifest.json",
+    "/images/entities/rec-docs.svg",
+    "/images/entities/rec-src.svg",
+    "/images/entities/rec-test.svg",
+    "/images/entities/rec-gitignore.svg",
+    "/images/entities/rec-license.svg",
+    "/images/entities/rec-readme-md.svg",
+    "/images/entities/rec-package-lock-json.svg",
+    "/images/entities/rec-package-json.svg"
+  ],
+  "missing": []
+}

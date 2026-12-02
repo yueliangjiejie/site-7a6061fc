@@ -1,0 +1,288 @@
+{
+  "title": "扫描工具 - 文档扫描指南：身份证、发票、作业扫描件怎么做",
+  "description": "文档扫描件怎么做才合格：身份证、发票、作业三类常见材料逐篇讲清尺寸、清晰度与提交要求，另有拍照、裁边、增强到导出 PDF 的通用要点。",
+  "h1": "文档扫描件指南：身份证、发票、作业怎么扫才合格",
+  "heroText": "文档扫描件被退回，问题多半出在准备：身份证缺角、发票字迹发虚、作业页序散乱，都要重交一次。下面三篇指南分别讲清身份证、发票、作业的尺寸、清晰度与提交要求，扫之前先看对应那篇，再回到工具里拍照导出 PDF。",
+  "ctas": [
+    {
+      "label": "拍照扫成 PDF",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "专业版都包含什么",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "doc-type-list",
+      "title": "常见扫描件，先找对那一篇",
+      "body": "三类材料由不同的收件方把关：办证窗口看证件，财务看票据，老师看作业，合格线也就不一样。",
+      "items": [
+        {
+          "title": "身份证扫描件",
+          "body": "办证、入职、开户大多要正反面放在同一页，窗口只认清楚可辨的那一张。具体尺寸与提交格式写在[身份证扫描件](/scan-guides/shenfen-zheng/)那一篇。"
+        },
+        {
+          "title": "发票扫描件",
+          "body": "报账要的是抬头、税号、金额、开票日期一眼能认出来，边角被裁掉、折痕压住数字最容易被退。报销票据的做法见[发票扫描件](/scan-guides/fapiao/)。"
+        },
+        {
+          "title": "作业扫描件",
+          "body": "交作业看笔迹和页序：一页一张、别漏页，多张图片转PDF时按题目顺序排好。拍照交作业的细节见[作业扫描件](/scan-guides/zuoye/)。"
+        },
+        {
+          "title": "合同、证书、成绩单",
+          "body": "这几类没有单独成篇，按通用要点扫就够：四角拍全、页序理清，扫描成PDF交一份。"
+        },
+        {
+          "title": "一次要交好几种",
+          "body": "同一件事同时要证件和票据，分开导出两个文件更稳妥，收件人要核对的材料不会混在一份里。"
+        }
+      ]
+    },
+    {
+      "id": "how-to-scan",
+      "title": "从一张纸到一份 PDF",
+      "body": "把一张纸变成一份 PDF 只需四件事：拍、裁、图像增强、导出，其中三件由工具完成，你只要把纸放平。需要复制文字时再加一步识别。",
+      "steps": [
+        {
+          "title": "把纸放平，四角入镜",
+          "body": "桌面清空，纸张压平，手机尽量与纸面平行，别让手指压住纸角。"
+        },
+        {
+          "title": "工具逐页找出纸面边缘",
+          "body": "拍好或选好图片后，工具逐页找出纸面轮廓，倾斜的边拉正，多余的桌面裁掉，一页接一页处理。"
+        },
+        {
+          "title": "图像增强，让淡字站住",
+          "body": "发灰的底子被拉白，浅淡的表格线和印章轮廓变实，复印件通常在这一步才看得清。"
+        },
+        {
+          "title": "按顺序导出",
+          "body": "翻一遍每页有没有漏角或虚影，页序对了再一次导出无水印的多页 PDF，也可以只导出 JPG。"
+        },
+        {
+          "title": "要复制文字就识别",
+          "body": "发票号、金额、条款要抄出来时，对同一批图片做OCR文字识别，简体中文与英文都能认，结果在页面图像旁可编辑再复制。"
+        }
+      ]
+    },
+    {
+      "id": "general-tips",
+      "title": "三类都适用的通用要点",
+      "body": "不管交哪一种，文档扫描的这五件事决定能不能一次过。",
+      "items": [
+        {
+          "title": "四边留白",
+          "body": "纸的四边各留一圈桌面，裁边才裁得干净，靠近边缘的印章和页码不会被切掉。"
+        },
+        {
+          "title": "光从侧面来",
+          "body": "正对纸面的顶灯会留一片白斑，侧光或靠窗的散射光能让整页字迹均匀。"
+        },
+        {
+          "title": "先扫一页试交",
+          "body": "整叠扫完再被退回最费时间，先导出一页给收件人确认格式和清晰度，剩下的一次做完。"
+        },
+        {
+          "title": "扫完清掉中间图片",
+          "body": "证件和票据含个人信息，导出后把中间图片删除；文件怎么处理写在[隐私政策](/privacy/)里。"
+        },
+        {
+          "title": "出问题怎么说",
+          "body": "导出后少了一页、角被裁掉，把原始图片和期望的结果一起写在[联系我们的留言表单](/contact/)，一次就能说清。"
+        }
+      ]
+    },
+    {
+      "id": "scan-now",
+      "title": "现在就扫这一份",
+      "body": "要交的那一份别等了，放平、拍下来，剩下的交给工具。"
+    },
+    {
+      "id": "doc-types-directory",
+      "title": "扫描件指南",
+      "body": "",
+      "table": {
+        "columns": [
+          "名称",
+          "name"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "docs",
+              "docs"
+            ],
+            "recordKey": "rec_docs",
+            "evidenceRefs": [
+              "ev_064"
+            ],
+            "sourceUrl": "https://github.com/ColonelParrot/jscanify",
+            "observedAt": "2026-11-28T13:36:08.248Z"
+          },
+          {
+            "cells": [
+              "src",
+              "src"
+            ],
+            "recordKey": "rec_src",
+            "evidenceRefs": [
+              "ev_064"
+            ],
+            "sourceUrl": "https://github.com/ColonelParrot/jscanify",
+            "observedAt": "2026-11-28T13:36:08.248Z"
+          },
+          {
+            "cells": [
+              "test",
+              "test"
+            ],
+            "recordKey": "rec_test",
+            "evidenceRefs": [
+              "ev_064"
+            ],
+            "sourceUrl": "https://github.com/ColonelParrot/jscanify",
+            "observedAt": "2026-11-28T13:36:08.248Z"
+          },
+          {
+            "cells": [
+              ".gitignore",
+              ".gitignore"
+            ],
+            "recordKey": "rec_gitignore",
+            "evidenceRefs": [
+              "ev_064"
+            ],
+            "sourceUrl": "https://github.com/ColonelParrot/jscanify",
+            "observedAt": "2026-11-28T13:36:08.248Z"
+          },
+          {
+            "cells": [
+              "LICENSE",
+              "LICENSE"
+            ],
+            "recordKey": "rec_license",
+            "evidenceRefs": [
+              "ev_064"
+            ],
+            "sourceUrl": "https://github.com/ColonelParrot/jscanify",
+            "observedAt": "2026-11-28T13:36:08.248Z"
+          },
+          {
+            "cells": [
+              "README.md",
+              "README.md"
+            ],
+            "recordKey": "rec_readme-md",
+            "evidenceRefs": [
+              "ev_064"
+            ],
+            "sourceUrl": "https://github.com/ColonelParrot/jscanify",
+            "observedAt": "2026-11-28T13:36:08.248Z"
+          },
+          {
+            "cells": [
+              "package-lock.json",
+              "package-lock.json"
+            ],
+            "recordKey": "rec_package-lock-json",
+            "evidenceRefs": [
+              "ev_064"
+            ],
+            "sourceUrl": "https://github.com/ColonelParrot/jscanify",
+            "observedAt": "2026-11-28T13:36:08.248Z"
+          },
+          {
+            "cells": [
+              "package.json",
+              "package.json"
+            ],
+            "recordKey": "rec_package-json",
+            "evidenceRefs": [
+              "ev_064"
+            ],
+            "sourceUrl": "https://github.com/ColonelParrot/jscanify",
+            "observedAt": "2026-11-28T13:36:08.248Z"
+          }
+        ],
+        "lastCheckedAt": "2026-11-28T13:36:08.248Z"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "相册里已经拍好的照片也能扫吗？",
+      "answer": "可以。从相册选一张或多张图片，工具照样找出纸面边缘、把倾斜拉正。旧照片常常比重新拍更清楚，只要四个角都在画面里、背景不与白纸混在一起。"
+    },
+    {
+      "question": "背景杂、裁边裁到字怎么办？",
+      "answer": "把纸放在深色、平整的桌面上，纸和背景反差大，边缘才认得准。已经裁坏的，重扫一遍比修图快，导出前每页放大看一眼，比交上去退回来省事。"
+    },
+    {
+      "question": "铅笔字、浅色笔迹能扫清楚吗？",
+      "answer": "能扫，但要靠光。光线不足时铅笔和浅蓝笔迹会糊成灰，靠窗拍或在纸侧补一盏灯，增强后再确认一遍；原件本身淡到看不清的，扫描也补不回来。"
+    },
+    {
+      "question": "多页材料页序排错了怎么改？",
+      "answer": "导出前先把页序调整好，封面放最前，其余按收件方要求的顺序；改完再从头翻一遍第一页和最后一页，确认顺序对了才导出。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://site.example/scan-guides/#article",
+    "headline": "文档扫描件指南：身份证、发票、作业怎么扫才合格",
+    "description": "身份证、发票、作业三类常见扫描件的尺寸、清晰度与提交要求，以及拍照、裁边、增强到导出 PDF 的通用要点。",
+    "inLanguage": "zh-CN",
+    "author": {
+      "@type": "Organization",
+      "name": "扫描工具"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "扫描工具"
+    },
+    "mainEntityOfPage": "https://site.example/scan-guides/",
+    "mainEntity": {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "相册里已经拍好的照片也能扫吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。从相册选一张或多张图片，工具照样找出纸面边缘、把倾斜拉正。旧照片常常比重新拍更清楚，只要四个角都在画面里、背景不与白纸混在一起。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "背景杂、裁边裁到字怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "把纸放在深色、平整的桌面上，纸和背景反差大，边缘才认得准。已经裁坏的，重扫一遍比修图快，导出前每页放大看一眼，比交上去退回来省事。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "铅笔字、浅色笔迹能扫清楚吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "能扫，但要靠光。光线不足时铅笔和浅蓝笔迹会糊成灰，靠窗拍或在纸侧补一盏灯，增强后再确认一遍；原件本身淡到看不清的，扫描也补不回来。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "多页材料页序排错了怎么改？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "导出前先把页序调整好，封面放最前，其余按收件方要求的顺序；改完再从头翻一遍第一页和最后一页，确认顺序对了才导出。"
+          }
+        }
+      ]
+    }
+  }
+}

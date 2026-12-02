@@ -12,16 +12,12 @@
     {
       "label": "订阅专业版 $3.99/月",
       "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro"
+      "primary": true
     },
     {
       "label": "订阅专业版 $39.99/年",
       "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-annual"
+      "primary": false
     }
   ],
   "sections": [

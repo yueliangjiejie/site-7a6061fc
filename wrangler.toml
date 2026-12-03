@@ -1,0 +1,79 @@
+name = "shipsite-site-prj-340fb799-35e-site-7a6061fc"
+main = "worker.mjs"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+# An address the site does not have gets the built 404.html with status 404,
+# not an empty body (Mashup Maker's blank 404, 2026-11-24).
+not_found_handling = "404-page"
+
+[observability]
+enabled = true
+
+[version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[vars]
+NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-340fb799-35e-site-7a6061fc.yueliangjiejie520.workers.dev"
+SHIPSITE_ENVIRONMENT = "production"
+PAYMENT_MODE = "prod"
+SHIPSITE_PROJECT_ID = "prj_340fb799-35e"
+
+[env.preview]
+name = "shipsite-site-prj-340fb799-35e-site-7a6061fc-preview"
+workers_dev = true
+
+[env.preview.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.preview.observability]
+enabled = true
+
+[env.preview.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.preview.vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-340fb799-35e-site-7a6061fc.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "preview"
+PAYMENT_MODE = "test"
+SHIPSITE_PROJECT_ID = "prj_340fb799-35e"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "scan-7a6061fc-preview"
+database_id = "8cbb83e7-66f0-4c77-81f6-6cd0782b04dc"
+
+[env.production]
+name = "shipsite-site-prj-340fb799-35e-site-7a6061fc"
+workers_dev = true
+
+[env.production.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.production.observability]
+enabled = true
+
+[env.production.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.production.vars]
+NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-340fb799-35e-site-7a6061fc.yueliangjiejie520.workers.dev"
+SHIPSITE_ENVIRONMENT = "production"
+PAYMENT_MODE = "prod"
+SHIPSITE_PROJECT_ID = "prj_340fb799-35e"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "scan-7a6061fc-prod"
+database_id = "1b0b3b9f-214d-454c-b03f-442d08c34101"

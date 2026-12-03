@@ -1,0 +1,44 @@
+{
+  "title": "扫描件制作指南：身份证、发票、作业一次扫好",
+  "description": "身份证、发票、作业等常见扫描件的做法：用什么拍、怎么裁边增强、怎么命名和提交。每篇指南对应一个具体提交场景，一步一步照着做。",
+  "h1": "扫描件制作指南",
+  "heroText": "不同文档要交给不同的人：实名窗口要身份证扫描件，财务要发票扫描件，老师要作业扫描件。这里的每一篇指南都对应一种提交场景，说清怎么拍、怎么裁边增强、怎么命名，最后用[免费在线扫描工具](/)一步导出。",
+  "ctas": [{ "label": "打开免费扫描工具", "href": "/" }],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "扫描件制作指南",
+    "url": "https://site.example/scan-guides/",
+    "dateModified": "2026-11-28",
+    "mainEntity": {
+      "@type": "ItemList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "身份证扫描件怎么做", "url": "https://site.example/scan-guides/shenfen-zheng/" },
+        { "@type": "ListItem", "position": 2, "name": "发票扫描件怎么做", "url": "https://site.example/scan-guides/fapiao/" },
+        { "@type": "ListItem", "position": 3, "name": "作业扫描件怎么做", "url": "https://site.example/scan-guides/zuoye/" }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "xuan-changjing",
+      "title": "先找到你的场景",
+      "body": "扫描件怎么做，取决于它要交给谁。下面三类是提交得最多的场景，每篇都是完整流程：拍照准备、自动裁边增强、导出与命名，照着做一遍就能交出合格的扫描件。"
+    },
+    {
+      "id": "tongyong-sanbu",
+      "title": "所有场景共用的三步",
+      "body": "光线放平，页面完整入框，一张一张拍清楚；把照片放进[扫描工具](/)，自动裁边、去斜、增强，字迹和印章都会变干净；按提交要求选择 PDF 或 JPG，多页合成一份 PDF，按页序排好再导出。免费层工具全程在浏览器内完成、文件不上传；专业版云端识别会将页面图像发送至服务器——扫描导出用不到云端，放心拍。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "扫描件怎么做才合格？",
+      "answer": "三个标准：页面完整不缺角、背景干净字迹清晰、文件格式和命名符合对方要求。手机拍照加自动裁边增强就能达到，不需要扫描仪。"
+    },
+    {
+      "question": "这些指南里的操作要花钱吗？",
+      "answer": "不花。裁边、增强、去斜、合成 PDF、导出 JPG 全部免费无水印；扫描导出在浏览器内完成，用不到云端识别。"
+    }
+  ]
+}

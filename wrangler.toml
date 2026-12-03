@@ -48,8 +48,8 @@ SHIPSITE_PROJECT_ID = "prj_340fb799-35e"
 
 [[env.preview.d1_databases]]
 binding = "DB"
-database_name = "scan-7a6061fc-preview"
-database_id = "8cbb83e7-66f0-4c77-81f6-6cd0782b04dc"
+database_name = "scan-7a6061fc-prod"
+database_id = "1b0b3b9f-214d-454c-b03f-442d08c34101"
 
 [env.production]
 name = "shipsite-site-prj-340fb799-35e-site-7a6061fc"

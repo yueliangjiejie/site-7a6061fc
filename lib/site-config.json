@@ -88,13 +88,8 @@
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
       "designIrHash": "f2d68a23683430ad6d37eff92e6420c82f5225b71253b25797c4e940c7384d84",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
+      "requiredStates": ["ready"],
+      "requiredActions": ["navigate_context", "follow_contextual_cta"],
       "copyContractRef": "copy:61a9ea10158a278e6871be576eb3d377f51639b4abdcf9baf49f9adf591c4d76",
       "verdict": "not_applicable",
       "publicExposure": true,
@@ -115,9 +110,7 @@
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
       "designIrHash": "add71a42c5c7c4959827d32c8908696acf4f5aef8650a927b240a74e26681095",
-      "requiredStates": [
-        "ready"
-      ],
+      "requiredStates": ["ready"],
       "requiredActions": [
         "navigate_document",
         "return_to_product"
@@ -142,9 +135,7 @@
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
       "designIrHash": "590f4545dc717a9c5b60aba5e428ca7519fd34d2b01fe275317805838148bf80",
-      "requiredStates": [
-        "ready"
-      ],
+      "requiredStates": ["ready"],
       "requiredActions": [
         "navigate_document",
         "return_to_product"
@@ -169,9 +160,7 @@
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
       "designIrHash": "58b5a35351d5b4309527e9e91076723bd1dbc74ece2c878eedf73f3f05641067",
-      "requiredStates": [
-        "ready"
-      ],
+      "requiredStates": ["ready"],
       "requiredActions": [
         "navigate_document",
         "return_to_product"
@@ -264,12 +253,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/image-to-pdf/",
+      "contentKey": "image-to-pdf",
+      "role": "tool_adjacent",
+      "title": "图片转PDF：多张照片按顺序合成无水印PDF",
+      "description": "把手机里拍好的照片合成一份PDF：在浏览器里选图、自动裁边与增强、拖拽排好页序后导出，无水印、无需注册，文件全程在你自己的设备上处理。附页序整理方法与清晰度自查清单，导出前对照一遍，减少扫描件因模糊、歪斜或顺序错误被退回，交作业、报销单据、报名表都适用。",
+      "index": true,
+      "navLabel": "图片转PDF",
+      "lastModified": "2026-12-03",
+      "canonical": "/image-to-pdf/"
     }
   ],
   "nav": [
     {
       "label": "首页",
       "href": "/"
+    },
+    {
+      "label": "图片转PDF",
+      "href": "/image-to-pdf/"
     },
     {
       "label": "定价",
@@ -1193,6 +1197,10 @@
         {
           "label": "扫描指南",
           "href": "/scan-guides/"
+        },
+        {
+          "label": "图片转PDF",
+          "href": "/image-to-pdf/"
         }
       ]
     },

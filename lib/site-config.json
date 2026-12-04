@@ -88,8 +88,13 @@
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
       "designIrHash": "f2d68a23683430ad6d37eff92e6420c82f5225b71253b25797c4e940c7384d84",
-      "requiredStates": ["ready"],
-      "requiredActions": ["navigate_context", "follow_contextual_cta"],
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
       "copyContractRef": "copy:61a9ea10158a278e6871be576eb3d377f51639b4abdcf9baf49f9adf591c4d76",
       "verdict": "not_applicable",
       "publicExposure": true,
@@ -110,7 +115,9 @@
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
       "designIrHash": "add71a42c5c7c4959827d32c8908696acf4f5aef8650a927b240a74e26681095",
-      "requiredStates": ["ready"],
+      "requiredStates": [
+        "ready"
+      ],
       "requiredActions": [
         "navigate_document",
         "return_to_product"
@@ -135,7 +142,9 @@
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
       "designIrHash": "590f4545dc717a9c5b60aba5e428ca7519fd34d2b01fe275317805838148bf80",
-      "requiredStates": ["ready"],
+      "requiredStates": [
+        "ready"
+      ],
       "requiredActions": [
         "navigate_document",
         "return_to_product"
@@ -160,7 +169,9 @@
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
       "designIrHash": "58b5a35351d5b4309527e9e91076723bd1dbc74ece2c878eedf73f3f05641067",
-      "requiredStates": ["ready"],
+      "requiredStates": [
+        "ready"
+      ],
       "requiredActions": [
         "navigate_document",
         "return_to_product"
@@ -185,8 +196,13 @@
       "compositionIdOrTemplateFamily": "route:/scan-guides/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "requiredStates": ["ready"],
-      "requiredActions": ["navigate_context", "follow_contextual_cta"],
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-11-28"
@@ -206,8 +222,13 @@
       "compositionIdOrTemplateFamily": "route:/scan-guides/{slug}/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "requiredStates": ["ready"],
-      "requiredActions": ["navigate_context", "follow_contextual_cta"],
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-11-28"
@@ -227,8 +248,13 @@
       "compositionIdOrTemplateFamily": "route:/scan-guides/{slug}/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "requiredStates": ["ready"],
-      "requiredActions": ["navigate_context", "follow_contextual_cta"],
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-11-28"
@@ -248,8 +274,13 @@
       "compositionIdOrTemplateFamily": "route:/scan-guides/{slug}/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "requiredStates": ["ready"],
-      "requiredActions": ["navigate_context", "follow_contextual_cta"],
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-11-28"
@@ -264,6 +295,17 @@
       "navLabel": "图片转PDF",
       "lastModified": "2026-12-03",
       "canonical": "/image-to-pdf/"
+    },
+    {
+      "path": "/vs-camscanner/",
+      "contentKey": "vs-camscanner",
+      "role": "compare",
+      "title": "扫描全能王替代品：网页扫描工具与 CamScanner 逐项对比",
+      "description": "想换掉扫描全能王（CamScanner）？本页逐项对比在线网页扫描工具与手机扫描 App 在多页扫描、自动裁边增强、PDF/JPG 导出、水印、注册要求和文件去向（本地处理与云同步）上的差别，帮你判断什么情况适合换过来、什么情况不适合，看完回首页直接开始扫描。",
+      "index": true,
+      "navLabel": "CamScanner 替代",
+      "lastModified": "2026-12-04",
+      "canonical": "/vs-camscanner/"
     }
   ],
   "nav": [
@@ -1197,6 +1239,10 @@
         {
           "label": "扫描指南",
           "href": "/scan-guides/"
+        },
+        {
+          "label": "CamScanner 替代",
+          "href": "/vs-camscanner/"
         },
         {
           "label": "图片转PDF",

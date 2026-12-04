@@ -67,6 +67,7 @@ export type UiStrings = {
   ocrTitle: string;
   ocrDownloadTxt: string;
   ocrCloudNote: string;
+  ocrProCta: string;
   ocrErrEngine: string;
   ocrErrPdf: string;
   ocrErrUnsupported: string;
@@ -166,6 +167,7 @@ const zh: UiStrings = {
   ocrDownloadTxt: "下载 TXT",
   ocrCloudNote:
     "订阅专业版后可连接云端高精度中文识别（每月 300 页），云端识别会将页面图像发送至服务器；当前云端识别尚未连接，本地识别不受影响。",
+  ocrProCta: "查看专业版",
   ocrErrEngine: "本地识别引擎载入失败，请检查网络后重试",
   ocrErrPdf: "本工具识别 JPG/PNG 图片中的文字，PDF 请先转为图片",
   ocrErrUnsupported: "暂不支持这种文件，请选择 JPG/PNG 图片",
@@ -265,6 +267,7 @@ const en: UiStrings = {
   ocrDownloadTxt: "Download TXT",
   ocrCloudNote:
     "Pro connects a cloud engine for high-accuracy Chinese (300 pages/month) — cloud recognition sends page images to a server; it is not connected yet and local recognition is unaffected.",
+  ocrProCta: "See Pro",
   ocrErrEngine: "The local engine failed to load — check your connection and retry",
   ocrErrPdf: "This tool recognizes text in JPG/PNG images — convert a PDF to images first",
   ocrErrUnsupported: "That file type is not supported — choose a JPG/PNG image",

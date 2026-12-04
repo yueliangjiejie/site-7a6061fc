@@ -12,6 +12,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import type { PageContent } from "@/lib/content";
 import { renderCopy } from "../site/copy";
+import PriceViewTracker from "../site/PriceViewTracker";
 import PricingTiers from "./PricingTiers";
 import { CtaRow, CopyTable } from "./parts";
 
@@ -37,6 +38,7 @@ export default function PricingPage({ content, config }: Props) {
     <>
       <SiteHeader config={chrome} />
       <main id="main" className="container pricing-page">
+        <PriceViewTracker />
         <header className="page-head">
           <h1>{content.h1}</h1>
           {content.heroText ? <p className="lead">{renderCopy(content.heroText)}</p> : null}

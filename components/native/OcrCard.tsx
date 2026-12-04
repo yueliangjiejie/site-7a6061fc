@@ -6,7 +6,7 @@
 // engine-error state. Nothing is uploaded; the cloud lane in the backend
 // contract is a pro feature and carries its not-connected line here.
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { track } from "@/lib/analytics";
 
@@ -74,6 +74,51 @@ export default function OcrCard({ language }: { language: string }) {
   const fileRef = useRef<File | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const working = phase === "working";
+
+  // 订阅提示是站内唯一的升级时刻（付费漏斗 moment=limit, offer=pro）。提示
+  // 首次进入视口时上报 paywall_shown（每个会话一次），点击它的 /pricing/
+  // 链接时在跳转前上报 cta_click。埋点全部包在 try/catch 里，绝不阻塞或
+  // 拖慢扫描/识别本身。
+  const noteRef = useRef<HTMLParagraphElement | null>(null);
+  const paywallRef = useRef(false);
+  useEffect(() => {
+    const el = noteRef.current;
+    if (!el) return;
+    const report = () => {
+      if (paywallRef.current) return;
+      paywallRef.current = true;
+      try {
+        if (window.sessionStorage.getItem("ss_pw_limit")) return;
+        window.sessionStorage.setItem("ss_pw_limit", "1");
+      } catch {
+        /* storage blocked: the per-mount guard still limits the report */
+      }
+      track("paywall_shown", { moment: "limit", offer_id: "pro" });
+    };
+    let observer: IntersectionObserver | null = null;
+    try {
+      if (typeof IntersectionObserver === "undefined") {
+        report();
+      } else {
+        observer = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+              report();
+              observer?.disconnect();
+            }
+          },
+          { threshold: 0.5 }
+        );
+        observer.observe(el);
+      }
+    } catch {
+      report();
+    }
+    return () => observer?.disconnect();
+  }, []);
+  const proCtaClick = () => {
+    track("cta_click", { moment: "limit", offer_id: "pro" });
+  };
 
   const pick = (file: File | undefined | null) => {
     if (!file) return;
@@ -292,7 +337,24 @@ export default function OcrCard({ language }: { language: string }) {
             </div>
           ) : null}
         </div>
-        <p className="small-note">{t.ocrCloudNote}</p>
+        <p
+          ref={noteRef}
+          className="small-note"
+          data-shipsite-paywall="limit"
+          data-shipsite-offer="pro"
+        >
+          {t.ocrCloudNote}{" "}
+          <a
+            className="quiet-link"
+            href="/pricing/"
+            data-shipsite-cta=""
+            data-shipsite-moment="limit"
+            data-shipsite-offer="pro"
+            onClick={proCtaClick}
+          >
+            {t.ocrProCta}
+          </a>
+        </p>
       </div>
     </section>
   );

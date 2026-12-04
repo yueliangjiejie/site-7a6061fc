@@ -44,11 +44,7 @@ function ContactCtas({ ctas, routes }: { ctas: PageCta[]; routes: Route[] }) {
         <a
           key={cta.label}
           href={resolveHref(cta.href, routes)}
-          className={
-            cta.primary
-              ? "contact-cta inline-flex min-h-12 items-center rounded-control bg-accent px-5 py-3 text-on-accent hover:opacity-90"
-              : "contact-cta inline-flex min-h-12 items-center rounded-control border border-accent-line bg-surface px-5 py-3 text-accent-ink hover:opacity-90"
-          }
+          className={cta.primary ? "btn btn-primary" : "btn btn-secondary"}
         >
           {renderCopy(cta.label)}
         </a>

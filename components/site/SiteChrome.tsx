@@ -5,14 +5,13 @@
 // tokens in app/globals.css. The site launches free first — free use needs no
 // account and nothing is for sale yet, so the chrome carries neither a
 // sign-in nor a buy control; a later change turns sign-in and payments on.
-// The header also fires the page_view event once per page and mounts the
-// owner's analytics tags (production only).
+// The header also fires the page_view event once per page. The owner's
+// analytics tags are mounted once from the root layout (app/layout.tsx).
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { trackPageView } from "@/lib/analytics";
-import AnalyticsTags, { type AnalyticsTagSet } from "./AnalyticsTags";
 
 export type ChromeLink = { label: string; href: string };
 export type ChromeConfig = {
@@ -22,7 +21,6 @@ export type ChromeConfig = {
   nav: ChromeLink[];
   footerGroups: { label: string; items: ChromeLink[] }[];
   footerNote?: string;
-  analyticsTags?: AnalyticsTagSet;
 };
 
 export function BrandMark({ size = 26 }: { size?: number }) {
@@ -74,7 +72,6 @@ export function SiteHeader({
 
   return (
     <>
-      <AnalyticsTags tags={config.analyticsTags ?? {}} enabled={process.env.NEXT_PUBLIC_BUILD_ENV === "production"} />
       <a className="skip-link" href="#main">
         {t.skipToMain}
       </a>

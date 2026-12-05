@@ -5,6 +5,7 @@
 // the site's recipe sheet.
 import "./globals.css";
 import "./compositions.css";
+import AnalyticsTags from "@/components/site/AnalyticsTags";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -12,5 +13,13 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      {/* The owner's measurement, mounted once for every page of the site;
+          it renders nothing and loads the analyticsTags of
+          lib/site-config.json on the production build only. */}
+      <AnalyticsTags />
+      {children}
+    </>
+  );
 }

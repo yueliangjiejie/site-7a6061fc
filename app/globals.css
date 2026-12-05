@@ -232,24 +232,24 @@ figcaption {
   background: #d3e6ec;
 }
 
-/* not ready: same shape and hue family, quiet tint — label stays readable */
+/* not ready: one accent fill everywhere — the not-ready state reads in the
+   muted label and the not-allowed cursor, never in a second button look */
 .btn[aria-disabled="true"] {
   cursor: not-allowed;
 }
 
 .btn-primary[aria-disabled="true"] {
-  /* still the accent family and clearly a filled button, just quiet */
-  background: #7fa9b6;
-  color: var(--ink);
+  background: var(--accent);
+  color: rgba(255, 255, 255, 0.8);
   border-color: transparent;
 }
 
 .btn-primary[aria-disabled="true"]:hover {
-  background: #7fa9b6;
+  background: var(--accent);
 }
 
 .btn-primary[aria-disabled="true"]:active {
-  background: #7fa9b6;
+  background: var(--accent);
 }
 
 .btn-secondary[aria-disabled="true"] {

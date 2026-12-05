@@ -21,7 +21,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 button.btn-primary,[role=button].btn-primary{background:var(--accent);color:#ffffff;border:none;border-radius:var(--radius-control);min-height:48px;padding:12px 28px;font-size:17px;cursor:pointer;transition:background .15s ease;}
 .btn-primary:hover{background:#0a5d72;}
 .btn-primary:active{background:#084c5e;}
-.btn-primary[aria-disabled=true],.btn-primary:disabled{background:#9dc3cf;color:#ffffff;cursor:not-allowed;}
+.btn-primary[aria-disabled=true],.btn-primary:disabled{background:var(--accent);color:rgba(255,255,255,0.8);cursor:not-allowed;}
 .btn-secondary{background:var(--surface);color:var(--accent);border:2px solid var(--accent);border-radius:var(--radius-control);min-height:48px;padding:12px 24px;font-size:17px;cursor:pointer;}
 .btn-secondary:hover{background:#e3eef2;}
 .quiet-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;min-height:24px;display:inline-block;}

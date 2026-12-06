@@ -81,7 +81,7 @@
 }
 .settings-row select:hover, .field input:hover, .field textarea:hover { border-color: var(--accent); }
 .btn-lg { min-height: 48px; font-size: 16.5px; padding: 10px 26px; }
-.pdf-settings .btn-lg { width: auto; margin-top: var(--sp-4); }
+.pdf-settings .btn-lg { width: auto; min-width: 224px; margin-top: var(--sp-4); }
 
 /* ---- ocr card ---- */
 .ocr-row { margin-top: var(--sp-9); }

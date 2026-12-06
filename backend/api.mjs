@@ -235,6 +235,13 @@ async function contact(request, env) {
 
 async function events(request, env) {
   const body = await request.json().catch(() => null);
+  // purchase / refund / checkout_started / checkout_completed are written by
+  // the site's own payment code only (checkout route and webhook) — a payment
+  // the page reported is no payment — so the browser's event route refuses
+  // these names outright and stores nothing.
+  if (body && ["purchase", "refund", "checkout_started", "checkout_completed"].includes(body.name)) {
+    return json({ error: "reserved_event", detail: body.name }, 400);
+  }
   if (!body || typeof body.name !== "string" || !/^[a-z][a-z0-9_]{1,39}$/.test(body.name)) {
     return json({ error: "bad_request", detail: "name" }, 400);
   }
@@ -553,9 +560,48 @@ function salesAllowed(env) {
   return String(env.PUBLIC_SALES_ALLOWED ?? "true").toLowerCase() === "true";
 }
 
+/* The selling funnel: a data-shipsite-cta CTA's link arrives at this route
+   tagged ?sfr=<ref>&offer=…&variant=…&moment=… by the client delegate; each
+   tag is kept only when short and plain (moment must be one of the fixed
+   list), the provider checkout carries them in its metadata, and
+   checkout_started is written here by the route itself — never by the page —
+   with an evs_ id, so 「价格页浏览 → 点购买 → 结账开始」 is readable per
+   offer and moment. */
+const FUNNEL_MOMENTS = ["wait", "limit", "result", "export", "return", "page"];
+const FUNNEL_TAG = /^[a-z0-9][a-z0-9_.-]{0,39}$/;
+const FUNNEL_REF = /^[0-9a-f]{16}$/;
+
+function funnelTagsFromQuery(url) {
+  const tags = {};
+  const ref = url.searchParams.get("sfr") || "";
+  if (FUNNEL_REF.test(ref)) tags.ref = ref;
+  const offer = url.searchParams.get("offer") || "";
+  if (offer && FUNNEL_TAG.test(offer)) tags.offer_id = offer;
+  const variant = url.searchParams.get("variant") || "";
+  if (variant && FUNNEL_TAG.test(variant)) tags.variant = variant;
+  const moment = url.searchParams.get("moment") || "";
+  if (moment && FUNNEL_TAG.test(moment) && FUNNEL_MOMENTS.includes(moment)) tags.moment = moment;
+  return tags;
+}
+
+function funnelEventId() {
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  return "evs_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function recordFunnelEvent(database, name, path, visitor, props) {
+  return database
+    .prepare("INSERT INTO shipsite_events (id, name, path, visitor_key, props, occurred_at) VALUES (?, ?, ?, ?, ?, ?)")
+    .bind(funnelEventId(), name, path, visitor, JSON.stringify(props).slice(0, 2000), nowIso())
+    .run();
+}
+
 async function payCheckout(request, env) {
   const url = new URL(request.url);
   const plan = url.searchParams.get("plan") || "pro";
+  const funnel = funnelTagsFromQuery(url);
+  const landing = cookieValue(request, "ss_landing") || "";
   if (!PAID_PLANS.includes(plan)) return json({ error: "bad_request", detail: "plan" }, 400);
   if (!salesAllowed(env)) return json({ error: "sales_paused" }, 403);
   const session = await getSession(request, env);
@@ -601,7 +647,12 @@ async function payCheckout(request, env) {
       metadata: {
         shipsite_tier_id: plan,
         shipsite_project_id: env.SHIPSITE_PROJECT_ID || "",
-        landing: cookieValue(request, "ss_landing") || "",
+        landing,
+        shipsite_plan: plan,
+        ...(funnel.ref ? { shipsite_ref: funnel.ref } : {}),
+        ...(funnel.offer_id ? { shipsite_offer: funnel.offer_id } : {}),
+        ...(funnel.variant ? { shipsite_variant: funnel.variant } : {}),
+        ...(funnel.moment ? { shipsite_moment: funnel.moment } : {}),
       },
       language: "zh-CN",
       expiresInSeconds: 60 * 60 * 24,
@@ -621,6 +672,19 @@ async function payCheckout(request, env) {
       .run();
   } catch {
     /* the webhook grants the plan anyway; the pending row is bookkeeping */
+  }
+  // The funnel's checkout-start step, written by this route itself (never the
+  // page) once the provider's checkout exists.
+  try {
+    const database = await db(env);
+    await recordFunnelEvent(database, "checkout_started", "/api/pay/checkout", funnel.ref || "checkout", {
+      plan: plan,
+      plan_id: plan,
+      ...funnel,
+      ...(landing ? { landing } : {}),
+    });
+  } catch {
+    /* bookkeeping never breaks the redirect to the checkout */
   }
   return new Response(null, { status: 302, headers: { Location: created.checkoutUrl } });
 }
@@ -763,7 +827,7 @@ async function payWebhook(request, env) {
   const recordPayEvent = async (name, props) => {
     await database
       .prepare("INSERT INTO shipsite_events (id, name, path, visitor_key, props, occurred_at) VALUES (?, ?, ?, ?, ?, ?)")
-      .bind(randomId("evt_"), name, "/api/pay/webhook", "webhook", JSON.stringify({ ...props, ...testMode }), nowIso())
+      .bind(funnelEventId(), name, "/api/pay/webhook", "webhook", JSON.stringify({ ...props, ...testMode }), nowIso())
       .run();
   };
   const checkoutRef = String(data.checkoutSessionId || data.sessionId || "");
@@ -799,6 +863,13 @@ async function payWebhook(request, env) {
     }
     const props = { plan, amount_usd: amountUsd };
     if (data.metadata?.landing) props.landing = String(data.metadata.landing).slice(0, 200);
+    // The webhook writes purchase with the same funnel keys the checkout
+    // carried in its metadata, so the chain closes: cta_click →
+    // checkout_started → purchase, per offer and moment.
+    if (data.metadata?.shipsite_offer) props.offer_id = String(data.metadata.shipsite_offer).slice(0, 40);
+    if (data.metadata?.shipsite_variant) props.variant = String(data.metadata.shipsite_variant).slice(0, 40);
+    if (data.metadata?.shipsite_moment) props.moment = String(data.metadata.shipsite_moment).slice(0, 40);
+    if (data.metadata?.shipsite_ref) props.ref = String(data.metadata.shipsite_ref).slice(0, 40);
     await recordPayEvent("purchase", props);
     return json({ ok: true });
   }

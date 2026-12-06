@@ -29,9 +29,17 @@ export default function PricingPage({ content, config }: Props) {
   const annualItem = plans?.items?.find((i) => i.title.includes("年付"));
   const proItem = plans?.items?.find((i) => !i.title.includes("年付") && !i.title.includes("免费"));
   const faqSection = content.sections.find((s) => s.id === "faq");
-  // Free-first launch: only plain-link CTAs render; the checkout CTAs from
-  // the frozen copy are withheld until payments are connected.
+  // Free-first launch: only plain-link CTAs render in the CTA row; the
+  // checkout CTAs from the frozen copy stay withheld until payments are
+  // connected. The action field's semantics are unchanged — when the copy
+  // declares action "checkout" again, the paid tier card renders it as the
+  // checkout link, so the purchase moment keeps the funnel's data-shipsite
+  // marks.
   const linkCtas = content.ctas.filter((cta) => cta.action !== "checkout");
+  const checkoutCtaFor = (plan: string) => {
+    const cta = content.ctas.find((c) => c.action === "checkout" && c.product === plan);
+    return cta ? { label: cta.label, plan } : undefined;
+  };
 
   return (
     <>
@@ -67,6 +75,8 @@ export default function PricingPage({ content, config }: Props) {
             body: annualItem?.body ?? "",
           }}
           comingSoonLabel={t.comingSoon}
+          checkoutCtaMonthly={checkoutCtaFor("pro")}
+          checkoutCtaYearly={checkoutCtaFor("pro-annual")}
           salesNote={t.salesPaused}
           freeCtaLabel={t.freeCta}
           monthlyLabel={t.billingMonthly}

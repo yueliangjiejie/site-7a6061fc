@@ -31,6 +31,7 @@ export default function PricingPage({
   const freeItem = items.find((i) => i.title === "免费");
   const proItem = items.find((i) => i.title === "专业版");
   const comparison = content.sections.find((s) => s.id === "comparison");
+  const other = content.sections.filter((s) => s.id !== "plans" && s.id !== "comparison");
   const yearItem = ((comparison?.items ?? []) as Item[]).find((i) => i.title === "年付怎么算");
 
   // Tier views parsed from the approved copy: "…price…，sub。body。"
@@ -42,7 +43,6 @@ export default function PricingPage({
   const proBody = before(proRest, "。")[1];
   const yearSub = yearItem ? yearItem.body.split("；").pop() ?? "" : "";
 
-  const other = content.sections.filter((s) => s.id !== "plans");
 
   return (
     <>
@@ -57,7 +57,7 @@ export default function PricingPage({
             <CtaRow ctas={content.ctas} routes={config.routes} />
           </div>
         </div>
-        <div className="section" id={plans?.id ?? "plans"}>
+        <div className="section" id="plans">
           <div className="container">
             <PricingTiers
               free={{ name: "免费", priceBig: "$0", unit: "", sub: freeSub, body: freeBody }}
@@ -86,6 +86,19 @@ export default function PricingPage({
         </div>
         <div className="section section-alt">
           <div className="container narrow">
+            <div id="comparison" className="prose-section-wrap">
+              {comparison ? (
+                <>
+                  <ProseSection
+                    id={comparison.id}
+                    title={comparison.title}
+                    body={comparison.body}
+                    items={comparison.items}
+                  />
+                  {comparison.table ? <CopyTable table={comparison.table} /> : null}
+                </>
+              ) : null}
+            </div>
             {other.map((section: PageSection) => (
               <div key={section.id} id={section.id} className="prose-section-wrap">
                 <ProseSection

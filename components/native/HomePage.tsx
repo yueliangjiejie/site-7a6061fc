@@ -4,6 +4,7 @@
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { chromeConfigOf } from "../site/chrome-config";
 import ScanStudio from "./ScanStudio";
+import ImagesToPdfTool from "./ImagesToPdfTool";
 import { FaqList, Rich } from "./parts";
 import type { NativeRouteProps } from "./registry";
 import type { PageSection } from "@/lib/content";
@@ -85,6 +86,12 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         {content.sections.map((s) => (
           <Section key={s.id} s={s} />
         ))}
+        <section id="images-to-pdf-tool" className="section">
+          <div className="container section-inner">
+            <h2>图片转 PDF</h2>
+            <ImagesToPdfTool language={config.language} />
+          </div>
+        </section>
         {content.faq && content.faq.length > 0 ? (
           <section id="faq" className="section">
             <div className="container section-inner narrow">

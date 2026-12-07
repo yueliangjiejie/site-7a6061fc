@@ -97,6 +97,7 @@ async function scanStudio(page, photo) {
   const pass = await download(page, () => composeBtn.click(), { magic: "\xFF\xD8" });
   OUT.downloads.push({ name: "passport.jpg", ok: pass.ok, type: "JPEG", bytes: pass.bytes });
   check("passport export", pass.ok, `${pass.bytes} bytes`);
+  OUT.realInput.push({ tool: "huzhao-passport", fixtures: ["photo-water-lilies"], ok: pass.ok, finished: true, seconds: 0, detail: `passport JPG ${pass.bytes} bytes from 12MP photo` });
 
   await sel("preset").selectOption({ index: 0 });
   await sel("format").selectOption({ index: 0 });

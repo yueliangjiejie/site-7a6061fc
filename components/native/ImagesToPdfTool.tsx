@@ -134,6 +134,24 @@ export default function ImagesToPdfTool({ language }: { language: string }) {
     }
   };
 
+  const loadExample = async () => {
+    try {
+      const files = await Promise.all(
+        ["/examples/pic1.jpg", "/examples/pic2.jpg"].map(async (p, i) => {
+          const res = await fetch(p);
+          const blob = await res.blob();
+          return new File([blob], `sample-${i + 1}.jpg`, { type: "image/jpeg" });
+        }),
+      );
+      const dt = new DataTransfer();
+      files.forEach((f) => dt.items.add(f));
+      if (inputRef.current) inputRef.current.files = dt.files;
+      await addFiles(files);
+    } catch {
+      /* 示例拉取失败时保持当前状态 */
+    }
+  };
+
   const progressPct = total > 0 ? Math.round((done / total) * 100) : 0;
   const primaryLabel = working ? t.composeWorking : pages.length === 0 ? t.composeIdle : t.composeReady;
   const state: Phase = working ? "working" : result ? "success" : phase;
@@ -178,6 +196,19 @@ export default function ImagesToPdfTool({ language }: { language: string }) {
           <span className="dropzone-hint">{t.dropHint}</span>
           <span className="choose-file btn btn-secondary btn-sm">{pages.length > 0 ? t.rechoose : t.chooseFiles}</span>
         </label>
+
+        <div className="example-row">
+          <button type="button" className="btn btn-secondary btn-sm" data-shipsite-example="" onClick={loadExample}>
+            {t.exampleLoad}
+          </button>
+          <p className="example-credit" data-shipsite-example-credit="">
+            {t.itpCreditPre}
+            <a href="https://commons.wikimedia.org/" target="_blank" rel="noreferrer">
+              {t.creditLink}
+            </a>
+            {t.creditPost}
+          </p>
+        </div>
 
         {error ? (
           <p className="tool-error" role="alert">

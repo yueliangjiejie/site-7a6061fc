@@ -115,6 +115,11 @@ export type UiStrings = {
   freeCta: string;
   saveYearly: string;
   portalLabel: string;
+  exampleLoad: string;
+  creditPre: string;
+  itpCreditPre: string;
+  creditLink: string;
+  creditPost: string;
 };
 
 const zh: UiStrings = {
@@ -228,6 +233,11 @@ const zh: UiStrings = {
   freeCta: "免费开始",
   saveYearly: "比月付省 17%",
   portalLabel: "管理或取消订阅",
+  exampleLoad: "试试示例",
+  creditPre: "示例图片：《独立宣言》扫描件与林肯像，来自 ",
+  itpCreditPre: "示例图片来自 ",
+  creditLink: "Wikimedia Commons",
+  creditPost: "，公有领域。",
 };
 
 const en: UiStrings = {
@@ -342,6 +352,11 @@ const en: UiStrings = {
   freeCta: "Start free",
   saveYearly: "Save 17% versus monthly",
   portalLabel: "Manage or cancel your plan",
+  exampleLoad: "Try a sample",
+  creditPre: "Sample images: a scan of the Declaration of Independence and a Lincoln portrait, from ",
+  itpCreditPre: "Sample images from ",
+  creditLink: "Wikimedia Commons",
+  creditPost: " (public domain).",
 };
 
 const definitions: Record<string, UiStrings> = { zh, en };

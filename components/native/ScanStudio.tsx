@@ -116,6 +116,8 @@ export default function ScanStudio({ language }: { language: string }) {
   const [ocrFile, setOcrFile] = useState<File | null>(null);
   const [ocrPhase, setOcrPhase] = useState<"idle" | "working" | "done" | "error">("idle");
   const [ocrMsg, setOcrMsg] = useState<string | null>(null);
+  // 云端识别密钥未接入时为 true：这是受控的未连接状态，不是错误。
+  const [ocrGate, setOcrGate] = useState(false);
   const [dragOver, setDragOver] = useState(false);
   // 输出设置面板默认展开：页序/方向/页边距随时可改，收起只是访客主动折叠。
   const [openMore, setOpenMore] = useState(true);
@@ -124,6 +126,7 @@ export default function ScanStudio({ language }: { language: string }) {
     if (pages.length > 0) setOpenMore(true);
   }, [pages.length]);
   const inputRef = useRef<HTMLInputElement>(null);
+  const ocrInputRef = useRef<HTMLInputElement>(null);
   const orderRef = useRef<HTMLSelectElement>(null);
   const oriRef = useRef<HTMLSelectElement>(null);
   const marRef = useRef<HTMLSelectElement>(null);
@@ -262,6 +265,17 @@ export default function ScanStudio({ language }: { language: string }) {
           kb: Math.max(1, Math.round(blob.size / 1024)),
         });
         track("export", { tool: "huzhao-passport", format: "jpg", pages: 1 });
+        // TD3 卡片同时合成一份同尺寸 PDF：需要交 PDF 的场景直接下载。
+        const passPdf = composePdf([{ jpeg: jpg.bytes, width: jpg.width, height: jpg.height }], {
+          marginMm: Number(margin),
+          orientation: "landscape" as Orientation,
+        });
+        const passPdfBlob = new Blob([passPdf.slice()], { type: "application/pdf" });
+        setPdfBlob(passPdfBlob);
+        setPdfUrl((u) => {
+          if (u) URL.revokeObjectURL(u);
+          return URL.createObjectURL(passPdfBlob);
+        });
         setPdfPhase("success");
         return;
       }
@@ -333,9 +347,29 @@ export default function ScanStudio({ language }: { language: string }) {
     setOcrPhase("working");
     setOcrMsg(null);
     try {
+      // 先问 /api/ocr/status（200）：密钥未配置就不打 /api/ocr，
+      // 页面不会发出一个注定 503 的请求。
+      const st = await fetch("/api/ocr/status");
+      if (st.ok) {
+        const sj = (await st.json()) as { connected?: boolean };
+        if (!sj.connected) {
+          setOcrGate(true);
+          setOcrMsg(t.ocrCloudNote);
+          setOcrPhase("idle");
+          return;
+        }
+      }
       const fd = new FormData();
       fd.append("file", ocrFile);
       const res = await fetch("/api/ocr", { method: "POST", body: fd });
+      if (res.status === 503) {
+        // /api/ocr 只在密钥缺失时回 503 api_key_missing：归入未连接状态，
+        // 不当作工具出错。
+        setOcrGate(true);
+        setOcrMsg(t.ocrCloudNote);
+        setOcrPhase("idle");
+        return;
+      }
       if (!res.ok) {
         setOcrMsg(t.ocrCloudNote);
         setOcrPhase("error");
@@ -345,8 +379,37 @@ export default function ScanStudio({ language }: { language: string }) {
       setOcrMsg(data.text ?? t.ocrCloudNote);
       setOcrPhase("done");
     } catch {
+      setOcrGate(true);
       setOcrMsg(t.ocrCloudNote);
-      setOcrPhase("error");
+      setOcrPhase("idle");
+    }
+  };
+
+  // 试试示例：取一张站点自带的公有领域示例图，作为访客的输入。
+  const loadExample = async () => {
+    try {
+      const src = preset === "passport" ? "/examples/portrait.jpg" : "/examples/doc.jpg";
+      const res = await fetch(src);
+      const blob = await res.blob();
+      await addFiles([new File([blob], src.split("/").pop() ?? "example.jpg", { type: "image/jpeg" })]);
+    } catch {
+      /* 网络失败时访客仍可手动选文件，不打断 */
+    }
+  };
+  // 文字识别的示例：同一张公有领域文档扫描件。
+  const loadOcrExample = async () => {
+    try {
+      const res = await fetch("/examples/doc.jpg");
+      const blob = await res.blob();
+      const file = new File([blob], "declaration.jpg", { type: "image/jpeg" });
+      setOcrFile(file);
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      if (ocrInputRef.current) ocrInputRef.current.files = dt.files;
+      setOcrMsg(null);
+      setOcrPhase("idle");
+    } catch {
+      /* 同上 */
     }
   };
   const state: Phase = working
@@ -490,6 +553,18 @@ export default function ScanStudio({ language }: { language: string }) {
             ) : null}
           </div>
 
+          <div className="example-row">
+            <button type="button" className="btn btn-secondary btn-sm" data-shipsite-example="" onClick={loadExample}>
+              {t.exampleLoad}
+            </button>
+            <p className="example-credit" data-shipsite-example-credit="">
+              {t.creditPre}
+              <a href="https://commons.wikimedia.org/wiki/Main_Page" target="_blank" rel="noreferrer">
+                {t.creditLink}
+              </a>
+              {t.creditPost}
+            </p>
+          </div>
           <div className="pdf-settings">
             <div className="settings-row settings-visible">
                 <label>
@@ -558,8 +633,12 @@ export default function ScanStudio({ language }: { language: string }) {
             >
               {primaryLabel}
             </button>
-            {exportInfo?.kind === "pdf" && pdfUrl ? (
-              <a className="btn btn-secondary btn-lg" download="scan.pdf" href={pdfUrl}>
+            {(exportInfo?.kind === "pdf" || exportInfo?.kind === "passport") && pdfUrl ? (
+              <a
+                className="btn btn-secondary btn-lg"
+                download={exportInfo?.kind === "passport" ? "passport.pdf" : "scan.pdf"}
+                href={pdfUrl}
+              >
                 {t.downloadPdf}
               </a>
             ) : null}
@@ -612,7 +691,7 @@ export default function ScanStudio({ language }: { language: string }) {
         </div>
       </div>
     </form>
-      <div className="ocr-strip" data-instrument="" data-capability="ocr-text" data-operation="tool-spec" data-state={ocrPhase}>
+      <div className="ocr-strip" data-instrument="" data-capability="ocr-text" data-operation="tool-spec" data-state={ocrPhase} data-tool-blocker={ocrGate ? "api_key_missing" : undefined}>
         <p className="ocr-strip-title">{t.ocrTitle}</p>
         <p className="ocr-strip-tip">{t.ocrStripTip}</p>
         <div className="ocr-strip-row">
@@ -622,6 +701,7 @@ export default function ScanStudio({ language }: { language: string }) {
               accept="image/jpeg,image/png,image/webp"
               data-tool-input="source"
               className="file-input"
+              ref={ocrInputRef}
               onChange={(e) => {
                 const f = e.target.files?.[0] ?? null;
                 setOcrFile(f);
@@ -640,6 +720,16 @@ export default function ScanStudio({ language }: { language: string }) {
           >
             {ocrPhase === "working" ? t.composeWorking : t.ocrTitle}
           </button>
+          <button type="button" className="btn btn-secondary btn-sm" data-shipsite-example="" onClick={loadOcrExample}>
+            {t.exampleLoad}
+          </button>
+          <p className="example-credit" data-shipsite-example-credit="">
+            {t.creditPre}
+            <a href="https://commons.wikimedia.org/wiki/File:Declaration_of_Independence_(1818_signatures_page).jpg" target="_blank" rel="noreferrer">
+              {t.creditLink}
+            </a>
+            {t.creditPost}
+          </p>
         </div>
         {ocrMsg !== null ? (
           <p className="tool-result" data-tool-output="">

@@ -336,9 +336,14 @@ async function usage(request, env) {
 
 /* -------------------------------------------------------------------- ocr */
 
+// 密钥是否已配置：页面先用这个轻量端点（200）判断云端识别是否可用，
+// 未配置时就不打 /api/ocr，避免发出注定 503 的请求。
+function ocrStatus(env) {
+  return json({ connected: Boolean(env.LLM_API_KEY) }, 200);
+}
+
 async function ocr(request, env) {
-  if (!env.LLM_API_KEY) return json({ error: "api_key_missing" }, 503);
-  const visitor = visitorKey(request);
+  if (!env.LLM_API_KEY) return json({ error: "api_key_missing" }, 503);  const visitor = visitorKey(request);
   const contentType = request.headers.get("content-type") || "";
   let imageB64 = null;
   let mime = "image/jpeg";
@@ -917,6 +922,7 @@ export async function handleApi(request, env) {
     if (path === "/api/_site/events" && method === "POST") return events(request, env);
     if (path === "/api/pay/plan" && method === "GET") return payPlan(request, env);
     if (path === "/api/usage" && method === "GET") return usage(request, env);
+    if (path === "/api/ocr/status" && method === "GET") return ocrStatus(env);
     if (path === "/api/ocr" && method === "POST") return ocr(request, env);
     if (path === "/api/auth/google/start") return authStart(request, env);
     if (path === "/api/auth/google/callback") return authCallback(request, env);

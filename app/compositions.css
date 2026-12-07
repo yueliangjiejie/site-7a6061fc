@@ -516,6 +516,10 @@ main { display: block; }
    文字识别 button can never be clicked. */
 .hero-tool .tool-card { margin-bottom: 0; }
 .hero-tool .ocr-strip { margin-bottom: -150px; }
+.example-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+.example-credit { margin: 0; font-size: 13px; color: var(--muted); }
+.example-credit a { color: var(--accent); text-decoration: underline; }
+
 @media (max-width: 900px) {
   .hero-tool .ocr-strip { margin-bottom: -120px; }
 }

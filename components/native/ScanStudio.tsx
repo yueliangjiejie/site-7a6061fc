@@ -50,6 +50,8 @@ export default function ScanStudio({ language }: { language: string }) {
     margin: string;
     kb: number;
   } | null>(null);
+  // 合成好的 PDF 留在页面上：「下载 PDF」按钮随时可以再取一份，不必重新合成。
+  const [pdfBlob, setPdfBlob] = useState<Blob | null>(null);
   const [dragOver, setDragOver] = useState(false);
   // 输出设置面板默认展开：页序/方向/页边距随时可改，收起只是访客主动折叠。
   const [openMore, setOpenMore] = useState(true);
@@ -106,6 +108,7 @@ export default function ScanStudio({ language }: { language: string }) {
       }
       setError(null);
       setPdfResult(null);
+      setPdfBlob(null);
       setPdfPhase("idle");
       setPages((prev) => {
         for (const p of prev) URL.revokeObjectURL(p.blobUrl);
@@ -146,6 +149,7 @@ export default function ScanStudio({ language }: { language: string }) {
         setScanPhase("idle");
         setPdfPhase("idle");
         setPdfResult(null);
+        setPdfBlob(null);
       }
       return next;
     });
@@ -173,6 +177,7 @@ export default function ScanStudio({ language }: { language: string }) {
       );
       const blob = new Blob([bytes.slice()], { type: "application/pdf" });
       downloadBlob(blob, "scan.pdf");
+      setPdfBlob(blob);
       track("export", { tool: "scan-enhance-export", format: "pdf", pages: ordered.length });
       const kb = Math.max(1, Math.round(blob.size / 1024));
       const ori =
@@ -378,6 +383,16 @@ export default function ScanStudio({ language }: { language: string }) {
             >
               {primaryLabel}
             </button>
+            {pdfBlob ? (
+              <button
+                type="button"
+                className="btn btn-secondary btn-lg"
+                data-jtbd-action=""
+                onClick={() => downloadBlob(pdfBlob, "scan.pdf")}
+              >
+                {t.downloadPdf}
+              </button>
+            ) : null}
             {composing ? (
               <div className="tool-progress">
                 <div

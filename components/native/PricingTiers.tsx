@@ -6,13 +6,20 @@
 // it. The site launches free first — payments are not connected yet — so the
 // paid tier carries a "coming soon" state with nothing to buy today, the
 // free tier holds the one strong action, and the note below the cards says
-// prices stand for reference.
+// prices stand for reference. Both paid states carry the selling funnel's
+// marks (data-shipsite-cta / data-shipsite-moment / data-shipsite-offer) and
+// report cta_click through the funnel delegate; when the frozen copy
+// declares the checkout CTA again (sales open), the paid card renders it as
+// the link to /api/pay/checkout?plan=…, which the delegate tags with
+// ?sfr&offer&moment before the jump — the checkout route then writes
+// checkout_started.
 
 import { useState } from "react";
 
 import { renderCopy } from "../site/copy";
 
 type TierView = { name: string; priceBig: string; unit: string; sub: string; body: string };
+type CheckoutCta = { label: string; plan: string };
 
 export default function PricingTiers({
   free,
@@ -21,6 +28,8 @@ export default function PricingTiers({
   comingSoonLabel,
   salesNote,
   freeCtaLabel,
+  checkoutCtaMonthly,
+  checkoutCtaYearly,
   monthlyLabel,
   yearlyLabel,
   recommendedLabel,
@@ -32,6 +41,8 @@ export default function PricingTiers({
   proMonthly: TierView;
   proYearly: TierView;
   comingSoonLabel: string;
+  checkoutCtaMonthly?: CheckoutCta;
+  checkoutCtaYearly?: CheckoutCta;
   salesNote: string;
   freeCtaLabel: string;
   monthlyLabel: string;
@@ -43,6 +54,11 @@ export default function PricingTiers({
 }) {
   const [annual, setAnnual] = useState(false);
   const pro = annual ? proYearly : proMonthly;
+  // The pro offer on the card right now, and the checkout CTA the frozen
+  // copy declares for it (undefined while sales are paused): the funnel's
+  // offer_id follows the period the visitor is looking at.
+  const offerId = annual ? "pro-annual" : "pro-monthly";
+  const checkoutCta = annual ? checkoutCtaYearly : checkoutCtaMonthly;
 
   const card = (view: TierView, featured: boolean) => (
     <article className={`tier-card${featured ? " tier-featured" : ""}`}>
@@ -57,9 +73,27 @@ export default function PricingTiers({
       <p className="tier-sub">{renderCopy(view.sub)}</p>
       <p className="tier-body">{renderCopy(view.body)}</p>
       {featured ? (
-        <span className="btn btn-secondary tier-cta" aria-disabled="true">
-          {comingSoonLabel}
-        </span>
+        checkoutCta ? (
+          <a
+            className="btn btn-primary tier-cta"
+            href={`/api/pay/checkout?plan=${checkoutCta.plan}`}
+            data-shipsite-cta
+            data-shipsite-moment="page"
+            data-shipsite-offer={offerId}
+          >
+            {checkoutCta.label}
+          </a>
+        ) : (
+          <span
+            className="btn btn-secondary tier-cta"
+            aria-disabled="true"
+            data-shipsite-cta
+            data-shipsite-moment="page"
+            data-shipsite-offer={offerId}
+          >
+            {comingSoonLabel}
+          </span>
+        )
       ) : (
         <a className="btn btn-primary tier-cta" href="/">
           {freeCtaLabel}

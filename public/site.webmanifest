@@ -1,11 +1,11 @@
 {
   "name": "扫描工具",
   "short_name": "扫描工具",
-  "description": "打开网页就能把纸质文件和图片变成干净的扫描件：自动裁边、增强、去斜，免费无水印导出 PDF/JPG，全程在浏览器完成，文件不上传，无需注册。",
+  "description": "免费的在线扫描工具：手机拍照或上传图片，自动裁边、透视校正、增强，导出无水印 PDF/JPG。全程在浏览器内完成，文件不上传、无需注册，支持护照等证件预设。",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#edf2f4",
-  "theme_color": "#edf2f4",
+  "background_color": "#f3f1eb",
+  "theme_color": "#f3f1eb",
   "icons": [
     {
       "src": "/favicon.svg",

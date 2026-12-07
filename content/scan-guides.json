@@ -1,44 +1,252 @@
 {
-  "title": "扫描件制作指南：身份证、发票、作业一次扫好",
-  "description": "身份证、发票、作业等常见扫描件的做法：用什么拍、怎么裁边增强、怎么命名和提交。每篇指南对应一个具体提交场景，一步一步照着做。",
-  "h1": "扫描件制作指南",
-  "heroText": "不同文档要交给不同的人：实名窗口要身份证扫描件，财务要发票扫描件，老师要作业扫描件。这里的每一篇指南都对应一种提交场景，说清怎么拍、怎么裁边增强、怎么命名，最后用[免费在线扫描工具](/)一步导出。",
-  "ctas": [{ "label": "打开免费扫描工具", "href": "/" }],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "扫描件制作指南",
-    "url": "https://site.example/scan-guides/",
-    "dateModified": "2026-11-28",
-    "mainEntity": {
-      "@type": "ItemList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "身份证扫描件怎么做", "url": "https://site.example/scan-guides/shenfen-zheng/" },
-        { "@type": "ListItem", "position": 2, "name": "发票扫描件怎么做", "url": "https://site.example/scan-guides/fapiao/" },
-        { "@type": "ListItem", "position": 3, "name": "作业扫描件怎么做", "url": "https://site.example/scan-guides/zuoye/" }
-      ]
+  "title": "扫描指南：各类扫描件怎么做 - 扫描工具",
+  "description": "文档扫描怎么做：身份证、发票、作业、护照扫描件的操作步骤和拍摄技巧，手机拍照即可完成，免费使用，文件不上传。",
+  "h1": "扫描指南：各类扫描件怎么做",
+  "heroText": "这里收集常见文档扫描的完整做法：身份证、发票、作业、护照资料页，每篇指南写清怎么拍、怎么裁边、怎么导出。所有操作都能在[首页的扫描工具](/)里一步完成：手机拍照或上传图片，工具自动裁边、增强并生成扫描件，无水印，免费使用，文件不上传。",
+  "ctas": [
+    {
+      "label": "打开扫描工具开始扫描",
+      "href": "/",
+      "primary": true
     }
-  },
+  ],
   "sections": [
     {
-      "id": "xuan-changjing",
-      "title": "先找到你的场景",
-      "body": "扫描件怎么做，取决于它要交给谁。下面三类是提交得最多的场景，每篇都是完整流程：拍照准备、自动裁边增强、导出与命名，照着做一遍就能交出合格的扫描件。还在犹豫「用网页工具还是手机 App」的，先看[扫描全能王替代品](/vs-camscanner/)的逐项对比再定。"
+      "id": "doc-type-list",
+      "title": "各类扫描件怎么做",
+      "body": "每类证件和文件对扫描件的要求不同：有的要四角完整，有的要字迹清晰，有的要合并成一个PDF。下面按用途列出每一类的做法，点进去就是完整步骤。",
+      "items": [
+        {
+          "title": "身份证扫描件",
+          "body": "正反面各拍一张，合成一个PDF。合规扫描件要四边完整、文字清晰、不反光。[身份证扫描指南](/scan-guides/shenfen-zheng/)写清了拍摄角度和常见退回原因。"
+        },
+        {
+          "title": "发票扫描件",
+          "body": "报销票据要保住发票号码和金额区域，多张票据按日期排好页序合成一个PDF，方便一次提交。[发票扫描指南](/scan-guides/fapiao/)覆盖拍照转PDF报账的全流程。"
+        },
+        {
+          "title": "作业扫描",
+          "body": "手写作业拍照后字迹要清楚、页面要正，多页作业合并成一个文件提交。[作业扫描指南](/scan-guides/zuoye/)讲怎么拍手写页和怎么排序。"
+        },
+        {
+          "title": "护照资料页",
+          "body": "打开[扫描工具](/)后选护照预设，按提示框对准资料页拍摄，导出四角完整、底部机读区两行文字清晰的无水印JPG或PDF。"
+        },
+        {
+          "title": "多张图片合并成一个PDF",
+          "body": "把JPG或PNG图片按页序合成一个PDF，方向和边距可以自己定。[图片转PDF](/image-to-pdf/)页面直接处理，文件不上传。"
+        },
+        {
+          "title": "通用文档扫描",
+          "body": "合同、证书、证明信等通用文件，平放后一次拍一页，[扫描工具](/)自动裁边增强，PDF导出或多页JPG都可以。和手机App相比，网页版不用装软件，[和扫描全能王的对比](/vs-camscanner/)列了具体差别。"
+        }
+      ]
     },
     {
-      "id": "tongyong-sanbu",
-      "title": "所有场景共用的三步",
-      "body": "光线放平，页面完整入框，一张一张拍清楚；把照片放进[扫描工具](/)，自动裁边、去斜、增强，字迹和印章都会变干净；按提交要求选择 PDF 或 JPG，多页合成一份 PDF，按页序排好再导出。免费层工具全程在浏览器内完成、文件不上传；专业版云端识别会将页面图像发送至服务器——扫描导出用不到云端，放心拍。"
+      "id": "general-tips",
+      "title": "拍出清晰扫描件的通用技巧",
+      "body": "不管扫什么文档，下面几点决定了成品质量。拍照前花十秒检查这五项，能省掉重拍的时间。",
+      "items": [
+        {
+          "title": "光线要均匀",
+          "body": "在明亮但不是直射的地方拍。灯光从侧面斜照会在纸面留下阴影，开闪光灯会在光面纸和塑封证件上产生反光块，盖住文字。"
+        },
+        {
+          "title": "纸面要放平",
+          "body": "把文档放在颜色和纸张对比明显的桌面上，让工具能找准纸的边缘，自动裁边才不会切到内容或带进桌面背景。"
+        },
+        {
+          "title": "四角都入镜",
+          "body": "拍证件和票据时留一点边距，让纸的四个角都在画面里。工具靠完整的纸边定位并校正倾斜，缺角的纸会裁得不准。"
+        },
+        {
+          "title": "手机要稳、距离要近",
+          "body": "镜头正对纸面，不要斜着拍。距离以纸面占满画面为宜，太远会让小字发虚。拍完放大看一眼小字是否清晰再拍下一页。"
+        },
+        {
+          "title": "多页文档按顺序拍",
+          "body": "一次扫描多页时按页码顺序拍，合成PDF后页序才对。拍完检查每一页，缺页或模糊的当页补拍，不用全部重来。"
+        }
+      ]
+    },
+    {
+      "id": "doc-types-directory",
+      "title": "扫描指南",
+      "body": "",
+      "table": {
+        "columns": [
+          "名称",
+          "type",
+          "key-features",
+          "price",
+          "ocr"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Document Scanner",
+              "开源免费扫描应用",
+              "自动边缘检测、视角校正、OCR 文字识别、多页 PDF",
+              "完全免费",
+              "支持"
+            ],
+            "recordKey": "rec_document-scanner",
+            "evidenceRefs": [
+              "ev_048"
+            ],
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/",
+            "observedAt": "2026-12-07T05:21:07.857Z"
+          },
+          {
+            "cells": [
+              "Adobe Scan",
+              "免费扫描应用",
+              "高画质扫描、边缘检测、背景清理、5GB 云存储",
+              "免费（5GB 云存储，付费升级空间）",
+              "支持"
+            ],
+            "recordKey": "rec_adobe-scan",
+            "evidenceRefs": [
+              "ev_048"
+            ],
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/",
+            "observedAt": "2026-12-07T05:21:07.857Z"
+          },
+          {
+            "cells": [
+              "扫描全能王 (CamScanner)",
+              "综合扫描工具",
+              "扫描、OCR、图片转 Word、手写批注、签名",
+              "基础功能免费，高级功能订阅制",
+              "支持且识别准确"
+            ],
+            "recordKey": "rec_camscanner",
+            "evidenceRefs": [
+              "ev_048"
+            ],
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/",
+            "observedAt": "2026-12-07T05:21:07.857Z"
+          },
+          {
+            "cells": [
+              "jscanify",
+              "开源文档扫描库",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_jscanify",
+            "evidenceRefs": [
+              "ev_075"
+            ],
+            "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/",
+            "observedAt": "2026-12-07T05:21:07.857Z"
+          },
+          {
+            "cells": [
+              "Scanbot SDK",
+              "商业文档扫描 SDK",
+              "边缘检测、deskewing、glare 抑制、自动拍摄、用户引导、图像滤镜、文档质量分析",
+              "",
+              ""
+            ],
+            "recordKey": "rec_scanbot-sdk",
+            "evidenceRefs": [
+              "ev_075"
+            ],
+            "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/",
+            "observedAt": "2026-12-07T05:21:07.857Z"
+          },
+          {
+            "cells": [
+              "OCR 文字识别",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_ocr",
+            "evidenceRefs": [
+              "ev_048"
+            ],
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/",
+            "observedAt": "2026-12-07T05:21:07.857Z"
+          },
+          {
+            "cells": [
+              "多页 PDF",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_pdf",
+            "evidenceRefs": [
+              "ev_048"
+            ],
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/",
+            "observedAt": "2026-12-07T05:21:07.857Z"
+          },
+          {
+            "cells": [
+              "图片转 Word",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_word",
+            "evidenceRefs": [
+              "ev_048"
+            ],
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/",
+            "observedAt": "2026-12-07T05:21:07.857Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-07T05:21:07.857Z"
+      }
     }
   ],
   "faq": [
     {
-      "question": "扫描件怎么做才合格？",
-      "answer": "三个标准：页面完整不缺角、背景干净字迹清晰、文件格式和命名符合对方要求。手机拍照加自动裁边增强就能达到，不需要扫描仪。"
+      "question": "扫描需要收费吗？",
+      "answer": "不需要。扫描工具在浏览器里处理图片，免费使用，不用注册就能扫。如果有云处理或更大的用量需求，可以看[价格页](/pricing/)了解付费方案。"
     },
     {
-      "question": "这些指南里的操作要花钱吗？",
-      "answer": "不花。裁边、增强、去斜、合成 PDF、导出 JPG 全部免费无水印；扫描导出在浏览器内完成，用不到云端识别。"
+      "question": "我的文件会上传到服务器吗？",
+      "answer": "不会。拍照和裁边、增强、合成PDF全部在你自己的设备上完成，生成的文件保存在你的手机或电脑里，不上传。"
+    },
+    {
+      "question": "一次能扫多少页？",
+      "answer": "可以连续拍摄或选择多张图片，按顺序合成一个多页PDF，页序可以调整。具体页数上限以工具页面显示为准。"
+    },
+    {
+      "question": "导出的是什么格式？",
+      "answer": "扫描件可以导出成PDF或多张JPG图片，都不带水印。PDF适合整份提交，JPG适合单页发送或插入别的文档。"
+    },
+    {
+      "question": "拍护照和拍其他证件有什么不同？",
+      "answer": "护照资料页有固定尺寸和底部两行机读文字，扫描工具内置护照预设，会给对准框并按规格校正导出。其他证件没有专门预设，用通用扫描即可。"
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "扫描指南：各类扫描件怎么做",
+        "description": "身份证、发票、作业、护照扫描件的操作步骤和拍摄技巧汇总。",
+        "author": {
+          "@type": "Organization",
+          "name": "扫描工具"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "扫描工具"
+        },
+        "mainEntityOfPage": "https://site.example/scan-guides/",
+        "inLanguage": "zh-CN"
+      }
+    ]
+  }
 }

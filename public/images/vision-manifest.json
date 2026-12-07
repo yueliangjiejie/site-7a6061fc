@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28T13:34:54.194Z",
+  "updatedAt": "2026-12-02T12:46:14.263Z",
   "assets": {
     "/images/browser-workspace.jpg": {
       "path": "/images/browser-workspace.jpg",
@@ -30,6 +30,34 @@
       "annotatedAt": "2026-11-28T13:34:54.194Z",
       "sourceEtag": "62d732b81406d73f29628960407fdb8d"
     },
+    "/images/contact-message.jpg": {
+      "path": "/images/contact-message.jpg",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "穿着浅棕色外套的人坐在蓝色桌面前，手拿笔在摊开的笔记本上书写，桌上有键盘、鼠标和文件夹。",
+      "subjectTags": [
+        "notebook",
+        "writing",
+        "hand",
+        "desk",
+        "keyboard",
+        "office"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T12:46:14.263Z",
+      "sourceEtag": "c82d70511185cc2a9d63a8aa7e0e9044"
+    },
     "/images/hero-scan-desk.jpg": {
       "path": "/images/hero-scan-desk.jpg",
       "width": 1880,
@@ -58,6 +86,89 @@
       "annotatedAt": "2026-11-28T13:34:54.194Z",
       "sourceEtag": "b28aac7d856990b9c396d46cca329993"
     },
+    "/images/homework-page.jpg": {
+      "path": "/images/homework-page.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "木质桌面上，双手翻开方格笔记本，旁边有一本黄色地理封面本、尺子和几支笔。",
+      "subjectTags": [
+        "notebook",
+        "hands",
+        "desk",
+        "geography",
+        "stationery",
+        "school-supplies"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T12:46:14.263Z",
+      "sourceEtag": "8b2e27f8efa715fb3a2dccbaf96d058e"
+    },
+    "/images/id-photo.jpg": {
+      "path": "/images/id-photo.jpg",
+      "width": 1880,
+      "height": 1255,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "木质桌面上散放着多份打印文件，前景一双手正在翻动一张纸，旁边有人拿着笔，背景人物部分虚化。",
+      "subjectTags": [
+        "documents",
+        "hands",
+        "meeting",
+        "paperwork",
+        "table",
+        "pen"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 86,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T12:46:14.263Z",
+      "sourceEtag": "7c96b7c68898d18e7611b42343631655"
+    },
+    "/images/invoice-paper.jpg": {
+      "path": "/images/invoice-paper.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "白色桌面上散落着多张纸质单据和橙色收据，旁边有长尾夹、笔、蓝色文件夹及便利贴。",
+      "subjectTags": [
+        "receipts",
+        "papers",
+        "desk",
+        "office-supplies",
+        "clips",
+        "folder"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T12:46:14.263Z",
+      "sourceEtag": "6152aa3354ff33f8d1178547bdf80e27"
+    },
     "/images/paper-stack.jpg": {
       "path": "/images/paper-stack.jpg",
       "width": 1880,
@@ -85,6 +196,62 @@
       "annotator": "vlm",
       "annotatedAt": "2026-11-28T13:34:54.194Z",
       "sourceEtag": "9a0329503eecba5ddbbda69d0d871283"
+    },
+    "/images/phone-scan.jpg": {
+      "path": "/images/phone-scan.jpg",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "画面中一个人低头拿着手机，手机屏幕显示拍摄或扫描桌面纸张的取景画面，前景手部与手机清晰，背景人物虚化。",
+      "subjectTags": [
+        "phone",
+        "hand",
+        "document",
+        "scanning",
+        "desk",
+        "person"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T12:46:14.263Z",
+      "sourceEtag": "b809edf854732d0ed3940e6997612b42"
+    },
+    "/images/pricing-workload.jpg": {
+      "path": "/images/pricing-workload.jpg",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "金属架和抽屉上堆着成摞的旧纸张与文件夹，部分纸张卷曲，前景清晰，背景虚化。",
+      "subjectTags": [
+        "paperwork",
+        "files",
+        "shelves",
+        "archive",
+        "documents",
+        "stacks"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T12:46:14.263Z",
+      "sourceEtag": "bf14ee425c5384841d9291096872b00e"
     },
     "/images/receipts-flatlay.jpg": {
       "path": "/images/receipts-flatlay.jpg",
@@ -144,6 +311,6 @@
     }
   },
   "vision": {
-    "lastVlmSuccessAt": "2026-11-28T13:34:54.194Z"
+    "lastVlmSuccessAt": "2026-12-02T12:46:14.263Z"
   }
 }

@@ -1,15 +1,34 @@
 {
   "available": [
     "/images/browser-workspace.jpg",
+    "/images/contact-message.jpg",
     "/images/hero-scan-desk.jpg",
+    "/images/homework-page.jpg",
+    "/images/id-photo.jpg",
+    "/images/invoice-paper.jpg",
     "/images/paper-stack.jpg",
+    "/images/phone-scan.jpg",
+    "/images/pricing-workload.jpg",
     "/images/receipts-flatlay.jpg",
     "/images/student-study.jpg",
     "/images/vision-manifest.json",
-    "/images/entities/cmp-cloud-ocr.svg",
-    "/images/entities/cmp-editable-export.svg",
-    "/images/entities/cmp-batch.svg",
-    "/images/entities/cmp-priority.svg"
+    "/images/entities/price.svg",
+    "/images/entities/quota.svg",
+    "/images/entities/where-free.svg",
+    "/images/entities/where-paid.svg",
+    "/images/entities/signin.svg",
+    "/images/entities/watermark.svg",
+    "/images/entities/rec-document-scanner.svg",
+    "/images/entities/rec-adobe-scan.svg",
+    "/images/entities/rec-camscanner.svg",
+    "/images/entities/rec-jscanify.svg",
+    "/images/entities/rec-scanbot-sdk.svg",
+    "/images/entities/rec-ocr.svg",
+    "/images/entities/rec-pdf.svg",
+    "/images/entities/rec-word.svg",
+    "/images/entities/pricing-compare.svg",
+    "/images/entities/watermark-compare.svg",
+    "/images/entities/ads-compare.svg"
   ],
   "missing": []
 }

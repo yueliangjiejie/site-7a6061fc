@@ -18,6 +18,7 @@
   --space-section: clamp(56px, 8vw, 88px);
   --space-group: clamp(20px, 3vw, 32px);
   --space-related: 12px;
+  --space-item: 16px;
 }
 
 /* ---------- chrome ---------- */
@@ -381,6 +382,9 @@ main { display: block; }
 .trust-line { font-size: 14px; color: var(--muted); }
 .chip-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .after { padding-top: 190px; }
+/* The recipe pulls .tool-card 150px over the next band; on inner tool pages the
+   following prose needs the same compensation the home page gives .after. */
+.tool-page > .container > .prose-col { position: relative; padding-top: 190px; }
 .band { background: var(--dark); color: var(--dark-ink); }
 .band h2 { color: #FFFFFF; }
 .band .step-body { color: var(--dark-muted); }
@@ -505,6 +509,15 @@ main { display: block; }
 .ocr-file input[type="file"] { position: absolute; inset: 0; opacity: 0; }
 .ocr-status { font-size: 14px; color: var(--muted); }
 .ocr-status[data-tool-output] { color: var(--text); }
+/* The recipe pulls .tool-card 150px over the next band; on the home page the
+   ocr-strip sits right under the card inside .hero-tool, so the pull belongs to
+   the strip (the last child) — otherwise the card covers the strip and its
+   文字识别 button can never be clicked. */
+.hero-tool .tool-card { margin-bottom: 0; }
+.hero-tool .ocr-strip { margin-bottom: -150px; }
+@media (max-width: 900px) {
+  .hero-tool .ocr-strip { margin-bottom: -120px; }
+}
 
 @media (max-width: 900px) {
   .hero-row { padding-top: 20px; }

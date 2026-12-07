@@ -57,7 +57,7 @@ export default function PricingPage({
             <CtaRow ctas={content.ctas} routes={config.routes} />
           </div>
         </div>
-        <div className="section">
+        <div className="section" id={plans?.id ?? "plans"}>
           <div className="container">
             <PricingTiers
               free={{ name: "免费", priceBig: "$0", unit: "", sub: freeSub, body: freeBody }}
@@ -87,7 +87,7 @@ export default function PricingPage({
         <div className="section section-alt">
           <div className="container narrow">
             {other.map((section: PageSection) => (
-              <div key={section.id} className="prose-section-wrap">
+              <div key={section.id} id={section.id} className="prose-section-wrap">
                 <ProseSection
                   id={section.id}
                   title={section.title}

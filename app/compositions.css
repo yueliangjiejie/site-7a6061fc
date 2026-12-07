@@ -182,7 +182,7 @@ main { display: block; }
 .btn-secondary:hover { border-color: var(--accent); background: var(--tone-soft); }
 .btn-secondary:active { background: var(--tone); }
 .btn-lg { min-height: 52px; font-size: 17px; }
-.btn-sm { min-height: 36px; padding: 0 14px; font-size: 14px; }
+.btn-sm { min-height: 40px; padding: 0 14px; font-size: 14px; }
 .quiet-link {
   background: none;
   border: 0;
@@ -300,6 +300,8 @@ main { display: block; }
   font-size: 15px;
   cursor: pointer;
 }
+/* 下拉框边框在浅色面板上按 WCAG 1.4.11 加深到 ≥3:1（--line 只有约 1.4:1）。 */
+.settings-row select { border-color: #6F8580; }
 .settings-row select:hover { border-color: var(--accent); background-color: var(--tone-soft); }
 .tool-progress { display: grid; gap: 8px; font-size: 14px; color: var(--muted); }
 .progress {
@@ -531,4 +533,37 @@ main { display: block; }
   .privacy-grid { grid-template-columns: 1fr; }
   .steps-grid { grid-template-columns: 1fr; }
   .foot-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- tool: bookmark / revisit invite (export success) ---------- */
+.bookmark-invite {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-ctl);
+  background: var(--tone-soft);
+  font-size: 14px;
+  color: var(--text);
+}
+.bookmark-invite-text { flex: 1 1 16em; min-width: 0; }
+.bookmark-invite-actions { display: inline-flex; align-items: center; gap: 6px; }
+.bookmark-invite-close {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.bookmark-invite-close:hover { background: var(--tone); color: var(--text); }
+@media (max-width: 900px) {
+  .btn-sm { min-height: 44px; }
 }

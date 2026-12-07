@@ -31,6 +31,9 @@ function downloadBlob(blob: Blob, name: string) {
   window.setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
 
+// 收藏/再访邀请的会话级关闭标记：访客点过 × 之后，本会话内不再打扰。
+const BOOKMARK_DISMISS_KEY = "ss-bookmark-invite-dismissed";
+
 // 从一页扫描结果导出一张 JPG：可选黑白二值化（bw）、按方向旋转（ori）、
 // 以及按 TD3 比例（86×54mm）居中裁剪（护照 preset）。在 canvas 上完成，
 // 文件不离开设备。
@@ -116,6 +119,10 @@ export default function ScanStudio({ language }: { language: string }) {
   const [ocrFile, setOcrFile] = useState<File | null>(null);
   const [ocrPhase, setOcrPhase] = useState<"idle" | "working" | "done" | "error">("idle");
   const [ocrMsg, setOcrMsg] = useState<string | null>(null);
+  // 收藏/再访邀请：导出成功（exportInfo 出现）后出现一次，可关闭；复制链接给出「已复制」确认。
+  const [bmOpen, setBmOpen] = useState(false);
+  const [bmCopied, setBmCopied] = useState(false);
+  const bmTrackedRef = useRef(false);
   // 云端识别密钥未接入时为 true：这是受控的未连接状态，不是错误。
   const [ocrGate, setOcrGate] = useState(false);
   const [dragOver, setDragOver] = useState(false);
@@ -220,6 +227,60 @@ export default function ScanStudio({ language }: { language: string }) {
       }
       return next;
     });
+  };
+
+  // 收藏/再访邀请：只在导出成功后出现；关闭写入 sessionStorage，本会话不再打扰。
+  useEffect(() => {
+    if (!exportInfo) return;
+    let dismissed = false;
+    try {
+      dismissed = window.sessionStorage.getItem(BOOKMARK_DISMISS_KEY) === "1";
+    } catch {
+      /* 隐私模式下拿不到 sessionStorage：照常显示 */
+    }
+    if (dismissed) return;
+    if (!bmTrackedRef.current) {
+      bmTrackedRef.current = true;
+      track("bookmark_invite_shown", { tool: "scan-enhance-export" });
+    }
+    setBmOpen(true);
+  }, [exportInfo]);
+
+  const dismissInvite = () => {
+    setBmOpen(false);
+    try {
+      window.sessionStorage.setItem(BOOKMARK_DISMISS_KEY, "1");
+    } catch {
+      /* 同上 */
+    }
+  };
+
+  const copyInviteLink = async () => {
+    const url = window.location.href;
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(url);
+      ok = true;
+    } catch {
+      // 剪贴板 API 不可用（旧浏览器、非安全上下文）：退回临时 textarea + execCommand。
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = url;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand("copy");
+        ta.remove();
+      } catch {
+        ok = false;
+      }
+    }
+    if (!ok) return;
+    track("bookmark_link_copied", { tool: "scan-enhance-export" });
+    setBmCopied(true);
+    window.setTimeout(() => setBmCopied(false), 2000);
   };
 
   const compose = async () => {
@@ -685,6 +746,24 @@ export default function ScanStudio({ language }: { language: string }) {
                     ? [t.jpgReady(exportInfo.pages), t.sizeNote(exportInfo.kb)].join(" · ")
                     : [t.passportReady(exportInfo.pages), t.sizeNote(exportInfo.kb)].join(" · ")}
               </p>
+            ) : null}
+            {exportInfo && bmOpen ? (
+              <div className="bookmark-invite" role="status">
+                <span className="bookmark-invite-text">{t.bmInvite}</span>
+                <span className="bookmark-invite-actions">
+                  <button type="button" className="btn btn-secondary btn-sm" onClick={copyInviteLink}>
+                    {bmCopied ? t.bmCopied : t.bmCopy}
+                  </button>
+                  <button
+                    type="button"
+                    className="bookmark-invite-close"
+                    aria-label={t.bmDismiss}
+                    onClick={dismissInvite}
+                  >
+                    ×
+                  </button>
+                </span>
+              </div>
             ) : null}
             {pdfPhase === "success" ? <p className="tool-hint">{t.resultNote}</p> : null}
           </div>

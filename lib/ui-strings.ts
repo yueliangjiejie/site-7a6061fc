@@ -120,6 +120,10 @@ export type UiStrings = {
   itpCreditPre: string;
   creditLink: string;
   creditPost: string;
+  bmInvite: string;
+  bmCopy: string;
+  bmCopied: string;
+  bmDismiss: string;
 };
 
 const zh: UiStrings = {
@@ -238,6 +242,10 @@ const zh: UiStrings = {
   itpCreditPre: "示例图片来自 ",
   creditLink: "Wikimedia Commons",
   creditPost: "，公有领域。",
+  bmInvite: "做完了？按 Ctrl+D 收藏本页，或复制链接下次直接打开。",
+  bmCopy: "复制链接",
+  bmCopied: "已复制",
+  bmDismiss: "关闭收藏提示",
 };
 
 const en: UiStrings = {
@@ -357,6 +365,10 @@ const en: UiStrings = {
   itpCreditPre: "Sample images from ",
   creditLink: "Wikimedia Commons",
   creditPost: " (public domain).",
+  bmInvite: "Done? Press Ctrl+D to bookmark this page, or copy the link for next time.",
+  bmCopy: "Copy link",
+  bmCopied: "Copied",
+  bmDismiss: "Dismiss the bookmark invite",
 };
 
 const definitions: Record<string, UiStrings> = { zh, en };

@@ -2328,6 +2328,7 @@
     }
   ],
   "footerNote": "扫描工具是独立的免费在线扫描站，与扫描全能王（CamScanner/INTSIG）无隶属关系；免费功能在您的浏览器内完成，文件不上传。问题与建议请通过页脚『联系我们』留言，我们通常在一个工作日内回复。",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -2335,7 +2336,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-WM5D6PXQJ3"
   }

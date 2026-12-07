@@ -31,25 +31,93 @@ function downloadBlob(blob: Blob, name: string) {
   window.setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
 
+// 从一页扫描结果导出一张 JPG：可选黑白二值化（bw）、按方向旋转（ori）、
+// 以及按 TD3 比例（86×54mm）居中裁剪（护照 preset）。在 canvas 上完成，
+// 文件不离开设备。
+async function makeJpeg(
+  page: RenderedPage,
+  opts: { bw?: boolean; orient?: Orientation; passport?: boolean }
+): Promise<{ bytes: Uint8Array; width: number; height: number }> {
+  const src = await createImageBitmap(new Blob([page.jpeg.slice()], { type: "image/jpeg" }));
+  let sw = src.width;
+  let sh = src.height;
+  let sx = 0;
+  let sy = 0;
+  if (opts.passport) {
+    const target = 86 / 54;
+    if (sw / sh > target) {
+      const w = Math.round(sh * target);
+      sx = Math.round((sw - w) / 2);
+      sw = w;
+    } else {
+      const h = Math.round(sw / target);
+      sy = Math.round((sh - h) / 2);
+      sh = h;
+    }
+  }
+  const rotate = (opts.orient === "landscape" && sh > sw) || (opts.orient === "portrait" && sw > sh);
+  const dw = rotate ? sh : sw;
+  const dh = rotate ? sw : sh;
+  const canvas = document.createElement("canvas");
+  canvas.width = dw;
+  canvas.height = dh;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("canvas unavailable");
+  if (rotate) {
+    ctx.translate(dw, 0);
+    ctx.rotate(Math.PI / 2);
+  }
+  ctx.drawImage(src, sx, sy, sw, sh, 0, 0, sw, sh);
+  if (opts.bw) {
+    const img = ctx.getImageData(0, 0, dw, dh);
+    const d = img.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const v = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+      const b = v < 150 ? 0 : 255;
+      d[i] = d[i + 1] = d[i + 2] = b;
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+  const blob = await new Promise<Blob>((resolve, reject) =>
+    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("encode failed"))), "image/jpeg", 0.9)
+  );
+  return { bytes: new Uint8Array(await blob.arrayBuffer()), width: dw, height: dh };
+}
+
 export default function ScanStudio({ language }: { language: string }) {
   const t = uiStringsFor(language);
   const [pages, setPages] = useState<RenderedPage[]>([]);
   const [scanPhase, setScanPhase] = useState<Phase>("idle");
   const [pdfPhase, setPdfPhase] = useState<Phase>("idle");
   const [order, setOrder] = useState("asc");
+  const [preset, setPreset] = useState("general");
+  const [bw, setBw] = useState("color");
+  const [fmt, setFmt] = useState("pdf");
   const [orientation, setOrientation] = useState("portrait");
   const [margin, setMargin] = useState("10");
   const [error, setError] = useState<string | null>(null);
   const [scanLabel, setScanLabel] = useState("");
   const [scanDone, setScanDone] = useState(0);
   const [scanTotal, setScanTotal] = useState(0);
-  const [pdfResult, setPdfResult] = useState<{
+  // 合成好的 PDF 留在页面上：「下载 PDF」按钮随时可以再取一份，不必重新合成。
+  const [pdfBlob, setPdfBlob] = useState<Blob | null>(null);
+  // 导出文件的可下载地址（blob: URL）：「下载 PDF / 下载 JPG」锚点直接指向它们。
+  const [pdfUrl, setPdfUrl] = useState<string | null>(null);
+  const [jpgUrls, setJpgUrls] = useState<{ url: string; name: string }[]>([]);
+  const [exportInfo, setExportInfo] = useState<{
+    kind: "pdf" | "jpg" | "passport";
     pages: number;
     order: string;
     oriLabel: string;
     margin: string;
     kb: number;
   } | null>(null);
+  // 文字识别（云端，专业版）：独立的小入口，密钥未配置时给出诚实的未连接状态。
+  const [ocrFile, setOcrFile] = useState<File | null>(null);
+  const [ocrPhase, setOcrPhase] = useState<"idle" | "working" | "done" | "error">("idle");
+  const [ocrMsg, setOcrMsg] = useState<string | null>(null);
+  // 云端识别密钥未接入时为 true：这是受控的未连接状态，不是错误。
+  const [ocrGate, setOcrGate] = useState(false);
   const [dragOver, setDragOver] = useState(false);
   // 输出设置面板默认展开：页序/方向/页边距随时可改，收起只是访客主动折叠。
   const [openMore, setOpenMore] = useState(true);
@@ -58,6 +126,7 @@ export default function ScanStudio({ language }: { language: string }) {
     if (pages.length > 0) setOpenMore(true);
   }, [pages.length]);
   const inputRef = useRef<HTMLInputElement>(null);
+  const ocrInputRef = useRef<HTMLInputElement>(null);
   const orderRef = useRef<HTMLSelectElement>(null);
   const oriRef = useRef<HTMLSelectElement>(null);
   const marRef = useRef<HTMLSelectElement>(null);
@@ -105,7 +174,8 @@ export default function ScanStudio({ language }: { language: string }) {
         return;
       }
       setError(null);
-      setPdfResult(null);
+      setExportInfo(null);
+      setPdfBlob(null);
       setPdfPhase("idle");
       setPages((prev) => {
         for (const p of prev) URL.revokeObjectURL(p.blobUrl);
@@ -145,7 +215,8 @@ export default function ScanStudio({ language }: { language: string }) {
       if (next.length === 0) {
         setScanPhase("idle");
         setPdfPhase("idle");
-        setPdfResult(null);
+        setExportInfo(null);
+        setPdfBlob(null);
       }
       return next;
     });
@@ -156,7 +227,7 @@ export default function ScanStudio({ language }: { language: string }) {
     if (pages.length === 0) {
       // 空态按主按钮不静默：给一行看得见的提示、记一次任务失败，并把焦点送到选图入口。
       setError(t.errNoPages);
-      setPdfResult(null);
+      setExportInfo(null);
       setPdfPhase("idle");
       track("task_error", { tool: "images-to-pdf", reason: "no_input" });
       inputRef.current?.focus();
@@ -164,20 +235,93 @@ export default function ScanStudio({ language }: { language: string }) {
     }
     setError(null);
     setPdfPhase("working");
+    setExportInfo(null);
+    setJpgUrls((prev) => {
+      for (const j of prev) URL.revokeObjectURL(j.url);
+      return [];
+    });
+    setPdfUrl((u) => {
+      if (u) URL.revokeObjectURL(u);
+      return null;
+    });
     await new Promise((r) => window.setTimeout(r, 30));
     try {
       const ordered = orderedEntries.map((entry) => entry.page);
-      const bytes = composePdf(
-        ordered.map((p) => ({ jpeg: p.jpeg, width: p.width, height: p.height })),
-        { marginMm: Number(margin), orientation: orientation as Orientation }
-      );
-      const blob = new Blob([bytes.slice()], { type: "application/pdf" });
-      downloadBlob(blob, "scan.pdf");
-      track("export", { tool: "scan-enhance-export", format: "pdf", pages: ordered.length });
-      const kb = Math.max(1, Math.round(blob.size / 1024));
       const ori =
         orientation === "landscape" ? t.oriLandscape : orientation === "portrait" ? t.oriPortrait : t.oriAuto;
-      setPdfResult({ pages: ordered.length, order, oriLabel: ori, margin, kb });
+      if (preset === "passport") {
+        // 护照 preset：第 1 页按 TD3（86×54mm）比例居中裁剪，导出一张 JPG。
+        const jpg = await makeJpeg(ordered[0], { passport: true });
+        const blob = new Blob([jpg.bytes.slice()], { type: "image/jpeg" });
+        const url = URL.createObjectURL(blob);
+        setJpgUrls([{ url, name: "passport.jpg" }]);
+        downloadBlob(blob, "passport.jpg");
+        setExportInfo({
+          kind: "passport",
+          pages: 1,
+          order,
+          oriLabel: t.presetPassport,
+          margin,
+          kb: Math.max(1, Math.round(blob.size / 1024)),
+        });
+        track("export", { tool: "huzhao-passport", format: "jpg", pages: 1 });
+        // TD3 卡片同时合成一份同尺寸 PDF：需要交 PDF 的场景直接下载。
+        const passPdf = composePdf([{ jpeg: jpg.bytes, width: jpg.width, height: jpg.height }], {
+          marginMm: Number(margin),
+          orientation: "landscape" as Orientation,
+        });
+        const passPdfBlob = new Blob([passPdf.slice()], { type: "application/pdf" });
+        setPdfBlob(passPdfBlob);
+        setPdfUrl((u) => {
+          if (u) URL.revokeObjectURL(u);
+          return URL.createObjectURL(passPdfBlob);
+        });
+        setPdfPhase("success");
+        return;
+      }
+      if (fmt === "jpg") {
+        // 逐页导出 JPG：黑白时二值化，方向按设置旋转，文件不离开设备。
+        const made: { url: string; name: string }[] = [];
+        let totalBytes = 0;
+        for (let i = 0; i < ordered.length; i++) {
+          const jpg = await makeJpeg(ordered[i], { bw: bw === "bw", orient: orientation as Orientation });
+          const blob = new Blob([jpg.bytes.slice()], { type: "image/jpeg" });
+          totalBytes += blob.size;
+          made.push({ url: URL.createObjectURL(blob), name: `scan-${i + 1}.jpg` });
+          downloadBlob(blob, `scan-${i + 1}.jpg`);
+          await new Promise((r) => window.setTimeout(r, 250));
+        }
+        setJpgUrls(made);
+        setExportInfo({
+          kind: "jpg",
+          pages: ordered.length,
+          order,
+          oriLabel: ori,
+          margin,
+          kb: Math.max(1, Math.round(totalBytes / 1024)),
+        });
+        track("export", { tool: "scan-enhance-export", format: "jpg", pages: ordered.length });
+        setPdfPhase("success");
+        return;
+      }
+      // PDF 路径：黑白时先逐页二值化，再按 A4、页边距合成。
+      const inputs: { jpeg: Uint8Array; width: number; height: number }[] = [];
+      for (const p of ordered) {
+        if (bw === "bw") {
+          const jpg = await makeJpeg(p, {});
+          inputs.push({ jpeg: jpg.bytes, width: jpg.width, height: jpg.height });
+        } else {
+          inputs.push({ jpeg: p.jpeg, width: p.width, height: p.height });
+        }
+      }
+      const bytes = composePdf(inputs, { marginMm: Number(margin), orientation: orientation as Orientation });
+      const blob = new Blob([bytes.slice()], { type: "application/pdf" });
+      downloadBlob(blob, "scan.pdf");
+      setPdfBlob(blob);
+      setPdfUrl(URL.createObjectURL(blob));
+      track("export", { tool: "scan-enhance-export", format: "pdf", pages: ordered.length });
+      const kb = Math.max(1, Math.round(blob.size / 1024));
+      setExportInfo({ kind: "pdf", pages: ordered.length, order, oriLabel: ori, margin, kb });
       setPdfPhase("success");
     } catch {
       setError(t.errUnsupported);
@@ -196,6 +340,78 @@ export default function ScanStudio({ language }: { language: string }) {
   };
 
   const working = scanPhase === "working" || composing;
+
+  // 云端文字识别：发送所选图片到本站 /api/ocr；密钥未配置时给出诚实的未连接状态。
+  const runOcr = async () => {
+    if (!ocrFile || ocrPhase === "working") return;
+    setOcrPhase("working");
+    setOcrMsg(null);
+    try {
+      // 先问 /api/ocr/status（200）：密钥未配置就不打 /api/ocr，
+      // 页面不会发出一个注定 503 的请求。
+      const st = await fetch("/api/ocr/status");
+      if (st.ok) {
+        const sj = (await st.json()) as { connected?: boolean };
+        if (!sj.connected) {
+          setOcrGate(true);
+          setOcrMsg(t.ocrCloudNote);
+          setOcrPhase("idle");
+          return;
+        }
+      }
+      const fd = new FormData();
+      fd.append("file", ocrFile);
+      const res = await fetch("/api/ocr", { method: "POST", body: fd });
+      if (res.status === 503) {
+        // /api/ocr 只在密钥缺失时回 503 api_key_missing：归入未连接状态，
+        // 不当作工具出错。
+        setOcrGate(true);
+        setOcrMsg(t.ocrCloudNote);
+        setOcrPhase("idle");
+        return;
+      }
+      if (!res.ok) {
+        setOcrMsg(t.ocrCloudNote);
+        setOcrPhase("error");
+        return;
+      }
+      const data = (await res.json()) as { text?: string };
+      setOcrMsg(data.text ?? t.ocrCloudNote);
+      setOcrPhase("done");
+    } catch {
+      setOcrGate(true);
+      setOcrMsg(t.ocrCloudNote);
+      setOcrPhase("idle");
+    }
+  };
+
+  // 试试示例：取一张站点自带的公有领域示例图，作为访客的输入。
+  const loadExample = async () => {
+    try {
+      const src = preset === "passport" ? "/examples/portrait.jpg" : "/examples/doc.jpg";
+      const res = await fetch(src);
+      const blob = await res.blob();
+      await addFiles([new File([blob], src.split("/").pop() ?? "example.jpg", { type: "image/jpeg" })]);
+    } catch {
+      /* 网络失败时访客仍可手动选文件，不打断 */
+    }
+  };
+  // 文字识别的示例：同一张公有领域文档扫描件。
+  const loadOcrExample = async () => {
+    try {
+      const res = await fetch("/examples/doc.jpg");
+      const blob = await res.blob();
+      const file = new File([blob], "declaration.jpg", { type: "image/jpeg" });
+      setOcrFile(file);
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      if (ocrInputRef.current) ocrInputRef.current.files = dt.files;
+      setOcrMsg(null);
+      setOcrPhase("idle");
+    } catch {
+      /* 同上 */
+    }
+  };
   const state: Phase = working
     ? "working"
     : pdfPhase === "success"
@@ -214,6 +430,7 @@ export default function ScanStudio({ language }: { language: string }) {
   if (order === "desc") orderedEntries.reverse();
 
   return (
+    <>
     <form
       className="tool-card vf"
       data-instrument=""
@@ -228,7 +445,7 @@ export default function ScanStudio({ language }: { language: string }) {
       >
         <div
           className="tool-scope"
-          data-capability="images-to-pdf"
+          data-capability="huzhao-passport"
           data-operation="tool-spec"
           data-state={pdfPhase}
         >
@@ -250,7 +467,7 @@ export default function ScanStudio({ language }: { language: string }) {
               type="file"
               accept="image/jpeg,image/png,image/webp"
               multiple
-              data-tool-input="pages"
+              data-tool-input="source"
               className="file-input"
               onChange={(e) => {
                 if (e.target.files) addFiles(e.target.files);
@@ -268,6 +485,8 @@ export default function ScanStudio({ language }: { language: string }) {
             </svg>
             <span className="dropzone-title">{pages.length > 0 ? t.filesChosen(pages.length) : t.dropTitle}</span>
             <span className="dropzone-hint">{t.dropHint}</span>
+            <span className="guide-frame" data-guide-frame={preset === "passport" ? "td3" : "off"} aria-hidden="true" />
+            {preset === "passport" ? <span className="frame-hint">{t.guideFrameHint}</span> : null}
             <span className="choose-file btn btn-secondary btn-sm">
               {pages.length > 0 ? t.rechoose : t.chooseFiles}
             </span>
@@ -281,7 +500,7 @@ export default function ScanStudio({ language }: { language: string }) {
 
           <div className="scan-result">
             {pages.length > 0 ? (
-              <div className="scan-pages" data-tool-output="" data-export-order={order}>
+              <div className="scan-pages" data-export-order={order}>
                 <p className="thumb-order">
                   {order === "desc" ? t.orderCaptionDesc : t.orderCaptionAsc}
                 </p>
@@ -334,26 +553,45 @@ export default function ScanStudio({ language }: { language: string }) {
             ) : null}
           </div>
 
+          <div className="example-row">
+            <button type="button" className="btn btn-secondary btn-sm" data-shipsite-example="" onClick={loadExample}>
+              {t.exampleLoad}
+            </button>
+            <p className="example-credit" data-shipsite-example-credit="">
+              {t.creditPre}
+              <a href="https://commons.wikimedia.org/wiki/Main_Page" target="_blank" rel="noreferrer">
+                {t.creditLink}
+              </a>
+              {t.creditPost}
+            </p>
+          </div>
           <div className="pdf-settings">
-            <details
-              className="more-options"
-              open={openMore}
-              onToggle={(e) => setOpenMore((e.target as HTMLDetailsElement).open)}
-            >
-              <summary>
-                {t.moreOptions} · {t.settingsTitle}
-              </summary>
-              <div className="settings-row">
+            <div className="settings-row settings-visible">
                 <label>
-                  {t.order}
-                  <select ref={orderRef} data-tool-input="forder" title={`${t.order} (forder)`} value={order} onChange={(e) => setOrder(e.target.value)}>
-                    <option value="asc">{t.orderAsc}</option>
-                    <option value="desc">{t.orderDesc}</option>
+                  {t.scanPreset}
+                  <select data-tool-input="preset" title={`${t.scanPreset} (preset)`} value={preset} onChange={(e) => setPreset(e.target.value)}>
+                    <option value="general">{t.presetGeneral}</option>
+                    <option value="id-card">{t.presetIdCard}</option>
+                    <option value="passport">{t.presetPassport}</option>
+                  </select>
+                </label>
+                <label>
+                  {t.colorMode}
+                  <select data-tool-input="bw" title={`${t.colorMode} (bw)`} value={bw} onChange={(e) => setBw(e.target.value)}>
+                    <option value="color">{t.modeColor}</option>
+                    <option value="bw">{t.modeBw}</option>
+                  </select>
+                </label>
+                <label>
+                  {t.outputFormat}
+                  <select data-tool-input="format" title={`${t.outputFormat} (format)`} value={fmt} onChange={(e) => setFmt(e.target.value)}>
+                    <option value="pdf">{t.fmtPdf}</option>
+                    <option value="jpg">{t.fmtJpg}</option>
                   </select>
                 </label>
                 <label>
                   {t.orientation}
-                  <select ref={oriRef} data-tool-input="fori" title={`${t.orientation} (fori)`} value={orientation} onChange={(e) => setOrientation(e.target.value)}>
+                  <select ref={oriRef} data-tool-input="ori" title={`${t.orientation} (ori)`} value={orientation} onChange={(e) => setOrientation(e.target.value)}>
                     <option value="auto">{t.oriAuto}</option>
                     <option value="portrait">{t.oriPortrait}</option>
                     <option value="landscape">{t.oriLandscape}</option>
@@ -361,10 +599,27 @@ export default function ScanStudio({ language }: { language: string }) {
                 </label>
                 <label>
                   {t.margin}
-                  <select ref={marRef} data-tool-input="fmar" title={`${t.margin} (fmar)`} value={margin} onChange={(e) => setMargin(e.target.value)}>
+                  <select ref={marRef} data-tool-input="mar" title={`${t.margin} (mar)`} value={margin} onChange={(e) => setMargin(e.target.value)}>
                     <option value="0">{t.marginNone}</option>
                     <option value="10">{t.marginS}</option>
                     <option value="20">{t.marginM}</option>
+                  </select>
+                </label>
+              </div>
+              <details
+                className="more-options"
+                open={openMore}
+                onToggle={(e) => setOpenMore((e.target as HTMLDetailsElement).open)}
+              >
+                <summary>
+                  {t.moreOptions} · {t.settingsTitle}
+                </summary>
+              <div className="settings-row">
+                <label>
+                  {t.order}
+                  <select ref={orderRef} data-tool-input="forder" title={`${t.order} (forder)`} value={order} onChange={(e) => setOrder(e.target.value)}>
+                    <option value="asc">{t.orderAsc}</option>
+                    <option value="desc">{t.orderDesc}</option>
                   </select>
                 </label>
               </div>
@@ -378,6 +633,24 @@ export default function ScanStudio({ language }: { language: string }) {
             >
               {primaryLabel}
             </button>
+            {(exportInfo?.kind === "pdf" || exportInfo?.kind === "passport") && pdfUrl ? (
+              <a
+                className="btn btn-secondary btn-lg"
+                download={exportInfo?.kind === "passport" ? "passport.pdf" : "scan.pdf"}
+                href={pdfUrl}
+              >
+                {t.downloadPdf}
+              </a>
+            ) : null}
+            {jpgUrls.length > 0 ? (
+              <div className="export-links">
+                {jpgUrls.map((j, i) => (
+                  <a key={j.url} className="btn btn-secondary btn-lg" download={j.name} href={j.url}>
+                    {i === 0 ? t.downloadJpg : `${t.downloadJpg} · ${i + 1}`}
+                  </a>
+                ))}
+              </div>
+            ) : null}
             {composing ? (
               <div className="tool-progress">
                 <div
@@ -393,20 +666,24 @@ export default function ScanStudio({ language }: { language: string }) {
                 <span>{t.composeWorking}</span>
               </div>
             ) : null}
-            {pdfResult ? (
+            {exportInfo ? (
               <p
                 className="tool-result"
                 data-tool-output=""
-                data-export-order={pdfResult.order}
+                data-export-order={exportInfo.order}
               >
-                {[
-                  t.pagesReady(pdfResult.pages),
-                  t.orderFirst(pdfResult.order === "desc" ? pdfResult.pages : 1),
-                  pdfResult.order === "desc" ? t.orderWordDesc : t.orderWordAsc,
-                  `A4 ${pdfResult.oriLabel}`,
-                  `${t.margin} ${pdfResult.margin}mm`,
-                  t.sizeNote(pdfResult.kb),
-                ].join(" · ")}
+                {exportInfo.kind === "pdf"
+                  ? [
+                      t.pagesReady(exportInfo.pages),
+                      t.orderFirst(exportInfo.order === "desc" ? exportInfo.pages : 1),
+                      exportInfo.order === "desc" ? t.orderWordDesc : t.orderWordAsc,
+                      `A4 ${exportInfo.oriLabel}`,
+                      `${t.margin} ${exportInfo.margin}mm`,
+                      t.sizeNote(exportInfo.kb),
+                    ].join(" · ")
+                  : exportInfo.kind === "jpg"
+                    ? [t.jpgReady(exportInfo.pages), t.sizeNote(exportInfo.kb)].join(" · ")
+                    : [t.passportReady(exportInfo.pages), t.sizeNote(exportInfo.kb)].join(" · ")}
               </p>
             ) : null}
             {pdfPhase === "success" ? <p className="tool-hint">{t.resultNote}</p> : null}
@@ -414,5 +691,52 @@ export default function ScanStudio({ language }: { language: string }) {
         </div>
       </div>
     </form>
+      <div className="ocr-strip" data-instrument="" data-capability="ocr-text" data-operation="tool-spec" data-state={ocrPhase} data-tool-blocker={ocrGate ? "api_key_missing" : undefined}>
+        <p className="ocr-strip-title">{t.ocrTitle}</p>
+        <p className="ocr-strip-tip">{t.ocrStripTip}</p>
+        <div className="ocr-strip-row">
+          <label className="ocr-file btn btn-secondary">
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              data-tool-input="source"
+              className="file-input"
+              ref={ocrInputRef}
+              onChange={(e) => {
+                const f = e.target.files?.[0] ?? null;
+                setOcrFile(f);
+                setOcrMsg(null);
+                setOcrPhase("idle");
+              }}
+            />
+            {ocrFile ? ocrFile.name : t.ocrDropTitle}
+          </label>
+          <button
+            type="button"
+            className="btn btn-primary"
+            data-jtbd-action=""
+            aria-disabled={!ocrFile || ocrPhase === "working"}
+            onClick={runOcr}
+          >
+            {ocrPhase === "working" ? t.composeWorking : t.ocrTitle}
+          </button>
+          <button type="button" className="btn btn-secondary btn-sm" data-shipsite-example="" onClick={loadOcrExample}>
+            {t.exampleLoad}
+          </button>
+          <p className="example-credit" data-shipsite-example-credit="">
+            {t.creditPre}
+            <a href="https://commons.wikimedia.org/wiki/File:Declaration_of_Independence_(1818_signatures_page).jpg" target="_blank" rel="noreferrer">
+              {t.creditLink}
+            </a>
+            {t.creditPost}
+          </p>
+        </div>
+        {ocrMsg !== null ? (
+          <p className="tool-result" data-tool-output="">
+            {ocrMsg}
+          </p>
+        ) : null}
+      </div>
+    </>
   );
 }

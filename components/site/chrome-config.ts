@@ -1,19 +1,31 @@
-// Maps the site's SiteConfig onto the chrome's own config shape. Server pages
-// call this and hand the result to <SiteHeader>/<SiteFooter>; the client
-// chrome never imports lib/site-config itself.
+// The subset of lib/site-config.json the shared chrome renders, extracted
+// server-side so the client SiteChrome never imports lib/site-config itself.
 import type { SiteConfig } from "@/lib/site-config";
-import type { ChromeConfig } from "./SiteChrome";
+
+export type ChromeNavLink = { label: string; href: string };
+export type ChromeFooterGroup = { title: string; links: ChromeNavLink[] };
+
+export type ChromeConfig = {
+  brandName: string;
+  brandLogo: string;
+  nav: ChromeNavLink[];
+  footerGroups: ChromeFooterGroup[];
+  footerNote: string;
+};
 
 export function chromeConfigOf(config: SiteConfig): ChromeConfig {
+  const raw = config as Partial<SiteConfig> & {
+    brandName?: string | null;
+    brandLogo?: string | null;
+    nav?: ChromeNavLink[];
+    footerGroups?: ChromeFooterGroup[];
+    footerNote?: string | null;
+  };
   return {
-    brandName: config.brandName,
-    brandLogo: config.brandLogo ?? undefined,
-    language: config.language,
-    nav: (config.nav ?? []).map((link) => ({ label: link.label, href: link.href })),
-    footerGroups: (config.footerGroups ?? []).map((group) => ({
-      label: group.title,
-      items: (group.links ?? []).map((link) => ({ label: link.label, href: link.href })),
-    })),
-    footerNote: config.footerNote ?? undefined,
+    brandName: raw.brandName ?? "扫描工具",
+    brandLogo: raw.brandLogo ?? "",
+    nav: Array.isArray(raw.nav) ? raw.nav : [],
+    footerGroups: Array.isArray(raw.footerGroups) ? raw.footerGroups : [],
+    footerNote: raw.footerNote ?? "",
   };
 }

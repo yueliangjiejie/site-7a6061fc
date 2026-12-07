@@ -1,77 +1,64 @@
 "use client";
 
-// The contact form: posts to the site's own Worker (/api/_site/contact),
-// which stores the message in D1 and answers; the status line reports the
-// outcome. Email + message are the only required fields.
-import { useState, type FormEvent } from "react";
-import { uiStringsFor } from "@/lib/ui-strings";
+// The contact form: posts to the site's own Worker (/api/contact), which
+// stores the message in D1 and answers whether it was kept. The status line
+// is the contract's element: <p data-shipsite-status role="status">.
+import { useState } from "react";
 
-export default function ContactForm({ language }: { language: string }) {
-  const t = uiStringsFor(language);
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [status, setStatus] = useState(t.contactIdle);
-  const [sending, setSending] = useState(false);
+export default function ContactForm() {
+  const [status, setStatus] = useState("");
+  const [busy, setBusy] = useState(false);
 
-  const submit = async (event: FormEvent) => {
-    event.preventDefault();
-    if (sending) return;
-    setSending(true);
-    setStatus(t.contactSending);
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (busy) return;
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    setBusy(true);
+    setStatus("正在发送…");
     try {
-      const res = await fetch("/api/_site/contact", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, message, path: window.location.pathname }),
+        body: JSON.stringify({
+          email: String(data.get("email") ?? ""),
+          message: String(data.get("message") ?? ""),
+        }),
       });
-      if (res.ok) {
-        setStatus(t.contactSent);
-        setMessage("");
-      } else if (res.status === 429) {
-        setStatus(t.contactRate);
+      const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      if (res.ok && body.ok) {
+        setStatus("留言已收到并存档，我们会尽快回复。");
+        form.reset();
       } else {
-        setStatus(t.contactError);
+        setStatus(body.error ? `发送失败：${body.error}` : "发送失败，请稍后再试。");
       }
     } catch {
-      setStatus(t.contactError);
+      setStatus("发送失败，请检查网络后重试。");
     } finally {
-      setSending(false);
+      setBusy(false);
     }
   };
 
   return (
-    <form className="contact-form" data-shipsite-contact="" onSubmit={submit}>
-      <label className="field-row">
-        <span>{t.contactEmail}</span>
-        <input
-          className="field"
-          type="email"
-          name="email"
-          required
-          autoComplete="email"
-          placeholder={t.contactEmailPh}
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-      </label>
-      <label className="field-row">
-        <span>{t.contactMessage}</span>
-        <textarea
-          className="field textarea-field"
-          name="message"
-          required
-          rows={7}
-          placeholder={t.contactMessagePh}
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-        />
-      </label>
-      <div className="contact-submit-row">
-        <button className="btn btn-primary" type="submit" disabled={sending}>
-          {t.contactSubmit}
-        </button>
+    <form className="contact-form" data-shipsite-contact="" onSubmit={onSubmit}>
+      <div className="field">
+        <label htmlFor="contact-email">你的邮箱（用于回复）</label>
+        <input id="contact-email" type="email" name="email" required placeholder="you@example.com" />
       </div>
-      <p className="contact-status" data-shipsite-status="" role="status" aria-live="polite">
+      <div className="field textarea-field">
+        <label htmlFor="contact-message">留言内容</label>
+        <textarea
+          id="contact-message"
+          name="message"
+          rows={6}
+          required
+          placeholder="请说明你遇到的问题或建议，尽量写清使用的功能、输入和期望结果。"
+        />
+      </div>
+      <button type="submit" className="btn btn-primary btn-lg" aria-busy={busy}>
+        {busy ? "正在发送…" : "发送留言"}
+      </button>
+      <p className="status-line" data-shipsite-status="" role="status" aria-live="polite">
         {status}
       </p>
     </form>

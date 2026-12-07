@@ -1,120 +1,123 @@
-// 定价页: tier cards with the billing toggle, the comparison table from the
-// approved copy, and the FAQ. The site launches free first — payments are
-// not connected yet — so the paid tier carries a coming-soon state with
-// nothing to buy today, and the frozen copy's checkout CTAs are withheld
-// from the page (the tier cards' coming-soon state carries the paid
-// messaging) until payments turn on. Every frozen prose string renders
-// through the shared copy renderer, so its inline links become anchors
-// instead of visible brackets.
+// The pricing page: the two tiers' cards (PricingTiers client component)
+// first, then the comparison table and the FAQ in content order.
+import type { PageContent, PageSection } from "@/lib/content";
+import type { Route, SiteConfig } from "@/lib/site-config";
+
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { chromeConfigOf } from "../site/chrome-config";
-import { uiStringsFor } from "@/lib/ui-strings";
-import type { Route, SiteConfig } from "@/lib/site-config";
-import type { PageContent } from "@/lib/content";
-import { renderCopy } from "../site/copy";
 import PricingTiers from "./PricingTiers";
-import { CtaRow, CopyTable } from "./parts";
+import { CopyTable, CtaRow, FaqList, ProseSection, Rich } from "./parts";
 
-type Props = { route: Route; content: PageContent; config: SiteConfig };
+type Item = { title: string; body: string };
 
-const MONTHLY_USD = 3.99;
-const ANNUAL_USD = 39.99;
+function before(s: string, mark: string): [string, string] {
+  const i = s.indexOf(mark);
+  if (i < 0) return [s, ""];
+  return [s.slice(0, i), s.slice(i + mark.length)];
+}
 
-export default function PricingPage({ content, config }: Props) {
-  const t = uiStringsFor(config.language ?? "zh");
+export default function PricingPage({
+  route,
+  content,
+  config,
+}: {
+  route: Route;
+  content: PageContent;
+  config: SiteConfig;
+}) {
   const chrome = chromeConfigOf(config);
   const plans = content.sections.find((s) => s.id === "plans");
+  const items = (plans?.items ?? []) as Item[];
+  const freeItem = items.find((i) => i.title === "免费");
+  const proItem = items.find((i) => i.title === "专业版");
   const comparison = content.sections.find((s) => s.id === "comparison");
-  const freeItem = plans?.items?.find((i) => i.title.includes("免费"));
-  const annualItem = plans?.items?.find((i) => i.title.includes("年付"));
-  const proItem = plans?.items?.find((i) => !i.title.includes("年付") && !i.title.includes("免费"));
-  const faqSection = content.sections.find((s) => s.id === "faq");
-  // Free-first launch: only plain-link CTAs render; the checkout CTAs from
-  // the frozen copy are withheld until payments are connected.
-  const linkCtas = content.ctas.filter((cta) => cta.action !== "checkout");
+  const other = content.sections.filter((s) => s.id !== "plans" && s.id !== "comparison");
+  const yearItem = ((comparison?.items ?? []) as Item[]).find((i) => i.title === "年付怎么算");
+
+  // Tier views parsed from the approved copy: "…price…，sub。body。"
+  const freeSub = freeItem ? before(freeItem.body, "。")[0].replace(/^\$0，/, "") : "";
+  const freeBody = freeItem ? before(freeItem.body, "。")[1] : "";
+  const proHead = proItem ? before(proItem.body, "，")[0] : "";
+  const proRest = proItem ? before(proItem.body, "，")[1] : "";
+  const proSub = before(proRest, "。")[0];
+  const proBody = before(proRest, "。")[1];
+  const yearSub = yearItem ? yearItem.body.split("；").pop() ?? "" : "";
+
 
   return (
     <>
       <SiteHeader config={chrome} />
-      <main id="main" className="container pricing-page">
-        <header className="page-head">
-          <h1>{content.h1}</h1>
-          {content.heroText ? <p className="lead">{renderCopy(content.heroText)}</p> : null}
-        </header>
-
-        <PricingTiers
-          sectionTitle={plans?.title}
-          sectionBody={plans?.body}
-          free={{
-            name: freeItem?.title ?? "免费",
-            priceBig: "$0",
-            unit: "",
-            sub: t.tierFreeSub,
-            body: freeItem?.body ?? "",
-          }}
-          proMonthly={{
-            name: proItem?.title ?? "专业版",
-            priceBig: `$${MONTHLY_USD.toFixed(2)}`,
-            unit: "/月",
-            sub: t.tierProSub,
-            body: proItem?.body ?? "",
-          }}
-          proYearly={{
-            name: proItem?.title ?? "专业版",
-            priceBig: `$${(ANNUAL_USD / 12).toFixed(2)}`,
-            unit: "/月",
-            sub: `${t.billedYearly(ANNUAL_USD)} · ${t.saveYearly}`,
-            body: annualItem?.body ?? "",
-          }}
-          comingSoonLabel={t.comingSoon}
-          salesNote={t.salesPaused}
-          freeCtaLabel={t.freeCta}
-          monthlyLabel={t.billingMonthly}
-          yearlyLabel={t.billingYearly}
-          recommendedLabel={t.recommended}
-          id="plans"
-        />
-
-        {comparison ? (
-          <section id={comparison.id} className="section">
-            <h2>{comparison.title}</h2>
-            {comparison.body ? <p>{renderCopy(comparison.body)}</p> : null}
-            {comparison.table ? <CopyTable table={comparison.table} /> : null}
-            {comparison.items && comparison.items.length > 0 ? (
-              <ul className="plain-list">
-                {comparison.items.map((item) => (
-                  <li key={item.title}>
-                    <h3>{item.title}</h3>
-                    <p>{renderCopy(item.body)}</p>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </section>
-        ) : null}
-
-        {content.faq && content.faq.length > 0 ? (
-          <section id="faq" className="section">
-            {faqSection ? (
-              <>
-                <h2>{faqSection.title}</h2>
-                {faqSection.body ? <p>{renderCopy(faqSection.body)}</p> : null}
-              </>
-            ) : (
-              <h2>{t.faqTitle}</h2>
-            )}
-            <div className="faq-list">
-              {content.faq.map((entry) => (
-                <div key={entry.question} className="faq-item">
-                  <h3>{entry.question}</h3>
-                  <p>{renderCopy(entry.answer)}</p>
-                </div>
-              ))}
+      <main id="main" className="pricing-page">
+        <div className="page-head">
+          <div className="container">
+            <h1>{content.h1}</h1>
+            <p className="lead">
+              <Rich text={content.heroText} />
+            </p>
+            <CtaRow ctas={content.ctas} routes={config.routes} />
+          </div>
+        </div>
+        <div className="section" id="plans">
+          <div className="container">
+            <PricingTiers
+              free={{ name: "免费", priceBig: "$0", unit: "", sub: freeSub, body: freeBody }}
+              proMonthly={{
+                name: "专业版",
+                priceBig: proHead.replace("/月", ""),
+                unit: "/月",
+                sub: proSub,
+                body: proBody,
+              }}
+              proYearly={{
+                name: "专业版",
+                priceBig: "$39.99",
+                unit: "/年",
+                sub: yearSub,
+                body: "权益与月付档完全一致，同样是每月 300 页云端配额。",
+              }}
+              comingSoonLabel="开售后开放购买"
+              salesNote="免费档无使用次数限制，直接开始；专业版在销售开放后从本页购买。"
+              freeCtaLabel={content.ctas[0]?.label ?? "免费开始扫描"}
+              monthlyLabel="按月付费"
+              yearlyLabel="按年付费"
+              recommendedLabel="推荐"
+            />
+          </div>
+        </div>
+        <div className="section section-alt">
+          <div className="container narrow">
+            <div id="comparison" className="prose-section-wrap">
+              {comparison ? (
+                <>
+                  <ProseSection
+                    id={comparison.id}
+                    title={comparison.title}
+                    body={comparison.body}
+                    items={comparison.items}
+                  />
+                  {comparison.table ? <CopyTable table={comparison.table} /> : null}
+                </>
+              ) : null}
             </div>
-          </section>
-        ) : null}
-
-        {linkCtas.length > 0 ? <CtaRow ctas={linkCtas} routes={config.routes} /> : null}
+            {other.map((section: PageSection) => (
+              <div key={section.id} id={section.id} className="prose-section-wrap">
+                <ProseSection
+                  id={section.id}
+                  title={section.title}
+                  body={section.body}
+                  items={section.items}
+                />
+                {section.table ? <CopyTable table={section.table} /> : null}
+              </div>
+            ))}
+            {content.faq && content.faq.length > 0 ? (
+              <section id="faq" className="prose-section">
+                <h2>常见问题</h2>
+                <FaqList faq={content.faq} />
+              </section>
+            ) : null}
+          </div>
+        </div>
       </main>
       <SiteFooter config={chrome} />
     </>

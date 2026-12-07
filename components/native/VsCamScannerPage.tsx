@@ -1,64 +1,70 @@
-// /vs-camscanner/ (compare — SEO second-tier keyword 扫描全能王替代品): renders
-// the frozen copy in content/vs-camscanner.json exactly as written — the
-// feature table, the rival-strengths and who-chooses-which item lists the
-// copy promises — in the same family as /scan-guides/: same chrome, prose
-// column, section markup, shared table component and FAQ. Content only: no
-// tool, no sign-in, no checkout, no price on this page.
+// The CamScanner comparison page: the visitor is weighing 扫描全能王 against
+// a free web tool. The answer leads (哪边更强、哪边不同、谁该用哪边), the
+// verified-differences table is the page's proof, and the page ends at the
+// home tool.
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { chromeConfigOf } from "../site/chrome-config";
-import { renderCopy } from "../site/CopyText";
-import { CtaRow, CopyTable } from "./parts";
-import { uiStringsFor } from "@/lib/ui-strings";
 import type { Route, SiteConfig } from "@/lib/site-config";
-import type { PageContent } from "@/lib/content";
+import type { PageContent, PageSection } from "@/lib/content";
+import { Rich, CtaRow, FaqList, CopyTable } from "./parts";
 
-type Props = { route: Route; content: PageContent; config: SiteConfig };
+function Body({ s }: { s: PageSection }) {
+  return (
+    <section className="prose-section" id={s.id}>
+      <h2>{s.title}</h2>
+      {s.body ? <Rich text={s.body} /> : null}
+      {s.items ? (
+        <ul className="plain-list">
+          {s.items.map((item) => (
+            <li key={item.title}>
+              <strong>{item.title}</strong>
+              {item.body ? <span> <Rich text={item.body} /></span> : null}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {s.table ? <CopyTable table={s.table} /> : null}
+    </section>
+  );
+}
 
-export default function VsCamScannerPage({ content, config }: Props) {
+export default function VsCamScannerPage({
+  route,
+  content,
+  config,
+}: {
+  route: Route;
+  content: PageContent;
+  config: SiteConfig;
+}) {
   const chrome = chromeConfigOf(config);
-  const t = uiStringsFor(config.language ?? "zh");
   return (
     <>
       <SiteHeader config={chrome} />
-      <main id="main" className="container">
-        <article className="prose-col">
-          <header className="page-head">
+      <main id="main" className="article-page">
+        <div className="container">
+          <div className="page-head">
             <h1>{content.h1}</h1>
-            {content.heroText ? <p className="lead">{renderCopy(content.heroText)}</p> : null}
-          </header>
-          <CtaRow ctas={content.ctas} routes={config.routes} />
-          {content.sections.map((section) => (
-            <section key={section.id} id={section.id} className="section">
-              <h2>{section.title}</h2>
-              {section.body ? <p>{renderCopy(section.body)}</p> : null}
-              {section.table ? <CopyTable table={section.table} /> : null}
-              {section.note ? <p>{renderCopy(section.note)}</p> : null}
-              {section.items && section.items.length > 0 ? (
-                <ul className="plain-list">
-                  {section.items.map((item) => (
-                    <li key={item.title}>
-                      <h3>{item.title}</h3>
-                      <p>{renderCopy(item.body)}</p>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </section>
-          ))}
-          {content.faq && content.faq.length > 0 ? (
-            <section className="section">
-              <h2>{t.faqTitle}</h2>
-              <div className="faq">
-                {content.faq.map((item) => (
-                  <details key={item.question}>
-                    <summary>{item.question}</summary>
-                    <p>{renderCopy(item.answer)}</p>
-                  </details>
-                ))}
-              </div>
-            </section>
-          ) : null}
-        </article>
+            <p className="lead">
+              <Rich text={content.heroText} />
+            </p>
+            <CtaRow ctas={content.ctas} routes={config.routes} />
+          </div>
+          <div className="prose-col">
+            {content.sections.map((s) => (
+              <Body key={s.id} s={s} />
+            ))}
+            {content.faq && content.faq.length > 0 ? (
+              <section className="prose-section" id="faq">
+                <h2>常见问题</h2>
+                <FaqList faq={content.faq} />
+              </section>
+            ) : null}
+            <p className="tool-return">
+              <a href="/#scan-tool">不装 App，直接用网页版扫描 →</a>
+            </p>
+          </div>
+        </div>
       </main>
       <SiteFooter config={chrome} />
     </>

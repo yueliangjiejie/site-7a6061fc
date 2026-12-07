@@ -47,6 +47,21 @@ export type UiStrings = {
   sizeNote: (kb: number) => string;
   downloadPdf: string;
   resultNote: string;
+  scanPreset: string;
+  presetGeneral: string;
+  presetIdCard: string;
+  presetPassport: string;
+  colorMode: string;
+  modeColor: string;
+  modeBw: string;
+  outputFormat: string;
+  fmtPdf: string;
+  fmtJpg: string;
+  guideFrameHint: string;
+  passportReady: (n: number) => string;
+  jpgReady: (n: number) => string;
+  downloadJpg: string;
+  ocrStripTip: string;
   errUnsupported: string;
   errNoPages: string;
   errTooLarge: string;
@@ -100,6 +115,11 @@ export type UiStrings = {
   freeCta: string;
   saveYearly: string;
   portalLabel: string;
+  exampleLoad: string;
+  creditPre: string;
+  itpCreditPre: string;
+  creditLink: string;
+  creditPost: string;
 };
 
 const zh: UiStrings = {
@@ -145,7 +165,22 @@ const zh: UiStrings = {
   pagesReady: (n) => `已合成 ${n} 页`,
   sizeNote: (kb) => `${kb} KB`,
   downloadPdf: "下载 PDF",
-  resultNote: "PDF 已自动开始下载；需要逐页图片时点「下载全部 JPG」。",
+  resultNote: "PDF 已自动开始下载，也可点「下载 PDF」再取一份；需要逐页图片时点「下载全部 JPG」。",
+  scanPreset: "扫描类型",
+  presetGeneral: "通用文档",
+  presetIdCard: "证件",
+  presetPassport: "护照 (TD3)",
+  colorMode: "色彩",
+  modeColor: "彩色",
+  modeBw: "黑白",
+  outputFormat: "输出格式",
+  fmtPdf: "PDF 文档",
+  fmtJpg: "JPG 图片",
+  guideFrameHint: "按护照页 TD3（86×54 mm）取景",
+  passportReady: (n) => `已按 TD3 裁剪 ${n} 张`,
+  jpgReady: (n) => `已导出 ${n} 张 JPG`,
+  downloadJpg: "下载 JPG",
+  ocrStripTip: "云端高精度中文识别（每月 300 页，需专业版）",
   errUnsupported: "暂不支持这种文件，请选择 JPG 或 PNG 图片",
   errNoPages: "先选择要扫描的图片，再合成 PDF。",
   errTooLarge: "图片过大，请选择 30 MB 以内的图片",
@@ -198,6 +233,11 @@ const zh: UiStrings = {
   freeCta: "免费开始",
   saveYearly: "比月付省 17%",
   portalLabel: "管理或取消订阅",
+  exampleLoad: "试试示例",
+  creditPre: "示例图片：《独立宣言》扫描件与林肯像，来自 ",
+  itpCreditPre: "示例图片来自 ",
+  creditLink: "Wikimedia Commons",
+  creditPost: "，公有领域。",
 };
 
 const en: UiStrings = {
@@ -244,7 +284,22 @@ const en: UiStrings = {
   pagesReady: (n) => `Composed ${n} page${n === 1 ? "" : "s"}`,
   sizeNote: (kb) => `${kb} KB`,
   downloadPdf: "Download PDF",
-  resultNote: "The PDF downloads automatically; use “Download all JPG” for per-page images.",
+  resultNote: 'The PDF downloads automatically — or use "Download PDF" to save it again; "Download all JPG" gives per-page images.',
+  scanPreset: "Scan type",
+  presetGeneral: "General document",
+  presetIdCard: "ID card",
+  presetPassport: "Passport (TD3)",
+  colorMode: "Color",
+  modeColor: "Color",
+  modeBw: "Black & white",
+  outputFormat: "Output format",
+  fmtPdf: "PDF",
+  fmtJpg: "JPG images",
+  guideFrameHint: "Frame to the TD3 passport page (86×54 mm)",
+  passportReady: (n) => `Cropped to TD3: ${n} image${n === 1 ? "" : "s"}`,
+  jpgReady: (n) => `Exported ${n} JPG image${n === 1 ? "" : "s"}`,
+  downloadJpg: "Download JPG",
+  ocrStripTip: "High-accuracy Chinese cloud OCR (300 pages/month, Pro)",
   errUnsupported: "That file type is not supported — choose a JPG or PNG image",
   errNoPages: "Choose the images first, then compose the PDF.",
   errTooLarge: "Image too large — choose images under 30 MB",
@@ -297,6 +352,11 @@ const en: UiStrings = {
   freeCta: "Start free",
   saveYearly: "Save 17% versus monthly",
   portalLabel: "Manage or cancel your plan",
+  exampleLoad: "Try a sample",
+  creditPre: "Sample images: a scan of the Declaration of Independence and a Lincoln portrait, from ",
+  itpCreditPre: "Sample images from ",
+  creditLink: "Wikimedia Commons",
+  creditPost: " (public domain).",
 };
 
 const definitions: Record<string, UiStrings> = { zh, en };

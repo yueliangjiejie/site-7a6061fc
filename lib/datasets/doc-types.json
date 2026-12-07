@@ -1,63 +1,159 @@
 {
  "collection": "doc-types",
- "observedAt": "2026-11-28T13:36:08.248Z",
+ "observedAt": "2026-12-07T05:21:07.857Z",
  "recordCount": 8,
  "records": [
   {
-   "name": "docs",
+   "name": "Document Scanner",
    "fields": {
-    "name": "docs"
+    "type": "开源免费扫描应用",
+    "license": "完全开源免费",
+    "key-features": "自动边缘检测、视角校正、OCR 文字识别、多页 PDF",
+    "distribution": "Google Play 或 F-Droid",
+    "price": "完全免费",
+    "ocr": "支持",
+    "cloud-storage": "无",
+    "multi-page-pdf": "支持",
+    "handwriting-annotation": "不支持",
+    "image-to-word": "不支持",
+    "offline-use": "完全离线",
+    "privacy-protection": "⭐⭐⭐⭐⭐",
+    "learning-curve": "★☆☆☆☆",
+    "domestic-china-available": "可直接下载使用",
+    "works-out-of-box": "安装后直接拍摄扫描",
+    "pros": "开源免费、隐私友好",
+    "cons": "生态和社区规模不如商业应用"
    },
-   "sourceUrl": "https://github.com/ColonelParrot/jscanify"
+   "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
   },
   {
-   "name": "src",
+   "name": "Adobe Scan",
    "fields": {
-    "name": "src"
+    "type": "免费扫描应用",
+    "vendor": "Adobe",
+    "key-features": "高画质扫描、边缘检测、背景清理、5GB 云存储",
+    "price": "免费（5GB 云存储，付费升级空间）",
+    "ocr": "支持",
+    "cloud-storage": "5GB 免费",
+    "multi-page-pdf": "支持",
+    "handwriting-annotation": "不支持",
+    "image-to-word": "不支持",
+    "offline-use": "部分功能需联网",
+    "privacy-protection": "⭐⭐⭐",
+    "learning-curve": "★☆☆☆☆",
+    "domestic-china-available": "可直接下载使用",
+    "works-out-of-box": "安装后直接拍摄扫描",
+    "quality-rating": "⭐⭐⭐⭐⭐",
+    "pros": "画质优秀、边缘检测精准、背景清理自然",
+    "cons": "高级功能需订阅 Adobe 付费计划；云存储空间有限"
    },
-   "sourceUrl": "https://github.com/ColonelParrot/jscanify"
+   "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
   },
   {
-   "name": "test",
+   "name": "扫描全能王 (CamScanner)",
    "fields": {
-    "name": "test"
+    "type": "综合扫描工具",
+    "key-features": "扫描、OCR、图片转 Word、手写批注、签名",
+    "price": "基础功能免费，高级功能订阅制",
+    "ocr": "支持且识别准确",
+    "cloud-storage": "有限免费空间",
+    "multi-page-pdf": "支持",
+    "handwriting-annotation": "支持",
+    "image-to-word": "支持",
+    "offline-use": "部分功能需联网",
+    "privacy-protection": "⭐⭐⭐",
+    "learning-curve": "★☆☆☆☆",
+    "domestic-china-available": "可直接下载使用",
+    "works-out-of-box": "安装后直接拍摄扫描",
+    "feature-richness": "⭐⭐⭐⭐⭐",
+    "pros": "功能最丰富、用户量大、生态成熟",
+    "cons": "免费版有广告；部分高级功能需付费订阅；云存储空间有限",
+    "use-case": "学习/笔记/论文扫描",
+    "recommended-for": "OCR 识别准确、支持多页管理和手写批注",
+    "scene": "办公、学习、合同处理",
+    "recommendation-level": "⭐⭐⭐⭐⭐"
    },
-   "sourceUrl": "https://github.com/ColonelParrot/jscanify"
+   "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
   },
   {
-   "name": ".gitignore",
+   "name": "jscanify",
    "fields": {
-    "name": ".gitignore"
+    "type": "开源文档扫描库",
+    "language": "JavaScript",
+    "built-on": "OpenCV.js",
+    "version": "v1.4.0",
+    "license": "免费开源",
+    "core-features": "边缘检测、deskewing、glare 抑制、文档边框叠加、透视校正",
+    "web-support": "JavaScript + WebAssembly (WASM)",
+    "native-sdks": "无",
+    "cross-platform-frameworks": "有限（React web）",
+    "server-support": "Node.js",
+    "export-formats": "以 HTML canvas 返回，PDF/JPG/TIFF/PNG 均不支持原生导出",
+    "integration-style": "低级扫描库，仅文档检测，需开发者自建界面",
+    "user-guidance": "无",
+    "automatic-capture": "无",
+    "image-filters": "无",
+    "searchable-pdf": "无",
+    "compliance": "合规信息不明确",
+    "on-device-processing": "支持",
+    "usage-tracking": "不明确",
+    "third-party-dependencies": "可能有风险，需评估监控",
+    "development-status": "不确定，依赖社区贡献",
+    "support": "仅 GitHub 社区支持",
+    "trial": "免费，无需注册即可访问代码"
    },
-   "sourceUrl": "https://github.com/ColonelParrot/jscanify"
+   "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/"
   },
   {
-   "name": "LICENSE",
+   "name": "Scanbot SDK",
    "fields": {
-    "name": "LICENSE"
+    "type": "商业文档扫描 SDK",
+    "key-features": "边缘检测、deskewing、glare 抑制、自动拍摄、用户引导、图像滤镜、文档质量分析",
+    "platforms": "Android、iOS、Windows (UWP, WinUI 3)、Web (JavaScript + WASM)",
+    "cross-platform-frameworks": "React Native、Flutter、Cordova、.NET MAUI、Xamarin、Ionic Capacitor、Compose Multiplatform、Kotlin Multiplatform",
+    "server-support": "Linux（C/C++/Python/Java API）、Windows（Python/C API）",
+    "ui-components": "Ready-To-Use UI Components 与 Custom UI Components",
+    "export-formats": "PDF、JPG、TIFF、PNG",
+    "searchable-pdf": "支持（嵌入 OCR 文本层，sandwich OCR）",
+    "user-guidance": "支持",
+    "automatic-capture": "支持",
+    "scan-review-editing": "支持旋转、重拍、重排页面",
+    "image-cleaning": "可去除阴影、污渍、手指等痕迹",
+    "image-filters": "彩色文档、灰度、二值化、抗锯齿二值化",
+    "image-quality-assessment": "Document Quality Analyzer",
+    "document-processing": "通过 Apryse 提供查看、编辑、转换、批注、脱敏、签名",
+    "compliance": "符合 CCPA 与 GDPR",
+    "on-device-processing": "100% 离线",
+    "usage-tracking": "零追踪，无第三方服务器连接",
+    "pricing": "固定年度许可费，按用例和应用集成数量定制报价，无限扫描",
+    "free-trial": "7 天免费试用，可申请扩展 PoC 许可",
+    "support": "专业技术支持团队"
    },
-   "sourceUrl": "https://github.com/ColonelParrot/jscanify"
+   "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/"
   },
   {
-   "name": "README.md",
+   "name": "OCR 文字识别",
    "fields": {
-    "name": "README.md"
+    "document-scanner": "✅ 支持",
+    "adobe-scan": "✅ 支持"
    },
-   "sourceUrl": "https://github.com/ColonelParrot/jscanify"
+   "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
   },
   {
-   "name": "package-lock.json",
+   "name": "多页 PDF",
    "fields": {
-    "name": "package-lock.json"
+    "document-scanner": "✅ 支持",
+    "adobe-scan": "✅ 支持"
    },
-   "sourceUrl": "https://github.com/ColonelParrot/jscanify"
+   "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
   },
   {
-   "name": "package.json",
+   "name": "图片转 Word",
    "fields": {
-    "name": "package.json"
+    "document-scanner": "❌ 不支持",
+    "adobe-scan": "❌ 不支持"
    },
-   "sourceUrl": "https://github.com/ColonelParrot/jscanify"
+   "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
   }
  ]
 }

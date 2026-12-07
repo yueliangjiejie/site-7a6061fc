@@ -265,6 +265,7 @@ main { display: block; }
 .thumb-remove:hover { background: #B4552D; }
 .tool-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .tool-actions > .btn-lg { flex: 1 1 240px; }
+.tool-card .tool-scope > .btn-primary.btn-lg { width: 100%; }
 .pdf-settings { display: grid; gap: var(--space-related); }
 .more-options summary {
   cursor: pointer;

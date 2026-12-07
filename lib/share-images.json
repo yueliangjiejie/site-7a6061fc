@@ -1,8 +1,8 @@
 {
-  "/images/hero-scan-desk.jpg": {
-    "src": "/images/derived/share/hero-scan-desk.e7a7d638.1200x630.jpg",
+  "/images/phone-scan.jpg": {
+    "src": "/images/derived/share/phone-scan.51ffbd9f.1200x630.jpg",
     "width": 1200,
     "height": 630,
-    "sha": "e7a7d6386da902e2292968b97dc3f0581066ef2686b34e7e4ee09b6781c384dd"
+    "sha": "51ffbd9fb399e94d27441b33b7eca0e1be75d162ccdd9697c0a5e2da7d0afad4"
   }
 }

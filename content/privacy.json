@@ -40,6 +40,11 @@
         "credit": "cottonbro studio via Pexels",
         "sourceUrl": "https://www.pexels.com/photo/photo-of-a-person-s-hands-writing-with-a-black-pen-7504756/"
       }
+    },
+    {
+      "id": "your-files",
+      "title": "你的文件",
+      "body": "通过云端处理的文件会上传到本站运营者自己的存储中。上传时开关默认打开：打开时，文件最多保留 1 天，仅用于测试和改进本工具的质量，不会提供给任何其他方，到期后自动删除并核实已删除；关闭时，文件在处理完成后立即删除。在你设备上运行的处理不会上传任何文件。本站只匿名记录每次处理的概况（如时长、格式、是否成功），不记录文件内容或文件名。"
     }
   ],
   "schema": {

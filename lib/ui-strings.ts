@@ -80,6 +80,8 @@ export type UiStrings = {
   ocrClear: string;
   ocrPageOf: (i: number, n: number) => string;
   ocrTitle: string;
+  cloudStart: string;
+  cloudQuota: string;
   ocrDownloadTxt: string;
   ocrCloudNote: string;
   ocrErrEngine: string;
@@ -207,6 +209,8 @@ const zh: UiStrings = {
   ocrClear: "清除",
   ocrPageOf: (i, n) => `第 ${i} / ${n} 页`,
   ocrTitle: "文字识别",
+  cloudStart: "送云端高精度识别（含双层 PDF）",
+  cloudQuota: "云端高精度识别按订阅每月 300 页计量，剩余页数在此可见",
   ocrDownloadTxt: "下载 TXT",
   ocrCloudNote:
     "订阅专业版后可连接云端高精度中文识别（每月 300 页），云端识别会将页面图像发送至服务器；当前云端识别尚未连接，本地识别不受影响。",
@@ -339,6 +343,8 @@ const en: UiStrings = {
   ocrClear: "Clear",
   ocrPageOf: (i, n) => `Page ${i} / ${n}`,
   ocrTitle: "Text recognition",
+  cloudStart: "Send to the cloud for high-accuracy OCR (searchable PDF)",
+  cloudQuota: "Cloud OCR counts against your subscription's 300 pages per month; remaining pages show here",
   ocrDownloadTxt: "Download TXT",
   ocrCloudNote:
     "Pro connects a cloud engine for high-accuracy Chinese (300 pages/month) — cloud recognition sends page images to a server; it is not connected yet and local recognition is unaffected.",

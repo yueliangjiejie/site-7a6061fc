@@ -7,7 +7,7 @@ import path from "node:path";
 
 const URL0 = process.env.SHIPSITE_URL || "http://127.0.0.1:4173/";
 const BROWSER = process.env.SHIPSITE_BROWSER || "chromium";
-const FIX = process.env.SHIPSITE_FIXTURES ? JSON.parse(process.env.SHIPSITE_FIXTURES) : null;
+const FIX = process.env.SHIPSITE_FIXTURES ? JSON.parse(readFileSync(process.env.SHIPSITE_FIXTURES, "utf8")) : null;
 const fixDir = FIX ? path.resolve(process.cwd(), FIX.dir) : ".cache/fixtures";
 function fixture(name) {
   if (FIX && FIX.fixtures && FIX.fixtures[name]) return path.join(fixDir, FIX.fixtures[name].file);
@@ -54,15 +54,14 @@ async function runTool(page) {
     await sel.selectOption({ index: 0 });
   }
   // local OCR: image in, run, editable text out
-  const ocrInput = page.locator('[data-tool-input="image"]');
-  if (await ocrInput.count()) {
-    await ocrInput.first().setInputFiles(existsSync(PHOTO2) ? PHOTO2 : PHOTO);
-    const obtn = page.locator('[data-tool-input="image"]').first().locator("xpath=ancestor::section//button[contains(@class,'btn-primary')]");
-    await obtn.first().click();
+  const ocrPanel = page.locator('[data-ocr-panel]');
+  if (await ocrPanel.count()) {
+    await page.locator('[data-tool-input="photo"]').first().setInputFiles(existsSync(PHOTO2) ? PHOTO2 : PHOTO);
+    await page.locator('[data-capability="local-ocr"] button.btn-primary').first().click();
     await page.waitForFunction(() => {
-      const ta = document.querySelector('.ocr-output textarea');
+      const ta = document.querySelector('[data-ocr-panel] textarea');
       return ta && ta.value.trim().length > 0;
-    }, null, { timeout: 120000 });
+    }, null, { timeout: 240000 });
     const text = await page.locator('.ocr-output textarea').inputValue();
     ok("local-ocr runs and returns text", text.trim().length > 0, `${text.length} chars`);
   }

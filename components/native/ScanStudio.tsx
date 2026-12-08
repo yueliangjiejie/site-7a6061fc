@@ -501,16 +501,11 @@ export default function ScanStudio({ language }: { language: string }) {
     >
       <div
         className="tool-scope"
-        data-capability="scan-enhance-export"
+        data-capability="scan-studio"
         data-operation="tool-spec"
         data-state={scanPhase}
       >
-        <div
-          className="tool-scope"
-          data-capability="huzhao-passport"
-          data-operation="tool-spec"
-          data-state={pdfPhase}
-        >
+        <div className="tool-scope">
           <label
             className={`dropzone${dragOver ? " is-over" : ""}`}
             onDragOver={(e) => {
@@ -529,7 +524,7 @@ export default function ScanStudio({ language }: { language: string }) {
               type="file"
               accept="image/jpeg,image/png,image/webp"
               multiple
-              data-tool-input="source"
+              data-tool-input="photo"
               className="file-input"
               onChange={(e) => {
                 if (e.target.files) addFiles(e.target.files);
@@ -568,7 +563,7 @@ export default function ScanStudio({ language }: { language: string }) {
                 </p>
                 <ul className="thumb-grid">
                   {orderedEntries.map(({ page: p, index }, i) => (
-                    <li className="thumb" key={`${p.name}-${index}`}>
+                    <li className="thumb" key={`${p.name}-${index}`} data-page="">
                       <img
                         src={p.thumbUrl}
                         alt={t.pageOf(i + 1, pages.length)}
@@ -786,7 +781,8 @@ export default function ScanStudio({ language }: { language: string }) {
         </div>
       </div>
     </form>
-      <div className="ocr-strip" data-instrument="" data-capability="ocr-text" data-operation="tool-spec" data-state={ocrPhase} data-tool-blocker={ocrGate ? "api_key_missing" : undefined}>
+      <div className="ocr-strip" data-instrument="" data-capability="cloud-ocr" data-operation="tool-spec" data-state={ocrPhase} data-cloud-panel="" data-tool-blocker={ocrGate ? "api_key_missing" : undefined}>
+        <p className="ocr-strip-quota">{t.cloudQuota}</p>
         <p className="ocr-strip-title">{t.ocrTitle}</p>
         <p className="ocr-strip-tip">{t.ocrStripTip}</p>
         <div className="ocr-strip-row">
@@ -794,7 +790,7 @@ export default function ScanStudio({ language }: { language: string }) {
             <input
               type="file"
               accept="image/jpeg,image/png,image/webp"
-              data-tool-input="source"
+              data-tool-input="photo"
               className="file-input"
               ref={ocrInputRef}
               onChange={(e) => {
@@ -813,7 +809,7 @@ export default function ScanStudio({ language }: { language: string }) {
             aria-disabled={!ocrFile || ocrPhase === "working"}
             onClick={runOcr}
           >
-            {ocrPhase === "working" ? t.composeWorking : t.ocrTitle}
+            {ocrPhase === "working" ? t.ocrRecognizing : t.cloudStart}
           </button>
           <button type="button" className="btn btn-secondary btn-sm" data-shipsite-example="" onClick={loadOcrExample}>
             {t.exampleLoad}

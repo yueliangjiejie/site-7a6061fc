@@ -174,7 +174,7 @@ export default function OcrCard({ language }: { language: string }) {
   return (
     <section
       className="tool-card ocr-card"
-      data-capability="ocr-text"
+      data-capability="local-ocr"
       data-operation="tool-spec"
       data-state={phase}
     >
@@ -197,7 +197,7 @@ export default function OcrCard({ language }: { language: string }) {
             ref={inputRef}
             type="file"
             accept="image/jpeg,image/png,image/webp"
-            data-tool-input="image"
+            data-tool-input="photo"
             className="file-input"
             onChange={(e) => {
               pick(e.target.files?.[0]);
@@ -264,7 +264,7 @@ export default function OcrCard({ language }: { language: string }) {
         ) : null}
       </div>
 
-      <div className="ocr-output-col">
+      <div className="ocr-output-col" data-ocr-panel="" data-state={phase}>
         <div className="ocr-output" data-tool-output="">
           {previewUrl ? (
             <figure className="ocr-page-frame">
@@ -280,6 +280,9 @@ export default function OcrCard({ language }: { language: string }) {
             rows={10}
             spellCheck={false}
           />
+          <p className="ocr-status" data-ocr-status="">
+            {phase === "success" ? t.ocrDone(text.length) : ""}
+          </p>
           {text ? (
             <div className="ocr-actions">
               <button type="button" className="btn btn-secondary btn-sm" onClick={copy}>

@@ -30,7 +30,7 @@ export type Account =
   | { status: "signed-out"; signInReady: boolean }
   | { status: "signed-in"; user: AccountUser; plan: string; subscription: boolean };
 
-const HINT_KEY = "shipsite_session_hint";
+const HINT_COOKIE = "shipsite_session_hint";
 
 let current: Account = { status: "loading" };
 let pending: Promise<void> | null = null;
@@ -38,15 +38,11 @@ const listeners = new Set<() => void>();
 const publish = (next: Account) => { current = next; listeners.forEach((listener) => listener()); };
 
 function hasSessionHint(): boolean {
-  try { return typeof window !== "undefined" && window.localStorage.getItem(HINT_KEY) === "1"; } catch { return false; }
-}
-
-function setSessionHint(): void {
-  try { window.localStorage.setItem(HINT_KEY, "1"); } catch { /* no storage access */ }
+  return typeof document !== "undefined" && document.cookie.split(";").some((part) => part.trim().startsWith(`${HINT_COOKIE}=`));
 }
 
 function clearSessionHint(): void {
-  try { window.localStorage.removeItem(HINT_KEY); } catch { /* no storage access */ }
+  try { document.cookie = `${HINT_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`; } catch { /* no cookie access */ }
 }
 
 /** The signed-in user in an account answer, whatever its envelope ({data: …}, signedIn or authenticated). */
@@ -72,7 +68,7 @@ async function readAccount(): Promise<void> {
     try {
       const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" });
       const signedIn = response.ok ? accountOf(await response.json().catch(() => null)) : null;
-      if (signedIn) { setSessionHint(); publish({ status: "signed-in", ...signedIn }); return; }
+      if (signedIn) { publish({ status: "signed-in", ...signedIn }); return; }
       if (response.status === 401) clearSessionHint();
     } catch { /* read as signed out */ }
   }

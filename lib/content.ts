@@ -63,8 +63,6 @@ export type PageSection = {
   video?: PageVideo;
   table?: PageTable;
   steps?: { title: string; body: string; image?: PageImage }[];
-  /** A short source line under a table or list, rendered with its markdown links. */
-  note?: string;
 };
 
 export type PageContent = {

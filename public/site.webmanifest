@@ -1,11 +1,11 @@
 {
   "name": "扫描工具",
   "short_name": "扫描工具",
-  "description": "免费的在线扫描工具：手机拍照或上传图片，自动裁边、透视校正、增强，导出无水印 PDF/JPG。全程在浏览器内完成，文件不上传、无需注册，支持护照等证件预设。",
+  "description": "手机拍照或上传图片，在线裁边、透视校正、增强，导出无水印 PDF/JPG。全程在浏览器内完成，文件不上传服务器，免费，无需注册。",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#f3f1eb",
-  "theme_color": "#f3f1eb",
+  "background_color": "#f2f4f3",
+  "theme_color": "#f2f4f3",
   "icons": [
     {
       "src": "/favicon.svg",

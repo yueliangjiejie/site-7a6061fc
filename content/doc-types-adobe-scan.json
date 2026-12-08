@@ -1,0 +1,333 @@
+{
+  "title": "",
+  "description": "用手机给Adobe Scan拍照就能做出扫描件：自动裁边、图像增强、OCR文字识别，扫描成PDF，无水印、无需注册，文件不上传。",
+  "h1": "",
+  "heroText": "Adobe Scan的扫描件，用手机拍照就能做。扫描工具在浏览器里自动裁边、增强画质，扫描成PDF，并带OCR文字识别，全过程免费、无水印、无需注册，照片不上传，处理完就在你自己的设备上。先看下面四步，再直接在[首页](/)打开工具试一次。",
+  "ctas": [
+    {
+      "label": "",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "requirements",
+      "title": "拍照前要满足什么",
+      "body": "扫描件和随手一拍的区别，全在拍摄条件上。满足这四条，后面的裁边和增强才有干净的底子。",
+      "items": [
+        {
+          "title": "光线均匀",
+          "body": "在窗边或室内顶灯下拍，避免台灯从侧面打光造成一边亮一边暗，也不要开闪光灯，反光会盖住字迹。"
+        },
+        {
+          "title": "纸面放平",
+          "body": "把Adobe Scan放在深色桌面或深色本子上，四角完整入镜。深色背景让自动裁边找边界更准。"
+        },
+        {
+          "title": "正对纸面",
+          "body": "手机与纸面平行，从正上方拍。斜着拍会让字变形，透视校正救不回严重歪斜的字。"
+        },
+        {
+          "title": "拍清楚再存",
+          "body": "拍完放大检查文字边缘是否清晰。单张拍不清楚，重拍比事后增强更省事。"
+        }
+      ]
+    },
+    {
+      "id": "how-to-scan",
+      "title": "手机拍照转扫描件的步骤",
+      "body": "整个过程在手机浏览器里完成，不需要装应用，也不需要注册账号。",
+      "steps": [
+        {
+          "title": "拍照或选照片",
+          "body": "打开扫描工具，直接调用相机拍一张，或从相册选刚拍好的照片。文件不上传，处理都在设备上。"
+        },
+        {
+          "title": "自动裁边",
+          "body": "工具识别纸面边界并裁掉桌面背景。边角没找准时，可以手动拖动四个角微调。"
+        },
+        {
+          "title": "图像增强",
+          "body": "增强会把底色提白、字迹加深，接近扫描仪的观感。带印章或彩色内容时保留原图对比，确认字迹没有被冲淡。"
+        },
+        {
+          "title": "OCR文字识别",
+          "body": "工具识别纸面上的简体中文和英文，在图像旁给出可编辑文本，方便直接摘录内容。"
+        }
+      ]
+    },
+    {
+      "id": "enhance-settings",
+      "title": "增强到什么程度合适",
+      "body": "",
+      "items": [
+        {
+          "title": "文字为主用黑白增强",
+          "body": "纯文字页面用高对比处理，底色接近纯白，字迹变黑，最接近扫描仪输出。"
+        },
+        {
+          "title": "带图或印章保留灰度",
+          "body": "页面里有照片、公章、彩色标记时不要过度增白，否则浅色印章和细线会消失。"
+        },
+        {
+          "title": "增强后放大复查",
+          "body": "处理完放大到原尺寸看小字。如果小字发虚或粘连，退回原图重拍，比反复调参数快。"
+        }
+      ]
+    },
+    {
+      "id": "export-naming",
+      "title": "导出与命名",
+      "body": "",
+      "items": [
+        {
+          "title": "单页与多页",
+          "body": "只有一页就导出单个PDF；Adobe Scan有多页时，把每页依次处理，合成一个多页PDF再发出去。"
+        },
+        {
+          "title": "图片转PDF",
+          "body": "如果只要画面不要文字层，用[图片转 PDF](/image-to-pdf/)页面，同样无水印、不上传。"
+        },
+        {
+          "title": "识别不准时",
+          "body": "字体太小或手写内容识别差时，用专业版的云端高精度引擎再识别一次，[价格与专业版](/pricing/)有每月300页的说明。"
+        }
+      ]
+    },
+    {
+      "id": "record-data",
+      "title": "Adobe Scan",
+      "body": "",
+      "table": {
+        "columns": [
+          "项目",
+          "数值"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "type",
+              "免费扫描应用"
+            ],
+            "recordKey": "rec_adobe-scan",
+            "evidenceRefs": [
+              "ev_048"
+            ],
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/",
+            "observedAt": "2026-12-07T05:21:07.857Z"
+          },
+          {
+            "cells": [
+              "vendor",
+              "Adobe"
+            ],
+            "evidenceRefs": [
+              "ev_048"
+            ],
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/",
+            "observedAt": "2026-12-07T05:21:07.857Z"
+          },
+          {
+            "cells": [
+              "key-features",
+              "高画质扫描、边缘检测、背景清理、5GB 云存储"
+            ],
+            "evidenceRefs": [
+              "ev_048"
+            ],
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/",
+            "observedAt": "2026-12-07T05:21:07.857Z"
+          },
+          {
+            "cells": [
+              "price",
+              "免费（5GB 云存储，付费升级空间）"
+            ],
+            "evidenceRefs": [
+              "ev_048"
+            ],
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/",
+            "observedAt": "2026-12-07T05:21:07.857Z"
+          },
+          {
+            "cells": [
+              "ocr",
+              "支持"
+            ],
+            "evidenceRefs": [
+              "ev_048"
+            ],
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/",
+            "observedAt": "2026-12-07T05:21:07.857Z"
+          },
+          {
+            "cells": [
+              "cloud-storage",
+              "5GB 免费"
+            ],
+            "evidenceRefs": [
+              "ev_048"
+            ],
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/",
+            "observedAt": "2026-12-07T05:21:07.857Z"
+          },
+          {
+            "cells": [
+              "multi-page-pdf",
+              "支持"
+            ],
+            "evidenceRefs": [
+              "ev_048"
+            ],
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/",
+            "observedAt": "2026-12-07T05:21:07.857Z"
+          },
+          {
+            "cells": [
+              "handwriting-annotation",
+              "不支持"
+            ],
+            "evidenceRefs": [
+              "ev_048"
+            ],
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/",
+            "observedAt": "2026-12-07T05:21:07.857Z"
+          },
+          {
+            "cells": [
+              "image-to-word",
+              "不支持"
+            ],
+            "evidenceRefs": [
+              "ev_048"
+            ],
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/",
+            "observedAt": "2026-12-07T05:21:07.857Z"
+          },
+          {
+            "cells": [
+              "offline-use",
+              "部分功能需联网"
+            ],
+            "evidenceRefs": [
+              "ev_048"
+            ],
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/",
+            "observedAt": "2026-12-07T05:21:07.857Z"
+          },
+          {
+            "cells": [
+              "privacy-protection",
+              "⭐⭐⭐"
+            ],
+            "evidenceRefs": [
+              "ev_048"
+            ],
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/",
+            "observedAt": "2026-12-07T05:21:07.857Z"
+          },
+          {
+            "cells": [
+              "learning-curve",
+              "★☆☆☆☆"
+            ],
+            "evidenceRefs": [
+              "ev_048"
+            ],
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/",
+            "observedAt": "2026-12-07T05:21:07.857Z"
+          },
+          {
+            "cells": [
+              "domestic-china-available",
+              "可直接下载使用"
+            ],
+            "evidenceRefs": [
+              "ev_048"
+            ],
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/",
+            "observedAt": "2026-12-07T05:21:07.857Z"
+          },
+          {
+            "cells": [
+              "works-out-of-box",
+              "安装后直接拍摄扫描"
+            ],
+            "evidenceRefs": [
+              "ev_048"
+            ],
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/",
+            "observedAt": "2026-12-07T05:21:07.857Z"
+          },
+          {
+            "cells": [
+              "quality-rating",
+              "⭐⭐⭐⭐⭐"
+            ],
+            "evidenceRefs": [
+              "ev_048"
+            ],
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/",
+            "observedAt": "2026-12-07T05:21:07.857Z"
+          },
+          {
+            "cells": [
+              "pros",
+              "画质优秀、边缘检测精准、背景清理自然"
+            ],
+            "evidenceRefs": [
+              "ev_048"
+            ],
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/",
+            "observedAt": "2026-12-07T05:21:07.857Z"
+          },
+          {
+            "cells": [
+              "cons",
+              "高级功能需订阅 Adobe 付费计划；云存储空间有限"
+            ],
+            "evidenceRefs": [
+              "ev_048"
+            ],
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/",
+            "observedAt": "2026-12-07T05:21:07.857Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-07T05:21:07.857Z"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "做Adobe Scan的扫描件要花钱或注册吗？",
+      "answer": "不用。扫描、裁边、增强、扫描成PDF和OCR文字识别全部免费，不需要注册账号，导出也没有水印。只有想用云端高精度引擎处理更多页时才涉及专业版订阅。"
+    },
+    {
+      "question": "照片会传到服务器吗？",
+      "answer": "免费功能在访客自己的设备上处理，拍的照片不上传。专业版的云端识别不同：那张图片会发送到网站服务器。"
+    },
+    {
+      "question": "手机拍的效果和扫描仪一样吗？",
+      "answer": "光线和平整度做好的话，日常用途（提交、报销、存档）足够。接收方明确要求扫描仪原件时，再去用扫描仪，别用手机件碰运气。"
+    },
+    {
+      "question": "还有哪些文件的扫描件做法？",
+      "answer": "[扫描指南](/scan-guides/)汇总了身份证、发票、作业等常见文件的拍法，各篇讲各自的要求和容易出错的点。想比较网页版和扫描应用的区别，看[扫描工具对比扫描全能王](/vs-camscanner/)。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "",
+    "author": {
+      "@type": "Organization",
+      "name": "扫描工具"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "扫描工具"
+    },
+    "inLanguage": "zh-CN"
+  }
+}

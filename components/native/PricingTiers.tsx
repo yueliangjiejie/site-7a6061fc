@@ -77,6 +77,7 @@ export default function PricingTiers({
           <a
             className="btn btn-primary tier-cta"
             href={`/api/pay/checkout?plan=${checkoutCta.plan}`}
+            data-shipsite-paywall
             data-shipsite-cta
             data-shipsite-moment="page"
             data-shipsite-offer={offerId}
@@ -87,6 +88,7 @@ export default function PricingTiers({
           <span
             className="btn btn-secondary tier-cta"
             aria-disabled="true"
+            data-shipsite-paywall
             data-shipsite-cta
             data-shipsite-moment="page"
             data-shipsite-offer={offerId}

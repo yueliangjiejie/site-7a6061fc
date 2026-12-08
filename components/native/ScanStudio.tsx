@@ -16,6 +16,7 @@ import { renderPage, type RenderedPage } from "@/lib/imaging";
 import { composePdf } from "@/lib/pdf-compose";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { track } from "@/lib/analytics";
+import { OfferCard } from "../Paywall";
 
 type Phase = "idle" | "working" | "success" | "error";
 type Orientation = "auto" | "portrait" | "landscape";
@@ -746,6 +747,23 @@ export default function ScanStudio({ language }: { language: string }) {
                     ? [t.jpgReady(exportInfo.pages), t.sizeNote(exportInfo.kb)].join(" · ")
                     : [t.passportReady(exportInfo.pages), t.sizeNote(exportInfo.kb)].join(" · ")}
               </p>
+            ) : null}
+            {/* 结果时刻的专业版卡：免费导出保持原样，卡片出现在导出结果之下，
+                不移动工具自己的导出控件；moment 槽位保证此时刻只有这一张付费卡。 */}
+            {pages.length > 0 ? (
+              <OfferCard
+                moment="result"
+                offer={{
+                  id: "pro",
+                  tierId: "pro",
+                  button: t.resultOfferButton,
+                  terms: t.resultOfferTerms,
+                  href: "/api/pay/checkout?plan=pro",
+                }}
+                title={t.resultOfferTitle}
+                bullets={t.resultOfferBullets}
+                workaround={t.resultOfferWorkaround}
+              />
             ) : null}
             {exportInfo && bmOpen ? (
               <div className="bookmark-invite" role="status">

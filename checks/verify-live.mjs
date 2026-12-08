@@ -5,7 +5,7 @@ import { chromium, webkit } from "playwright";
 import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 
-const URL0 = process.env.SHIPSITE_URL || "http://127.0.0.1:4173/";
+const URL0 = (process.env.SHIPSITE_URL || "http://127.0.0.1:4173/").replace(/\/?$/, "/");
 const BROWSER = process.env.SHIPSITE_BROWSER || "chromium";
 const FIX = process.env.SHIPSITE_FIXTURES ? JSON.parse(readFileSync(process.env.SHIPSITE_FIXTURES, "utf8")) : null;
 const fixDir = FIX ? path.resolve(process.cwd(), FIX.dir) : ".cache/fixtures";
@@ -35,14 +35,24 @@ async function firstPdfDownload(page, clickFn, name) {
 async function runTool(page) {
   await page.goto(URL0, { waitUntil: "load" });
   // scan-studio: real photo in, preview, compose, PDF download
-  const inp = page.locator('[data-tool-input="source"]').first();
+  const inp = page.locator('[data-capability="scan-studio"] [data-tool-input="photo"]').first();
   await inp.setInputFiles(PHOTO);
   await page.waitForSelector('[data-tool-output]', { timeout: 20000 }).catch(() => {});
-  const primary = page.locator('[data-jtbd-action].btn-primary').first();
+  const primary = page.locator('[data-capability="scan-studio"] [data-jtbd-action].btn-primary').first();
   await primary.scrollIntoViewIfNeeded();
   const pdf = await firstPdfDownload(page, () => primary.click(), "scan.pdf");
   ok("scan-studio compose+download", pdf.head === "%PDF-", `${pdf.bytes}B ${pdf.head}`);
   await page.waitForSelector("a.btn-secondary[download]", { timeout: 20000 }).catch(() => {});
+  // cloud OCR: file in, run, honest not-connected answer (key absent → server 503 api_key_missing)
+  const cloud = page.locator('[data-capability="cloud-ocr"]');
+  if (await cloud.count()) {
+    await cloud.locator('[data-tool-input="photo"]').first().setInputFiles(PHOTO);
+    const cbtn = cloud.locator('[data-jtbd-action].btn-primary').first();
+    await cbtn.click();
+    await cloud.locator('[data-cloud-panel][data-state="success"]').waitFor({ timeout: 30000 }).catch(() => {});
+    const cmsg = await cloud.locator('[data-cloud-panel]').first().textContent().catch(() => "");
+    ok("cloud-ocr quota line shown (honest free state)", /300/.test(cmsg || ""), (cmsg || "").slice(0, 90));
+  }
   // preset controls: change order and see the output follow
   const sel = page.locator("select").first();
   if (await sel.count()) {
@@ -56,7 +66,7 @@ async function runTool(page) {
   // local OCR: image in, run, editable text out
   const ocrPanel = page.locator('[data-ocr-panel]');
   if (await ocrPanel.count()) {
-    await page.locator('[data-tool-input="photo"]').first().setInputFiles(existsSync(PHOTO2) ? PHOTO2 : PHOTO);
+    await page.locator('[data-capability="local-ocr"] [data-tool-input="photo"]').first().setInputFiles(existsSync(PHOTO2) ? PHOTO2 : PHOTO);
     await page.locator('[data-capability="local-ocr"] button.btn-primary').first().click();
     await page.waitForFunction(() => {
       const ta = document.querySelector('[data-ocr-panel] textarea');
@@ -92,7 +102,7 @@ async function overflowAt390(page, route) {
   await page.setViewportSize({ width: 1440, height: 900 });
 }
 
-const browser = BROWSER === "webkit" ? webkit : chromium;
+const browser = await (BROWSER === "webkit" ? webkit : chromium).launch();
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 const page = await ctx.newPage();
 page.on("console", (m) => { if (m.type() === "error" && !/Report Only|report-only/.test(m.text())) consoleErrors.push(m.text().slice(0, 160)); });
@@ -113,8 +123,8 @@ if (BROWSER === "chromium") {
   const pp = await phone.newPage();
   try {
     await pp.goto(URL0, { waitUntil: "load" });
-    await pp.locator('[data-tool-input="source"]').first().setInputFiles(PHOTO);
-    const prim = pp.locator('[data-jtbd-action].btn-primary').first();
+    await pp.locator('[data-capability="scan-studio"] [data-tool-input="photo"]').first().setInputFiles(PHOTO);
+    const prim = pp.locator('[data-capability="scan-studio"] [data-jtbd-action].btn-primary').first();
     await prim.scrollIntoViewIfNeeded();
     const [dl] = await Promise.all([pp.waitForEvent("download", { timeout: 30000 }), prim.click()]);
     const head = readFileSync(await dl.path()).subarray(0, 5).toString("latin1");

@@ -99,6 +99,9 @@ export default function ScanStudio({ language }: { language: string }) {
   const [fmt, setFmt] = useState("pdf");
   const [orientation, setOrientation] = useState("portrait");
   const [margin, setMargin] = useState("10");
+  // 上次导出后改过设置时，用新设置自动重新导出（结果跟随设置）。
+  const exportedRef = useRef(false);
+  const settingsKey = `${fmt}|${bw}|${orientation}|${margin}`;
   const [error, setError] = useState<string | null>(null);
   const [scanLabel, setScanLabel] = useState("");
   const [scanDone, setScanDone] = useState(0);
@@ -118,7 +121,7 @@ export default function ScanStudio({ language }: { language: string }) {
   } | null>(null);
   // 文字识别（云端，专业版）：独立的小入口，密钥未配置时给出诚实的未连接状态。
   const [ocrFile, setOcrFile] = useState<File | null>(null);
-  const [ocrPhase, setOcrPhase] = useState<"idle" | "working" | "done" | "error">("idle");
+  const [ocrPhase, setOcrPhase] = useState<"idle" | "working" | "success" | "error">("idle");
   const [ocrMsg, setOcrMsg] = useState<string | null>(null);
   // 收藏/再访邀请：导出成功（exportInfo 出现）后出现一次，可关闭；复制链接给出「已复制」确认。
   const [bmOpen, setBmOpen] = useState(false);
@@ -138,6 +141,12 @@ export default function ScanStudio({ language }: { language: string }) {
   const orderRef = useRef<HTMLSelectElement>(null);
   const oriRef = useRef<HTMLSelectElement>(null);
   const marRef = useRef<HTMLSelectElement>(null);
+  useEffect(() => {
+    if (!exportedRef.current || pdfPhase !== "success") return;
+    const id = window.setTimeout(() => { void compose(); }, 300);
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [settingsKey]);
   const composing = pdfPhase === "working";
 
   // 自动化驱动与真实用户都会用原生事件改 select：脚本直接设 value 后派发的
@@ -296,6 +305,7 @@ export default function ScanStudio({ language }: { language: string }) {
       return;
     }
     setError(null);
+    exportedRef.current = true;
     setPdfPhase("working");
     setExportInfo(null);
     setJpgUrls((prev) => {
@@ -417,7 +427,7 @@ export default function ScanStudio({ language }: { language: string }) {
         if (!sj.connected) {
           setOcrGate(true);
           setOcrMsg(t.ocrCloudNote);
-          setOcrPhase("idle");
+          setOcrPhase("success");
           return;
         }
       }
@@ -429,7 +439,7 @@ export default function ScanStudio({ language }: { language: string }) {
         // 不当作工具出错。
         setOcrGate(true);
         setOcrMsg(t.ocrCloudNote);
-        setOcrPhase("idle");
+        setOcrPhase("success");
         return;
       }
       if (!res.ok) {
@@ -439,11 +449,11 @@ export default function ScanStudio({ language }: { language: string }) {
       }
       const data = (await res.json()) as { text?: string };
       setOcrMsg(data.text ?? t.ocrCloudNote);
-      setOcrPhase("done");
+      setOcrPhase("success");
     } catch {
       setOcrGate(true);
       setOcrMsg(t.ocrCloudNote);
-      setOcrPhase("idle");
+      setOcrPhase("success");
     }
   };
 
@@ -789,7 +799,8 @@ export default function ScanStudio({ language }: { language: string }) {
           <label className="ocr-file btn btn-secondary">
             <input
               type="file"
-              accept="image/jpeg,image/png,image/webp"
+              accept="image/jpeg,image/png,image/webp,application/pdf"
+              multiple
               data-tool-input="photo"
               className="file-input"
               ref={ocrInputRef}

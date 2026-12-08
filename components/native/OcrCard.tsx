@@ -75,6 +75,17 @@ export default function OcrCard({ language }: { language: string }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const working = phase === "working";
 
+  // 试试示例：取一张站点自带的公有领域示例图，作为访客的输入。
+  const loadExample = async () => {
+    try {
+      const res = await fetch("/examples/doc.jpg");
+      const blob = await res.blob();
+      pick(new File([blob], "doc.jpg", { type: "image/jpeg" }));
+    } catch {
+      /* 网络失败时访客仍可手动选文件 */
+    }
+  };
+
   const pick = (file: File | undefined | null) => {
     if (!file) return;
     // 按页面承诺如实收窄：只识别 JPG/PNG/WebP 图片。PDF 等不支持的文件在运行
@@ -234,6 +245,18 @@ export default function OcrCard({ language }: { language: string }) {
         >
           {working ? t.ocrRecognizing : chosen ? t.ocrStartReady : t.ocrStartIdle}
         </button>
+        <div className="example-row">
+          <button type="button" className="btn btn-secondary btn-sm" data-shipsite-example="" onClick={loadExample}>
+            {t.exampleLoad}
+          </button>
+          <p className="example-credit" data-shipsite-example-credit="">
+            {t.creditPre}
+            <a href="https://commons.wikimedia.org/wiki/Main_Page" target="_blank" rel="noreferrer">
+              {t.creditLink}
+            </a>
+            {t.creditPost}
+          </p>
+        </div>
         {working ? (
           <div className="tool-progress">
             <div

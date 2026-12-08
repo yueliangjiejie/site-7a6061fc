@@ -17,11 +17,13 @@
   },
   "dependencies": {
     "@opennextjs/cloudflare": "1.20.16",
+    "@waffo/pancake-ts": "0.30.0",
     "fflate": "0.8.3",
     "next": "16.4.5",
     "pdfjs-dist": "6.3.289",
     "react": "19.2.7",
-    "react-dom": "19.2.7"
+    "react-dom": "19.2.7",
+    "tesseract.js": "7.0.0"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "5.20261006.1",

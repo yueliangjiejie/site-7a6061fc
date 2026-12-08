@@ -201,6 +201,17 @@ export type SiteConfig = {
   contactEmail?: string | null;
   /** Search Console HTML-meta content. The home page emits it; absent when the site has none. */
   googleSiteVerification?: string | null;
+  /** The owner's analytics ids (GA4, GTM, Clarity, Cloudflare Web Analytics,
+   *  Plausible), kept current by Shipsite from the owner's settings. The
+   *  layout's AnalyticsTags component loads each one on the production build
+   *  only; a platform without its key here is simply not loaded. */
+  analyticsTags?: {
+    ga4?: string;
+    gtm?: string;
+    clarity?: string;
+    cloudflare?: string;
+    plausible?: { src?: string; domain?: string };
+  };
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;

@@ -1,54 +1,403 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+// Words the site's own code writes for a visitor (tool labels, states,
+// errors, aria-labels). Pages pass uiStringsFor(language) into client tools
+// as props; a client component never imports lib/site-config.
 
-/** Every string the site's code uses, in the primary language. */
-const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
-
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
-
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
+export type UiStrings = {
+  brandName: string;
+  skipToMain: string;
+  menuOpen: string;
+  menuClose: string;
+  headerCta: string;
+  footerDeviceNote: string;
+  // scan instrument
+  chooseFiles: string;
+  dropTitle: string;
+  dropHint: string;
+  rechoose: string;
+  filesChosen: (n: number) => string;
+  settingsTitle: string;
+  order: string;
+  orderAsc: string;
+  orderDesc: string;
+  orderWordAsc: string;
+  orderWordDesc: string;
+  orderCaptionAsc: string;
+  orderCaptionDesc: string;
+  orderFirst: (n: number) => string;
+  orientation: string;
+  oriAuto: string;
+  oriPortrait: string;
+  oriLandscape: string;
+  margin: string;
+  marginNone: string;
+  marginS: string;
+  marginM: string;
+  composeIdle: string;
+  composeReady: string;
+  composeWorking: string;
+  downloadAll: string;
+  resultWait: string;
+  scanCardTitle: string;
+  pdfCardTitle: string;
+  moreOptions: string;
+  trustLine: string;
+  detecting: string;
+  pageOf: (i: number, n: number) => string;
+  pagesReady: (n: number) => string;
+  sizeNote: (kb: number) => string;
+  downloadPdf: string;
+  resultNote: string;
+  scanPreset: string;
+  presetGeneral: string;
+  presetIdCard: string;
+  presetPassport: string;
+  colorMode: string;
+  modeColor: string;
+  modeBw: string;
+  outputFormat: string;
+  fmtPdf: string;
+  fmtJpg: string;
+  guideFrameHint: string;
+  passportReady: (n: number) => string;
+  jpgReady: (n: number) => string;
+  downloadJpg: string;
+  ocrStripTip: string;
+  errUnsupported: string;
+  errNoPages: string;
+  errTooLarge: string;
+  ariaRemove: (name: string) => string;
+  // ocr card
+  ocrChoose: string;
+  ocrDropTitle: string;
+  ocrDropHint: string;
+  ocrStartIdle: string;
+  ocrStartReady: string;
+  ocrHint: string;
+  ocrLoadingEngine: string;
+  ocrRecognizing: string;
+  ocrDone: (chars: number) => string;
+  ocrCopy: string;
+  ocrClear: string;
+  ocrPageOf: (i: number, n: number) => string;
+  ocrTitle: string;
+  ocrDownloadTxt: string;
+  ocrCloudNote: string;
+  ocrErrEngine: string;
+  ocrErrPdf: string;
+  ocrErrUnsupported: string;
+  ocrRemoveFile: string;
+  ocrCopied: string;
+  faqTitle: string;
+  recommended: string;
+  billingMonthly: string;
+  billingYearly: string;
+  billedYearly: (usd: number) => string;
+  salesPaused: string;
+  comingSoon: string;
+  tierFreeSub: string;
+  tierProSub: string;
+  contactEmail: string;
+  contactEmailPh: string;
+  contactMessage: string;
+  contactMessagePh: string;
+  contactSubmit: string;
+  contactIdle: string;
+  contactSending: string;
+  contactSent: string;
+  contactError: string;
+  contactRate: string;
+  // sign-in and plan management
+  signIn: string;
+  loginUnavailable: string;
+  managePlan: string;
+  buyMonthly: string;
+  buyYearly: string;
+  freeCta: string;
+  saveYearly: string;
+  portalLabel: string;
+  resultOfferTitle: string;
+  resultOfferBullets: string[];
+  resultOfferButton: string;
+  resultOfferTerms: string;
+  resultOfferWorkaround: string;
+  exampleLoad: string;
+  creditPre: string;
+  itpCreditPre: string;
+  creditLink: string;
+  creditPost: string;
+  bmInvite: string;
+  bmCopy: string;
+  bmCopied: string;
+  bmDismiss: string;
 };
 
-/** The strings of one language, the primary text filling any key it lacks. */
+const zh: UiStrings = {
+  brandName: "扫描工具",
+  skipToMain: "跳到主要内容",
+  menuOpen: "打开菜单",
+  menuClose: "关闭菜单",
+  headerCta: "免费开始扫描",
+  footerDeviceNote: "免费层的扫描与识别都在你的浏览器内完成，文件不上传；专业版云端识别会把页面图像发送至服务器",
+  chooseFiles: "选择图片",
+  dropTitle: "拖放照片到这里，或点击选择",
+  dropHint: "支持 JPG / PNG，可多选。免费层的扫描全程在浏览器内完成，文件不上传",
+  rechoose: "重新选择",
+  filesChosen: (n) => `已选 ${n} 张图片`,
+  settingsTitle: "输出设置",
+  order: "页序",
+  orderAsc: "上传顺序",
+  orderDesc: "倒序",
+  orderWordAsc: "正序（asc）",
+  orderWordDesc: "倒序（desc）",
+  orderCaptionAsc: "页序：正序 — 导出的 PDF 按放入顺序排列（asc）",
+  orderCaptionDesc: "页序：倒序 — 导出的 PDF 从最后放入的图片开始（desc）",
+  orderFirst: (n) => `第 ${n} 页在前`,
+  orientation: "方向",
+  oriAuto: "自动",
+  oriPortrait: "纵向",
+  oriLandscape: "横向",
+  margin: "页边距",
+  marginNone: "0mm",
+  marginS: "10mm",
+  marginM: "20mm",
+  composeIdle: "先放入图片",
+  composeReady: "合成 PDF",
+  composeWorking: "正在合成…",
+  downloadAll: "下载全部 JPG",
+  resultWait: "增强后的页面会出现在这里",
+  scanCardTitle: "扫描成 PDF / JPG",
+  pdfCardTitle: "图片转 PDF",
+  moreOptions: "更多选项",
+  trustLine: "免费 · 无水印 · 无需注册",
+  detecting: "正在裁边增强…",
+  pageOf: (i, n) => `第 ${i}/${n} 页`,
+  pagesReady: (n) => `已合成 ${n} 页`,
+  sizeNote: (kb) => `${kb} KB`,
+  downloadPdf: "下载 PDF",
+  resultNote: "PDF 已自动开始下载，也可点「下载 PDF」再取一份；需要逐页图片时点「下载全部 JPG」。",
+  scanPreset: "扫描类型",
+  presetGeneral: "通用文档",
+  presetIdCard: "证件",
+  presetPassport: "护照 (TD3)",
+  colorMode: "色彩",
+  modeColor: "彩色",
+  modeBw: "黑白",
+  outputFormat: "输出格式",
+  fmtPdf: "PDF 文档",
+  fmtJpg: "JPG 图片",
+  guideFrameHint: "按护照页 TD3（86×54 mm）取景",
+  passportReady: (n) => `已按 TD3 裁剪 ${n} 张`,
+  jpgReady: (n) => `已导出 ${n} 张 JPG`,
+  downloadJpg: "下载 JPG",
+  ocrStripTip: "云端高精度中文识别（每月 300 页，需专业版）",
+  errUnsupported: "暂不支持这种文件，请选择 JPG 或 PNG 图片",
+  errNoPages: "先选择要扫描的图片，再合成 PDF。",
+  errTooLarge: "图片过大，请选择 30 MB 以内的图片",
+  ariaRemove: (name) => `移除 ${name}`,
+  ocrChoose: "选择文件",
+  ocrDropTitle: "拖入要识别的扫描件或照片",
+  ocrDropHint: "支持 JPG / PNG，中文与英文；免费层识别在浏览器内完成，图片不上传",
+  ocrStartIdle: "先放入图片",
+  ocrStartReady: "识别文字",
+  ocrHint: "识别出的文字会出现在这里，可直接编辑、复制。",
+  ocrLoadingEngine: "正在载入本地识别引擎（首次约 8 MB，之后有缓存）…",
+  ocrRecognizing: "正在识别…",
+  ocrDone: (chars) => `识别完成，共 ${chars} 字`,
+  ocrCopy: "复制文字",
+  ocrClear: "清除",
+  ocrPageOf: (i, n) => `第 ${i} / ${n} 页`,
+  ocrTitle: "文字识别",
+  ocrDownloadTxt: "下载 TXT",
+  ocrCloudNote:
+    "订阅专业版后可连接云端高精度中文识别（每月 300 页），云端识别会将页面图像发送至服务器；当前云端识别尚未连接，本地识别不受影响。",
+  ocrErrEngine: "本地识别引擎载入失败，请检查网络后重试",
+  ocrErrPdf: "本工具识别 JPG/PNG 图片中的文字，PDF 请先转为图片",
+  ocrErrUnsupported: "暂不支持这种文件，请选择 JPG/PNG 图片",
+  ocrRemoveFile: "移除文件",
+  ocrCopied: "已复制",
+  faqTitle: "常见问题",
+  recommended: "推荐",
+  billingMonthly: "月付",
+  billingYearly: "年付",
+  billedYearly: (usd) => `按年 ${usd.toFixed(2)} 计费`,
+  salesPaused: "订阅入口暂未开放；价格与权益先放在这里，供你参考。",
+  comingSoon: "即将上线",
+  tierFreeSub: "无需注册",
+  tierProSub: "随时取消",
+  contactEmail: "你的邮箱",
+  contactEmailPh: "name@example.com",
+  contactMessage: "要说明的问题",
+  contactMessagePh: "请写明所用页面、你的操作和看到的结果，以便我们排查。",
+  contactSubmit: "发送留言",
+  contactIdle: "留言会保存在本站的留言表里，我们会回复到你的邮箱。",
+  contactSending: "正在发送…",
+  contactSent: "已收到你的留言，我们会尽快回复。",
+  contactError: "发送失败，请稍后再试。",
+  contactRate: "留言太频繁了，请过几分钟再试。",
+  signIn: "登录",
+  loginUnavailable: "登录服务尚未接入，暂时无法登录。",
+  managePlan: "管理订阅",
+  buyMonthly: "订阅专业版",
+  buyYearly: "订阅专业版（年付）",
+  freeCta: "免费开始",
+  saveYearly: "比月付省 17%",
+  portalLabel: "管理或取消订阅",
+  resultOfferTitle: "扫描完成 —— 升级可导出可编辑文本与双层 PDF",
+  resultOfferBullets: [
+    "云端高精度中文识别，每月 300 页",
+    "可编辑文本与双层 PDF 导出",
+    "单次批量处理最多 100 页",
+  ],
+  resultOfferButton: "升级专业版 — $3.99/月",
+  resultOfferTerms: "按月计费 $3.99/月；也可选年付 $39.99，折合每月约 $3.33。",
+  resultOfferWorkaround: "免费扫描继续可用：裁边、增强与 PDF 合成仍在浏览器内完成，无需付费。",
+  exampleLoad: "试试示例",
+  creditPre: "示例图片：《独立宣言》扫描件与林肯像，来自 ",
+  itpCreditPre: "示例图片来自 ",
+  creditLink: "Wikimedia Commons",
+  creditPost: "，公有领域。",
+  bmInvite: "做完了？按 Ctrl+D 收藏本页，或复制链接下次直接打开。",
+  bmCopy: "复制链接",
+  bmCopied: "已复制",
+  bmDismiss: "关闭收藏提示",
+};
+
+const en: UiStrings = {
+  brandName: "Scan Tool",
+  skipToMain: "Skip to main content",
+  menuOpen: "Open menu",
+  menuClose: "Close menu",
+  headerCta: "Start scanning free",
+  footerDeviceNote: "Free-tier scanning and OCR run inside your browser and files never upload; Pro cloud recognition sends page images to a server",
+  chooseFiles: "Choose images",
+  dropTitle: "Drop photos here, or click to choose",
+  dropHint:
+    "JPG / PNG, multiple files; free-tier scanning runs entirely in your browser and files are never uploaded",
+  rechoose: "Choose again",
+  filesChosen: (n) => `${n} image${n === 1 ? "" : "s"} chosen`,
+  settingsTitle: "Output settings",
+  order: "Page order",
+  orderAsc: "Upload order",
+  orderDesc: "Reverse",
+  orderWordAsc: "Upload order (asc)",
+  orderWordDesc: "Reverse (desc)",
+  orderCaptionAsc: "Page order: upload order — the PDF follows the order you added the images (asc)",
+  orderCaptionDesc: "Page order: reverse — the PDF starts with the last image you added (desc)",
+  orderFirst: (n) => `Page ${n} first`,
+  orientation: "Orientation",
+  oriAuto: "Auto",
+  oriPortrait: "Portrait",
+  oriLandscape: "Landscape",
+  margin: "Page margin",
+  marginNone: "0mm",
+  marginS: "10mm",
+  marginM: "20mm",
+  composeIdle: "Add images first",
+  composeReady: "Compose PDF",
+  composeWorking: "Composing…",
+  downloadAll: "Download all JPG",
+  resultWait: "Enhanced pages will appear here",
+  scanCardTitle: "Scan to PDF / JPG",
+  pdfCardTitle: "Images to PDF",
+  moreOptions: "More options",
+  trustLine: "Free · No watermark · No sign-up",
+  detecting: "Cropping and enhancing…",
+  pageOf: (i, n) => `Page ${i}/${n}`,
+  pagesReady: (n) => `Composed ${n} page${n === 1 ? "" : "s"}`,
+  sizeNote: (kb) => `${kb} KB`,
+  downloadPdf: "Download PDF",
+  resultNote: 'The PDF downloads automatically — or use "Download PDF" to save it again; "Download all JPG" gives per-page images.',
+  scanPreset: "Scan type",
+  presetGeneral: "General document",
+  presetIdCard: "ID card",
+  presetPassport: "Passport (TD3)",
+  colorMode: "Color",
+  modeColor: "Color",
+  modeBw: "Black & white",
+  outputFormat: "Output format",
+  fmtPdf: "PDF",
+  fmtJpg: "JPG images",
+  guideFrameHint: "Frame to the TD3 passport page (86×54 mm)",
+  passportReady: (n) => `Cropped to TD3: ${n} image${n === 1 ? "" : "s"}`,
+  jpgReady: (n) => `Exported ${n} JPG image${n === 1 ? "" : "s"}`,
+  downloadJpg: "Download JPG",
+  ocrStripTip: "High-accuracy Chinese cloud OCR (300 pages/month, Pro)",
+  errUnsupported: "That file type is not supported — choose a JPG or PNG image",
+  errNoPages: "Choose the images first, then compose the PDF.",
+  errTooLarge: "Image too large — choose images under 30 MB",
+  ariaRemove: (name) => `Remove ${name}`,
+  ocrChoose: "Choose file",
+  ocrDropTitle: "Drop the document photo here",
+  ocrDropHint: "JPG / PNG, Chinese and English; recognition runs in your browser and images never upload",
+  ocrStartIdle: "Add an image first",
+  ocrStartReady: "Recognize text",
+  ocrHint: "Recognized text appears here — edit and copy it directly.",
+  ocrLoadingEngine: "Loading the local recognition engine (about 8 MB the first time)…",
+  ocrRecognizing: "Recognizing…",
+  ocrDone: (chars) => `Done — ${chars} characters`,
+  ocrCopy: "Copy text",
+  ocrClear: "Clear",
+  ocrPageOf: (i, n) => `Page ${i} / ${n}`,
+  ocrTitle: "Text recognition",
+  ocrDownloadTxt: "Download TXT",
+  ocrCloudNote:
+    "Pro connects a cloud engine for high-accuracy Chinese (300 pages/month) — cloud recognition sends page images to a server; it is not connected yet and local recognition is unaffected.",
+  ocrErrEngine: "The local engine failed to load — check your connection and retry",
+  ocrErrPdf: "This tool recognizes text in JPG/PNG images — convert a PDF to images first",
+  ocrErrUnsupported: "That file type is not supported — choose a JPG/PNG image",
+  ocrRemoveFile: "Remove file",
+  ocrCopied: "Copied",
+  faqTitle: "FAQ",
+  recommended: "Recommended",
+  billingMonthly: "Monthly",
+  billingYearly: "Yearly",
+  billedYearly: (usd) => `Billed ${usd.toFixed(2)} yearly`,
+  salesPaused: "Checkout is not open yet — prices and plans are listed for reference.",
+  comingSoon: "Coming soon",
+  tierFreeSub: "No sign-up needed",
+  tierProSub: "Cancel anytime",
+  contactEmail: "Your email",
+  contactEmailPh: "name@example.com",
+  contactMessage: "What went wrong",
+  contactMessagePh: "Tell us the page, what you did and what you saw, so we can reproduce it.",
+  contactSubmit: "Send message",
+  contactIdle: "Messages are stored in this site's inbox; we reply by email.",
+  contactSending: "Sending…",
+  contactSent: "Got your message — we'll reply soon.",
+  contactError: "Sending failed — please try again later.",
+  contactRate: "Too many messages right now — please retry in a few minutes.",
+  signIn: "Sign in",
+  loginUnavailable: "Sign-in is not connected yet — please try again later.",
+  managePlan: "Manage subscription",
+  buyMonthly: "Subscribe to Pro",
+  buyYearly: "Subscribe to Pro (yearly)",
+  freeCta: "Start free",
+  saveYearly: "Save 17% versus monthly",
+  portalLabel: "Manage or cancel your plan",
+  resultOfferTitle: "Scan done — upgrade to export editable text and a searchable PDF",
+  resultOfferBullets: [
+    "High-accuracy cloud Chinese recognition, 300 pages a month",
+    "Editable text and image + text PDF export",
+    "Up to 100 pages per batch",
+  ],
+  resultOfferButton: "Upgrade to Pro — $3.99/month",
+  resultOfferTerms: "Billed monthly at $3.99; or yearly at $39.99, about $3.33 a month.",
+  resultOfferWorkaround: "Free scanning keeps working: crop, enhance and PDF export stay in your browser, nothing to pay.",
+  exampleLoad: "Try a sample",
+  creditPre: "Sample images: a scan of the Declaration of Independence and a Lincoln portrait, from ",
+  itpCreditPre: "Sample images from ",
+  creditLink: "Wikimedia Commons",
+  creditPost: " (public domain).",
+  bmInvite: "Done? Press Ctrl+D to bookmark this page, or copy the link for next time.",
+  bmCopy: "Copy link",
+  bmCopied: "Copied",
+  bmDismiss: "Dismiss the bookmark invite",
+};
+
+const definitions: Record<string, UiStrings> = { zh, en };
+
 export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
-}
-
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
-
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+  const key = (language || "zh").toLowerCase();
+  if (key.startsWith("zh")) return zh;
+  return definitions[key] ?? zh;
 }

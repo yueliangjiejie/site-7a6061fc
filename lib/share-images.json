@@ -1,1 +1,8 @@
-{}
+{
+  "/images/phone-scan.jpg": {
+    "src": "/images/derived/share/phone-scan.d04fa0a3.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "d04fa0a3796c2a7b69e90952c6d9c1015b346f98e05cc98e97c391f3b6650543"
+  }
+}

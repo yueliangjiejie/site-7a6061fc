@@ -21,7 +21,8 @@
     "next": "16.4.5",
     "pdfjs-dist": "6.3.289",
     "react": "19.2.7",
-    "react-dom": "19.2.7"
+    "react-dom": "19.2.7",
+    "tesseract.js": "7.0.0"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "5.20261006.1",
@@ -48,5 +49,6 @@
     "source-map-js": "1.2.2",
     "proxy-addr": "2.0.8",
     "body-parser": "2.4.0"
-  }
+  },
+  "postbuild": "undefined && node scripts/fetch-ocr-runtime.mjs"
 }

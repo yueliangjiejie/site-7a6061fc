@@ -511,7 +511,7 @@ export default function ScanStudio({ language }: { language: string }) {
     >
       <div
         className="tool-scope"
-        data-capability="scan-studio"
+        data-capability="browser-scan"
         data-operation="tool-spec"
         data-state={scanPhase}
       >
@@ -534,7 +534,7 @@ export default function ScanStudio({ language }: { language: string }) {
               type="file"
               accept="image/jpeg,image/png,image/webp"
               multiple
-              data-tool-input="photo"
+              data-tool-input="pages"
               className="file-input"
               onChange={(e) => {
                 if (e.target.files) addFiles(e.target.files);

@@ -243,7 +243,10 @@ async function events(request, env) {
     return json({ error: "reserved_event", detail: body.name }, 400);
   }
   if (!body || typeof body.name !== "string" || !/^[a-z][a-z0-9_]{1,39}$/.test(body.name)) {
-    return json({ error: "bad_request", detail: "name" }, 400);
+    // A beacon whose body was dropped on the way out (some browsers strip it
+    // at unload) is fire-and-forget analytics: swallow it quietly rather than
+    // answering with an error the page can do nothing about.
+    return new Response(null, { status: 204 });
   }
   let props = "{}";
   try {
@@ -948,6 +951,8 @@ export async function handleApi(request, env) {
   try {
     if (path === "/api/_site/contact" && method === "POST") return contact(request, env);
     if (path === "/api/_site/events" && method === "POST") return events(request, env);
+    // A visitor who opens the events endpoint by hand gets the site, not raw JSON.
+    if (path === "/api/_site/events") return Response.redirect(new URL("/", request.url).toString(), 302);
     if (path === "/api/pay/plan" && method === "GET") return payPlan(request, env);
     if (path === "/api/usage" && method === "GET") return usage(request, env);
     if (path === "/api/ocr/status" && method === "GET") return ocrStatus(env);

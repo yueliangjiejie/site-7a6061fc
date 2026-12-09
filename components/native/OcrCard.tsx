@@ -185,7 +185,7 @@ export default function OcrCard({ language }: { language: string }) {
   return (
     <section
       className="tool-card ocr-card"
-      data-capability="local-ocr"
+      data-capability="browser-ocr"
       data-operation="tool-spec"
       data-state={phase}
     >
@@ -208,7 +208,7 @@ export default function OcrCard({ language }: { language: string }) {
             ref={inputRef}
             type="file"
             accept="image/jpeg,image/png,image/webp"
-            data-tool-input="photo"
+            data-tool-input="document"
             className="file-input"
             onChange={(e) => {
               pick(e.target.files?.[0]);

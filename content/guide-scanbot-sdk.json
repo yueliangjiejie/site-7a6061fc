@@ -1,0 +1,186 @@
+{
+  "title": "Scanbot SDK 评测：商业文档扫描 SDK - 扫描工具",
+  "description": "Scanbot SDK 是商业文档扫描 SDK：自动拍摄、用户引导、图像滤镜、文档质量分析，按年授权报价。本页给事实与选型建议。",
+  "h1": "Scanbot SDK 评测：商业文档扫描 SDK",
+  "heroText": "Scanbot SDK 是一款面向企业的商业文档扫描 SDK，被 400 多家公司集成到自己的应用里。它不卖给个人用户，按年授权报价，提供 7 天免费试用。本页从扫描能力、平台覆盖和授权模式三方面说清它适合谁。",
+  "ctas": [
+    {
+      "label": "看个人免费方案",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "at-a-glance",
+      "title": "一眼看清",
+      "body": "下表来自 Scanbot 官方对比页（信息截至 2026 年 10 月 19 日）。",
+      "table": {
+        "caption": "Scanbot SDK 核心信息",
+        "columns": [
+          "项目",
+          "内容"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "定位",
+              "商业文档扫描 SDK，企业客户 400+"
+            ],
+            "status": "working",
+            "recordKey": "sb-position",
+            "evidenceRefs": [
+              "ev_085"
+            ],
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/"
+          },
+          {
+            "cells": [
+              "授权模式",
+              "固定年费，按用例与应用数量报价，不限扫描次数"
+            ],
+            "status": "working",
+            "recordKey": "sb-license",
+            "evidenceRefs": [
+              "ev_085"
+            ],
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/"
+          },
+          {
+            "cells": [
+              "试用",
+              "7 天自助试用许可，无需登录或邮箱"
+            ],
+            "status": "working",
+            "recordKey": "sb-trial",
+            "evidenceRefs": [
+              "ev_085"
+            ],
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/"
+          },
+          {
+            "cells": [
+              "平台",
+              "Android、iOS、Windows、网页端、React Native、Flutter、服务器端等"
+            ],
+            "status": "working",
+            "recordKey": "sb-platforms",
+            "evidenceRefs": [
+              "ev_085"
+            ],
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/"
+          },
+          {
+            "cells": [
+              "数据处理",
+              "100% 离线处理，无追踪"
+            ],
+            "status": "working",
+            "recordKey": "sb-offline",
+            "evidenceRefs": [
+              "ev_085"
+            ],
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "capabilities",
+      "title": "它比开源库多出来的能力",
+      "body": "对比页把 Scanbot 与 jscanify 逐项对照，多出来的集中在拍摄体验和质量控制上。",
+      "items": [
+        {
+          "title": "拍摄引导",
+          "body": "文字提示引导用户摆正文档，位置合适时自动拍摄；还有扫描复核界面，可旋转、重拍、排序页面后再导出。"
+        },
+        {
+          "title": "质量与图像处理",
+          "body": "图像滤镜（彩色文档、灰度、二值化等）、阴影污渍清理，以及文档质量分析器：画质不达标时可显示复核提示。"
+        },
+        {
+          "title": "导出与集成",
+          "body": "支持 PDF、JPG、TIFF、PNG 导出和可搜索 PDF，提供现成的 Ready-To-Use UI 组件，官方文档、示例项目和专属技术支持齐全。"
+        }
+      ]
+    },
+    {
+      "id": "who-it-is-for",
+      "title": "适合谁，不适合谁",
+      "body": "Scanbot SDK 的买家是把扫描功能做进自己产品的公司：银行开户、物流单据、保险理赔这类量大、对成片质量和合规有要求的场景。个人用户和独立开发者从预算角度通常不需要它——授权是按年付费的企业合同，不是订阅。",
+      "items": [
+        {
+          "title": "适合",
+          "body": "需要在自有 App 或网站里嵌入文档扫描、有预算和合规要求的团队。"
+        },
+        {
+          "title": "不适合",
+          "body": "个人临时扫描。这不需要装任何 SDK，[扫描指南](/scan-guides/)里有按文档类型整理的拍摄方法，浏览器方案打开即用。"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Scanbot SDK 多少钱？",
+      "answer": "它不公开标价，采用固定年费的授权模式，按用例和接入的应用数量出定制报价，扫描次数不限，功能与更新都包含在内。报价需联系官方销售。"
+    },
+    {
+      "question": "个人用户能用 Scanbot SDK 吗？",
+      "answer": "能试用：官方提供 7 天自助试用许可，无需登录或邮箱。但它是企业授权产品，个人做一次扫描不值得走这条路，浏览器免费方案更合适。"
+    },
+    {
+      "question": "Scanbot SDK 的数据会上传吗？",
+      "answer": "官方对比页说明它在设备上 100% 离线处理，无使用追踪。企业合规评估时这一点可直接引用其官方文档核实。"
+    },
+    {
+      "question": "Scanbot SDK 和 jscanify 怎么选？",
+      "answer": "看阶段：原型验证用免费开源的 jscanify，商业上线、需要自动拍摄、质量分析和企业支持时换 Scanbot SDK。两者详见本站各自的评测页。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Scanbot SDK 评测：商业文档扫描 SDK",
+        "author": {
+          "@type": "Organization",
+          "name": "扫描工具"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "扫描工具"
+        },
+        "url": "https://site.example/scan-guides/scanbot-sdk/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Scanbot SDK 多少钱？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "它不公开标价，采用固定年费的授权模式，按用例和接入的应用数量出定制报价，扫描次数不限。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "个人用户能用 Scanbot SDK 吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "能通过 7 天自助试用许可试用，无需登录或邮箱，但它是企业授权产品，个人扫描用浏览器免费方案更合适。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

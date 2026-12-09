@@ -1,0 +1,207 @@
+{
+  "title": "Adobe Scan 评测：免费扫描应用与云存储 - 扫描工具",
+  "description": "Adobe Scan 免费版能做什么：5GB 云存储、OCR 页数限制、订阅解锁项，以及不用安装应用的本地扫描替代方案。",
+  "h1": "Adobe Scan 评测：免费扫描应用与云存储",
+  "heroText": "Adobe Scan 是 Adobe 出品的免费手机扫描应用，iOS 和 Android 都能用。它的画质和自动边缘检测属于第一梯队，免费注册即得 5GB 云存储。本页把免费版的真实边界、订阅到底解锁什么一次说清，并在最后给出不用安装任何应用的浏览器扫描方案。",
+  "ctas": [
+    {
+      "label": "不用安装，直接扫描",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "at-a-glance",
+      "title": "一眼看清",
+      "body": "先给结论。下表是 Adobe Scan 的核心事实，均来自 Adobe 官方文档与帮助页。",
+      "table": {
+        "caption": "Adobe Scan 核心信息",
+        "columns": [
+          "项目",
+          "内容"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "平台",
+              "iOS / Android"
+            ],
+            "status": "working",
+            "recordKey": "adobe-platform",
+            "evidenceRefs": [
+              "ev_086",
+              "ev_093"
+            ],
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://helpx.adobe.com/cn/mobile-apps/help/adobe-scan-faq.html"
+          },
+          {
+            "cells": [
+              "收费",
+              "应用免费，高级功能需订阅"
+            ],
+            "status": "working",
+            "recordKey": "adobe-price",
+            "evidenceRefs": [
+              "ev_088"
+            ],
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://www.adobe.com/devnet-docs/adobescan/ios/tw/managingsubscriptions.html"
+          },
+          {
+            "cells": [
+              "云存储",
+              "免费 5GB，订阅后 20GB"
+            ],
+            "status": "working",
+            "recordKey": "adobe-storage",
+            "evidenceRefs": [
+              "ev_088",
+              "ev_093"
+            ],
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://helpx.adobe.com/cn/mobile-apps/help/adobe-scan-faq.html"
+          },
+          {
+            "cells": [
+              "OCR 免费额度",
+              "5 页，订阅后提高到 100 页"
+            ],
+            "status": "working",
+            "recordKey": "adobe-ocr",
+            "evidenceRefs": [
+              "ev_089"
+            ],
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://bilt.me/apps/adobe-scan"
+          },
+          {
+            "cells": [
+              "扫描结果去向",
+              "保存到 Adobe 云存储"
+            ],
+            "status": "working",
+            "recordKey": "adobe-cloud",
+            "evidenceRefs": [
+              "ev_095"
+            ],
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://www.adobe.com/devnet-docs/adobescan/android/cn/scan.html"
+          }
+        ],
+        "lastCheckedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "free-vs-premium",
+      "title": "免费版与订阅的分界",
+      "body": "Adobe 官方订阅说明列得很清楚：免费版覆盖日常拍摄扫描，订阅解锁的是高级处理项。",
+      "items": [
+        {
+          "title": "免费版能做",
+          "body": "自动边缘检测、背景清理、多页 PDF、基础 OCR、5GB 云存储同步。日常归档和报销票据拍摄够用。"
+        },
+        {
+          "title": "订阅解锁",
+          "body": "PDF 转存为其他格式、更高的 OCR 上限（到 100 页）、压缩 PDF、云存储从 5GB 加到 20GB。按月或按年自动扣费。"
+        },
+        {
+          "title": "要注意",
+          "body": "扫描件默认存到 Adobe 云端，部分功能需要联网。对敏感证件，上传是很多人犹豫的原因。"
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "title": "使用流程",
+      "body": "官方 Android 文档描述的流程很短，上手门槛低。",
+      "steps": [
+        {
+          "title": "打开应用等相机就绪",
+          "body": "自动捕获模式下，应用检测到文档放正后会自动拍摄。"
+        },
+        {
+          "title": "查看与修改",
+          "body": "拍完点缩略图检查，可调整裁切边界后保存。"
+        },
+        {
+          "title": "自动存入云端",
+          "body": "图像转成 PDF 后保存到 Adobe 云存储，多设备可访问。"
+        }
+      ]
+    },
+    {
+      "id": "when-browser-instead",
+      "title": "什么情况不用装应用",
+      "body": "如果只是偶尔把一份文件拍成 PDF，装一个应用再注册账号就显得重了。[扫描工具](/)在浏览器里完成裁边、校正和增强，文件不上传，导出的 PDF 和 JPG 无水印，也不用注册。iOS 和 Android 手机浏览器都能直接用。",
+      "items": [
+        {
+          "title": "适合直接用本站",
+          "body": "临时扫描一两页、不想上传云端、只要干净的 PDF 或图片结果。"
+        },
+        {
+          "title": "适合 Adobe Scan",
+          "body": "长期归档、要跨设备同步、或需要订阅级的 OCR 量。"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Adobe Scan 免费版真的免费吗？",
+      "answer": "应用本体免费，拍摄、边缘检测、多页 PDF 和 5GB 云存储都不收费。但免费 OCR 只到 5 页，导出其他格式、压缩 PDF 和更大存储需要订阅，订阅按月或按年自动扣费。"
+    },
+    {
+      "question": "用 Adobe Scan 扫描的文件会传到哪里？",
+      "answer": "官方文档说明扫描结果会保存到 Adobe 云存储，免费版有 5GB。也就是说文件会离开手机；如果希望文件完全不离开设备，需要选本地处理的工具。"
+    },
+    {
+      "question": "不想注册账号，怎么把文件拍成扫描件？",
+      "answer": "可以用浏览器方案：在扫描工具的首页打开相机或选照片，页面自动裁边、校正并生成无水印 PDF，全程在设备上完成，无需注册，也没有页数扣减。"
+    },
+    {
+      "question": "Adobe Scan 能识别中文吗？",
+      "answer": "可以。中文 OCR 在免费版受 5 页额度限制，订阅后上限到 100 页。识别结果是文本层，可复制和检索。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Adobe Scan 评测：免费扫描应用与云存储",
+        "author": {
+          "@type": "Organization",
+          "name": "扫描工具"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "扫描工具"
+        },
+        "url": "https://site.example/scan-guides/adobe-scan/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Adobe Scan 免费版真的免费吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "应用本体免费，拍摄、边缘检测、多页 PDF 和 5GB 云存储都不收费。但免费 OCR 只到 5 页，导出其他格式、压缩 PDF 和更大存储需要订阅。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "用 Adobe Scan 扫描的文件会传到哪里？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "官方文档说明扫描结果会保存到 Adobe 云存储，免费版有 5GB。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

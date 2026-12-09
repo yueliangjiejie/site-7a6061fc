@@ -4,7 +4,6 @@
 // rendered head via React's stylesheet precedence, so the link lands beside
 // the site's recipe sheet.
 import "./globals.css";
-import "./compositions.css";
 
 export const metadata = {
   title: "Shipsite Generated Site",

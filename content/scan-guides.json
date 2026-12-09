@@ -1,11 +1,11 @@
 {
-  "title": "文档扫描指南：证件与文件怎么做扫描件 - 扫描工具",
-  "description": "文档扫描按文件类型各有讲究。这份指南给出身份证、发票、作业三类扫描件的具体拍照步骤，以及光线、自动裁边、多页 PDF 等通用要点。",
-  "h1": "文档扫描指南",
-  "heroText": "做一份能用的扫描件，难点不在拍照，而在每类文件的要求不一样：身份证要四角完整，发票要号码清晰，作业要按页排序。这份文档扫描指南按文件类型分篇讲做法，你先在下面找到自己那份文件，再按步骤拍。所有做法都用[首页的免费扫描工具](/)就能完成，照片在你自己的设备上处理，导出的扫描件不带水印。",
+  "title": "文档扫描指南：证件、发票、作业扫描件怎么做 - 扫描工具",
+  "description": "文档扫描怎么做？本指南整理身份证、发票、作业等扫描件的拍摄与导出要点，并评测常用扫描应用，手机拍照即可生成无水印 PDF。",
+  "h1": "扫描指南：各类文档扫描件怎么做",
+  "heroText": "这一页是扫描工具的文档扫描指南目录：按你要扫的东西找做法，身份证、发票、学生作业各有专门的页面，讲清拍摄角度、比例和导出格式；扫描应用评测则帮你选工具。所有指南都对应本站的在线扫描工具——手机拍一张照片，浏览器自动裁边、校正、增强，直接得到无水印 PDF 或 JPG，文件不上传、无需注册。先去[首页用工具扫一份](/)试试，再回头看对应指南。",
   "ctas": [
     {
-      "label": "打开扫描工具",
+      "label": "开始扫描",
       "href": "/",
       "primary": true
     }
@@ -13,63 +13,131 @@
   "sections": [
     {
       "id": "doc-type-list",
-      "title": "按文件类型找做法",
-      "body": "每种文件要交出去的场合不同，扫描件的做法也不同。下面三篇指南各讲一类文件，从拍摄到导出一步步给出。先点开你手里这份文件的那篇。",
+      "title": "按文档类型找做法",
+      "body": "不同扫描件的要求不一样：证件要完整清晰、比例不能变形，发票要票面信息可读，作业要页序完整、字迹清楚。想先看工具再决定用哪个，可以读 [Document Scanner 评测](/scan-guides/document-scanner/)、[扫描全能王评测](/scan-guides/camscanner/) 或本站工具与它的[逐项对比](/vs-camscanner/)。",
       "items": [
         {
           "title": "身份证扫描件",
-          "body": "办业务、网上提交实名材料时最常用。关键是正反两面都要拍、四角不缺、字迹清楚。完整步骤见[身份证扫描件怎么做](/scan-guides/shenfen-zheng/)。"
+          "body": "身份证扫描件常用于报名、办事和实名材料。指南讲清正反面怎么拍、黑白还是彩色、比例如何不出错，以及用手机生成一张合规扫描件的完整做法。见[身份证扫描件怎么做](/scan-guides/shenfen-zheng/)。"
         },
         {
           "title": "发票扫描件",
-          "body": "报销票据要号码、金额、抬头都能看清，财务才收。多张票据怎么拼成一份 PDF 也有讲究，见[发票扫描件怎么做](/scan-guides/fapiao/)。"
+          "body": "报销要的发票扫描件，重点是票号、金额、开票方这些信息清晰可读，打印出来不糊。指南覆盖增值税电子发票截图和纸质发票拍照两种情况。见[发票扫描件怎么做](/scan-guides/fapiao/)。"
         },
         {
-          "title": "作业扫描件",
-          "body": "交老师要按页排好序、字迹不发虚，手机拍完直接变成一个 PDF。做法见[作业扫描件怎么交](/scan-guides/zuoye/)。"
-        },
-        {
-          "title": "其他常见任务",
-          "body": "手里是一叠照片而不是上面三类文件？用[图片转 PDF](/image-to-pdf/) 把它们合成一个文件；要把拍到的文字提取出来编辑，用[首页的 OCR 文字识别工具](/#ocr-tool)；想知道手机扫描和装 App 的差别，看[扫描全能王替代品](/vs-camscanner/)的逐项对比。"
+          "title": "学生作业",
+          "body": "整本作业要按页序合成一个文件交上去。指南讲固定机位、页面摆正、逐页拍照后合成 PDF 的做法，多页批量扫描一次搞定。见[作业扫描件怎么做](/scan-guides/zuoye/)。"
         }
-      ]
+      ],
+      "table": {
+        "caption": "站内评测过的扫描应用一览",
+        "columns": [
+          "应用",
+          "定位",
+          "价格",
+          "评测"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Document Scanner",
+              "开源免费扫描应用，支持自动边缘检测与多页 PDF",
+              "完全免费",
+              "已评测"
+            ],
+            "status": "working",
+            "recordKey": "document-scanner",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
+          },
+          {
+            "cells": [
+              "Adobe Scan",
+              "高画质扫描，附 5GB 免费云存储",
+              "免费，存储可付费扩容",
+              "已评测"
+            ],
+            "status": "working",
+            "recordKey": "adobe-scan",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
+          },
+          {
+            "cells": [
+              "扫描全能王 (CamScanner)",
+              "综合扫描工具，OCR、图片转 Word、手写批注",
+              "基础功能免费，高级功能订阅制",
+              "已评测"
+            ],
+            "status": "working",
+            "recordKey": "camscanner",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
+          },
+          {
+            "cells": [
+              "jscanify",
+              "开源文档扫描库，可在浏览器里做边缘检测",
+              "免费开源",
+              "已评测"
+            ],
+            "status": "working",
+            "recordKey": "jscanify",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/"
+          },
+          {
+            "cells": [
+              "Scanbot SDK",
+              "商业文档扫描 SDK，含 glare 抑制与文档质量分析",
+              "商业授权",
+              "已评测"
+            ],
+            "status": "working",
+            "recordKey": "scanbot-sdk",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-05"
+      }
     },
     {
       "id": "general-tips",
-      "title": "通用拍摄要点",
-      "body": "不管扫哪类文件，画面质量都取决于同样几件事。按下面五步拍，绝大多数扫描件一次就能过。",
+      "title": "拍照转 PDF 的通用要点",
+      "body": "无论扫什么，画面质量都由拍摄决定，工具只负责校正和增强。这五点做好，扫描件就能直接交差。",
       "steps": [
         {
-          "title": "找均匀的光",
-          "body": "对着窗户自然光或一盏顶灯拍，别让台灯在纸面上投下手或手机的影子。影子会让字迹发灰，识别和打印都受影响。"
+          "title": "光线均匀，避开阴影",
+          "body": "在明亮的漫射光下拍，不要让手或手机在纸面上投影子；反光的塑封证件稍微换个角度，避开白色光斑。"
         },
         {
-          "title": "把纸压平",
-          "body": "纸张卷边或折角会在照片里留黑边。放在硬桌面上，用手压住四角再拍。"
+          "title": "纸面摆正、占满画面",
+          "body": "把纸放在纯色背景上，四边留一点空隙。工具会自动裁边并做透视校正，拍歪一点也能拉正，但摆正能保留更多边缘内容。"
         },
         {
-          "title": "拍满整页、留一点边",
-          "body": "让整页纸都进画面，四周多留一小圈背景。工具会自动裁边，只保留纸面本身，不用你手动框。"
+          "title": "一页一拍，页序别乱",
+          "body": "多页材料按顺序逐页拍。需要合并时用[图片转 PDF 工具](/image-to-pdf/)把多张图按页序合成一个文件，支持批量扫描场景。"
         },
         {
-          "title": "多页按顺序拍",
-          "body": "一次拍完所有页再导出，页码顺序就是文件顺序。要一次处理几份文件时，逐份拍、逐份导出，或用批量扫描连续拍完再分开导出。"
+          "title": "导出前检查文字",
+          "body": "增强后放大看一遍关键字段：证件号码、金额、姓名。要让机器读文字的场合，本站工具可在浏览器里做 OCR 文字识别，识别简体中文和英文，文件同样不上传。"
         },
         {
-          "title": "导出成 PDF",
-          "body": "拍完直接[扫描成 PDF](/)导出，文件不带水印，可以马上发送或打印。"
+          "title": "选对输出格式",
+          "body": "交材料通常要 PDF，留档或插进文档用 JPG。本站两种都支持，导出的文件没有水印。"
         }
       ]
     },
     {
       "id": "closing",
-      "title": "现在就试",
-      "body": "在首页打开工具，拍一份文件，几秒钟就能拿到扫描件。"
+      "title": "开始扫描",
+      "body": "指南看完了，点上面的“开始扫描”，在首页把要扫的那份材料处理掉。"
     },
     {
       "id": "doc-types-directory",
       "title": "扫描指南",
-      "body": "[Document Scanner](/scan-guides/document-scanner/) · [Adobe Scan](/scan-guides/adobe-scan/) · [扫描全能王 (CamScanner)](/scan-guides/camscanner/) · [jscanify](/scan-guides/jscanify/) · [Scanbot SDK](/scan-guides/scanbot-sdk/)",
+      "body": "",
       "table": {
         "columns": [
           "名称",
@@ -206,40 +274,41 @@
   ],
   "faq": [
     {
-      "question": "手机拍的照算扫描件吗？",
-      "answer": "多数场合算。扫描件的实质是页面平整、四角完整、字迹清晰的图像文件，用手机按上面的要点拍，再自动裁边、导出成 PDF，效果和扫描仪出来的件是一样的。个别办事窗口只收扫描仪原件时，以对方要求为准。"
+      "question": "用手机拍文档，能达到扫描件的要求吗？",
+      "answer": "可以。扫描件的核心要求是纸面平整摆正、光线均匀、文字清晰，这几条手机拍摄都能做到。拍完后工具会自动裁边、校正透视并增强对比，导出的 PDF 打印或线上提交都符合常规要求。具体到每一类材料，按对应指南的步骤拍即可。"
     },
     {
-      "question": "扫出来的文字能复制吗？",
-      "answer": "导出的 PDF 本身是图像，不能直接选字。需要复制或编辑文字时，用站内的 OCR 文字识别，它能在你设备上把简体中文和英文识别成可编辑文本，照片不上传。"
+      "question": "这份扫描件免费吗？会加水印吗？",
+      "answer": "本站的扫描、图片转 PDF 和文字识别都在浏览器里完成，免费使用，导出的文件没有水印，也不需要注册账号。文件只在你自己的设备上处理，不会上传到服务器。"
     },
     {
-      "question": "需要注册账号或装 App 吗？",
-      "answer": "不需要。免费扫描和 OCR 都在浏览器里完成，打开网页就能用，没有注册、登录或每日次数限制；专业版才需要账号，用它的云端高精度识别。"
+      "question": "多页文档怎么合成一个 PDF？",
+      "answer": "逐页拍照后，把图片按页序交给图片转 PDF 工具，一次性合成一个多页 PDF，页序可以调整。作业、合同这类多页材料都这样处理，具体步骤在作业指南里有完整演示。"
     },
     {
-      "question": "什么时候才需要专业版？",
-      "answer": "免费路径在你的设备上出扫描件，够大多数用途。需要云端高精度识别引擎、可搜索的双层 PDF，或每月大量页面要在云端识别时，再考虑付费的[专业版订阅](/pricing/)；价格和每月额度见价格页。"
+      "question": "哪款扫描应用适合我？",
+      "answer": "看你的用途：只用基础扫描，开源免费的 Document Scanner 就够；需要文字转 Word、手写批注，扫描全能王功能最全，但高级功能要订阅；介意水印或付费墙，可以直接用本站的免费在线工具，在浏览器里完成扫描和文字识别。"
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "文档扫描指南",
-    "name": "文档扫描指南",
-    "description": "按文件类型分篇的文档扫描指南：身份证、发票、作业三类扫描件的具体做法与通用拍摄要点。",
-    "inLanguage": "zh-CN",
-    "author": {
-      "@type": "Organization",
-      "name": "扫描工具"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "扫描工具"
-    },
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": "https://site.example/scan-guides/"
-    }
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "扫描指南：各类文档扫描件怎么做",
+        "description": "按文档类型整理扫描件的拍摄与导出要点，并评测常用扫描应用。",
+        "inLanguage": "zh-CN",
+        "author": {
+          "@type": "Organization",
+          "name": "扫描工具"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "扫描工具"
+        },
+        "url": "https://site.example/scan-guides/",
+        "mainEntityOfPage": "https://site.example/scan-guides/"
+      }
+    ]
   }
 }

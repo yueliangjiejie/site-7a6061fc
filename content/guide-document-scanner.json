@@ -1,0 +1,175 @@
+{
+  "title": "Document Scanner 评测：开源免费扫描应用",
+  "description": "Document Scanner 评测：开源免费、支持自动裁边、透视校正、OCR文字识别与多页 PDF 导出；与 Adobe Scan、扫描全能王逐项对比。",
+  "h1": "Document Scanner 评测",
+  "heroText": "Document Scanner 是一款完全开源免费的 Android 扫描应用：自动边缘检测、视角校正、OCR文字识别、多页 PDF 都不设付费墙，从 Google Play 或 F-Droid 安装。这一页按功能逐项核它的承诺，并和 Adobe Scan、扫描全能王对比，给不同需求的人一个选择依据。",
+  "ctas": [
+    {
+      "label": "在浏览器里试免费扫描",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "看全部扫描指南",
+      "href": "/scan-guides/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "它是什么，免在哪些地方",
+      "body": "Document Scanner 以「完全开源免费」为核心卖点，扫描、OCR、多页 PDF 导出等常用能力不收费，也没有云存储绑定——扫描件留在本机。对不想要的账号和订阅的人来说，这是它和商业扫描应用最根本的差别。",
+      "image": {
+        "src": "/images/browser-workspace.jpg",
+        "alt": "在电脑浏览器里整理扫描文档",
+        "credit": "Christina Morillo via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/person-s-hands-on-top-of-macbook-air-1181307/"
+      }
+    },
+    {
+      "id": "comparison-table",
+      "title": "同类应用逐项对比",
+      "body": "下表按各应用官方页与公开对比资料核对的功能与价格，云存储列是商业应用与开源应用差别最大的一项。",
+      "table": {
+        "caption": "Document Scanner 与主流扫描应用对比（2026-12-05 核对）",
+        "columns": [
+          "应用",
+          "许可",
+          "价格",
+          "OCR 文字识别",
+          "云存储",
+          "多页 PDF"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Document Scanner",
+              "完全开源免费",
+              "完全免费",
+              "支持",
+              "无",
+              "支持"
+            ],
+            "status": "working",
+            "recordKey": "document-scanner",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
+          },
+          {
+            "cells": [
+              "Adobe Scan",
+              "免费扫描应用",
+              "免费（5GB 云存储，付费升级空间）",
+              "支持",
+              "5GB 免费",
+              "支持"
+            ],
+            "status": "working",
+            "recordKey": "adobe-scan",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
+          },
+          {
+            "cells": [
+              "扫描全能王 (CamScanner)",
+              "综合扫描工具",
+              "基础功能免费，高级功能订阅制",
+              "支持且识别准确",
+              "有限免费空间",
+              "支持"
+            ],
+            "status": "working",
+            "recordKey": "camscanner",
+            "observedAt": "2026-11-23",
+            "sourceUrl": "https://play.google.com/store/apps/details?id=com.intsig.camscanner"
+          },
+          {
+            "cells": [
+              "jscanify",
+              "开源文档扫描库",
+              "免费开源",
+              "—",
+              "—",
+              "—"
+            ],
+            "status": "working",
+            "recordKey": "jscanify",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/"
+          },
+          {
+            "cells": [
+              "Scanbot SDK",
+              "商业文档扫描 SDK",
+              "商业授权",
+              "—",
+              "—",
+              "—"
+            ],
+            "status": "working",
+            "recordKey": "scanbot-sdk",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "who-fits",
+      "title": "不同需求怎么选",
+      "body": "没有一个应用对所有场景都赢，按你要扫描的东西选。",
+      "items": [
+        {
+          "title": "只要扫描件，不想要订阅",
+          "body": "Document Scanner 够用：裁边、校正、多页 PDF、OCR 都有，且全程无付费墙。代价是界面和细节打磨不如商业应用，手写批注、图片转 Word 这类进阶功能没有。"
+        },
+        {
+          "title": "扫描件要跟着设备走",
+          "body": "Adobe Scan 的 5GB 免费云存储让扫描件在手机和电脑间同步，接受登录 Adobe 账号就选它。"
+        },
+        {
+          "title": "要批注、转 Word、签名",
+          "body": "扫描全能王的综合功能最全（手写批注、图片转 Word、签名都有），但高级功能要订阅，免费空间有限；在意订阅的话先试用再决定。"
+        },
+        {
+          "title": "要的是浏览器里的工具，不是 App",
+          "body": "本站的扫描工具把裁边、校正、增强和扫描成PDF放在网页里做，文件不上传，无需注册；App 装不了或不想装的时候用它。"
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "下一步",
+      "body": "不装 App 也能把纸变扫描件。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Document Scanner 真的完全免费吗？",
+      "answer": "是。它的功能表把价格列为「完全免费」，OCR、多页 PDF 等常用能力都在开源许可下提供，没有订阅档位；安装渠道是 Google Play 或 F-Droid。"
+    },
+    {
+      "question": "它和扫描全能王最大的区别是什么？",
+      "answer": "收费模式和云绑定。Document Scanner 开源免费、无云存储；扫描全能王综合功能更强但高级功能订阅制，免费空间有限。要免费省心选前者，要批注和转 Word 选后者。"
+    },
+    {
+      "question": "开源扫描应用值得担心数据安全吗？",
+      "answer": "开源意味着扫描处理逻辑可被公开审查，且 Document Scanner 无云存储，扫描件留在本机。这是它相对闭源云扫描应用的实在优势，不是营销话术。"
+    },
+    {
+      "question": "不想装 App，浏览器里能完成同样的活吗？",
+      "answer": "能。本站首页的工具在浏览器内完成裁边、校正、增强和导出，无水印、文件不上传；一次处理很多页的方案，见[专业版价格](/pricing/)。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Document Scanner 评测",
+    "publisher": {
+      "@type": "Organization",
+      "name": "扫描工具"
+    }
+  }
+}

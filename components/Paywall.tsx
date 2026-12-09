@@ -26,9 +26,7 @@
 //
 // Every word is a prop (lib/ui-strings.ts and the contract), never a literal here, and every price comes from the
 // pricing contract's entry offer: offer.button, offer.terms and offer.href are the contract's own (Shipsite's brief
-// gives them). The button links the offer's href: /api/pay/checkout while sales run, or /pricing/ while they are
-// paused (free-first launch: the card stays, the link goes to the pricing page, no checkout control renders).
-// There is no slot for counts, reviews or deadlines.
+// gives them). The button links /api/pay/checkout only. There is no slot for counts, reviews or deadlines.
 //
 // Funnel and experiment marks (selling funnel contract): each card carries data-shipsite-paywall with
 // data-shipsite-moment, data-shipsite-offer and, when given, data-shipsite-variant; its button carries
@@ -37,7 +35,6 @@
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
-import { track } from "../lib/analytics";
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
 
@@ -51,7 +48,7 @@ export type PaywallOffer = {
   button: string;
   /** The terms line under it: "then $9/month"; null when nothing follows today's price. */
   terms: string | null;
-  /** Straight to the plan's checkout: "/api/pay/checkout?plan=studio"; /pricing/ while sales are paused. */
+  /** Straight to the plan's checkout: "/api/pay/checkout?plan=studio". */
   href: string;
 };
 
@@ -66,17 +63,9 @@ type Marks = {
 
 const TAG = /^[a-z0-9][a-z0-9_.-]{0,39}$/i;
 
-const CHECKOUT_HREF = /^\/api\/pay\/checkout(?:[/?#]|$)/;
-const PRICING_HREF = /^\/pricing\/?(?:[?#].*)?$/;
-
-/** Whether the offer's link is the plan's checkout (only then does the CTA carry the checkout marks). */
-function isCheckoutHref(href: string): boolean {
-  return CHECKOUT_HREF.test(href);
-}
-
-/** Whether an offer can be shown: words for its button, a funnel id, and a link straight to checkout — or, while sales are paused, to the pricing page. */
+/** Whether an offer can be shown: words for its button, a funnel id, and a link straight to checkout. */
 export function offerIsShowable(offer: PaywallOffer | null | undefined): offer is PaywallOffer {
-  return Boolean(offer && TAG.test(offer.id) && TAG.test(offer.tierId) && offer.button.trim() && (isCheckoutHref(offer.href) || PRICING_HREF.test(offer.href)));
+  return Boolean(offer && TAG.test(offer.id) && TAG.test(offer.tierId) && offer.button.trim() && /^\/api\/pay\/checkout(?:[/?#]|$)/.test(offer.href));
 }
 
 // ---- One offer per moment: the page-level registry ----
@@ -167,13 +156,7 @@ function cardMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Re
 }
 
 function ctaMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Record<string, string> {
-  const out: Record<string, string> = { "data-shipsite-cta": "", "data-shipsite-moment": moment, "data-shipsite-offer": offer.id };
-  // The checkout marks exist only on a real checkout control; a card that links
-  // the pricing page (sales paused) is an upgrade prompt, not one.
-  if (isCheckoutHref(offer.href)) {
-    out["data-shipsite-checkout"] = "";
-    out["data-product"] = offer.tierId;
-  }
+  const out: Record<string, string> = { "data-shipsite-cta": "", "data-shipsite-moment": moment, "data-shipsite-offer": offer.id, "data-shipsite-checkout": "", "data-product": offer.tierId };
   if (marks.variant && TAG.test(marks.variant)) out["data-shipsite-variant"] = marks.variant;
   return out;
 }
@@ -217,23 +200,9 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
 }
 
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
-  const linkRef = useRef<HTMLAnchorElement>(null);
-  const shownSent = useRef(false);
-  // Growth funnel: the upgrade prompt's own events, once per shown card (offer,
-  // moment). Fires when the card's button has actually laid out on screen; the
-  // card renders nothing until it is shown, so the mount itself is the moment.
-  useEffect(() => {
-    const el = linkRef.current;
-    if (!el || shownSent.current) return;
-    const box = el.getBoundingClientRect();
-    if (box.width <= 0 || box.height <= 0) return;
-    shownSent.current = true;
-    track("upgrade_prompt_shown", { moment, offer_id: offer.id, plan: offer.tierId, href: offer.href });
-  }, [moment, offer.id, offer.tierId, offer.href]);
-  const clicked = () => track("upgrade_prompt_clicked", { moment, offer_id: offer.id, plan: offer.tierId, href: offer.href });
   return (
     <>
-      <a ref={linkRef} href={offer.href} onClick={clicked} {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
+      <a href={offer.href} {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
     </>
   );

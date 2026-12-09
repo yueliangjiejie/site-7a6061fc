@@ -1,0 +1,202 @@
+{
+  "title": "jscanify 评测：开源浏览器文档扫描库 - 扫描工具",
+  "description": "jscanify 是开源的 JavaScript 文档扫描库：纸检测、畸变校正、眩光抑制。本页说清它能做什么、不做什么，适合谁。",
+  "h1": "jscanify 评测：开源浏览器文档扫描库",
+  "heroText": "jscanify 是一个免费开源的 JavaScript 文档扫描库，基于 OpenCV.js 构建，可以在浏览器和 Node.js 里运行。它能检测图片里的纸张并做畸变校正，但它是给开发者用的库，不是一个开箱即用的扫描应用。本页说清它的能力边界，以及普通访客该用什么。",
+  "ctas": [
+    {
+      "label": "直接在浏览器扫描",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "at-a-glance",
+      "title": "一眼看清",
+      "body": "下表综合官方仓库文档与第三方对比页的事实。",
+      "table": {
+        "caption": "jscanify 核心信息",
+        "columns": [
+          "项目",
+          "内容"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "性质",
+              "免费开源的 JavaScript 文档扫描库"
+            ],
+            "status": "working",
+            "recordKey": "js-nature",
+            "evidenceRefs": [
+              "ev_097",
+              "ev_100"
+            ],
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://github.com/puffinsoft/jscanify"
+          },
+          {
+            "cells": [
+              "技术基础",
+              "OpenCV.js，支持浏览器与 Node.js"
+            ],
+            "status": "working",
+            "recordKey": "js-stack",
+            "evidenceRefs": [
+              "ev_099"
+            ],
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://medevel.com/jscanify-document-scanner"
+          },
+          {
+            "cells": [
+              "当前版本",
+              "1.4.3"
+            ],
+            "status": "working",
+            "recordKey": "js-version",
+            "evidenceRefs": [
+              "ev_098"
+            ],
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://github.com/puffinsoft/jscanify/blob/master/package.json"
+          },
+          {
+            "cells": [
+              "核心能力",
+              "纸张检测与高亮、畸变校正、眩光抑制、实时摄像头检测"
+            ],
+            "status": "working",
+            "recordKey": "js-features",
+            "evidenceRefs": [
+              "ev_097",
+              "ev_085",
+              "ev_102"
+            ],
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://github.com/puffinsoft/jscanify"
+          },
+          {
+            "cells": [
+              "PDF 导出",
+              "不内置，需要额外库"
+            ],
+            "status": "working",
+            "recordKey": "js-pdf",
+            "evidenceRefs": [
+              "ev_085"
+            ],
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/"
+          },
+          {
+            "cells": [
+              "用户界面",
+              "不提供，开发者需自建"
+            ],
+            "status": "working",
+            "recordKey": "js-ui",
+            "evidenceRefs": [
+              "ev_085"
+            ],
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "can-and-cannot",
+      "title": "能做什么，不能做什么",
+      "body": "jscanify 专注做一件事：把一张照片里的纸张找出来并摆正。它不装成别的。",
+      "items": [
+        {
+          "title": "它做",
+          "body": "检测并高亮画面中的纸张、透视畸变校正、通过 extractPaper 输出指定尺寸的结果、处理摄像头实时画面。全程在本地运算，图像不离开设备。"
+        },
+        {
+          "title": "它不做",
+          "body": "没有界面、没有滤镜、没有自动拍摄、没有 PDF 导出，OCR 文字识别也不在能力清单里。这些都要开发者自己接别的库。"
+        },
+        {
+          "title": "维护节奏",
+          "body": "作为社区开源项目，更新和问题修复依赖维护者与社区贡献，长期节奏不如商业产品确定。"
+        }
+      ]
+    },
+    {
+      "id": "who-it-is-for",
+      "title": "给开发者，还是给普通访客",
+      "body": "如果你在给自己的网页或应用加扫描能力，jscanify 是一个值得先试的免费起点，官方文档和入门指南都在仓库里。如果你只是想把一份文件拍成扫描件，写代码就太绕了：[扫描工具](/)把同样的本地处理思路做成了现成页面，打开就能自动裁边、校正和增强，[导出成无水印的多页 PDF](/image-to-pdf/)，简体中文和英文的 OCR 文字识别也在浏览器内完成。",
+      "items": [
+        {
+          "title": "开发者",
+          "body": "npm 或 CDN 引入，几行代码拿到检测结果，适合做原型或内部工具。"
+        },
+        {
+          "title": "普通访客",
+          "body": "直接用做好的浏览器扫描页面，不用写一行代码。"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "jscanify 是免费的吗？",
+      "answer": "是。它免费开源，代码在 GitHub 公开，可以免费用在浏览器、Node.js、React 等环境，无需注册或授权费。"
+    },
+    {
+      "question": "jscanify 能直接导出 PDF 吗？",
+      "answer": "不能。它只负责检测和校正，输出画布结果；生成 PDF 需要再接一个额外的库。想要一步出 PDF，用做好的浏览器扫描页面更省事。"
+    },
+    {
+      "question": "jscanify 会把我的照片上传到服务器吗？",
+      "answer": "它的运算在本地完成，图像不离开设备。但这只是库本身的行为；把它接进哪个网站，还要看那个网站自己的处理方式。"
+    },
+    {
+      "question": "jscanify 和 Scanbot SDK 怎么选？",
+      "answer": "原型和预算有限选 jscanify；商业产品需要自动拍摄、用户引导、图像滤镜、文档质量分析和企业支持时，Scanbot SDK 更完整，收费为按年报价的授权模式。详见本站的 Scanbot SDK 评测。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "jscanify 评测：开源浏览器文档扫描库",
+        "author": {
+          "@type": "Organization",
+          "name": "扫描工具"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "扫描工具"
+        },
+        "url": "https://site.example/scan-guides/jscanify/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "jscanify 是免费的吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "是。它免费开源，代码在 GitHub 公开，可以免费用在浏览器、Node.js、React 等环境。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "jscanify 能直接导出 PDF 吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不能。它只负责检测和校正，生成 PDF 需要再接一个额外的库。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

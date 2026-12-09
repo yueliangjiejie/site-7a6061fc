@@ -1,0 +1,202 @@
+{
+  "title": "扫描全能王评测：功能、价格与免费版限制 - 扫描工具",
+  "description": "扫描全能王免费版带广告和水印，高级会员按订阅收费。本页说清它的功能边界，以及免费无水印的浏览器扫描替代。",
+  "h1": "扫描全能王评测：功能、价格与免费版限制",
+  "heroText": "扫描全能王（CamScanner）是用户量最大的手机扫描应用之一，功能覆盖扫描、OCR 文字识别、图片转 Word、手写批注和签名。它的官方 FAQ 也写明了免费版的代价：广告、导出水印和有限次数的 OCR。本页一次说清免费版能用到什么、高级会员解锁什么。",
+  "ctas": [
+    {
+      "label": "试试免费无水印方案",
+      "href": "/vs-camscanner/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "at-a-glance",
+      "title": "一眼看清",
+      "body": "下表来自扫描全能王官网与官方常见问题页。",
+      "table": {
+        "caption": "扫描全能王核心信息",
+        "columns": [
+          "项目",
+          "内容"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "平台",
+              "iOS / Android"
+            ],
+            "status": "working",
+            "recordKey": "cs-platform",
+            "evidenceRefs": [
+              "ev_086"
+            ],
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
+          },
+          {
+            "cells": [
+              "收费",
+              "基础功能免费，高级功能订阅制"
+            ],
+            "status": "working",
+            "recordKey": "cs-price",
+            "evidenceRefs": [
+              "ev_086"
+            ],
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
+          },
+          {
+            "cells": [
+              "免费版限制",
+              "有广告，导出带水印，OCR 次数有限"
+            ],
+            "status": "working",
+            "recordKey": "cs-free-limits",
+            "evidenceRefs": [
+              "ev_109",
+              "ev_114"
+            ],
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://www.camscanner.com/zh/faq"
+          },
+          {
+            "cells": [
+              "高级会员解锁",
+              "去广告去水印、更高画质、更多 OCR、PDF 转 Word、证件照、更多云存储和文件夹"
+            ],
+            "status": "working",
+            "recordKey": "cs-premium",
+            "evidenceRefs": [
+              "ev_109"
+            ],
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://www.camscanner.com/zh"
+          },
+          {
+            "cells": [
+              "OCR 语言",
+              "50+ 种，含中英混合文档"
+            ],
+            "status": "working",
+            "recordKey": "cs-ocr",
+            "evidenceRefs": [
+              "ev_108"
+            ],
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://m.onlinedown.net/soft/585912.htm"
+          }
+        ],
+        "lastCheckedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "free-version-limits",
+      "title": "免费版的三道限制",
+      "body": "官网明确列出升级高级会员「可去除广告和水印、获得更高画质扫描及更多 OCR 次数」。反过来说，免费版就是这三道限制。",
+      "items": [
+        {
+          "title": "广告",
+          "body": "打开应用即有广告，需要手动关闭，是免费版最影响体验的一项。"
+        },
+        {
+          "title": "水印",
+          "body": "免费导出的 PDF 和图片带「由扫描全能王创建」的水印，官方 FAQ 的解决办法是购买付费版或升级高级会员后重新导出。"
+        },
+        {
+          "title": "OCR 次数",
+          "body": "免费版提供有限次数的文字识别，用完后识别功能需要会员。"
+        }
+      ]
+    },
+    {
+      "id": "what-it-does-well",
+      "title": "它确实做得好的地方",
+      "body": "评测它也要说公道话：扫描全能王的功能广度在同类应用里是最大的。",
+      "items": [
+        {
+          "title": "自动裁边与图像增强",
+          "body": "拍摄后自动识别文档边界、增强对比、去阴影，识别准确率在印刷体上很高。"
+        },
+        {
+          "title": "文档处理一条龙",
+          "body": "扫描件转 Word、手写批注、签名、证件照，办公和学习场景覆盖完整，用户量大、生态成熟。"
+        }
+      ]
+    },
+    {
+      "id": "vs-this-site",
+      "title": "只要一份干净扫描件时",
+      "body": "如果你不需要转 Word 和批注，只要一份无水印的扫描件，[扫描工具 vs 扫描全能王](/vs-camscanner/)这篇对比把取舍列成了表。浏览器方案的免费扫描不用装应用、无广告，导出的 PDF 和 JPG 天然无水印，全程在你的设备上完成，文件不上传。需要云上批量处理更多页数时，再看[专业版](/pricing/)。",
+      "items": [
+        {
+          "title": "选扫描全能王",
+          "body": "需要转 Word、批注、签名、长期云同步，且愿意订阅。"
+        },
+        {
+          "title": "选本站",
+          "body": "偶尔扫描，在意无水印和隐私，不想装应用看广告。"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "扫描全能王免费版导出的文件有水印吗？",
+      "answer": "有。官方 FAQ 说明免费导出的 PDF 和图片带扫描全能王水印，去除办法是购买付费版或升级高级会员后重新导出。"
+    },
+    {
+      "question": "高级会员大概怎么收费？",
+      "answer": "订阅制，按月或按年购买，价格随应用商店渠道和活动变化。具体金额以应用内高级会员页显示为准，本页不给具体数字以免过时。"
+    },
+    {
+      "question": "有没有不带水印的免费替代？",
+      "answer": "有。浏览器的扫描工具在本地完成裁边、校正和增强，导出的 PDF 和 JPG 都没有水印，也不用注册账号。对比细节见扫描工具与扫描全能王的对比页。"
+    },
+    {
+      "question": "扫描全能王的 OCR 准确吗？",
+      "answer": "印刷体中文和英文识别准确率较高，支持 50 多种语言和中英混排。手写体和低质量拍摄仍是难点，任何工具都一样，拍清楚比选工具更影响结果。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "扫描全能王评测：功能、价格与免费版限制",
+        "author": {
+          "@type": "Organization",
+          "name": "扫描工具"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "扫描工具"
+        },
+        "url": "https://site.example/scan-guides/camscanner/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "扫描全能王免费版导出的文件有水印吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "有。官方 FAQ 说明免费导出的 PDF 和图片带扫描全能王水印。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "有没有不带水印的免费替代？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "有。浏览器的扫描工具在本地完成裁边、校正和增强，导出的 PDF 和 JPG 都没有水印。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

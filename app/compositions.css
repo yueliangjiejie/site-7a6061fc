@@ -99,7 +99,7 @@
   margin-bottom: 16px;
 }
 .lede {
-  color: var(--muted);
+  color: #43514F;
   font-size: 17px;
   max-width: 42ch;
 }
@@ -561,6 +561,12 @@
 }
 .ocr-strip .btn-secondary:hover {
   background: rgba(255, 255, 255, 0.08);
+}
+.ocr-strip .example-credit {
+  color: #c9dad6;
+}
+.ocr-strip .example-credit a {
+  color: #9fdccb;
 }
 .ocr-file {
   font-size: 14px;

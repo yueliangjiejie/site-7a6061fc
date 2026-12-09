@@ -699,7 +699,7 @@ export default function ScanStudio({ language }: { language: string }) {
               type="button"
               className="btn btn-primary btn-lg"
               data-jtbd-action=""
-              aria-disabled={pages.length === 0 || composing}
+              aria-disabled={composing}
               onClick={compose}
             >
               {primaryLabel}

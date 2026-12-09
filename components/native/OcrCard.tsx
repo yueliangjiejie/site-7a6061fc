@@ -251,7 +251,7 @@ export default function OcrCard({ language }: { language: string }) {
           type="button"
           className="btn btn-primary btn-lg"
           data-jtbd-action=""
-          aria-disabled={!chosen || working}
+          aria-disabled={working}
           onClick={run}
         >
           {working ? t.ocrRecognizing : chosen ? t.ocrStartReady : t.ocrStartIdle}

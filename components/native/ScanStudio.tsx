@@ -101,7 +101,7 @@ export default function ScanStudio({ language }: { language: string }) {
   const [margin, setMargin] = useState("10");
   // 上次导出后改过设置时，用新设置自动重新导出（结果跟随设置）。
   const exportedRef = useRef(false);
-  const settingsKey = `${fmt}|${bw}|${orientation}|${margin}`;
+  const settingsKey = `${fmt}|${bw}|${orientation}|${margin}|${preset}|${order}`;
   const [error, setError] = useState<string | null>(null);
   const [scanLabel, setScanLabel] = useState("");
   const [scanDone, setScanDone] = useState(0);
@@ -299,7 +299,7 @@ export default function ScanStudio({ language }: { language: string }) {
       // 空态按主按钮不静默：给一行看得见的提示、记一次任务失败，并把焦点送到选图入口。
       setError(t.errNoPages);
       setExportInfo(null);
-      setPdfPhase("idle");
+      setPdfPhase("error");
       track("task_error", { tool: "images-to-pdf", reason: "no_input" });
       inputRef.current?.focus();
       return;
@@ -307,15 +307,8 @@ export default function ScanStudio({ language }: { language: string }) {
     setError(null);
     exportedRef.current = true;
     setPdfPhase("working");
-    setExportInfo(null);
-    setJpgUrls((prev) => {
-      for (const j of prev) URL.revokeObjectURL(j.url);
-      return [];
-    });
-    setPdfUrl((u) => {
-      if (u) URL.revokeObjectURL(u);
-      return null;
-    });
+    // 重合成（改设置后自动再导出）时不清空旧结果：旧的下载链接与导出信息
+    // 留在页面上继续可用，成功后由下方各分支原地替换（旧 blob 地址随之释放）。
     await new Promise((r) => window.setTimeout(r, 30));
     try {
       const ordered = orderedEntries.map((entry) => entry.page);
@@ -364,6 +357,14 @@ export default function ScanStudio({ language }: { language: string }) {
           await new Promise((r) => window.setTimeout(r, 250));
         }
         setJpgUrls(made);
+        // JPG 模式同时备好同一份 PDF：切换格式后「下载 PDF」仍在，交 PDF 的场景随时能取。
+        const jpgPdfBytes = composePdf(ordered, { marginMm: Number(margin), orientation: orientation as Orientation });
+        const jpgPdfBlob = new Blob([jpgPdfBytes.slice()], { type: "application/pdf" });
+        setPdfBlob(jpgPdfBlob);
+        setPdfUrl((u) => {
+          if (u) URL.revokeObjectURL(u);
+          return URL.createObjectURL(jpgPdfBlob);
+        });
         setExportInfo({
           kind: "jpg",
           pages: ordered.length,
@@ -564,6 +565,11 @@ export default function ScanStudio({ language }: { language: string }) {
               {error}
             </p>
           ) : null}
+          {pages.length > 0 ? (
+            <p className="scan-status" data-scan-status="">
+              {t.scanStatusDone}
+            </p>
+          ) : null}
 
           <div className="scan-result">
             {pages.length > 0 ? (
@@ -698,7 +704,7 @@ export default function ScanStudio({ language }: { language: string }) {
             >
               {primaryLabel}
             </button>
-            {(exportInfo?.kind === "pdf" || exportInfo?.kind === "passport") && pdfUrl ? (
+            {pdfUrl ? (
               <a
                 className="btn btn-secondary btn-lg"
                 download={exportInfo?.kind === "passport" ? "passport.pdf" : "scan.pdf"}
@@ -761,7 +767,7 @@ export default function ScanStudio({ language }: { language: string }) {
                   tierId: "pro",
                   button: t.resultOfferButton,
                   terms: t.resultOfferTerms,
-                  href: "/api/pay/checkout?plan=pro",
+                  href: "/pricing/",
                 }}
                 title={t.resultOfferTitle}
                 bullets={t.resultOfferBullets}

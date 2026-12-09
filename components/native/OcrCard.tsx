@@ -6,7 +6,7 @@
 // engine-error state. Nothing is uploaded; the cloud lane in the backend
 // contract is a pro feature and carries its not-connected line here.
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { track } from "@/lib/analytics";
 
@@ -73,6 +73,12 @@ export default function OcrCard({ language }: { language: string }) {
   const [dragOver, setDragOver] = useState(false);
   const fileRef = useRef<File | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  // 首次交互前空闲时预取识别引擎（约 8 MB，同源托管），让首张小图的识别在秒级完成。
+  useEffect(() => {
+    const idle = (window as { requestIdleCallback?: (f: () => void) => number }).requestIdleCallback;
+    const start = () => void getWorker().catch(() => {});
+    if (idle) idle(start); else window.setTimeout(start, 1200);
+  }, []);
   const working = phase === "working";
 
   // 试试示例：取一张站点自带的公有领域示例图，作为访客的输入。
@@ -114,7 +120,12 @@ export default function OcrCard({ language }: { language: string }) {
   const run = async () => {
     const file = fileRef.current;
     if (!file || working) {
-      if (!file) inputRef.current?.focus();
+      if (!file) {
+        // 空态按主按钮不静默：给一行看得见的提示，并把焦点送到选图入口。
+        setError(t.errNoDoc);
+        setPhase("error");
+        inputRef.current?.focus();
+      }
       return;
     }
     if (!/image\/(jpeg|png|webp)/.test(file.type)) {
@@ -300,6 +311,7 @@ export default function OcrCard({ language }: { language: string }) {
             onChange={(e) => setText(e.target.value)}
             placeholder={t.ocrHint}
             aria-label={t.ocrHint}
+            data-ocr-text=""
             rows={10}
             spellCheck={false}
           />

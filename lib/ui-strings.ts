@@ -64,6 +64,8 @@ export type UiStrings = {
   ocrStripTip: string;
   errUnsupported: string;
   errNoPages: string;
+  scanStatusDone: string;
+  errNoDoc: string;
   errTooLarge: string;
   ariaRemove: (name: string) => string;
   // ocr card
@@ -193,7 +195,9 @@ const zh: UiStrings = {
   downloadJpg: "下载 JPG",
   ocrStripTip: "云端高精度中文识别（每月 300 页，需专业版）",
   errUnsupported: "暂不支持这种文件，请选择 JPG 或 PNG 图片",
-  errNoPages: "先选择要扫描的图片，再合成 PDF。",
+  errNoPages: "请先放入一张文档图片，再合成 PDF。",
+  scanStatusDone: "边缘已检测：页面已裁边增强，可合成 PDF",
+  errNoDoc: "请先放入一张文档图片。",
   errTooLarge: "图片过大，请选择 30 MB 以内的图片",
   ariaRemove: (name) => `移除 ${name}`,
   ocrChoose: "选择文件",
@@ -327,7 +331,9 @@ const en: UiStrings = {
   downloadJpg: "Download JPG",
   ocrStripTip: "High-accuracy Chinese cloud OCR (300 pages/month, Pro)",
   errUnsupported: "That file type is not supported — choose a JPG or PNG image",
-  errNoPages: "Choose the images first, then compose the PDF.",
+  errNoPages: "Add a document photo first, then compose the PDF.",
+  scanStatusDone: "Edges detected: pages cropped and enhanced — compose the PDF",
+  errNoDoc: "Add a document photo first.",
   errTooLarge: "Image too large — choose images under 30 MB",
   ariaRemove: (name) => `Remove ${name}`,
   ocrChoose: "Choose file",

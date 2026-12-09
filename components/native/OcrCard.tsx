@@ -312,7 +312,7 @@ export default function OcrCard({ language }: { language: string }) {
             placeholder={t.ocrHint}
             aria-label={t.ocrHint}
             data-ocr-text=""
-            rows={10}
+            rows={6}
             spellCheck={false}
           />
           <p className="ocr-status" data-ocr-status="">

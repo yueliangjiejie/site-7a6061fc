@@ -4,7 +4,6 @@
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { chromeConfigOf } from "../site/chrome-config";
 import ScanStudio from "./ScanStudio";
-import ImagesToPdfTool from "./ImagesToPdfTool";
 import OcrCard from "./OcrCard";
 import { FaqList, Rich } from "./parts";
 import type { NativeRouteProps } from "./registry";
@@ -83,16 +82,10 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </div>
         </div>
       </div>
-      <main id="main" className="after">
+      <main id="main" className="after home">
         {content.sections.map((s) => (
           <Section key={s.id} s={s} />
         ))}
-        <section id="images-to-pdf-tool" className="section">
-          <div className="container section-inner">
-            <h2>图片转 PDF</h2>
-            <ImagesToPdfTool language={config.language} />
-          </div>
-        </section>
         <section id="ocr-tool" className="section">
           <div className="container section-inner">
             <h2>文字识别</h2>
@@ -116,6 +109,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             <a className="btn btn-primary btn-lg" href="#scan-tool">
               回到扫描工具
             </a>
+            <p className="example-credit">内容最近核对：2026-12-05</p>
           </div>
         </section>
       </main>

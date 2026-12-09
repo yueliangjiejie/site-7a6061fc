@@ -837,6 +837,21 @@ details.faq,
   margin: 48px auto 0;
   padding: 0 24px;
 }
+
+/* Home reads shorter: tighter section rhythm (other pages keep the default) */
+main.home .section {
+  padding: 48px 0;
+}
+
+/* Tailwind preflight strips form-control borders; keep selects visible */
+select {
+  border: 1px solid #5b7a72;
+  border-radius: var(--radius-ctl);
+  padding: 6px 10px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
 .tool-return a {
   font-weight: 600;
 }

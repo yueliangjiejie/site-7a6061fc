@@ -712,15 +712,43 @@ async function payReturn(request, env) {
   const url = new URL(request.url);
   const order = url.searchParams.get("order") || "";
   let status = "pending";
+  let paidOrder = null;
   if (order && env.DB) {
     try {
       const row = await (await db(env))
-        .prepare("SELECT status FROM pay_orders WHERE id = ? OR provider_ref = ? ORDER BY created_at DESC LIMIT 1")
+        .prepare("SELECT id, plan, amount_usd, status FROM pay_orders WHERE id = ? OR provider_ref = ? ORDER BY created_at DESC LIMIT 1")
         .bind(order, order)
         .first();
-      if (row) status = row.status || "pending";
+      if (row) {
+        status = row.status || "pending";
+        paidOrder = row;
+      }
     } catch {
       status = "unknown";
+    }
+  }
+  // The paid funnel's checkout_completed step, written on the checkout's own
+  // success callback (this server-side success handler — never by the browser,
+  // the events route refuses the name), once per order so a page refresh
+  // cannot double-count it. plan and amount make the paid step readable.
+  if (status === "paid" && paidOrder && env.DB) {
+    try {
+      const database = await db(env);
+      const done = await database
+        .prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'checkout_completed' AND visitor_key = ?")
+        .bind(paidOrder.id)
+        .first();
+      if ((done?.n ?? 0) === 0) {
+        await recordFunnelEvent(database, "checkout_completed", "/api/pay/return", paidOrder.id, {
+          plan: paidOrder.plan,
+          plan_id: paidOrder.plan,
+          amount: paidOrder.amount_usd,
+          amount_usd: paidOrder.amount_usd,
+          order_id: paidOrder.id,
+        });
+      }
+    } catch {
+      /* bookkeeping never breaks the return page */
     }
   }
   return payReturnHtml(status, order);

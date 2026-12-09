@@ -761,7 +761,7 @@ export default function ScanStudio({ language }: { language: string }) {
                   tierId: "pro",
                   button: t.resultOfferButton,
                   terms: t.resultOfferTerms,
-                  href: "/api/pay/checkout?plan=pro",
+                  href: "/pricing/",
                 }}
                 title={t.resultOfferTitle}
                 bullets={t.resultOfferBullets}

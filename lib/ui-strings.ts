@@ -124,6 +124,7 @@ export type UiStrings = {
   resultOfferButton: string;
   resultOfferTerms: string;
   resultOfferWorkaround: string;
+  waitOfferLine: string;
   exampleLoad: string;
   creditPre: string;
   itpCreditPre: string;
@@ -259,6 +260,7 @@ const zh: UiStrings = {
   resultOfferButton: "升级专业版 — $3.99/月",
   resultOfferTerms: "按月计费 $3.99/月；也可选年付 $39.99，折合每月约 $3.33。",
   resultOfferWorkaround: "免费扫描继续可用：裁边、增强与 PDF 合成仍在浏览器内完成，无需付费。",
+  waitOfferLine: "处理进行中，请稍候。等待时也可以了解：专业版每月 300 页云端高精度识别，单次批量最多 100 页。",
   exampleLoad: "试试示例",
   creditPre: "示例图片：《独立宣言》扫描件与林肯像，来自 ",
   itpCreditPre: "示例图片来自 ",
@@ -395,6 +397,7 @@ const en: UiStrings = {
   resultOfferButton: "Upgrade to Pro — $3.99/month",
   resultOfferTerms: "Billed monthly at $3.99; or yearly at $39.99, about $3.33 a month.",
   resultOfferWorkaround: "Free scanning keeps working: crop, enhance and PDF export stay in your browser, nothing to pay.",
+  waitOfferLine: "Still processing — one moment. While you wait: Pro adds 300 pages/month of cloud recognition, up to 100 pages per batch.",
   exampleLoad: "Try a sample",
   creditPre: "Sample images: a scan of the Declaration of Independence and a Lincoln portrait, from ",
   itpCreditPre: "Sample images from ",

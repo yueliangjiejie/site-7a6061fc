@@ -674,9 +674,9 @@ async function payCheckout(request, env) {
   try {
     await (await db(env))
       .prepare(
-        "INSERT INTO pay_orders (id, user_id, plan, amount_usd, status, provider_ref, created_at) VALUES (?, ?, ?, ?, 'pending', ?, ?)",
+        "INSERT INTO pay_orders (id, user_id, plan, amount_usd, status, provider_ref, funnel, created_at) VALUES (?, ?, ?, ?, 'pending', ?, ?, ?)",
       )
-      .bind(randomId("ord_"), session.user_id, plan, amountUsd, created.sessionId || null, nowIso())
+      .bind(randomId("ord_"), session.user_id, plan, amountUsd, created.sessionId || null, Object.keys(funnel).length ? JSON.stringify(funnel) : null, nowIso())
       .run();
   } catch {
     /* the webhook grants the plan anyway; the pending row is bookkeeping */
@@ -719,7 +719,7 @@ async function payReturn(request, env) {
   if (order && env.DB) {
     try {
       const row = await (await db(env))
-        .prepare("SELECT id, plan, amount_usd, status FROM pay_orders WHERE id = ? OR provider_ref = ? ORDER BY created_at DESC LIMIT 1")
+        .prepare("SELECT id, plan, amount_usd, status, funnel FROM pay_orders WHERE id = ? OR provider_ref = ? ORDER BY created_at DESC LIMIT 1")
         .bind(order, order)
         .first();
       if (row) {
@@ -742,12 +742,24 @@ async function payReturn(request, env) {
         .bind(paidOrder.id)
         .first();
       if ((done?.n ?? 0) === 0) {
+        // The reason the order exists, where there is one: the funnel tags the
+        // checkout was opened with (moment/offer/variant/ref), persisted on the
+        // order at checkout time (strat-1c3e04ff), so the paid step reads per
+        // driving moment and the funnel chain stays readable end to end.
+        let reason = {};
+        try {
+          reason = paidOrder.funnel ? JSON.parse(paidOrder.funnel) : {};
+        } catch {
+          reason = {};
+        }
+        if (typeof reason !== "object" || reason === null || Array.isArray(reason)) reason = {};
         await recordFunnelEvent(database, "checkout_completed", "/api/pay/return", paidOrder.id, {
           plan: paidOrder.plan,
           plan_id: paidOrder.plan,
           amount: paidOrder.amount_usd,
           amount_usd: paidOrder.amount_usd,
           order_id: paidOrder.id,
+          ...reason,
         });
       }
     } catch {

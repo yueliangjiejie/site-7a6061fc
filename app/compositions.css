@@ -929,3 +929,22 @@ select {
     width: 100%;
   }
 }
+
+/* 等待/处理时刻的软性升级提示：一行小字 + 文字链，不打断处理流程 */
+.wait-offer-line {
+  margin: 8px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text-muted, #52646b);
+}
+.wait-offer-line a {
+  color: var(--accent, #0c6e86);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}

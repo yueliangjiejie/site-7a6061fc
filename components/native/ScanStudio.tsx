@@ -737,6 +737,16 @@ export default function ScanStudio({ language }: { language: string }) {
                 <span>{t.composeWorking}</span>
               </div>
             ) : null}
+            {/* 等待/处理时刻的软性升级提示（strat-c1d22972）：处理进行中的一行小字，
+                链到 /pricing/（免费首发无结账控件），结果时刻的强卡片保持不变。 */}
+            {working ? (
+              <p className="wait-offer-line" data-shipsite-paywall="" data-shipsite-moment="wait" data-shipsite-offer="pro">
+                {t.waitOfferLine}
+                <a href="/pricing/" data-shipsite-cta="" data-shipsite-moment="wait" data-shipsite-offer="pro">
+                  {t.resultOfferButton}
+                </a>
+              </p>
+            ) : null}
             {exportInfo ? (
               <p
                 className="tool-result"

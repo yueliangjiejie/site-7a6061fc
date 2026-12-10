@@ -35,6 +35,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/scan-guides/camscanner/": GuidePage,
   "/scan-guides/document-scanner/": GuidePage,
   "/scan-guides/fapiao/": GuidePage,
+  "/scan-guides/hetong/": GuidePage,
   "/scan-guides/jscanify/": GuidePage,
   "/scan-guides/scanbot-sdk/": GuidePage,
   "/scan-guides/shenfen-zheng/": GuidePage,

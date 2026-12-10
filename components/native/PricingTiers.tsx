@@ -61,7 +61,7 @@ export default function PricingTiers({
   const checkoutCta = annual ? checkoutCtaYearly : checkoutCtaMonthly;
 
   const card = (view: TierView, featured: boolean) => (
-    <article className={`tier-card${featured ? " tier-featured" : ""}`}>
+    <article className={`tier-card${featured ? " tier-featured" : ""}`} id={featured ? "tier-pro" : undefined}>
       <h2>
         {view.name}
         {featured ? <span className="tier-tag">{recommendedLabel}</span> : null}

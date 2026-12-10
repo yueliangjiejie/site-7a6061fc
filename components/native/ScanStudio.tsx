@@ -17,6 +17,7 @@ import { composePdf } from "@/lib/pdf-compose";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { track } from "@/lib/analytics";
 import { OfferCard } from "../Paywall";
+import AbandonedCheckoutNotice from "../site/AbandonedCheckoutNotice";
 
 type Phase = "idle" | "working" | "success" | "error";
 type Orientation = "auto" | "portrait" | "landscape";
@@ -770,6 +771,9 @@ export default function ScanStudio({ language }: { language: string }) {
             {/* 结果时刻的专业版卡：免费导出保持原样，卡片出现在导出结果之下，
                 不移动工具自己的导出控件；moment 槽位保证此时刻只有这一张付费卡。 */}
             {pages.length > 0 ? (
+              <>
+            {/* 挽回提醒（orq_rvt91l01kb）：回访且上次点了购买未付款的访客，先看到一行提醒。 */}
+                <AbandonedCheckoutNotice />
               <OfferCard
                 moment="result"
                 offer={{
@@ -783,6 +787,7 @@ export default function ScanStudio({ language }: { language: string }) {
                 bullets={t.resultOfferBullets}
                 workaround={t.resultOfferWorkaround}
               />
+              </>
             ) : null}
             {exportInfo && bmOpen ? (
               <div className="bookmark-invite" role="status">

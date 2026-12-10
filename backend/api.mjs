@@ -611,9 +611,31 @@ async function payCheckout(request, env) {
   const funnel = funnelTagsFromQuery(url);
   const landing = cookieValue(request, "ss_landing") || "";
   if (!PAID_PLANS.includes(plan)) return json({ error: "bad_request", detail: "plan" }, 400);
-  if (!salesAllowed(env)) return json({ error: "sales_paused" }, 403);
+  // The checkout funnel's own steps, written by this route itself (never the
+  // page) — distinct from checkout_started/completed, so 「点购买 → 打开付款页
+  // → 结账开始 → 付款」 is readable step by step. Bookkeeping never breaks
+  // the answer.
+  const recordCheckoutEvent = async (name, props) => {
+    try {
+      await recordFunnelEvent(await db(env), name, "/api/pay/checkout", funnel.ref || "checkout", {
+        plan,
+        plan_id: plan,
+        ...funnel,
+        ...(landing ? { landing } : {}),
+        ...props,
+      });
+    } catch {
+      /* bookkeeping never breaks the answer */
+    }
+  };
+  await recordCheckoutEvent("checkout_opened", {});
+  if (!salesAllowed(env)) {
+    await recordCheckoutEvent("checkout_paused", { reason: "sales_paused" });
+    return json({ error: "sales_paused" }, 403);
+  }
   const session = await getSession(request, env);
   if (!session) {
+    await recordCheckoutEvent("checkout_login_required", {});
     if (authConfigured(env)) {
       const target = encodeURIComponent(`/api/pay/checkout?plan=${plan}`);
       return new Response(null, { status: 302, headers: { Location: `/api/auth/google/start?next=${target}` } });
@@ -630,6 +652,7 @@ async function payCheckout(request, env) {
   }
   const client = await payClient(env);
   if (!client) {
+    await recordCheckoutEvent("checkout_paused", { reason: "payment_service_unavailable" });
     return humanPage(
       "支付服务尚未连接",
       "支付服务还在接入中，暂时无法完成购买；扫描、识别与导出的免费功能不受影响。",
@@ -641,6 +664,7 @@ async function payCheckout(request, env) {
   const amountUsd = plan === "pro-annual" ? 39.99 : 3.99;
   const product = await productIdFor(env, plan);
   if (!product) {
+    await recordCheckoutEvent("checkout_paused", { reason: "product_not_listed" });
     return humanPage("套餐还未上架", "这个套餐的商品还没有配置好，请稍后再试。", [["/pricing/", "返回定价页"]], 503);
   }
   let created;
@@ -665,10 +689,15 @@ async function payCheckout(request, env) {
       language: "zh-CN",
       expiresInSeconds: 60 * 60 * 24,
     });
-  } catch {
+  } catch (e) {
+    await recordCheckoutEvent("checkout_error", {
+      reason: "provider_error",
+      error: String(e?.code || e?.message || e).slice(0, 200),
+    });
     return humanPage("支付暂时不可用", "支付平台暂时没有响应，请稍后再试。", [["/pricing/", "返回定价页"]], 502);
   }
   if (!created?.checkoutUrl) {
+    await recordCheckoutEvent("checkout_error", { reason: "no_checkout_url" });
     return humanPage("支付暂时不可用", "支付平台没有返回收银台地址，请稍后再试。", [["/pricing/", "返回定价页"]], 502);
   }
   try {
@@ -706,7 +735,11 @@ function payReturnHtml(status, orderId) {
         ? "支付还在确认中，几分钟后刷新本页即可看到结果。"
         : "这次支付没有完成；没有扣款。你可以回到定价页再试一次。";
   return new Response(
-    `<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title} — 扫描工具</title></head><body style="font-family:system-ui,sans-serif;max-width:36em;margin:15vh auto;padding:0 24px;line-height:1.6"><h1 style="font-size:24px">${title}</h1><p>${detail}</p><p style="color:#555;font-size:14px">订单号：${orderId || "—"}</p><p><a href="/" style="color:#0c6e86">回到扫描工具</a> · <a href="/pricing/" style="color:#0c6e86">查看定价</a></p></body></html>`,
+    `<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title} — 扫描工具</title></head><body style="font-family:system-ui,sans-serif;max-width:36em;margin:15vh auto;padding:0 24px;line-height:1.6"><h1 style="font-size:24px">${title}</h1><p>${detail}</p><p style="color:#555;font-size:14px">订单号：${orderId || "—"}</p><p><a href="/" style="color:#0c6e86">回到扫描工具</a> · <a href="/pricing/" style="color:#0c6e86">查看定价</a></p>${
+      status === "paid"
+        ? `<script>try{localStorage.removeItem("scan-abandoned-checkout")}catch(e){}</script>`
+        : ""
+    }</body></html>`,
     { status: status === "unknown" ? 404 : 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } }
   );
 }

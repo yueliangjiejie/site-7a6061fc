@@ -6,6 +6,7 @@ import type { Route, SiteConfig } from "@/lib/site-config";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { chromeConfigOf } from "../site/chrome-config";
 import PricingTiers from "./PricingTiers";
+import AbandonedCheckoutNotice from "../site/AbandonedCheckoutNotice";
 import { CopyTable, CtaRow, FaqList, ProseSection, Rich } from "./parts";
 
 type Item = { title: string; body: string };
@@ -61,6 +62,8 @@ export default function PricingPage({
         </div>
         <div className="section" id="plans">
           <div className="container">
+            {/* 挽回提醒（orq_rvt91l01kb）：回访且离开时点了购买的访客，在专业版卡上方一行提醒。 */}
+            <AbandonedCheckoutNotice />
             <PricingTiers
               free={{ name: "免费", priceBig: "$0", unit: "", sub: freeSub, body: freeBody }}
               proMonthly={{

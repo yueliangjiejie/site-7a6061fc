@@ -25,7 +25,9 @@ export function SiteHeader({
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="nav">
+    <>
+      <a className="skip-link" href="#main">跳到正文</a>
+      <header className="nav">
       <div className="container nav-inner">
         <a className="brand" href="/" aria-label={`${config.brandName} 首页`}>
           <img src={config.brandLogo} alt="" width={28} height={28} />
@@ -71,6 +73,7 @@ export function SiteHeader({
         </div>
       ) : null}
     </header>
+    </>
   );
 }
 

@@ -3,6 +3,28 @@
    PageRenderer links beside this file — no @import here. */
 
 /* ---------- Chrome ---------- */
+/* Skip link: the page's first focusable control, visible on keyboard focus. */
+.skip-link {
+  position: fixed;
+  top: -56px;
+  left: 12px;
+  z-index: 60;
+  padding: 10px 16px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface, #fff);
+  color: var(--text, #17233b);
+  border: 1.5px solid var(--accent, #0e6b5c);
+  border-radius: var(--radius-ctl, 8px);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 10px;
+}
 .nav {
   background: var(--band);
   border-bottom: 1px solid rgba(14, 107, 92, 0.16);

@@ -123,7 +123,8 @@
 .lede {
   color: #43514F;
   font-size: 17px;
-  max-width: 42ch;
+  /* CJK reading measure: 45-90 chars/line needs em, not ch (ch is Latin-width) */
+  max-width: 52em;
 }
 .hero-tool {
   padding-bottom: 24px;
@@ -156,14 +157,15 @@
   gap: 24px;
 }
 .section-inner.narrow {
-  max-width: 760px;
+  max-width: 800px;
 }
 .section-inner > h2 {
   max-width: 720px;
 }
 .section-body {
   color: var(--muted);
-  max-width: 72ch;
+  /* CJK reading measure (72ch ≈ 36 CJK chars) */
+  max-width: 48em;
 }
 .section-intro {
   color: var(--muted);
@@ -171,11 +173,9 @@
 .steps-grid,
 .privacy-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  /* One card per row: card text keeps a ~48em CJK reading measure */
+  grid-template-columns: 1fr;
   gap: 24px;
-}
-.privacy-grid {
-  grid-template-columns: repeat(2, 1fr);
 }
 .step {
   background: var(--surface);
@@ -194,13 +194,17 @@
 }
 .case-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr;
   gap: 24px;
 }
 .case {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 32fr) minmax(0, 68fr);
+  gap: 8px 32px;
+  align-items: start;
+}
+.case figure {
+  grid-row: 1 / 3;
 }
 .case h3 {
   font-size: 17px;
@@ -213,11 +217,11 @@
   .section {
     padding: 56px 0;
   }
-  .privacy-grid {
+  .case {
     grid-template-columns: 1fr;
   }
-  .case-grid {
-    grid-template-columns: 1fr;
+  .case figure {
+    grid-row: auto;
   }
 }
 
@@ -530,6 +534,11 @@
   max-height: 360px;
   overflow: auto;
 }
+/* 云端识别说明跨两栏，正文保持阅读行宽 */
+.ocr-card > .small-note {
+  grid-column: 1 / -1;
+  max-width: 48em;
+}
 .ocr-page-frame {
   border: 1.5px solid #becbc8;
   border-radius: var(--radius-ctl);
@@ -735,7 +744,8 @@
   flex-direction: column;
   gap: 12px;
   margin-bottom: 40px;
-  max-width: 760px;
+  /* 880px ≈ 52 CJK chars at the lead's 17px: keeps lead lines in 45-90 */
+  max-width: 880px;
 }
 .page-head h1 {
   margin: 0;
@@ -743,6 +753,7 @@
 .lead {
   color: var(--muted);
   font-size: 17px;
+  max-width: 52em;
 }
 .prose-section {
   max-width: 760px;
@@ -779,11 +790,11 @@
   padding-left: 4px;
 }
 
-/* 标题在词组间断行，正文段落避免孤行（reading rhythm） */
+/* 标题在词组间断行，正文段落避免孤行（reading rhythm；lead 不 balance：
+   balance 会把多行均匀压到 45 字/行以下） */
 h1,
 h2,
-h3,
-.lead {
+h3 {
   text-wrap: balance;
 }
 p,
@@ -846,7 +857,8 @@ details.faq,
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  /* One full-width card per row: card text keeps a 45-90 chars/line measure */
+  grid-template-columns: 1fr;
   gap: 20px;
 }
 .guide-card {
@@ -868,6 +880,7 @@ details.faq,
 .guide-card p {
   color: var(--muted);
   font-size: 14px;
+  max-width: 52em;
 }
 
 /* ---------- Closing / tool return ---------- */
@@ -909,8 +922,9 @@ select {
 /* ---------- Contact ---------- */
 .contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: 48px;
+  /* One column: the aside's reading text keeps a ~47em measure */
+  grid-template-columns: 1fr;
+  gap: 32px;
   align-items: start;
 }
 .contact-form-card {
@@ -938,7 +952,6 @@ select {
 }
 @media (max-width: 900px) {
   .contact-grid {
-    grid-template-columns: 1fr;
     gap: 24px;
   }
 }

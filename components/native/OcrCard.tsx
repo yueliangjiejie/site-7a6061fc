@@ -330,8 +330,8 @@ export default function OcrCard({ language }: { language: string }) {
             </div>
           ) : null}
         </div>
-        <p className="small-note">{t.ocrCloudNote}</p>
       </div>
+      <p className="small-note">{t.ocrCloudNote}</p>
     </section>
   );
 }

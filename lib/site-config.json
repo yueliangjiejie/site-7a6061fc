@@ -357,7 +357,7 @@
       "path": "/scan-guides/scanbot-sdk/",
       "contentKey": "guide-scanbot-sdk",
       "title": "Scanbot SDK 评测：商业文档扫描 SDK - 扫描工具",
-      "description": "Scanbot SDK 是商业文档扫描 SDK：自动拍摄、用户引导、图像滤镜、文档质量分析，按年授权报价。本页给事实与选型建议。",
+      "description": "Scanbot SDK 是面向企业的商业文档扫描 SDK：商业授权按年报价、价格不公开，数据在端侧离线处理。本页说清集成成本与选型建议，先在浏览器里试扫描效果。",
       "index": true,
       "canonical": "/scan-guides/scanbot-sdk/",
       "navLabel": "Scanbot SDK",

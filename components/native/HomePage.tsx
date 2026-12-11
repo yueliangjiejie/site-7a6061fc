@@ -109,7 +109,9 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             <a className="btn btn-primary btn-lg" href="#scan-tool">
               回到扫描工具
             </a>
-            <p className="example-credit">内容最近核对：2026-12-05</p>
+            <p className="example-credit">
+              <time dateTime={content.dateModified ?? "2026-12-05"}>内容最近核对：{content.dateModified ?? "2026-12-05"}</time>
+            </p>
           </div>
         </section>
       </main>

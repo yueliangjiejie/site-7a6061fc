@@ -197,19 +197,6 @@ export default function ImagesToPdfTool({ language }: { language: string }) {
           <span className="choose-file btn btn-secondary btn-sm">{pages.length > 0 ? t.rechoose : t.chooseFiles}</span>
         </label>
 
-        <div className="example-row">
-          <button type="button" className="btn btn-secondary btn-sm" data-shipsite-example="" onClick={loadExample}>
-            {t.exampleLoad}
-          </button>
-          <p className="example-credit" data-shipsite-example-credit="">
-            {t.itpCreditPre}
-            <a href="https://commons.wikimedia.org/" target="_blank" rel="noreferrer">
-              {t.creditLink}
-            </a>
-            {t.creditPost}
-          </p>
-        </div>
-
         {error ? (
           <p className="tool-error" role="alert">
             {error}
@@ -253,7 +240,9 @@ export default function ImagesToPdfTool({ language }: { language: string }) {
               <span>{label}</span>
             </div>
           ) : null}
-          <div className="pdf-settings">
+          <details className="more-options">
+            <summary>更多选项（顺序 / 方向 / 页边距）</summary>
+            <div className="pdf-settings">
               <div className="settings-row">
                 <label>
                   {t.order}
@@ -280,6 +269,7 @@ export default function ImagesToPdfTool({ language }: { language: string }) {
                 </label>
               </div>
             </div>
+          </details>
         </div>
 
         <button
@@ -310,6 +300,19 @@ export default function ImagesToPdfTool({ language }: { language: string }) {
           </p>
         ) : null}
         {phase === "success" && result ? <p className="tool-hint">{t.resultNote}</p> : null}
+
+        <div className="example-row">
+          <button type="button" className="btn btn-secondary btn-sm" data-shipsite-example="" onClick={loadExample}>
+            {t.exampleLoad}
+          </button>
+          <p className="example-credit" data-shipsite-example-credit="">
+            {t.itpCreditPre}
+            <a href="https://commons.wikimedia.org/" target="_blank" rel="noreferrer">
+              {t.creditLink}
+            </a>
+            {t.creditPost}
+          </p>
+        </div>
       </div>
     </form>
   );

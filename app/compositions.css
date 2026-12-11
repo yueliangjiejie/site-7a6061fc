@@ -171,7 +171,7 @@
 .steps-grid,
 .privacy-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 24px;
 }
 .privacy-grid {
@@ -194,7 +194,7 @@
 }
 .case-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 24px;
 }
 .case {
@@ -768,6 +768,29 @@
   flex-direction: column;
   gap: 16px;
 }
+.steps-list {
+  margin: 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.steps-list li {
+  padding-left: 4px;
+}
+
+/* 标题在词组间断行，正文段落避免孤行（reading rhythm） */
+h1,
+h2,
+h3,
+.lead {
+  text-wrap: balance;
+}
+p,
+li {
+  text-wrap: pretty;
+}
+
 .plain-list {
   margin: 0;
   padding-left: 22px;
@@ -781,6 +804,11 @@
 }
 .table-wrap table {
   min-width: 560px;
+}
+/* 窄屏上首列（项目名）不再被挤压换行：表头按内容取宽，整表横向滚动 */
+.table th:first-child,
+.table tbody td:first-child {
+  white-space: nowrap;
 }
 .table-wrap caption {
   text-align: left;

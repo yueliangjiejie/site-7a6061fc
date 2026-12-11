@@ -503,6 +503,17 @@
       "navLabel": "合同扫描件",
       "lastModified": "2026-12-10",
       "canonical": "/scan-guides/hetong/"
+    },
+    {
+      "path": "/ocr/",
+      "contentKey": "ocr",
+      "role": "guide",
+      "title": "OCR文字识别：图片/扫描件转文字免费指南 - 扫描工具",
+      "description": "OCR文字识别是什么？这份指南教你用免费在线扫描工具，把手机拍的图片或扫描件里的文字提取成可复制的文本：包括中文识别技巧、表格与身份证等常见场景的做法、识别效果不好时的常见原因与解决办法，全程在浏览器本地处理，无需注册、无需安装，文件不上传服务器。",
+      "index": true,
+      "navLabel": "OCR文字识别",
+      "lastModified": "2026-12-11",
+      "canonical": "/ocr/"
     }
   ],
   "nav": [
@@ -530,6 +541,10 @@
         {
           "label": "图片转PDF",
           "href": "/image-to-pdf/"
+        },
+        {
+          "label": "OCR文字识别",
+          "href": "/ocr/"
         },
         {
           "label": "对比",
@@ -2121,6 +2136,10 @@
         {
           "label": "指南目录",
           "href": "/scan-guides/"
+        },
+        {
+          "label": "OCR文字识别",
+          "href": "/ocr/"
         },
         {
           "label": "身份证扫描件",

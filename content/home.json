@@ -43,11 +43,19 @@
     {
       "id": "local-processing",
       "title": "本地处理，文件不出浏览器",
-      "body": "图片的处理全部发生在你自己的设备上。具体差别有两点：",
+      "body": "图片的处理全部发生在你自己的设备上。具体差别有四点：",
       "items": [
         {
           "title": "不上传",
           "body": "边缘检测、校正、增强、导出都在浏览器内完成，图片从进入页面到导出成文件，不经过任何服务器。"
+        },
+        {
+          "title": "无需注册",
+          "body": "不用账号、不登录、不数次数，打开页面就能用。"
+        },
+        {
+          "title": "不装 App",
+          "body": "手机扫描不用下载安装包，不占存储空间，用完即走。"
         },
         {
           "title": "识别文字",
@@ -82,6 +90,11 @@
       "id": "compare",
       "title": "和装 App 比一比",
       "body": "如果你在几个扫描应用之间挑，我们把本站和扫描全能王的功能、价格、水印与隐私差异逐项列了表：[对比页](/vs-camscanner/)。各主流应用的详细评测收在[扫描指南](/scan-guides/)里，先看清楚再用。"
+    },
+    {
+      "id": "start-now",
+      "title": "现在就扫",
+      "body": "文件在手边的话，回到页面顶部的工具，拍一张试试。"
     }
   ],
   "faq": [
@@ -92,6 +105,14 @@
     {
       "question": "手机能用吗？还是必须用电脑？",
       "answer": "手机浏览器直接打开就能用，拍照、裁边、校正、导出都在手机上完成。电脑浏览器同样可用，适合处理已有照片文件的场合。"
+    },
+    {
+      "question": "识别出来的文字可以编辑吗？",
+      "answer": "可以。识别结果以可编辑文本的形式显示在页面图像旁边，可以直接复制粘贴到别的软件里继续编辑。"
+    },
+    {
+      "question": "为什么这个扫描工具免费？",
+      "answer": "因为扫描和增强在你自己的设备上完成，本站不用为免费使用支付服务器成本，所以可以把完整功能免费开放。专业版收取的是云端高精度识别的费用。"
     },
     {
       "question": "遇到问题或结果不对，怎么反馈？",
@@ -135,6 +156,22 @@
           },
           {
             "@type": "Question",
+            "name": "识别出来的文字可以编辑吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "可以。识别结果以可编辑文本的形式显示在页面图像旁边，可以直接复制粘贴到别的软件里继续编辑。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "为什么这个扫描工具免费？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "因为扫描和增强在你自己的设备上完成，本站不用为免费使用支付服务器成本，所以可以把完整功能免费开放。专业版收取的是云端高精度识别的费用。"
+            }
+          },
+          {
+            "@type": "Question",
             "name": "遇到问题或结果不对，怎么反馈？",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -151,5 +188,13 @@
     "caption": "手机拍照即可开始",
     "credit": "Yaroslav Shuraev via Pexels",
     "sourceUrl": "https://www.pexels.com/photo/a-person-holding-a-smartphone-6282081/"
-  }
+  },
+  "assetCredits": [
+    {
+      "src": "/images/phone-scan.jpg",
+      "credit": "Yaroslav Shuraev via Pexels",
+      "sourceUrl": "https://www.pexels.com/photo/a-person-holding-a-smartphone-6282081/",
+      "license": "pexels-license"
+    }
+  ]
 }

@@ -12,7 +12,7 @@
   ],
   "sections": [
     {
-      "id": "decision-diff",
+      "id": "at-a-glance",
       "title": "一眼看清：与开源库 jscanify 的决策差异",
       "body": "两张评测页各有分工：jscanify 评测页讲开源库本身的能力与边界，这一页只回答选型问题——什么情况下商业 SDK 才值得进采购清单。jscanify 一侧的详细事实以[本站 jscanify 评测页](/scan-guides/jscanify/)为准，下面只把决策要看的几件事并排放在一起。",
       "table": {

@@ -95,7 +95,6 @@ export default function PricingPage({
               {comparison ? (
                 <>
                   <ProseSection
-                    id={comparison.id}
                     title={comparison.title}
                     body={comparison.body}
                     items={comparison.items}
@@ -107,7 +106,6 @@ export default function PricingPage({
             {other.map((section: PageSection) => (
               <div key={section.id} id={section.id} className="prose-section-wrap">
                 <ProseSection
-                  id={section.id}
                   title={section.title}
                   body={section.body}
                   items={section.items}

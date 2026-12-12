@@ -24,8 +24,11 @@ function Section({ s }: { s: PageSection }) {
         {s.body ? <p className="section-body"><Rich text={s.body} /></p> : null}
         {s.steps ? (
           <div className="steps-grid">
-            {s.steps.map((step) => (
+            {s.steps.map((step, i) => (
               <div className="step" key={step.title}>
+                <span className="step-num" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 <h3>{step.title}</h3>
                 <p><Rich text={step.body} /></p>
               </div>
@@ -54,6 +57,7 @@ function Section({ s }: { s: PageSection }) {
             <div className="privacy-grid">
               {s.items.map((item) => (
                 <div className="step" key={item.title}>
+                  <span className="step-mark" aria-hidden="true">✓</span>
                   <h3>{item.title}</h3>
                   <p><Rich text={item.body} /></p>
                 </div>
@@ -72,14 +76,12 @@ export default function HomePage({ content, config }: NativeRouteProps) {
     <>
       <div className="band">
         <SiteHeader config={chrome} />
-        <div className="container hero-row">
-          <div className="hero">
-            <h1>{content.h1}</h1>
-            <p className="lede"><Rich text={content.heroText} /></p>
-          </div>
+        <div className="container hero-col">
+          <h1>{content.h1}</h1>
           <div className="hero-tool" id="scan-tool">
             <ScanStudio language={config.language} />
           </div>
+          <p className="lede"><Rich text={content.heroText} /></p>
         </div>
       </div>
       <main id="main" className="after home">

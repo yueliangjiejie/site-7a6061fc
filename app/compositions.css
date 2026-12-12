@@ -2,6 +2,11 @@
    tool's control styles live in the recipe sheet (recipe-styles.ts), which
    PageRenderer links beside this file — no @import here. */
 
+/* One reading measure site-wide: ≈55 CJK chars/line at 16px, within 45-90 */
+:root {
+  --measure: 880px;
+}
+
 /* ---------- Chrome ---------- */
 /* Skip link: the page's first focusable control, visible on keyboard focus. */
 .skip-link {
@@ -109,34 +114,36 @@
   background: var(--band);
   padding-bottom: 0;
 }
-.hero-row {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: 48px;
-  align-items: start;
-  padding-top: 48px;
+/* HeroTool composition: the one-line headline, then the tool large right
+   under it (the page's subject holds the first screen); lead, pictures and
+   badges all sit below the tool — moved, not cut. */
+.hero-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding-top: 32px;
   padding-bottom: 0;
 }
-.hero h1 {
-  margin-bottom: 16px;
+.hero-col h1 {
+  margin: 0;
 }
 .lede {
   color: #43514F;
   font-size: 17px;
-  /* CJK reading measure: 45-90 chars/line needs em, not ch (ch is Latin-width) */
-  max-width: 52em;
+  max-width: var(--measure);
 }
 .hero-tool {
+  width: 100%;
   padding-bottom: 24px;
 }
 .after {
   padding-top: 0;
 }
 @media (max-width: 900px) {
-  .hero-row {
-    grid-template-columns: 1fr;
-    gap: 28px;
-    padding-top: 28px;
+  .hero-col {
+    gap: 18px;
+    padding-top: 20px;
   }
   .hero-tool {
     padding-bottom: 16px;
@@ -157,18 +164,18 @@
   gap: 24px;
 }
 .section-inner.narrow {
-  max-width: 800px;
+  max-width: var(--measure);
 }
 .section-inner > h2 {
-  max-width: 720px;
+  max-width: var(--measure);
 }
 .section-body {
   color: var(--muted);
-  /* CJK reading measure (72ch ≈ 36 CJK chars) */
-  max-width: 48em;
+  max-width: var(--measure);
 }
 .section-intro {
   color: var(--muted);
+  max-width: var(--measure);
 }
 .steps-grid,
 .privacy-grid {
@@ -192,19 +199,43 @@
   color: var(--muted);
   font-size: 15px;
 }
+/* 让纯文字的一屏有落点：步骤的大号数字、清单的代码画对勾 */
+.step-num {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+}
+.step-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #e4efec;
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  font-weight: 700;
+}
 .case-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 24px;
 }
 .case {
-  display: grid;
-  grid-template-columns: minmax(0, 32fr) minmax(0, 68fr);
-  gap: 8px 32px;
-  align-items: start;
+  /* 短的部分（标题、正文）领起在上，长部分（图片）收在下：
+     旁边不再留出差不多一屏高的空栏（column-void） */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 .case figure {
-  grid-row: 1 / 3;
+  margin: 0;
+}
+.case figure img {
+  max-width: 420px;
+  display: block;
+  border-radius: var(--radius-card, 12px);
 }
 .case h3 {
   font-size: 17px;
@@ -216,12 +247,6 @@
 @media (max-width: 900px) {
   .section {
     padding: 56px 0;
-  }
-  .case {
-    grid-template-columns: 1fr;
-  }
-  .case figure {
-    grid-row: auto;
   }
 }
 
@@ -537,7 +562,7 @@
 /* 云端识别说明跨两栏，正文保持阅读行宽 */
 .ocr-card > .small-note {
   grid-column: 1 / -1;
-  max-width: 48em;
+  max-width: var(--measure);
 }
 .ocr-page-frame {
   border: 1.5px solid #becbc8;
@@ -621,7 +646,7 @@
 }
 .tiers-body {
   color: var(--muted);
-  max-width: 68ch;
+  max-width: var(--measure);
 }
 .billing-toggle {
   display: inline-flex;
@@ -744,8 +769,7 @@
   flex-direction: column;
   gap: 12px;
   margin-bottom: 40px;
-  /* 880px ≈ 52 CJK chars at the lead's 17px: keeps lead lines in 45-90 */
-  max-width: 880px;
+  max-width: var(--measure);
 }
 .page-head h1 {
   margin: 0;
@@ -753,17 +777,17 @@
 .lead {
   color: var(--muted);
   font-size: 17px;
-  max-width: 52em;
+  max-width: var(--measure);
 }
 .prose-section {
-  max-width: 760px;
+  max-width: var(--measure);
   margin-top: 48px;
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 .prose-section-wrap {
-  max-width: 900px;
+  max-width: var(--measure);
   margin-top: 56px;
   display: flex;
   flex-direction: column;
@@ -774,20 +798,44 @@
   font-size: 26px;
 }
 .prose-col {
-  max-width: 760px;
+  max-width: var(--measure);
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 .steps-list {
   margin: 0;
-  padding-left: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
 }
+/* 每步一张卡：编号大而醒目、标题短、说明在下，一列列扫得过来
+   （不再是四条各三十几字、开头加粗的字墙） */
 .steps-list li {
-  padding-left: 4px;
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  padding: 20px 24px;
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  column-gap: 16px;
+}
+.steps-list li::before {
+  content: counter(step, decimal-leading-zero);
+  grid-row: 1 / span 2;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--accent);
+}
+.steps-list li h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+.steps-list li p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
 }
 
 /* 标题在词组间断行，正文段落避免孤行（reading rhythm；lead 不 balance：
@@ -893,7 +941,7 @@ details.faq,
   flex-direction: column;
   gap: 16px;
   align-items: flex-start;
-  max-width: 760px;
+  max-width: var(--measure);
 }
 .tool-return {
   max-width: 1120px;

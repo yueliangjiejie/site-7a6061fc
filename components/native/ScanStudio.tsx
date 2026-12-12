@@ -131,12 +131,9 @@ export default function ScanStudio({ language }: { language: string }) {
   // 云端识别密钥未接入时为 true：这是受控的未连接状态，不是错误。
   const [ocrGate, setOcrGate] = useState(false);
   const [dragOver, setDragOver] = useState(false);
-  // 输出设置面板默认展开：页序/方向/页边距随时可改，收起只是访客主动折叠。
-  const [openMore, setOpenMore] = useState(true);
-  // 放入页面后保持展开：它们从这一刻起影响结果。
-  useEffect(() => {
-    if (pages.length > 0) setOpenMore(true);
-  }, [pages.length]);
+  // 输出设置默认收起为「更多选项」折叠组：常用项只有选图、开始扫描与结果/下载，
+  // 这些不常用设置仍在 DOM 中（原生监听兜底不变），访客需要时自行展开。
+  const [openMore, setOpenMore] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const ocrInputRef = useRef<HTMLInputElement>(null);
   const orderRef = useRef<HTMLSelectElement>(null);
@@ -638,7 +635,15 @@ export default function ScanStudio({ language }: { language: string }) {
             </p>
           </div>
           <div className="pdf-settings">
-            <div className="settings-row settings-visible">
+            <details
+              className="more-options"
+              open={openMore}
+              onToggle={(e) => setOpenMore((e.target as HTMLDetailsElement).open)}
+            >
+              <summary>
+                {t.moreOptions} · {t.settingsTitle}
+              </summary>
+              <div className="settings-row">
                 <label>
                   {t.scanPreset}
                   <select data-tool-input="preset" title={`${t.scanPreset} (preset)`} value={preset} onChange={(e) => setPreset(e.target.value)}>
@@ -677,16 +682,6 @@ export default function ScanStudio({ language }: { language: string }) {
                     <option value="20">{t.marginM}</option>
                   </select>
                 </label>
-              </div>
-              <details
-                className="more-options"
-                open={openMore}
-                onToggle={(e) => setOpenMore((e.target as HTMLDetailsElement).open)}
-              >
-                <summary>
-                  {t.moreOptions} · {t.settingsTitle}
-                </summary>
-              <div className="settings-row">
                 <label>
                   {t.order}
                   <select ref={orderRef} data-tool-input="forder" title={`${t.order} (forder)`} value={order} onChange={(e) => setOrder(e.target.value)}>

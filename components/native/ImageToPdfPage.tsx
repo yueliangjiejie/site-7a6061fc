@@ -43,15 +43,15 @@ export default function ImageToPdfPage({
         <div className="container">
           <div className="page-head">
             <h1>{content.h1}</h1>
+            <div className="tool-stage" id="images-to-pdf-tool">
+              <ImagesToPdfTool language={config.language} />
+            </div>
             <p className="lead">
               <Rich text={content.heroText} />
             </p>
             <p className="example-credit">
               <time dateTime={content.dateModified}>内容最近核对：{content.dateModified}</time>
             </p>
-          </div>
-          <div className="tool-stage" id="images-to-pdf-tool">
-            <ImagesToPdfTool language={config.language} />
           </div>
           <CtaRow ctas={content.ctas} routes={config.routes} />
           <div className="prose-col">

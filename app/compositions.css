@@ -850,13 +850,33 @@ li {
   text-wrap: pretty;
 }
 
+/* 每条一张卡：加粗小标题成块、说明在下，一列扫得过来
+   （不再是首行加粗后接二三十字的字墙） */
 .plain-list {
   margin: 0;
-  padding-left: 22px;
+  padding: 0;
+  list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
+}
+.plain-list li {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   color: var(--muted);
+}
+.plain-list li h3,
+.plain-list li strong {
+  color: var(--text);
+  font-size: 16px;
+}
+.plain-list li p {
+  margin: 0;
+  font-size: 15px;
 }
 .table-wrap {
   overflow-x: auto;

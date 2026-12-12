@@ -9,8 +9,7 @@ import ImagesToPdfTool from "./ImagesToPdfTool";
 
 function Section({ s }: { s: PageSection }) {
   return (
-    <section className="prose-section">
-      <ProseSection id={s.id} title={s.title} body={s.body} items={s.items} />
+    <ProseSection id={s.id} title={s.title} body={s.body} items={s.items}>
       {s.steps ? (
         <ol className="steps-list">
           {s.steps.map((step) => (
@@ -22,7 +21,7 @@ function Section({ s }: { s: PageSection }) {
         </ol>
       ) : null}
       {s.table ? <CopyTable table={s.table} /> : null}
-    </section>
+    </ProseSection>
   );
 }
 

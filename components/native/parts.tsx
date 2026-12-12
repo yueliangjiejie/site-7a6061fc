@@ -77,12 +77,14 @@ export function ProseSection({
   body,
   items,
   level = 2,
+  children,
 }: {
   id?: string;
   title: string;
   body?: string;
   items?: { title: string; body: string }[];
   level?: 2 | 3;
+  children?: ReactNode;
 }) {
   const Heading = level === 2 ? "h2" : "h3";
   return (
@@ -105,6 +107,7 @@ export function ProseSection({
           ))}
         </ul>
       ) : null}
+      {children}
     </section>
   );
 }

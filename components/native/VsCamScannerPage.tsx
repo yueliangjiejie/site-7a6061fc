@@ -14,14 +14,31 @@ function Body({ s }: { s: PageSection }) {
       <h2>{s.title}</h2>
       {s.body ? <Rich text={s.body} /> : null}
       {s.items ? (
-        <ul className="plain-list">
-          {s.items.map((item) => (
-            <li key={item.title}>
-              <strong>{item.title}</strong>
-              {item.body ? <span> <Rich text={item.body} /></span> : null}
-            </li>
-          ))}
-        </ul>
+        s.id === "who-chooses-which" ? (
+          // 这节是三类读者对号入座：用本站自己的表格样式逐行给出
+          // 「选它 → 适合的情况」，给视线一个落点（行头与正文都是原稿文字）。
+          <div className="table-wrap">
+            <table className="table">
+              <tbody>
+                {s.items.map((item) => (
+                  <tr key={item.title}>
+                    <th scope="row">{item.title}</th>
+                    <td>{item.body ? <Rich text={item.body} /> : null}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <ul className="plain-list">
+            {s.items.map((item) => (
+              <li key={item.title}>
+                <strong>{item.title}</strong>
+                {item.body ? <span> <Rich text={item.body} /></span> : null}
+              </li>
+            ))}
+          </ul>
+        )
       ) : null}
       {s.table ? <CopyTable table={s.table} /> : null}
     </section>

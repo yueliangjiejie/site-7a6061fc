@@ -9,7 +9,7 @@ import type { ChromeConfig } from "../site/chrome-config";
 import HtmlLang from "../site/HtmlLang";
 import ScanStudio from "./ScanStudio";
 import OcrCard from "./OcrCard";
-import { FaqList, Rich } from "./parts";
+import { CopyTable, FaqList, Rich } from "./parts";
 import type { NativeRouteProps } from "./registry";
 import type { PageSection } from "@/lib/content";
 
@@ -125,6 +125,7 @@ function Section({ s }: { s: PageSection }) {
             </div>
           )
         ) : null}
+        {s.table ? <CopyTable table={s.table} /> : null}
       </div>
     </section>
   );

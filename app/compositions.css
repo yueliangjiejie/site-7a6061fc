@@ -162,6 +162,9 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
+  /* One reading measure for every block on a page: headings, prose, cards and
+     tables share the same right edge (page-order check at 1440px). */
+  max-width: var(--measure);
 }
 .section-inner.narrow {
   max-width: var(--measure);
@@ -808,6 +811,11 @@
   padding: 0;
   list-style: none;
   counter-reset: step;
+  /* Numbered cards settle side by side on a wide screen, so a long list reads
+     as a scan across two columns instead of one stack of long items. */
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+  gap: 16px;
 }
 /* 每步一张卡：编号大而醒目、标题短、说明在下，一列列扫得过来
    （不再是四条各三十几字、开头加粗的字墙） */
@@ -856,8 +864,10 @@ li {
   margin: 0;
   padding: 0;
   list-style: none;
-  display: flex;
-  flex-direction: column;
+  /* Title + body cards in two columns on a wide screen: each item is a short
+     card the eye can scan, not one more block in a full-width stack. */
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
   gap: 12px;
 }
 .plain-list li {
@@ -925,8 +935,9 @@ details.faq,
   margin: 0;
   padding: 0;
   display: grid;
-  /* One full-width card per row: card text keeps a 45-90 chars/line measure */
-  grid-template-columns: 1fr;
+  /* Two guide cards per row on a wide screen (one per row on phones): the
+     directory scans as a card sheet, not a stack of long items. */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   gap: 20px;
 }
 .guide-card {

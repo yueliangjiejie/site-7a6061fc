@@ -61,7 +61,18 @@
           "title": "Text recognition",
           "body": "Your device can also recognize Simplified Chinese and English; results come back beside the page image, editable and copyable. Higher-accuracy cloud recognition belongs to [Pro](/pricing/), the tier that sends files to a server."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Where each step of a scan runs — and what it sends",
+        "columns": ["Step", "Where it runs", "What is sent to a server"],
+        "rows": [
+          { "cells": ["Edge cropping & perspective correction", "In your browser, on your device (phones included)", "Nothing"] },
+          { "cells": ["Image enhancement", "In your browser", "Nothing"] },
+          { "cells": ["PDF / JPG export", "In your browser, saved straight to your device", "Nothing"] },
+          { "cells": ["Text recognition", "On your device", "Nothing"] },
+          { "cells": ["Pro cloud text recognition", "On this site's server", "The page image (Pro only)"] }
+        ]
+      }
     },
     {
       "id": "use-cases",
@@ -104,7 +115,7 @@
     },
     {
       "question": "Does it work on a phone, or do I need a computer?",
-      "answer": "Open it in a mobile browser and it works: shooting, cropping, correction and export all happen on the phone. Desktop browsers work too — handy for processing photo files you already have."
+      "answer": "Yes — no computer needed. The core job runs entirely on a mainstream phone: open the page in a mobile browser and cropping, perspective correction, enhancement and export all run on the phone's CPU — no WebGPU, dedicated GPU or app install required. A typical phone photo is cropped, corrected, enhanced and exported in about a second, so a ten-page document takes well under a minute. Desktop browsers work too — handy for processing photo files you already have."
     },
     {
       "question": "Can I edit the recognized text?",
@@ -151,7 +162,7 @@
             "name": "Does it work on a phone, or do I need a computer?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Open it in a mobile browser and it works: shooting, cropping, correction and export all happen on the phone. Desktop browsers work too — handy for processing photo files you already have."
+              "text": "Yes — no computer needed. The core job runs entirely on a mainstream phone: open the page in a mobile browser and cropping, perspective correction, enhancement and export all run on the phone's CPU — no WebGPU, dedicated GPU or app install required. A typical phone photo is cropped, corrected, enhanced and exported in about a second, so a ten-page document takes well under a minute. Desktop browsers work too — handy for processing photo files you already have."
             }
           },
           {

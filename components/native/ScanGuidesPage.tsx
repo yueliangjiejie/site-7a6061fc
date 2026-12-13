@@ -70,8 +70,8 @@ export default function ScanGuidesPage({
               <ul className="plain-list">
                 {tips.items?.map((item) => (
                   <li key={item.title}>
-                    <strong>{item.title}</strong>
-                    {item.body ? <span> <Rich text={item.body} /></span> : null}
+                    <h3>{item.title}</h3>
+                    {item.body ? <p><Rich text={item.body} /></p> : null}
                   </li>
                 ))}
               </ul>

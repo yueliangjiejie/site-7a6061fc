@@ -33,9 +33,9 @@ function Body({ s }: { s: PageSection }) {
           <ul className="plain-list">
             {s.items.map((item) => (
               <li key={item.title}>
-                <strong>{item.title}</strong>
-                {item.body ? <span> <Rich text={item.body} /></span> : null}
-              </li>
+              <h3>{item.title}</h3>
+              {item.body ? <p><Rich text={item.body} /></p> : null}
+            </li>
             ))}
           </ul>
         )

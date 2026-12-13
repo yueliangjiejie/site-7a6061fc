@@ -5,15 +5,15 @@ import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { chromeConfigOf } from "../site/chrome-config";
 import ScanStudio from "./ScanStudio";
 import OcrCard from "./OcrCard";
-import { FaqList, Rich } from "./parts";
+import { FaqList, Rich, FlowFigure } from "./parts";
 import type { NativeRouteProps } from "./registry";
 import type { PageSection } from "@/lib/content";
 
 const CASE_IMAGES: Record<string, { src: string; alt: string }> = {
-  "证件扫描件": { src: "/images/id-photo.jpg", alt: "证件资料页平放在浅色桌面上的照片" },
+  "交证件扫描件": { src: "/images/id-photo.jpg", alt: "证件资料页平放在浅色桌面上的照片" },
   "报销票据": { src: "/images/receipts-flatlay.jpg", alt: "几张发票和收据平铺摆放" },
   "作业与笔记": { src: "/images/homework-page.jpg", alt: "手写作业本的一页" },
-  "合同与资料": { src: "/images/paper-stack.jpg", alt: "一叠纸质合同文件" },
+  "多张图合成 PDF": { src: "/images/paper-stack.jpg", alt: "一叠待合并成 PDF 的纸质页面" },
 };
 
 function Section({ s }: { s: PageSection }) {
@@ -22,6 +22,7 @@ function Section({ s }: { s: PageSection }) {
       <div className="container section-inner">
         <h2>{s.title}</h2>
         {s.body ? <p className="section-body"><Rich text={s.body} /></p> : null}
+        {s.flow ? <FlowFigure flow={s.flow} /> : null}
         {s.steps ? (
           <div className="steps-grid">
             {s.steps.map((step, i) => (

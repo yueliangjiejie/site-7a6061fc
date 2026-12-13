@@ -6,7 +6,7 @@ import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { chromeConfigOf } from "../site/chrome-config";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import type { PageContent, PageSection } from "@/lib/content";
-import { Rich, CtaRow, FaqList, ProseSection, CopyTable } from "./parts";
+import { Rich, CtaRow, FaqList, ProseSection, CopyTable, FlowFigure } from "./parts";
 
 function Section({ s }: { s: PageSection }) {
   return (
@@ -23,6 +23,7 @@ function Section({ s }: { s: PageSection }) {
         </ol>
       ) : null}
       {s.table ? <CopyTable table={s.table} /> : null}
+      {s.flow ? <FlowFigure flow={s.flow} /> : null}
     </section>
   );
 }

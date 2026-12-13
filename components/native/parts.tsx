@@ -1,6 +1,6 @@
 // Shared server-side page parts: markdown-link rendering for approved prose,
 // CTA rows, FAQ. Pages compose these into their own layouts.
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import type { PageCta } from "@/lib/content";
 import type { Route } from "@/lib/site-config";
 import { resolveHref } from "@/lib/content";
@@ -109,6 +109,24 @@ export function ProseSection({
       ) : null}
       {children}
     </section>
+  );
+}
+
+/** A process drawn in code: chained chips under a caption, inside a figure
+ *  so a screen of prose gets somewhere to land. */
+export function FlowFigure({ flow }: { flow: NonNullable<import("@/lib/content").PageSection["flow"]> }) {
+  return (
+    <figure className="flow-figure">
+      <div className="flow-strip">
+        {flow.steps.map((step, i) => (
+          <Fragment key={step}>
+            {i > 0 ? <span className="flow-arrow" aria-hidden="true">→</span> : null}
+            <span className="flow-chip">{step}</span>
+          </Fragment>
+        ))}
+      </div>
+      <figcaption>{flow.label}</figcaption>
+    </figure>
   );
 }
 

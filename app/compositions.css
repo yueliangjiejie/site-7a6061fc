@@ -829,7 +829,8 @@
   color: var(--accent);
 }
 .steps-list li h3 {
-  margin: 0 0 6px;
+  /* 导语与正文读成一段：30px 行距（1.75×15px 正文），不再叠 6px 外边距 */
+  margin: 0;
   font-size: 17px;
 }
 .steps-list li p {
@@ -866,7 +867,8 @@ li {
   padding: 16px 20px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  /* 加粗导语和正文要读成一段：行距=正文行盒28px，不再叠 6px 间隙（QA reading-rhythm 2.2 上限） */
+  gap: 0;
   color: var(--muted);
 }
 .plain-list li h3,
@@ -877,6 +879,35 @@ li {
 .plain-list li p {
   margin: 0;
   font-size: 15px;
+}
+/* 代码画的流程图：给纯文字的一屏一个落点（figure 语义，读屏念 caption） */
+.flow-figure {
+  margin: 0;
+}
+.flow-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+.flow-chip {
+  display: inline-block;
+  background: var(--surface);
+  border: 1px solid #d8e8e2;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.flow-arrow {
+  color: var(--accent);
+  font-weight: 700;
+}
+.flow-figure figcaption {
+  font-size: 14px;
+  color: var(--muted);
+  padding-top: 10px;
 }
 .table-wrap {
   overflow-x: auto;

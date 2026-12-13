@@ -2251,10 +2251,6 @@
     ]
   },
   "analyticsTags": {
-    "ga4": "G-WM5D6PXQJ3",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "clippingai.online"
-    }
+    "ga4": "G-WM5D6PXQJ3"
   }
 }

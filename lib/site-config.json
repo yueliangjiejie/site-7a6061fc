@@ -514,6 +514,17 @@
       "navLabel": "OCR文字识别",
       "lastModified": "2026-12-11",
       "canonical": "/ocr/"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "role": "about",
+      "title": "关于扫描工具 - 站长、工作原理与数据去向",
+      "description": "了解扫描工具是谁做的、工具怎么工作、数据留在哪里。我们是浏览器端文档扫描工具，照片与证件在设备本地处理、不上传服务器；免费档无水印导出 PDF/JPG、无需注册，专业版 $3.99/月。有问题可联系我们。",
+      "index": true,
+      "navLabel": "关于",
+      "lastModified": "2026-12-13",
+      "canonical": "/about/"
     }
   ],
   "nav": [
@@ -524,6 +535,10 @@
     {
       "label": "专业版",
       "href": "/pricing/"
+    },
+    {
+      "label": "关于",
+      "href": "/about/"
     }
   ],
   "navGroups": [
@@ -2171,6 +2186,10 @@
           "href": "/vs-camscanner/"
         },
         {
+          "label": "关于本站",
+          "href": "/about/"
+        },
+        {
           "label": "联系我们",
           "href": "/contact/"
         },
@@ -2191,13 +2210,16 @@
   ],
   "footerNote": "扫描工具是站长独立运营的免费网页工具，与扫描全能王、Adobe Scan 等应用无隶属关系。免费处理在你自己的设备上完成；专业版按订阅计费，可随时取消，规则见退款政策。",
   "freeFirstLaunch": {
-    "reason": "no_domain",
+    "reason": "accounts_missing",
     "deferred": [
-      "own_domain",
       "google_sign_in"
     ]
   },
   "analyticsTags": {
-    "ga4": "G-WM5D6PXQJ3"
+    "ga4": "G-WM5D6PXQJ3",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "clippingai.online"
+    }
   }
 }

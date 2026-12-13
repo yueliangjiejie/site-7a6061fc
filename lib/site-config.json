@@ -525,6 +525,17 @@
       "navLabel": "关于",
       "lastModified": "2026-12-13",
       "canonical": "/about/"
+    },
+    {
+      "path": "/shouji-saomiao/",
+      "contentKey": "shouji-saomiao",
+      "role": "guide",
+      "title": "手机扫描文件怎么做：拍照转合格扫描件 PDF 指南",
+      "description": "手机扫描文件怎么做？本指南讲清合格扫描件的标准、光线与边角拍摄技巧、按页拍摄与顺序整理、把照片合成 PDF 并导出命名，以及常见驳回原因与补救方法。站内图片转 PDF 工具免费、无水印、无需注册、本地处理，手机拍的文件逐页合成多页 PDF，直接交给学校、单位或办事窗口。",
+      "index": true,
+      "navLabel": "手机扫描文件",
+      "lastModified": "2026-12-13",
+      "canonical": "/shouji-saomiao/"
     }
   ],
   "nav": [
@@ -548,6 +559,10 @@
         {
           "label": "扫描指南",
           "href": "/scan-guides/"
+        },
+        {
+          "label": "手机扫描文件",
+          "href": "/shouji-saomiao/"
         },
         {
           "label": "合同扫描件",
@@ -2153,6 +2168,10 @@
           "href": "/scan-guides/"
         },
         {
+          "label": "手机扫描文件",
+          "href": "/shouji-saomiao/"
+        },
+        {
           "label": "OCR文字识别",
           "href": "/ocr/"
         },
@@ -2210,8 +2229,9 @@
   ],
   "footerNote": "扫描工具是站长独立运营的免费网页工具，与扫描全能王、Adobe Scan 等应用无隶属关系。免费处理在你自己的设备上完成；专业版按订阅计费，可随时取消，规则见退款政策。",
   "freeFirstLaunch": {
-    "reason": "accounts_missing",
+    "reason": "no_domain",
     "deferred": [
+      "own_domain",
       "google_sign_in"
     ]
   },

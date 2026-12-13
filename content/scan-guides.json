@@ -14,7 +14,7 @@
     {
       "id": "doc-type-list",
       "title": "按文档类型找做法",
-      "body": "不同扫描件的要求不一样：证件要完整清晰、比例不能变形，发票要票面信息可读，作业要页序完整、字迹清楚。想先看工具再决定用哪个，可以读 [Document Scanner 评测](/scan-guides/document-scanner/)、[扫描全能王评测](/scan-guides/camscanner/) 或本站工具与它的[逐项对比](/vs-camscanner/)。",
+      "body": "不同扫描件的要求不一样：证件要完整清晰、比例不能变形，发票要票面信息可读，作业要页序完整、字迹清楚。还不熟悉合格标准与拍摄手法，先读[手机扫描文件怎么做](/shouji-saomiao/)。想先看工具再决定用哪个，可以读 [Document Scanner 评测](/scan-guides/document-scanner/)、[扫描全能王评测](/scan-guides/camscanner/) 或本站工具与它的[逐项对比](/vs-camscanner/)。",
       "items": [
         {
           "title": "身份证扫描件",

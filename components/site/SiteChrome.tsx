@@ -12,13 +12,32 @@ function normalize(pathname: string): string {
   return pathname.length > 1 && pathname.endsWith("/") ? pathname : `${pathname}/`;
 }
 
+export type ChromeLabels = {
+  skip: string;
+  brandHome: string;
+  navAria: string;
+  menuOpen: string;
+  menuClose: string;
+};
+
+const defaultChromeLabels: ChromeLabels = {
+  skip: "跳到正文",
+  brandHome: "首页",
+  navAria: "站内导航",
+  menuOpen: "打开菜单",
+  menuClose: "关闭菜单",
+};
+
 export function SiteHeader({
   config,
   currentPath,
+  labels,
 }: {
   config: ChromeConfig;
   currentPath?: string;
+  labels?: Partial<ChromeLabels>;
 }) {
+  const t = { ...defaultChromeLabels, ...labels };
   const routePathname = usePathname();
   const pathname = currentPath ?? routePathname ?? "/";
   const current = normalize(pathname);
@@ -26,14 +45,14 @@ export function SiteHeader({
 
   return (
     <>
-      <a className="skip-link" href="#main">跳到正文</a>
+      <a className="skip-link" href="#main">{t.skip}</a>
       <header className="nav">
       <div className="container nav-inner">
-        <a className="brand" href="/" aria-label={`${config.brandName} 首页`}>
+        <a className="brand" href="/" aria-label={`${config.brandName} ${t.brandHome}`}>
           <img src={config.brandLogo} alt="" width={28} height={28} />
           <span>{config.brandName}</span>
         </a>
-        <nav className="nav-links" aria-label="站内导航">
+        <nav className="nav-links" aria-label={t.navAria}>
           {config.nav.map((link) => {
             const href = link.href.length > 1 && !link.href.endsWith("/") ? `${link.href}/` : link.href;
             const isCurrent = current === href;
@@ -51,7 +70,7 @@ export function SiteHeader({
           aria-controls="site-menu"
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? "关闭" : "菜单"}
+          {open ? t.menuClose : t.menuOpen}
         </button>
       </div>
       {open ? (

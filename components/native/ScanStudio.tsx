@@ -553,7 +553,7 @@ export default function ScanStudio({ language }: { language: string }) {
             <span className="dropzone-hint">{t.dropHint}</span>
             <span className="guide-frame" data-guide-frame={preset === "passport" ? "td3" : "off"} aria-hidden="true" />
             {preset === "passport" ? <span className="frame-hint">{t.guideFrameHint}</span> : null}
-            <span className="choose-file btn btn-secondary btn-sm">
+            <span className="choose-file btn btn-primary btn-sm">
               {pages.length > 0 ? t.rechoose : t.chooseFiles}
             </span>
           </label>
@@ -623,6 +623,21 @@ export default function ScanStudio({ language }: { language: string }) {
           </div>
 
           <div className="example-row">
+            <label className="camera-capture btn btn-secondary btn-sm">
+              <input
+                type="file"
+                accept="image/*"
+                capture="environment"
+                multiple
+                className="file-input"
+                onChange={(e) => {
+                  if (e.target.files) addFiles(e.target.files);
+                  // clear the capture so the next shot of the same scene fires again
+                  e.target.value = "";
+                }}
+              />
+              {t.useCamera}
+            </label>
             <button type="button" className="btn btn-secondary btn-sm" data-shipsite-example="" onClick={loadExample}>
               {t.exampleLoad}
             </button>

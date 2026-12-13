@@ -14,6 +14,7 @@ export type UiStrings = {
   dropTitle: string;
   dropHint: string;
   rechoose: string;
+  useCamera: string;
   filesChosen: (n: number) => string;
   settingsTitle: string;
   order: string;
@@ -147,6 +148,7 @@ const zh: UiStrings = {
   dropTitle: "拖放照片到这里，或点击选择",
   dropHint: "支持 JPG / PNG，可多选。免费层的扫描全程在浏览器内完成，文件不上传",
   rechoose: "重新选择",
+  useCamera: "使用相机拍照",
   filesChosen: (n) => `已选 ${n} 张图片`,
   settingsTitle: "输出设置",
   order: "页序",
@@ -284,6 +286,7 @@ const en: UiStrings = {
   dropHint:
     "JPG / PNG, multiple files; free-tier scanning runs entirely in your browser and files are never uploaded",
   rechoose: "Choose again",
+  useCamera: "Use camera",
   filesChosen: (n) => `${n} image${n === 1 ? "" : "s"} chosen`,
   settingsTitle: "Output settings",
   order: "Page order",

@@ -48,5 +48,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/ocr/": OcrPage,
   "/shouji-saomiao/": ShoujiSaomiaoPage,
   "/about/": AboutPage,
+  "/free-no-watermark/": GuidePage,
 };
 

@@ -65,7 +65,7 @@ export default function GuidePage({
             ))}
             {content.faq && content.faq.length > 0 ? (
               <section className="prose-section" id="faq">
-                <h2>常见问题</h2>
+                <h2>{content.faqTitle ?? "常见问题"}</h2>
                 <FaqList faq={content.faq} />
               </section>
             ) : null}

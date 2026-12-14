@@ -7,6 +7,8 @@ export type UiStrings = {
   skipToMain: string;
   menuOpen: string;
   menuClose: string;
+  homeAria: (brand: string) => string;
+  navAria: string;
   headerCta: string;
   footerDeviceNote: string;
   // scan instrument
@@ -14,6 +16,9 @@ export type UiStrings = {
   dropTitle: string;
   dropHint: string;
   rechoose: string;
+  useCamera: string;
+  moveEarlier: string;
+  moveLater: string;
   filesChosen: (n: number) => string;
   settingsTitle: string;
   order: string;
@@ -141,12 +146,17 @@ const zh: UiStrings = {
   skipToMain: "跳到主要内容",
   menuOpen: "打开菜单",
   menuClose: "关闭菜单",
+  homeAria: (brand) => `${brand} 首页`,
+  navAria: "站内导航",
   headerCta: "免费开始扫描",
   footerDeviceNote: "免费层的扫描与识别都在你的浏览器内完成，文件不上传；专业版云端识别会把页面图像发送至服务器",
   chooseFiles: "选择图片",
   dropTitle: "拖放照片到这里，或点击选择",
   dropHint: "支持 JPG / PNG，可多选。免费层的扫描全程在浏览器内完成，文件不上传",
-  rechoose: "重新选择",
+  rechoose: "继续添加",
+  useCamera: "用手机拍照",
+  moveEarlier: "前移一页",
+  moveLater: "后移一页",
   filesChosen: (n) => `已选 ${n} 张图片`,
   settingsTitle: "输出设置",
   order: "页序",
@@ -277,13 +287,18 @@ const en: UiStrings = {
   skipToMain: "Skip to main content",
   menuOpen: "Open menu",
   menuClose: "Close menu",
+  homeAria: (brand) => `${brand} home`,
+  navAria: "Site navigation",
   headerCta: "Start scanning free",
   footerDeviceNote: "Free-tier scanning and OCR run inside your browser and files never upload; Pro cloud recognition sends page images to a server",
-  chooseFiles: "Choose images",
+  chooseFiles: "Choose Images",
   dropTitle: "Drop photos here, or click to choose",
   dropHint:
     "JPG / PNG, multiple files; free-tier scanning runs entirely in your browser and files are never uploaded",
-  rechoose: "Choose again",
+  rechoose: "Add more images",
+  useCamera: "Use Camera",
+  moveEarlier: "Move earlier",
+  moveLater: "Move later",
   filesChosen: (n) => `${n} image${n === 1 ? "" : "s"} chosen`,
   settingsTitle: "Output settings",
   order: "Page order",

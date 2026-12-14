@@ -349,6 +349,27 @@
 .choose-file:hover {
   background: #0b584e;
 }
+.drop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+.camera-btn {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-ctl);
+  background: var(--surface);
+  color: var(--accent);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.camera-btn:hover {
+  background: #e4efec;
+}
 .chosen-line,
 .small-note,
 .tool-hint {
@@ -435,6 +456,30 @@
 }
 .thumb-remove:hover {
   border-color: #8a3b2e;
+}
+.thumb-actions {
+  display: flex;
+  gap: 4px;
+  padding: 0 6px 4px;
+}
+.thumb-move {
+  width: 32px;
+  min-height: 32px;
+  padding: 2px;
+  border: 1px solid #becbc8;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--accent);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+.thumb-move:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+.thumb-move:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 .tool-actions {
   display: flex;

@@ -7,6 +7,7 @@
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import type { ChromeConfig } from "./chrome-config";
+import { uiStringsFor } from "@/lib/ui-strings";
 
 function normalize(pathname: string): string {
   return pathname.length > 1 && pathname.endsWith("/") ? pathname : `${pathname}/`;
@@ -22,18 +23,19 @@ export function SiteHeader({
   const routePathname = usePathname();
   const pathname = currentPath ?? routePathname ?? "/";
   const current = normalize(pathname);
+  const t = uiStringsFor(config.language);
   const [open, setOpen] = useState(false);
 
   return (
     <>
-      <a className="skip-link" href="#main">跳到正文</a>
+      <a className="skip-link" href="#main">{t.skipToMain}</a>
       <header className="nav">
       <div className="container nav-inner">
-        <a className="brand" href="/" aria-label={`${config.brandName} 首页`}>
+        <a className="brand" href="/" aria-label={t.homeAria(config.brandName)}>
           <img src={config.brandLogo} alt="" width={28} height={28} />
           <span>{config.brandName}</span>
         </a>
-        <nav className="nav-links" aria-label="站内导航">
+        <nav className="nav-links" aria-label={t.navAria}>
           {config.nav.map((link) => {
             const href = link.href.length > 1 && !link.href.endsWith("/") ? `${link.href}/` : link.href;
             const isCurrent = current === href;
@@ -51,7 +53,7 @@ export function SiteHeader({
           aria-controls="site-menu"
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? "关闭" : "菜单"}
+          {open ? t.menuClose : t.menuOpen}
         </button>
       </div>
       {open ? (

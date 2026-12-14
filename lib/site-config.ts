@@ -15,6 +15,18 @@ export type Route = {
   publicExposure?: boolean;
   /** The page's last content change (YYYY-MM-DD), the sitemap's lastmod; absent until a change records one. */
   lastModified?: string;
+  /** The route's own language for the tool and its chrome strings (the
+   * English home page on this zh site). Falls back to the site's language. */
+  language?: string;
+  /** Per-route chrome override (English brand, nav and footer on the home
+   * route); merged over the site chrome by chromeConfigOf. */
+  chrome?: {
+    brandName?: string;
+    brandLogo?: string;
+    nav?: { label: string; href: string }[];
+    footerGroups?: { title: string; links: { label: string; href: string }[] }[];
+    footerNote?: string;
+  };
 };
 
 /** One page of a secondary locale; its public URL is `/{code}{path}`.

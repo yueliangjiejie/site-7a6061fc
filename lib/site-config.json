@@ -9,11 +9,57 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "扫描工具 - 免费在线文档扫描，无水印 PDF/JPG",
-      "description": "免费的在线扫描工具：手机拍照或上传图片，自动裁边、透视校正、图像增强，导出无水印 PDF/JPG。全部本地处理，文件不上传，无需注册。",
+      "language": "en",
+      "chrome": {
+        "brandName": "Scan PDF Online",
+        "nav": [
+          { "label": "Home", "href": "/" },
+          { "label": "Pricing", "href": "/pricing/" },
+          { "label": "About", "href": "/about/" }
+        ],
+        "footerGroups": [
+          {
+            "title": "Tool",
+            "links": [
+              { "label": "Online scanner", "href": "/" },
+              { "label": "Images to PDF", "href": "/image-to-pdf/" },
+              { "label": "Pricing", "href": "/pricing/" }
+            ]
+          },
+          {
+            "title": "Scan guides",
+            "links": [
+              { "label": "Guide index", "href": "/scan-guides/" },
+              { "label": "Scanning with a phone", "href": "/shouji-saomiao/" },
+              { "label": "Free no-watermark scanning", "href": "/free-no-watermark/" },
+              { "label": "OCR text recognition", "href": "/ocr/" },
+              { "label": "ID card scans", "href": "/scan-guides/shenfen-zheng/" },
+              { "label": "Receipt scans", "href": "/scan-guides/fapiao/" },
+              { "label": "Homework scans", "href": "/scan-guides/zuoye/" },
+              { "label": "Contract scans", "href": "/scan-guides/hetong/" },
+              { "label": "App reviews", "href": "/scan-guides/camscanner/" }
+            ]
+          },
+          {
+            "title": "Compare & support",
+            "links": [
+              { "label": "vs CamScanner", "href": "/vs-camscanner/" },
+              { "label": "About this site", "href": "/about/" },
+              { "label": "Contact", "href": "/contact/" },
+              { "label": "Privacy policy", "href": "/privacy/" },
+              { "label": "Terms of service", "href": "/terms/" },
+              { "label": "Refund policy", "href": "/refund/" }
+            ]
+          }
+        ],
+        "footerNote": "Scan PDF Online is an independently run free web tool, unaffiliated with CamScanner, Adobe Scan or other scanning apps. Free processing happens on your own device; Pro is a subscription you can cancel anytime — see the refund policy.",
+        "language": "en"
+      },
+      "title": "Scan PDF Online – Turn Photos Into Clean PDFs",
+      "description": "Free online scanner: photograph a document or import images and get automatic edge crop, perspective correction and a clean, watermark-free PDF. Everything runs on your device — no upload, no sign-up.",
       "index": true,
       "canonical": "/",
-      "navLabel": "首页",
+      "navLabel": "Home",
       "role": "home",
       "routeArchetype": "home_tool",
       "indexPolicy": "index",

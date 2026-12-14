@@ -135,6 +135,11 @@ export default function ScanStudio({ language }: { language: string }) {
   // 这些不常用设置仍在 DOM 中（原生监听兜底不变），访客需要时自行展开。
   const [openMore, setOpenMore] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const cameraInputRef = useRef<HTMLInputElement>(null);
+  // 页面列表的同步镜像：追加/删除/移动都要按最新列表算，不等 React 提交。
+  const pagesRef = useRef<RenderedPage[]>([]);
+  // 同一批文件的 change/drop 双事件幂等标记：2 秒内同签名不重复追加。
+  const lastBatchRef = useRef<{ key: string; at: number }>({ key: "", at: 0 });
   const ocrInputRef = useRef<HTMLInputElement>(null);
   const orderRef = useRef<HTMLSelectElement>(null);
   const oriRef = useRef<HTMLSelectElement>(null);
@@ -173,8 +178,8 @@ export default function ScanStudio({ language }: { language: string }) {
     };
   }, []);
 
-  // 一次新的选择替换当前页面列表：结果始终反映最后放入的这一批文件
-  // （同一批里的 change/drop 双事件是幂等的，替换语义天然去重）。
+  // 选择即追加：新一批文件接在已有页面后面，可以分几次拍照补页。
+  // 同一批文件的 change/drop 双事件仍要幂等：2 秒内同签名重复进入直接忽略。
   const addFiles = useCallback(
     async (fileList: FileList | File[]) => {
       const list = Array.from(fileList).filter((f) => /image\/(jpeg|png|webp)/.test(f.type));
@@ -188,53 +193,64 @@ export default function ScanStudio({ language }: { language: string }) {
         setScanPhase("error");
         return;
       }
+      const batchKey = list.map((f) => `${f.name}:${f.size}:${f.lastModified}`).join("|");
+      const now = Date.now();
+      if (batchKey === lastBatchRef.current.key && now - lastBatchRef.current.at < 2000) return;
+      lastBatchRef.current = { key: batchKey, at: now };
       setError(null);
       setExportInfo(null);
       setPdfBlob(null);
       setPdfPhase("idle");
-      setPages((prev) => {
-        for (const p of prev) URL.revokeObjectURL(p.blobUrl);
-        return [];
-      });
       setScanPhase("working");
+      const base = pagesRef.current.length;
       track("task_start", { tool: "scan-enhance-export", pages: list.length });
-      setScanTotal(list.length);
-      setScanDone(0);
-      const added: RenderedPage[] = [];
+      setScanTotal(base + list.length);
+      setScanDone(base);
       for (let i = 0; i < list.length; i++) {
-        setScanLabel(`${t.detecting} ${t.pageOf(i + 1, list.length)}`);
+        setScanLabel(`${t.detecting} ${t.pageOf(base + i + 1, base + list.length)}`);
         try {
           const page = await renderPage(list[i]);
-          added.push(page);
-          setPages([...added]);
+          pagesRef.current = [...pagesRef.current, page];
+          setPages(pagesRef.current);
         } catch {
           setError(t.errUnsupported);
           setScanPhase("error");
           setScanTotal(0);
           return;
         }
-        setScanDone(i + 1);
+        setScanDone(base + i + 1);
       }
       setScanPhase("success");
       setScanTotal(0);
-      track("task_complete", { tool: "scan-enhance-export", pages: added.length });
+      track("task_complete", { tool: "scan-enhance-export", pages: pagesRef.current.length });
     },
     [t]
   );
 
   const removePage = (index: number) => {
-    setPages((prev) => {
-      const gone = prev[index];
-      if (gone) URL.revokeObjectURL(gone.blobUrl);
-      const next = prev.filter((_, i) => i !== index);
-      if (next.length === 0) {
-        setScanPhase("idle");
-        setPdfPhase("idle");
-        setExportInfo(null);
-        setPdfBlob(null);
-      }
-      return next;
-    });
+    const gone = pagesRef.current[index];
+    if (gone) URL.revokeObjectURL(gone.blobUrl);
+    const next = pagesRef.current.filter((_, i) => i !== index);
+    pagesRef.current = next;
+    setPages(next);
+    if (next.length === 0) {
+      setScanPhase("idle");
+      setPdfPhase("idle");
+      setExportInfo(null);
+      setPdfBlob(null);
+    }
+  };
+
+  // 页面顺序在缩略图上就地调整（显示顺序；desc 档里按钮语义随档位翻转）。
+  const movePage = (index: number, delta: number) => {
+    const prev = pagesRef.current;
+    const to = index + delta;
+    if (to < 0 || to >= prev.length) return;
+    const next = prev.slice();
+    const [moved] = next.splice(index, 1);
+    next.splice(to, 0, moved);
+    pagesRef.current = next;
+    setPages(next);
   };
 
   // 收藏/再访邀请：只在导出成功后出现；关闭写入 sessionStorage，本会话不再打扰。
@@ -458,6 +474,11 @@ export default function ScanStudio({ language }: { language: string }) {
 
   // 试试示例：取一张站点自带的公有领域示例图，作为访客的输入。
   const loadExample = async () => {
+    const exampleName = (preset === "passport" ? "/examples/portrait.jpg" : "/examples/doc.jpg")
+      .split("/")
+      .pop() ?? "";
+    // 追加语义下点第二次示例会把同一张图重复加进页面列表：已加载过就不再加。
+    if (pagesRef.current.some((p) => p.name === exampleName)) return;
     try {
       const src = preset === "passport" ? "/examples/portrait.jpg" : "/examples/doc.jpg";
       const res = await fetch(src);
@@ -553,10 +574,35 @@ export default function ScanStudio({ language }: { language: string }) {
             <span className="dropzone-hint">{t.dropHint}</span>
             <span className="guide-frame" data-guide-frame={preset === "passport" ? "td3" : "off"} aria-hidden="true" />
             {preset === "passport" ? <span className="frame-hint">{t.guideFrameHint}</span> : null}
-            <span className="choose-file btn btn-secondary btn-sm">
+            <span className="choose-file btn btn-sm">
               {pages.length > 0 ? t.rechoose : t.chooseFiles}
             </span>
           </label>
+
+          {/* Use Camera：手机上直接唤起相机拍照（capture），桌面浏览器没有
+              相机权限时退回文件选择。选择即追加，不打乱已有页面。 */}
+          <div className="drop-actions">
+            <button
+              type="button"
+              className="camera-btn"
+              data-shipsite-camera=""
+              onClick={() => cameraInputRef.current?.click()}
+            >
+              {t.useCamera}
+            </button>
+            <input
+              ref={cameraInputRef}
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              capture="environment"
+              multiple
+              className="file-input"
+              onChange={(e) => {
+                if (e.target.files) addFiles(e.target.files);
+                e.target.value = "";
+              }}
+            />
+          </div>
 
           {error ? (
             <p className="tool-error" role="alert">
@@ -585,6 +631,26 @@ export default function ScanStudio({ language }: { language: string }) {
                         height={Math.max(1, Math.round((320 / p.width) * p.height))}
                       />
                       <span className="thumb-label">{t.pageOf(i + 1, pages.length)}</span>
+                      <span className="thumb-actions">
+                        <button
+                          type="button"
+                          className="thumb-move"
+                          aria-label={order === "desc" ? t.moveLater : t.moveEarlier}
+                          disabled={i === 0}
+                          onClick={() => movePage(index, order === "desc" ? 1 : -1)}
+                        >
+                          ↑
+                        </button>
+                        <button
+                          type="button"
+                          className="thumb-move"
+                          aria-label={order === "desc" ? t.moveEarlier : t.moveLater}
+                          disabled={i === orderedEntries.length - 1}
+                          onClick={() => movePage(index, order === "desc" ? -1 : 1)}
+                        >
+                          ↓
+                        </button>
+                      </span>
                       <button
                         type="button"
                         className="thumb-remove"

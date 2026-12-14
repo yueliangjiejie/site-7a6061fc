@@ -173,6 +173,23 @@
   color: var(--muted);
   max-width: var(--measure);
 }
+/* Code-drawn flow diagram (how-it-works): scales with the column; on narrow
+   screens it keeps a readable width and scrolls inside its own box, like the
+   kit's .ss-scroll, never pushing the page wider. */
+.flow-diagram {
+  margin: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.flow-diagram svg {
+  min-inline-size: 560px;
+  display: block;
+}
+.flow-diagram figcaption {
+  color: var(--muted);
+  font-size: 14px;
+}
+
 .section-intro {
   color: var(--muted);
   max-width: var(--measure);
@@ -197,8 +214,7 @@
 }
 .step p {
   color: var(--muted);
-  font-size: 15px;
-}
+  font-size: 15px;}
 /* 让纯文字的一屏有落点：步骤的大号数字、清单的代码画对勾 */
 .step-num {
   font-size: 32px;

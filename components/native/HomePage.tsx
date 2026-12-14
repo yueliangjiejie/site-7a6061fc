@@ -30,12 +30,55 @@ const CASE_IMAGES: Record<string, { src: string; alt: string }> = {
   },
 };
 
+// Code-drawn flow diagram for the how-it-works section: photo → edge crop →
+// perspective correction → enhance → PDF export. Scales with the container,
+// so it never overflows at 390px or 1440px.
+function FlowDiagram() {
+  const labels = ["Photo", "Edge crop", "Straighten", "Enhance", "PDF export"];
+  const nodes = labels.map((label, i) => ({ label, x: i * 160 }));
+  return (
+    <figure
+      className="flow-diagram"
+      aria-label="Flow diagram: photo, then edge crop, perspective correction, enhance, then PDF export"
+    >
+      <svg viewBox="0 0 760 96" aria-hidden="true" focusable="false">
+        <defs>
+          <marker id="flow-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 z" fill="currentColor" />
+          </marker>
+        </defs>
+        {nodes.map(({ label, x }) => (
+          <g key={label}>
+            <rect x={x} y={24} width={120} height={48} rx={10} fill="none" stroke="currentColor" strokeWidth={1.5} />
+            <text x={x + 60} y={48} textAnchor="middle" dominantBaseline="central" fontSize={15} fill="currentColor">
+              {label}
+            </text>
+          </g>
+        ))}
+        {nodes.slice(0, -1).map(({ x }, i) => (
+          <line
+            key={i}
+            x1={x + 124}
+            y1={48}
+            x2={x + 152}
+            y2={48}
+            stroke="currentColor"
+            strokeWidth={1.5}
+            markerEnd="url(#flow-arrow)"
+          />
+        ))}
+      </svg>
+    </figure>
+  );
+}
+
 function Section({ s }: { s: PageSection }) {
   return (
     <section id={s.id} className="section">
       <div className="container section-inner">
         <h2>{s.title}</h2>
         {s.body ? <p className="section-body"><Rich text={s.body} /></p> : null}
+        {s.id === "how-it-works" ? <FlowDiagram /> : null}
         {s.steps ? (
           <div className="steps-grid">
             {s.steps.map((step, i) => (

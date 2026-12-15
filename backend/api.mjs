@@ -263,10 +263,13 @@ async function events(request, env) {
       .bind(visitor, new Date(Date.now() - 15 * 60 * 1000).toISOString())
       .first();
     if ((recent?.n ?? 0) >= 300) return json({ error: "rate_limited" }, 429);
-    await database
-      .prepare("INSERT INTO shipsite_events (id, name, path, visitor_key, props, occurred_at) VALUES (?, ?, ?, ?, ?, ?)")
-      .bind(randomId("evt_"), body.name, path, visitor, props, nowIso())
-      .run();
+    await recordEvent(database, env, {
+      id: randomId("evt_"),
+      name: body.name,
+      path,
+      visitor,
+      propsText: props,
+    });
     if (Math.random() < 0.05) {
       await database
         .prepare("DELETE FROM shipsite_events WHERE occurred_at < ?")
@@ -598,11 +601,27 @@ function funnelEventId() {
   return "evs_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-function recordFunnelEvent(database, name, path, visitor, props) {
+/* The one write path for every shipsite_events row: the deployment's fixed
+   SHIPSITE_PROJECT_ID is stamped here, at the moment each event happens,
+   from the Worker var — never read from the request, the page or props. */
+function recordEvent(database, env, { id, name, path, visitor, propsText }) {
+  const projectId = String(env?.SHIPSITE_PROJECT_ID || "").trim();
   return database
-    .prepare("INSERT INTO shipsite_events (id, name, path, visitor_key, props, occurred_at) VALUES (?, ?, ?, ?, ?, ?)")
-    .bind(funnelEventId(), name, path, visitor, JSON.stringify(props).slice(0, 2000), nowIso())
+    .prepare(
+      "INSERT INTO shipsite_events (id, name, path, visitor_key, props, occurred_at, shipsite_project_id) VALUES (?, ?, ?, ?, ?, ?, ?)",
+    )
+    .bind(id, name, path, visitor, propsText, nowIso(), projectId || null)
     .run();
+}
+
+function recordFunnelEvent(env, database, name, path, visitor, props) {
+  return recordEvent(database, env, {
+    id: funnelEventId(),
+    name,
+    path,
+    visitor,
+    propsText: JSON.stringify(props).slice(0, 2000),
+  });
 }
 
 async function payCheckout(request, env) {
@@ -617,7 +636,7 @@ async function payCheckout(request, env) {
   // the answer.
   const recordCheckoutEvent = async (name, props) => {
     try {
-      await recordFunnelEvent(await db(env), name, "/api/pay/checkout", funnel.ref || "checkout", {
+      await recordFunnelEvent(env, await db(env), name, "/api/pay/checkout", funnel.ref || "checkout", {
         plan,
         plan_id: plan,
         ...funnel,
@@ -714,7 +733,7 @@ async function payCheckout(request, env) {
   // page) once the provider's checkout exists.
   try {
     const database = await db(env);
-    await recordFunnelEvent(database, "checkout_started", "/api/pay/checkout", funnel.ref || "checkout", {
+    await recordFunnelEvent(env, database, "checkout_started", "/api/pay/checkout", funnel.ref || "checkout", {
       plan: plan,
       plan_id: plan,
       ...funnel,
@@ -786,7 +805,7 @@ async function payReturn(request, env) {
           reason = {};
         }
         if (typeof reason !== "object" || reason === null || Array.isArray(reason)) reason = {};
-        await recordFunnelEvent(database, "checkout_completed", "/api/pay/return", paidOrder.id, {
+        await recordFunnelEvent(env, database, "checkout_completed", "/api/pay/return", paidOrder.id, {
           plan: paidOrder.plan,
           plan_id: paidOrder.plan,
           amount: paidOrder.amount_usd,
@@ -906,10 +925,13 @@ async function payWebhook(request, env) {
   // purchase / refund land in the site's own event table, with the tier and
   // the amount paid or refunded; test-mode events say so.
   const recordPayEvent = async (name, props) => {
-    await database
-      .prepare("INSERT INTO shipsite_events (id, name, path, visitor_key, props, occurred_at) VALUES (?, ?, ?, ?, ?, ?)")
-      .bind(funnelEventId(), name, "/api/pay/webhook", "webhook", JSON.stringify({ ...props, ...testMode }), nowIso())
-      .run();
+    await recordEvent(database, env, {
+      id: funnelEventId(),
+      name,
+      path: "/api/pay/webhook",
+      visitor: "webhook",
+      propsText: JSON.stringify({ ...props, ...testMode }),
+    });
   };
   const checkoutRef = String(data.checkoutSessionId || data.sessionId || "");
   const rawPeriodEnd = data.subscription?.currentPeriodEnd || data.subscription?.current_period_end;

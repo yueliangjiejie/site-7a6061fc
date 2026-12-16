@@ -987,6 +987,19 @@ async function payWebhook(request, env) {
   return json({ ok: true });
 }
 
+// 只读周统计（orq_rt1d0naqnx）：近 7 天真实完成导出的次数，来自站点自己的
+// 事件表（客户端 track("export") 逐次写入）。不缓存、不编造：库不可用时让
+// 路由的 catch 报错，前端按「无统计」处理，绝不返回编出来的数。
+async function statsWeekly(env) {
+  const database = await db(env);
+  const cutoff = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+  const row = await database
+    .prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'export' AND occurred_at > ?")
+    .bind(cutoff)
+    .first();
+  return json({ count: row?.n ?? 0, window_days: 7 });
+}
+
 /* ---------------------------------------------------------------- router */
 
 export async function handleApi(request, env) {
@@ -996,6 +1009,7 @@ export async function handleApi(request, env) {
   try {
     if (path === "/api/_site/contact" && method === "POST") return contact(request, env);
     if (path === "/api/_site/events" && method === "POST") return events(request, env);
+    if (path === "/api/stats/weekly" && method === "GET") return statsWeekly(env);
     // A visitor who opens the events endpoint by hand gets the site, not raw JSON.
     if (path === "/api/_site/events") return Response.redirect(new URL("/", request.url).toString(), 302);
     if (path === "/api/pay/plan" && method === "GET") return payPlan(request, env);

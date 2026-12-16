@@ -17,6 +17,7 @@ import { composePdf } from "@/lib/pdf-compose";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { track } from "@/lib/analytics";
 import { OfferCard } from "../Paywall";
+import OfferTrust from "./OfferTrust";
 import AbandonedCheckoutNotice from "../site/AbandonedCheckoutNotice";
 
 type Phase = "idle" | "working" | "success" | "error";
@@ -781,6 +782,13 @@ export default function ScanStudio({ language }: { language: string }) {
                 title={t.resultOfferTitle}
                 bullets={t.resultOfferBullets}
                 workaround={t.resultOfferWorkaround}
+              />
+              {/* 信任条款行 + 近 7 天真实完成导出数（orq_rt1d0naqnx），置于付费卡之下 */}
+              <OfferTrust
+                refundPre={t.offerRefundPre}
+                refundLinkLabel={t.offerRefundLinkLabel}
+                weeklyPre={t.weeklyExportsPre}
+                weeklyPost={t.weeklyExportsPost}
               />
               </>
             ) : null}

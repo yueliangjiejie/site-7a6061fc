@@ -1080,6 +1080,24 @@ select {
   overflow-wrap: anywhere;
 }
 
+/* 专业版卡旁的信任行（orq_rt1d0naqnx）：退款条款一行 + 近 7 天真实完成导出数，与 wait-offer-line 同一视觉语言 */
+.offer-trust {
+  margin: 10px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text-muted, #52646b);
+}
+.offer-trust a {
+  color: var(--accent, #0c6e86);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
 /* 挽回提醒（orq_rvt91l01kb）：回访一行提醒 + 同方案链接 + 「不再提醒」，置于专业版卡上方 */
 .abandoned-checkout-line {
   margin: 0 0 12px;

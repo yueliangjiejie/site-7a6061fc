@@ -7,6 +7,7 @@ import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { chromeConfigOf } from "../site/chrome-config";
 import PricingTiers from "./PricingTiers";
 import AbandonedCheckoutNotice from "../site/AbandonedCheckoutNotice";
+import { uiStringsFor } from "@/lib/ui-strings";
 import { CopyTable, CtaRow, FaqList, ProseSection, Rich } from "./parts";
 
 type Item = { title: string; body: string };
@@ -27,6 +28,7 @@ export default function PricingPage({
   config: SiteConfig;
 }) {
   const chrome = chromeConfigOf(config);
+  const t = uiStringsFor(config.language);
   const plans = content.sections.find((s) => s.id === "plans");
   const items = (plans?.items ?? []) as Item[];
   const freeItem = items.find((i) => i.title === "免费");
@@ -86,6 +88,10 @@ export default function PricingPage({
               monthlyLabel="按月付费"
               yearlyLabel="按年付费"
               recommendedLabel="推荐"
+              refundPre={t.offerRefundPre}
+              refundLinkLabel={t.offerRefundLinkLabel}
+              weeklyPre={t.weeklyExportsPre}
+              weeklyPost={t.weeklyExportsPost}
             />
           </div>
         </div>

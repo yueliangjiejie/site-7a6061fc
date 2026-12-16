@@ -17,6 +17,7 @@
 import { useState } from "react";
 
 import { renderCopy } from "../site/copy";
+import OfferTrust from "./OfferTrust";
 
 type TierView = { name: string; priceBig: string; unit: string; sub: string; body: string };
 type CheckoutCta = { label: string; plan: string };
@@ -36,6 +37,10 @@ export default function PricingTiers({
   sectionTitle,
   sectionBody,
   id,
+  refundPre,
+  refundLinkLabel,
+  weeklyPre,
+  weeklyPost,
 }: {
   free: TierView;
   proMonthly: TierView;
@@ -51,6 +56,10 @@ export default function PricingTiers({
   sectionTitle?: string;
   sectionBody?: string;
   id?: string;
+  refundPre: string;
+  refundLinkLabel: string;
+  weeklyPre: string;
+  weeklyPost: string;
 }) {
   const [annual, setAnnual] = useState(false);
   const pro = annual ? proYearly : proMonthly;
@@ -101,6 +110,14 @@ export default function PricingTiers({
           {freeCtaLabel}
         </a>
       )}
+      {featured ? (
+        <OfferTrust
+          refundPre={refundPre}
+          refundLinkLabel={refundLinkLabel}
+          weeklyPre={weeklyPre}
+          weeklyPost={weeklyPost}
+        />
+      ) : null}
     </article>
   );
 

@@ -298,7 +298,7 @@ export default function ScanStudio({ language }: { language: string }) {
       setError(t.errNoPages);
       setExportInfo(null);
       setPdfPhase("error");
-      track("task_error", { tool: "images-to-pdf", reason: "no_input" });
+      track("task_error", { tool: "scan-enhance-export", reason: "no_input" });
       inputRef.current?.focus();
       return;
     }

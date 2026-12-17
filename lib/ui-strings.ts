@@ -15,6 +15,7 @@ export type UiStrings = {
   replacePage: string;
   backToTool: string;
   lastChecked: string;
+  closingTitle: string;
   langSwitchTo: string;
   navAria: string;
   homeAria: string;
@@ -159,6 +160,7 @@ const zh: UiStrings = {
   replacePage: "更换这张图片",
   backToTool: "回到扫描工具",
   lastChecked: "内容最近核对",
+  closingTitle: "现在就拍一张",
   langSwitchTo: "English",
   navAria: "站内导航",
   homeAria: "Scan PDF Online 首页",
@@ -305,6 +307,7 @@ const en: UiStrings = {
   replacePage: "Replace this image",
   backToTool: "Back to the scanner",
   lastChecked: "Content last reviewed",
+  closingTitle: "Scan a document right now",
   langSwitchTo: "中文",
   navAria: "Site navigation",
   homeAria: "Scan PDF Online home",

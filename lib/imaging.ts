@@ -15,7 +15,7 @@ export type RenderedPage = {
 
 const EDGE_SAMPLE = 480; // working size for edge detection
 const SKEW_SAMPLE = 420; // working size for skew detection
-const EDGE_INSET = 42; // safety inset, in EDGE_SAMPLE px, applied to the bbox
+const EDGE_PADDING = 6; // padding kept around the detected box, in EDGE_SAMPLE px, scaled to the sampling canvas
 const MIN_OUT = 1000; // output images never come out narrower than this
 const MAX_OUT = 1600;
 
@@ -130,17 +130,17 @@ export function detectEdges(img: HTMLImageElement): Box | null {
   const strong = count / (w * h);
   if (maxX < 0 || strong > 0.72 || strong < 0.005) return null;
 
-  const inset = Math.round((EDGE_INSET / EDGE_SAMPLE) * Math.max(w, h));
-  let x0 = Math.max(0, minX + inset);
-  let y0 = Math.max(0, minY + inset);
-  let x1 = Math.min(w - 1, maxX - inset);
-  let y1 = Math.min(h - 1, maxY - inset);
+  // keep a thin padding around the detected box, never an inset that eats
+  // real content (page headers, footers, margin notes)
+  const padding = Math.round((EDGE_PADDING / EDGE_SAMPLE) * Math.max(w, h));
+  let x0 = Math.max(0, minX - padding);
+  let y0 = Math.max(0, minY - padding);
+  let x1 = Math.min(w - 1, maxX + padding);
+  let y1 = Math.min(h - 1, maxY + padding);
   if (x1 - x0 < w * 0.25 || y1 - y0 < h * 0.25) {
-    // crop got unreasonably small — keep more of the frame
-    x0 = Math.max(0, Math.round(w * 0.04));
-    y0 = Math.max(0, Math.round(h * 0.04));
-    x1 = Math.min(w - 1, Math.round(w * 0.96));
-    y1 = Math.min(h - 1, Math.round(h * 0.96));
+    // unreasonably small / degenerate crop: the evidence is not trustworthy,
+    // keep the whole frame instead of a hard 4% cut
+    return null;
   }
   const sx = img.naturalWidth / w;
   const sy = img.naturalHeight / h;
@@ -181,14 +181,15 @@ export function detectSkew(img: HTMLImageElement, box: Box | null): number {
   let bestAngle = 0;
   let bestScore = -1;
   for (let a = -8; a <= 8; a += 0.5) {
-    const rad = (a * Math.PI) / 180;
+    const tan = Math.tan((a * Math.PI) / 180);
     const rows = new Float64Array(h);
     for (let y = 0; y < h; y++) {
       let sum = 0;
       for (let x = 0; x < w; x++) {
-        const sx = x + (y - h / 2) * Math.tan(rad);
-        const xi = Math.round(sx);
-        sum += xi >= 0 && xi < w ? gray[y * w + xi] : 255;
+        // resample down each column: shifting along the column direction
+        // lines up horizontal rules and text baselines alike
+        const yi = Math.round(y - (x - w / 2) * tan);
+        sum += yi >= 0 && yi < h ? gray[yi * w + x] : 255;
       }
       rows[y] = sum / w;
     }
@@ -198,7 +199,8 @@ export function detectSkew(img: HTMLImageElement, box: Box | null): number {
     mean /= h;
     let variance = 0;
     for (let y = 0; y < h; y++) variance += (rows[y] - mean) * (rows[y] - mean);
-    if (variance > bestScore) {
+    // equal scores prefer the angle closer to 0 (do not tilt without cause)
+    if (variance > bestScore + 1e-9 || (Math.abs(variance - bestScore) <= 1e-9 && Math.abs(a) < Math.abs(bestAngle))) {
       bestScore = variance;
       bestAngle = a;
     }
@@ -286,10 +288,12 @@ export async function renderPage(
   ctx.rotate((angle * Math.PI) / 180);
   const drawScale = targetW / outW;
   ctx.scale(drawScale, drawScale);
+  // draw the crop at its own size, centered: outW/outH are only the rotated
+  // bounding box used for the output scale, never a second crop
   if (box) {
-    ctx.drawImage(img, box.x, box.y, box.w, box.h, -outW / 2, -outH / 2, outW, outH);
+    ctx.drawImage(img, box.x, box.y, box.w, box.h, -cropW / 2, -cropH / 2, cropW, cropH);
   } else {
-    ctx.drawImage(img, -outW / 2, -outH / 2, outW, outH);
+    ctx.drawImage(img, -cropW / 2, -cropH / 2, cropW, cropH);
   }
   ctx.restore();
   autoLevels(ctx, targetW, targetH);

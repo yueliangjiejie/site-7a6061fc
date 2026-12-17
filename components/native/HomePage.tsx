@@ -1,11 +1,12 @@
-// The home page: the tool in its approved first screen (green band, h1 and
-// one sentence beside the tool card, the card overlapping into the light
-// band below), then the page's sections in content order.
+// The home page: the tool in its approved first screen (light band, centred
+// h1 with one sentence above the tool card), then the page's sections in
+// content order. Every string this file writes itself is branched by language
+// via uiStringsFor; page copy stays in content/*.json.
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { chromeConfigOf } from "../site/chrome-config";
 import ScanStudio from "./ScanStudio";
-import OcrCard from "./OcrCard";
 import { FaqList, Rich } from "./parts";
+import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import type { PageSection } from "@/lib/content";
 
@@ -72,47 +73,44 @@ function Section({ s }: { s: PageSection }) {
 
 export default function HomePage({ content, config }: NativeRouteProps) {
   const chrome = chromeConfigOf(config);
+  const t = uiStringsFor(config.language);
+  const closingCta = content.ctas.find((c) => c.primary)?.label ?? t.freeCta;
+  const lastChecked = content.dateModified ?? "2026-12-05";
   return (
     <>
       <div className="band">
         <SiteHeader config={chrome} />
         <div className="container hero-col">
           <h1>{content.h1}</h1>
+          <p className="lede"><Rich text={content.heroText} /></p>
           <div className="hero-tool" id="scan-tool">
             <ScanStudio language={config.language} />
           </div>
-          <p className="lede"><Rich text={content.heroText} /></p>
         </div>
       </div>
       <main id="main" className="after home">
         {content.sections.map((s) => (
           <Section key={s.id} s={s} />
         ))}
-        <section id="ocr-tool" className="section">
-          <div className="container section-inner">
-            <h2>文字识别</h2>
-            <OcrCard language={config.language} />
-          </div>
-        </section>
         {content.faq && content.faq.length > 0 ? (
           <section id="faq" className="section">
             <div className="container section-inner narrow">
-              <h2>常见问题</h2>
+              <h2>{t.faqTitle}</h2>
               <FaqList faq={content.faq} />
             </div>
           </section>
         ) : null}
-        <section className="section closing" aria-label="开始使用">
+        <section className="section closing" aria-label={t.homeAria}>
           <div className="container closing-inner">
-            <h2>现在就拍一张</h2>
+            <h2>{t.closingTitle}</h2>
             <p className="section-body">
-              <Rich text={content.ctas.find((c) => c.primary)?.label ?? "开始扫描"} />
+              <Rich text={closingCta} />
             </p>
             <a className="btn btn-primary btn-lg" href="#scan-tool">
-              回到扫描工具
+              {t.backToTool}
             </a>
             <p className="example-credit">
-              <time dateTime={content.dateModified ?? "2026-12-05"}>内容最近核对：{content.dateModified ?? "2026-12-05"}</time>
+              <time dateTime={lastChecked}>{t.lastChecked}: {lastChecked}</time>
             </p>
           </div>
         </section>

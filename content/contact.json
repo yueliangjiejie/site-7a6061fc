@@ -1,11 +1,11 @@
 {
-  "title": "联系我们 - 扫描工具",
-  "description": "向扫描工具反馈扫描结果问题、功能建议、隐私请求或付费订阅问题。留言请说明使用的页面、输入与期望结果，方便尽快处理。",
-  "h1": "联系扫描工具",
-  "heroText": "扫描工具由站长独立运营。页面下方的表单直接把留言送到站长手里，写清你要反馈的问题和当时的情况，就能得到有针对性的回复。",
+  "title": "Contact Scan PDF Online",
+  "description": "Report a scanning result problem, suggest a feature, send a privacy request or raise a billing question about Scan PDF Online. Say which page you used, what you put in and what you expected, so we can respond quickly.",
+  "h1": "Contact Scan PDF Online",
+  "heroText": "Scan PDF Online is run independently by its owner. The form below carries your message straight to them — describe the problem and the situation around it, and you will get a reply that addresses it.",
   "ctas": [
     {
-      "label": "写留言",
+      "label": "Write a message",
       "href": "/contact/",
       "primary": true
     }
@@ -13,45 +13,45 @@
   "sections": [
     {
       "id": "what-to-write",
-      "title": "可以写什么",
-      "body": "每类留言需要的信息不同，写全了才能一次处理。",
+      "title": "What to write",
+      "body": "Each kind of message needs different details; include them all and it can be handled in one pass.",
       "items": [
         {
-          "title": "扫描结果看起来不对",
-          "body": "说明在哪个页面用的工具、当时的输入（拍了什么或传了什么文件）、得到的结果，以及你期望的结果。附上这些信息，问题才能复现和修正。"
+          "title": "A scan result looks wrong",
+          "body": "Say which page you used the tool on, the input at the time (what you photographed or uploaded), the result you got, and the result you expected. With those details the problem can be reproduced and fixed."
         },
         {
-          "title": "功能建议或缺少的文档类型",
-          "body": "写出你想要的用法和它适用的场景。如果某类文档还没有专属指南，也欢迎提出。"
+          "title": "Feature suggestions or a missing document type",
+          "body": "Describe the use you want and the situation it fits. If a document type has no guide of its own yet, suggestions are welcome too."
         },
         {
-          "title": "付费订阅问题",
-          "body": "说明专业版的订阅情况：按月还是按年、大约什么时候扣的费、遇到了什么问题，例如扣费、额度或取消。"
+          "title": "Billing and subscription questions",
+          "body": "Describe your Pro subscription: monthly or yearly, roughly when the charge happened, and what went wrong — a charge, the quota, or cancellation."
         },
         {
-          "title": "隐私或删除请求",
-          "body": "写明涉及哪次使用、哪类数据，以及你希望的处理方式。免费路径的文件本来就不上传，云端路径的说明见隐私政策。"
+          "title": "Privacy or deletion requests",
+          "body": "Say which session and which kind of data it concerns, and how you would like it handled. Files on the free path are never uploaded in the first place; the cloud path is described in the privacy policy."
         }
       ]
     },
     {
       "id": "what-we-cannot-help",
-      "title": "无法协助的事",
-      "body": "扫描工具只处理你拥有或有权使用的文档。涉及他人证件、伪造或变造文件的请求，站长不会处理。对扫描全能王、Adobe Scan 等第三方应用的问题，请向其官方渠道反馈，本站只在自己的评测文章里介绍它们。"
+      "title": "What we cannot help with",
+      "body": "Scan PDF Online only processes documents you own or are allowed to use. Requests involving other people's IDs, or forged or altered documents, will not be handled. For problems with third-party apps such as CamScanner or Adobe Scan, contact their official support — this site only reviews them in its own articles."
     },
     {
       "id": "response-time",
-      "title": "多久能收到回复",
-      "body": "留言按收到顺序处理，常见问题一般几个工作日内回复。付费订阅问题涉及订单核实，可能需要更久。处理结果只通过表单留下的联系方式回复，不会另发广告邮件。想先了解站长是谁、工具如何工作、数据留在哪，见[关于扫描工具](/about/)。"
+      "title": "How long a reply takes",
+      "body": "Messages are handled in the order they arrive; common questions are usually answered within a few working days. Billing questions involve checking an order and can take longer. Replies go only to the contact details you leave in the form — no advertising mail. To first learn who runs the site, how the tool works and where data stays, see [About Scan PDF Online](/about/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "联系扫描工具",
+    "name": "Contact Scan PDF Online",
     "publisher": {
       "@type": "Organization",
-      "name": "扫描工具"
+      "name": "Scan PDF Online"
     }
   }
 }

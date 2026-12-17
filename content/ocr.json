@@ -1,123 +1,123 @@
 {
-  "title": "OCR文字识别：图片/扫描件转文字免费指南 - 扫描工具",
-  "description": "OCR文字识别是什么？这份指南教你用免费在线扫描工具，把手机拍的图片或扫描件里的文字提取成可复制的文本：包括中文识别技巧、表格与身份证等常见场景的做法、识别效果不好时的常见原因与解决办法，全程在浏览器本地处理，无需注册、无需安装，文件不上传服务器。",
-  "h1": "OCR文字识别：把图片和扫描件里的文字免费提取出来",
-  "heroText": "OCR文字识别就是把图片里的字变成能复制的文字。手机拍的文件、收到的截图、纸质材料翻拍——识别之后，图上的段落直接变成可编辑的文本，不用再一个字一个字往回敲。这份指南从拍照讲起：怎么拍、怎么校正、怎么识别，以及中文、表格、证件这几类常见内容的做法。识别在我们的网页工具里完成，免费、无需注册，随时可以跟着步骤试。",
+  "title": "OCR Online – Extract Text from Images (Free) – Scan PDF Online",
+  "description": "What is OCR? This guide shows how to use a free online scanning tool to extract the text in photos of documents, screenshots and scanned files into copyable text: tips for recognizing Chinese, tables and ID documents, plus the common causes of poor results and how to fix them — all processed locally in your browser, no sign-up, nothing uploaded.",
+  "h1": "OCR: Extract the Text in Images and Scans for Free",
+  "heroText": "OCR turns the words in a picture into copyable text. A file you photographed, a screenshot you received, a paper document shot again — after recognition, the paragraphs in the image become editable text you can paste anywhere, with no retyping character by character. This guide starts at the photo: how to shoot, straighten and recognize, and how to handle the most common content types — Chinese text, tables and ID documents. Recognition runs in our web tool: free, no sign-up, and you can follow the steps right now.",
   "ctas": [
     {
-      "label": "打开文字识别工具",
+      "label": "Open the text recognition tool",
       "href": "/",
       "primary": true
     },
     {
-      "label": "看扫描指南",
+      "label": "Browse the scanning guides",
       "href": "/scan-guides/"
     }
   ],
   "sections": [
     {
       "id": "what-is-ocr",
-      "title": "什么是 OCR 文字识别",
-      "body": "OCR（光学字符识别）做的是一件事：把印在图片里的图像文字，变成可复制、可编辑的文本。图片本身只是像素，上面的字既不能选中也不能搜索；识别之后，它就是一段普通的文字，可以粘贴到表格、文档、聊天框里。日常最常用到它的三类场景：",
+      "title": "What OCR recognition is",
+      "body": "OCR (optical character recognition) does one thing: it turns the printed words inside an image into copyable, editable text. An image is only pixels — the words on it cannot be selected or searched. After recognition they are ordinary text you can paste into a spreadsheet, a document or a chat box. Three everyday situations use it most:",
       "items": [
         {
-          "title": "办事填表",
-          "body": "表格里要填一段通知原文、一个证号、一串编号，对着图片手敲又慢又容易错。识别一遍，复制粘贴，再核对一遍即可。"
+          "title": "Filling in forms",
+          "body": "A form asks for the wording of a notice, an ID number or a serial code; typing it from the image is slow and error-prone. Recognize once, copy and paste, then check it over."
         },
         {
-          "title": "存档检索",
-          "body": "合同、证书、说明书的翻拍件存进手机后很难找。把关键文字提取出来存成文本，日后搜索关键词就能定位。"
+          "title": "Archiving and search",
+          "body": "Re-shot contracts, certificates and manuals are hard to find in your phone's gallery. Extract the key wording as text, and later a keyword search locates the document."
         },
         {
-          "title": "引用摘录",
-          "body": "书页、报告、公众号截图里有一段想引用到自己的笔记或论文里，识别比逐字抄写快得多，也不容易抄错。"
+          "title": "Quoting and notes",
+          "body": "A passage from a book page, a report or a screenshot to quote in your notes or paper: recognizing it is far faster than copying it out letter by letter, and far less likely to introduce mistakes."
         }
       ]
     },
     {
       "id": "photo-steps",
-      "title": "手机拍照后提取文字的完整步骤",
-      "body": "从一张照片到一段能复制的文字，中间是三步：拍好、正过来、增强后识别。识别引擎对「字是不是清晰、正的」很敏感，前两步做到位，第三步的结果就稳。跟着做一遍大约就是拍照的工夫。",
+      "title": "The full steps from a photo to copyable text",
+      "body": "Between a photo and a paragraph of copyable text sit three steps: shoot well, straighten, then enhance and recognize. The engine is sensitive to whether the words are sharp and upright — get the first two steps right and the third one's result is stable. Following them through takes about as long as taking the photo itself.",
       "items": [
         {
-          "title": "第一步：拍照或从相册导入",
-          "body": "打开工具，用手机对着文件拍摄，或选一张已经拍好的照片。拍照时让文字填满画面、手机与纸面保持平行，四角都留在画面里。"
+          "title": "Step 1: shoot or import from your gallery",
+          "body": "Open the tool, photograph the document with your phone, or pick a photo you already took. Keep the text filling the frame, the phone parallel to the paper, and all four corners inside the shot."
         },
         {
-          "title": "第二步：自动裁边与透视校正",
-          "body": "工具会自动找到纸张边缘，把四角拉正，拍歪的页面会被拉回正常的比例。这一步很值得留意——倾斜的字在识别引擎眼里就是变形的字，校正之后的识别率明显更好。"
+          "title": "Step 2: automatic edge cropping and perspective correction",
+          "body": "The tool finds the paper edges automatically, pulls the four corners square and restores a skewed page to its normal proportions. This step is worth watching — to the engine, tilted words are just distorted words, and recognition is clearly better after correction."
         },
         {
-          "title": "第三步：增强后再识别",
-          "body": "选增强滤镜让纸面变白、笔画变实，阴影和底色不均被压掉之后，文字与背景分得开，识别更准。然后点识别，提取出的文本会出现在图像旁，可以直接编辑、复制。比如拍一张会议通知，识别后旁边出现的就是「各位同事：原定周四的例会改至周五上午十点……」这样一段纯文本，长按即可复制走。"
+          "title": "Step 3: enhance, then recognize",
+          "body": "Pick an enhance filter to whiten the paper and solidify the strokes: once uneven shadows and background color are pressed out, the text separates from the background and recognizes more accurately. Then tap recognize; the extracted text appears beside the image, ready to edit and copy. Photograph a meeting notice, for example, and beside the image appears plain text like \"Dear colleagues: Thursday's regular meeting moves to Friday at 10 a.m. …\" — long-press to copy it away."
         }
       ]
     },
     {
       "id": "scanned-docs",
-      "title": "把扫描件变成可复制的文字",
-      "body": "手机拍的文件和电脑里已有的扫描件，走的路径一样：图片直接上传，裁边校正后识别，识别完复制文本。如果手上的扫描件是 PDF 格式，先把它另存为图片或对页面截图，再按同样的流程导入识别。识别完成之后，文字之外的归档需求也能顺手解决：多页材料想合成一个文件，用图片转 PDF 工具把这几页合并成一份 PDF（见[图片转 PDF](/image-to-pdf/)），原件归档、文字取用，两不耽误。"
+      "title": "Turning a scanned document into copyable text",
+      "body": "A file you photographed and a scan already on your computer take the same path: import the image directly, crop and correct, recognize, then copy the text. If your scan is a PDF, save its page as an image or screenshot it first, then import it the same way. After recognition you can settle the archiving side in the same pass: to combine several pages into one file, merge them into a single PDF with the image-to-PDF tool (see [JPG to PDF](/image-to-pdf/)) — archive the original, use the text, neither waits on the other."
     },
     {
       "id": "scenarios",
-      "title": "常见场景的识别技巧",
-      "body": "不同内容的识别难点不一样。下面三类是问得最多的，各自的注意点列在后面。",
+      "title": "Recognition tips for common scenarios",
+      "body": "Different content trips recognition up in different ways. The three types people ask about most, with the points to watch for each, are below.",
       "items": [
         {
-          "title": "中文识别",
-          "body": "本站的文字识别支持简体中文与英文。中文方块字笔画密，比英文更吃清晰度：拍照时离纸面近一些，保证字与字之间分得开；宋体、黑体这类印刷字体的效果远好于艺术字和仿手写体。"
+          "title": "Recognizing Chinese text",
+          "body": "Our tool recognizes Simplified Chinese and English. Chinese characters are dense with strokes, so they need sharpness more than English does: shoot closer so the characters stay separated, and expect far better results from print faces like Song or Hei than from decorative or handwriting-style fonts."
         },
         {
-          "title": "表格文字还原",
-          "body": "表格线和底纹容易把相邻单元格的字黏在一起。建议不要整页识别，而是先裁边只留一块文字区域，或按行、按列分几次识别，再把结果拼回表格里。金额、日期这类数字栏，粘贴后务必抽查。"
+          "title": "Getting text out of tables",
+          "body": "Table rules and shading glue neighboring cells' words together. Rather than recognizing the whole page, crop down to one block of text, or recognize it row by row and column by column and piece the results back into the table. Always spot-check numeric cells such as amounts and dates after pasting."
         },
         {
-          "title": "证件上的文字提取",
-          "body": "身份证、护照上的姓名、证号等字段可以先扫描成干净的证件扫描件，再识别提取，抄进需要填写的表格。要提醒的是：证件号码是一长串数字，识别最容易在此出错，提交前请逐位核对原件。证件怎么扫得合规，见[扫描指南](/scan-guides/)里的证件分篇。"
+          "title": "Extracting text from ID documents",
+          "body": "Fields on an ID card or passport — name, document number — can be scanned into a clean ID scan first, then recognized and typed into the form that needs them. One warning: a document number is a long digit string, the single most error-prone thing in recognition, so check it digit by digit against the original before submitting. For how to scan documents compliantly, see the ID-card guide in the [scanning guides](/scan-guides/)."
         }
       ]
     },
     {
       "id": "free-local",
-      "title": "免费在线完成，文件不上传",
-      "body": "以上全部步骤在浏览器里完成：打开网页即用，无需注册，也无需安装 App。识别是在你的设备上、由浏览器完成的——照片不上传服务器，证件、合同这类文件从头到尾留在你手里。当前上线的是免费的本机识别，应付日常的印刷体文字足够；识别不限次数，只不承诺速度，设备性能会影响等待时间。导出的扫描件同样免费无水印。"
+      "title": "Free and online, with nothing uploaded",
+      "body": "All of the steps above happen in the browser: open the page and use it — no sign-up, no app to install. Recognition runs on your device, in your browser — photos are not uploaded to a server, and documents like contracts and IDs stay in your hands from start to finish. What is live today is free, on-device recognition, sufficient for everyday printed text; recognition is unlimited, only its speed is not promised, and your device's performance affects the wait. The exported scan files are equally free and watermark-free."
     },
     {
       "id": "troubleshoot",
-      "title": "识别效果不好时的常见原因与解决办法",
-      "body": "识别结果乱、漏字、错字多，几乎都能归结到下面几个原因。对照排查，多数情况重拍一次就能解决。",
+      "title": "Why recognition goes wrong, and how to fix it",
+      "body": "Garbled results, missing words, many wrong characters — nearly all of it traces back to the causes below. Check against the list and, in most cases, one reshoot solves it.",
       "items": [
         {
-          "title": "清晰度不够",
-          "body": "像素太低或对焦没对上，笔画边缘是糊的。解决办法：靠近拍摄，等对焦框清晰了再按快门；拍完放大检查小字是否可读，不可读就重拍。"
+          "title": "Not sharp enough",
+          "body": "Low resolution or a missed focus leaves stroke edges blurry. Fix: shoot closer, wait for the focus frame to settle before tapping the shutter, and zoom in afterward to check that small text is readable — if it is not, reshoot."
         },
         {
-          "title": "光照有问题",
-          "body": "阴影盖住半页、灯光在纸上反光，都会让部分字消失或黏连。解决办法：到光线均匀的地方拍，避免台灯直射产生亮斑；有阴影就用增强滤镜里的去阴影再识别一次。"
+          "title": "Problem lighting",
+          "body": "A shadow over half the page or a lamp's glare on the paper makes some words vanish or merge. Fix: shoot in even light, avoid a lamp shining straight onto the page, and where shadows remain use the shadow-removal enhance filter and recognize again."
         },
         {
-          "title": "页面拍歪了",
-          "body": "倾斜的字对识别引擎就是变形的字。解决办法：先拖动四角做透视校正，把页面拉正，再点识别。"
+          "title": "The page was shot skewed",
+          "body": "Tilted words are, to the engine, distorted words. Fix: first drag the four corners to correct the perspective and square the page, then tap recognize."
         },
         {
-          "title": "内容本身难认",
-          "body": "手写、艺术字、印章压字，识别效果天然不好。解决办法：印刷体能重拍的尽量重拍；实在无法重拍的，识别后对照原件手工修正错漏，重要内容不要直接使用未核对的结果。"
+          "title": "The content itself is hard to read",
+          "body": "Handwriting, decorative fonts and stamps over text recognize poorly by nature. Fix: reshoot printed material where you can; where you cannot, correct the recognition's errors against the original by hand, and never use unverified results for anything important."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "识别出的文字能导出成 Word 文件吗？",
-      "answer": "本站不直接导出 Word。识别结果是图像旁的一段可编辑文本，全选复制后粘贴进 Word、备忘录或任何编辑器，格式自己排即可。"
+      "question": "Can recognized text be exported as a Word file?",
+      "answer": "We do not export Word files directly. The recognition result is editable text beside the image: select it all, copy, and paste it into Word, a notes app or any editor, then lay out the formatting yourself."
     },
     {
-      "question": "手写字能识别吗？",
-      "answer": "识别效果最好的是印刷体文字。手写字迹连笔多、大小不一，识别结果通常不完整，只适合当参考，正式内容请对照原件人工核对。"
+      "question": "Can handwriting be recognized?",
+      "answer": "Printed text recognizes best. Handwriting — connected strokes, uneven sizes — usually comes back incomplete, so treat it as a reference only and check formal content against the original by hand."
     },
     {
-      "question": "识别一段文字大概要等多久？",
-      "answer": "取决于您设备的性能和页面上文字的多少，本站不承诺具体耗时。等待期间保持页面打开即可，识别在您的设备上完成后文本会出现在图像旁。"
+      "question": "How long does recognizing a passage take?",
+      "answer": "It depends on your device's performance and how much text is on the page; we do not promise a specific time. Keep the page open while it works — once recognition finishes on your device, the text appears beside the image."
     }
   ]
 }

@@ -1,11 +1,11 @@
 {
-  "title": "扫描工具收费与专业版价格 - 扫描工具",
-  "description": "扫描工具收费分两档：免费版在浏览器本地处理，专业版每月 $3.99 含 300 页云端处理，年付更省。价格、配额与取消方式一览。",
-  "h1": "扫描工具收费：免费版与专业版价格",
-  "heroText": "免费版在浏览器里完成全部处理，不需要注册，也没有次数限制。专业版面向把扫描件用在报销、归档等正式场合的常客，提供云端处理配额。",
+  "title": "Pricing – Scan PDF Online",
+  "description": "Scan PDF Online pricing has two tiers: the free tier processes everything in your browser, Pro is $3.99/month with 300 cloud-processed pages, and the yearly plan costs less. Prices, quota and cancellation at a glance.",
+  "h1": "Scan PDF Online pricing: free and Pro plans",
+  "heroText": "The free tier does all processing in your browser — no sign-up and no usage counter. Pro is for regular users who put scans into expense reports or archives, and adds a cloud processing quota.",
   "ctas": [
     {
-      "label": "免费开始使用",
+      "label": "Start free",
       "href": "/",
       "primary": true
     }
@@ -13,40 +13,40 @@
   "sections": [
     {
       "id": "plans",
-      "title": "两档方案",
-      "body": "免费版和专业版输出的文件都没有水印。已经有照片要合并时，也可以直接用[图片转 PDF 工具](/image-to-pdf/)。",
+      "title": "The two plans",
+      "body": "Files exported from either plan carry no watermark. If you already have photos that only need merging, the [image-to-PDF tool](/image-to-pdf/) works too.",
       "items": [
         {
-          "title": "免费 · $0",
-          "body": "在你的设备浏览器里运行：自动裁边、拖角校正、图像增强后导出无水印的多页 PDF 或 JPG，可识别简体中文与英文文字。免费版无需注册，没有每月页数计数，处理全程在你的设备浏览器里完成。"
+          "title": "Free",
+          "body": "Free, $0. Runs in your device's browser: automatic edge cropping, corner straightening, image enhancement, then export a multi-page PDF or JPG with no watermark, with Simplified Chinese and English text recognised. No sign-up, no monthly page counter — processing happens entirely in your device's browser."
         },
         {
-          "title": "专业版 · $3.99 /月",
-          "body": "每月 300 页云端处理，适合手机性能有限或一次要处理几十页的场合。按月计费，可随时取消。"
+          "title": "Pro",
+          "body": "$3.99 a month for 300 cloud-processed pages, for phones with limited headroom or batches of dozens of pages at once. Billed monthly, cancel anytime."
         },
         {
-          "title": "专业版 · $3.33 /月（按年计费）",
-          "body": "按年一次支付 $39.99，折合每月 $3.33，比月付省 16%，配额与月付相同。"
+          "title": "Pro, billed yearly",
+          "body": "$39.99 billed once a year — about $3.33 a month, 16% less than monthly, with the same quota as the monthly plan."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "两档差在哪",
-      "body": "下面每一行只说一个差异。支付由 Stripe 处理，可随时取消。",
+      "title": "Where the plans differ",
+      "body": "Each row below names one difference. Payments are handled by Stripe, and you can cancel anytime.",
       "table": {
-        "caption": "免费版与专业版差异",
+        "caption": "Free vs Pro",
         "columns": [
-          "差异",
-          "免费版",
-          "专业版"
+          "Difference",
+          "Free",
+          "Pro"
         ],
         "rows": [
           {
             "cells": [
-              "处理位置",
-              "免费档在访客设备上完成全部核心扫描与导出",
-              "专业版云端识别会把你的文件发送到网站的服务器"
+              "Where processing runs",
+              "The free tier completes all core scanning and export on the visitor's device",
+              "Pro cloud recognition sends your file to this site's server"
             ],
             "status": "working",
             "recordKey": "pricing-lane",
@@ -54,9 +54,9 @@
           },
           {
             "cells": [
-              "注册",
-              "不需要",
-              "购买时创建账号"
+              "Sign-up",
+              "Not needed",
+              "An account is created at purchase"
             ],
             "status": "working",
             "recordKey": "pricing-signin",
@@ -64,9 +64,9 @@
           },
           {
             "cells": [
-              "页数",
-              "无计数",
-              "每月 300 页"
+              "Pages",
+              "No counter",
+              "300 pages per month"
             ],
             "status": "working",
             "recordKey": "pricing-quota",
@@ -74,9 +74,9 @@
           },
           {
             "cells": [
-              "计费周期",
-              "不涉及",
-              "按月或按年"
+              "Billing period",
+              "Not applicable",
+              "Monthly or yearly"
             ],
             "status": "working",
             "recordKey": "pricing-billing",
@@ -89,24 +89,24 @@
   ],
   "faq": [
     {
-      "question": "用免费版处理，我的文件会上传吗？",
-      "answer": "不会。免费版的裁边、校正、增强和文字识别都在你的设备浏览器里完成，生成的 PDF 或 JPG 保存在你自己的设备上。只有专业版的云端处理页会把图片发到网站服务器。"
+      "question": "If I process files on the free tier, do they get uploaded?",
+      "answer": "No. The free tier's cropping, straightening, enhancement and text recognition all run in your device's browser, and the PDF or JPG it produces is saved on your own device. Only Pro's cloud processing step sends page images to this site's server."
     },
     {
-      "question": "当月配额用完了怎么办？",
-      "answer": "配额在下个计费周期开始时自动恢复。等待期间，你仍可以在设备上用免费版继续处理，功能相同，只是速度取决于你的手机或电脑。"
+      "question": "What happens when I use up a month's quota?",
+      "answer": "The quota resets automatically at the start of the next billing period. While you wait, you can keep processing on your device with the free tier — the same features, with the speed depending on your phone or computer."
     },
     {
-      "question": "怎么取消专业版订阅？",
-      "answer": "随时可以取消。取消后，专业版配额保留到当前计费周期结束，之后不再扣费，也不会再收取下一期费用。"
+      "question": "How do I cancel my Pro subscription?",
+      "answer": "Anytime. After cancelling, your Pro quota stays available until the end of the current billing period; after that you are not charged again and no further period begins."
     },
     {
-      "question": "可以退款吗？",
-      "answer": "退款按[退款与取消政策](/refund/)执行。购买前如对某个细节不确定，欢迎通过[联系我们](/contact/)页面先问清楚再决定。"
+      "question": "Can I get a refund?",
+      "answer": "Refunds follow the [refund and cancellation policy](/refund/). If anything is unclear before you buy, ask us first through the [contact page](/contact/) and decide afterwards."
     },
     {
-      "question": "买之前能不能先试用？",
-      "answer": "可以。免费版没有次数限制，直接在[首页](/)处理几页看看效果；和扫描全能王等工具的差异，见[对比页](/vs-camscanner/)。"
+      "question": "Can I try it before buying?",
+      "answer": "Yes. The free tier has no usage limit — process a few pages on the [home page](/) and see the result for yourself. For how the tool compares with CamScanner and similar apps, see the [comparison page](/vs-camscanner/)."
     }
   ],
   "schema": {
@@ -114,16 +114,16 @@
     "@graph": [
       {
         "@type": "Product",
-        "name": "扫描工具 专业版",
-        "description": "在线文档扫描工具的付费方案：云端处理配额，无水印 PDF/JPG 输出。",
+        "name": "Scan PDF Online Pro",
+        "description": "The paid plan of the online document scanner: cloud processing quota, watermark-free PDF/JPG output.",
         "brand": {
           "@type": "Brand",
-          "name": "扫描工具"
+          "name": "Scan PDF Online"
         },
         "offers": [
           {
             "@type": "Offer",
-            "name": "专业版月付",
+            "name": "Pro, monthly",
             "price": "3.99",
             "priceCurrency": "USD",
             "billingIncrement": "P1M",
@@ -131,7 +131,7 @@
           },
           {
             "@type": "Offer",
-            "name": "专业版年付",
+            "name": "Pro, yearly",
             "price": "39.99",
             "priceCurrency": "USD",
             "billingIncrement": "P1Y",
@@ -144,34 +144,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "用免费版处理，我的文件会上传吗？",
+            "name": "If I process files on the free tier, do they get uploaded?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "不会。免费版的裁边、校正、增强和文字识别都在你的设备浏览器里完成，生成的 PDF 或 JPG 保存在你自己的设备上。只有专业版的云端处理页会把图片发到网站服务器。"
+              "text": "No. The free tier's cropping, straightening, enhancement and text recognition all run in your device's browser, and the PDF or JPG it produces is saved on your own device. Only Pro's cloud processing step sends page images to this site's server."
             }
           },
           {
             "@type": "Question",
-            "name": "当月配额用完了怎么办？",
+            "name": "What happens when I use up a month's quota?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "配额在下个计费周期开始时自动恢复。等待期间，你仍可以在设备上用免费版继续处理，功能相同，只是速度取决于你的手机或电脑。"
+              "text": "The quota resets automatically at the start of the next billing period. While you wait, you can keep processing on your device with the free tier — the same features, with the speed depending on your phone or computer."
             }
           },
           {
             "@type": "Question",
-            "name": "怎么取消专业版订阅？",
+            "name": "How do I cancel my Pro subscription?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "随时可以取消。取消后，专业版配额保留到当前计费周期结束，之后不再扣费，也不会再收取下一期费用。"
+              "text": "Anytime. After cancelling, your Pro quota stays available until the end of the current billing period; after that you are not charged again and no further period begins."
             }
           },
           {
             "@type": "Question",
-            "name": "可以退款吗？",
+            "name": "Can I get a refund?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "退款按退款与取消政策执行。购买前如对某个细节不确定，欢迎通过联系我们页面先问清楚再决定。"
+              "text": "Refunds follow the refund and cancellation policy. If anything is unclear before you buy, ask us first through the contact page and decide afterwards."
             }
           }
         ]

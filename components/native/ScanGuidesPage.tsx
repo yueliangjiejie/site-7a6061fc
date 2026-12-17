@@ -6,6 +6,7 @@ import { chromeConfigOf } from "../site/chrome-config";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import type { PageContent } from "@/lib/content";
 import { Rich, CtaRow, FaqList, CopyTable } from "./parts";
+import { uiStringsFor } from "@/lib/ui-strings";
 
 function firstHref(text: string): string | undefined {
   const m = /\[[^\]]*\]\(([^)]+)\)/.exec(String(text ?? ""));
@@ -92,12 +93,12 @@ export default function ScanGuidesPage({
           ))}
           {content.faq && content.faq.length > 0 ? (
             <section className="prose-section" id="faq">
-              <h2>常见问题</h2>
+              <h2>{uiStringsFor(config.language).faqTitle}</h2>
               <FaqList faq={content.faq} />
             </section>
           ) : null}
           <p className="tool-return">
-            <a href="/#scan-tool">打开扫描工具 →</a>
+            <a href="/#scan-tool">{uiStringsFor(config.language).toolReturnLine}</a>
           </p>
         </div>
       </main>

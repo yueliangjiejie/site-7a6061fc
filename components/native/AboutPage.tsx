@@ -6,6 +6,7 @@ import { chromeConfigOf } from "../site/chrome-config";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import type { PageContent, PageSection } from "@/lib/content";
 import { Rich, CtaRow, FaqList } from "./parts";
+import { uiStringsFor } from "@/lib/ui-strings";
 
 function Body({ s }: { s: PageSection }) {
   return (
@@ -54,23 +55,23 @@ export default function AboutPage({
             ))}
             {content.faq && content.faq.length > 0 ? (
               <section className="prose-section" id="faq">
-                <h2>常见问题</h2>
+                <h2>{uiStringsFor(config.language).faqTitle}</h2>
                 <FaqList faq={content.faq} />
               </section>
             ) : null}
-            <nav className="prose-section" aria-label="相关页面">
+            <nav className="prose-section" aria-label={uiStringsFor(config.language).relatedPagesAria}>
               <ul className="plain-list">
                 <li>
-                  <a href="/">打开扫描工具，直接扫描</a>
+                  <a href="/">{uiStringsFor(config.language).aboutLinkTool}</a>
                 </li>
                 <li>
-                  <a href="/pricing/">专业版价格与免费档说明</a>
+                  <a href="/pricing/">{uiStringsFor(config.language).aboutLinkPricing}</a>
                 </li>
                 <li>
-                  <a href="/scan-guides/">扫描指南目录</a>
+                  <a href="/scan-guides/">{uiStringsFor(config.language).aboutLinkGuides}</a>
                 </li>
                 <li>
-                  <a href="/contact/">有疑问？通过联系页面找我们</a>
+                  <a href="/contact/">{uiStringsFor(config.language).aboutLinkContact}</a>
                 </li>
               </ul>
             </nav>

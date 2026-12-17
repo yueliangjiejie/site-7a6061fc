@@ -1,0 +1,214 @@
+{
+  "title": "扫描全能王替代品：扫描工具 vs 扫描全能王对比",
+  "description": "扫描全能王替代品怎么选：扫描工具在浏览器里直接扫描，免费无水印；对比两者的功能、价格与适用场景。",
+  "h1": "扫描全能王替代品：扫描工具 vs 扫描全能王",
+  "heroText": "这是一页替你做决定的对比。扫描工具在浏览器里完成扫描：拍照或上传文档图片，自动裁边校正后导出无水印的 PDF 或 JPG。扫描全能王是装在手机上的综合扫描应用，功能更多，高级功能按订阅收费。下面的对比只列查证过的差别，最后告诉您哪类人选哪边更合适。",
+  "ctas": [
+    {
+      "label": "直接开始扫描",
+      "href": "/zh/",
+      "primary": true
+    },
+    {
+      "label": "看扫描指南",
+      "href": "/zh/scan-guides/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "rival-stronger",
+      "title": "扫描全能王更强的部分",
+      "body": "先把对方的优势说清楚，选型才有意义。扫描全能王是一款功能完整的手机扫描应用，除了扫描，它还把文档工作搬进了 App：手写批注、图片转 Word、签名都在里面完成，OCR 文字识别准确度高，并附带有限的免费云存储空间。这些能力本站都没有，也不打算替代。",
+      "items": [
+        {
+          "title": "手机端一体化",
+          "body": "它是一个装在手机上的 App，随时打开相机拍摄，扫描、批注、签名、分享在一个应用里完成。需要经常在手机上处理文档的人，这个工作流本站给不了（它自己的页面见我们的[扫描全能王评测](/zh/scan-guides/camscanner/)）。"
+        },
+        {
+          "title": "图片转 Word 与批注",
+          "body": "扫描全能王支持把扫描件直接转成可编辑的 Word 文档，也支持在文档上做手写批注和签名。本站只做图像处理和简体中文与英文的文字识别（怎么做见 [OCR 文字识别](/zh/ocr/)），导出的是 PDF 或 JPG。"
+        },
+        {
+          "title": "云存储",
+          "body": "它带云存储空间，扫描件同步在设备之间。本站的文件留在您的设备上，没有同步，也不需要账号。"
+        }
+      ]
+    },
+    {
+      "id": "verified-differences",
+      "title": "查证过的差别",
+      "body": "下表逐项列出两者已确认的差别，来源和核对日期随行标注。先看结论：如果您的任务是把纸质文档变成干净的扫描件并导出 PDF，两者都能做；差别在文件去哪、要不要装、要不要付钱。",
+      "table": {
+        "caption": "扫描工具与扫描全能王的逐项对比（竞品信息核对于 2026-11-23）",
+        "columns": [
+          "对比项",
+          "扫描工具",
+          "扫描全能王"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "运行位置",
+              "浏览器，手机电脑都能用，无需安装",
+              "手机 App，需要下载安装"
+            ],
+            "status": "working",
+            "recordKey": "vs-run-location",
+            "observedAt": "2026-11-23",
+            "sourceUrl": "https://play.google.com/store/apps/details?id=com.intsig.camscanner"
+          },
+          {
+            "cells": [
+              "文件去向",
+              "文件不上传，全部留在您的设备上处理",
+              "扫描件可存入其云存储，附带有限的免费空间"
+            ],
+            "status": "working",
+            "recordKey": "vs-file-where",
+            "observedAt": "2026-11-23",
+            "sourceUrl": "https://play.google.com/store/apps/details?id=com.intsig.camscanner"
+          },
+          {
+            "cells": [
+              "免费使用",
+              "免费，导出无水印，无需注册",
+              "基础功能免费，高级功能订阅制"
+            ],
+            "status": "working",
+            "recordKey": "vs-pricing-model",
+            "observedAt": "2026-11-23",
+            "sourceUrl": "https://play.google.com/store/apps/details?id=com.intsig.camscanner"
+          },
+          {
+            "cells": [
+              "PDF导出",
+              "支持，多页 PDF 或单页 JPG",
+              "支持多页 PDF"
+            ],
+            "status": "working",
+            "recordKey": "vs-pdf-export",
+            "observedAt": "2026-11-23",
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
+          },
+          {
+            "cells": [
+              "OCR 文字识别",
+              "浏览器内识别简体中文与英文，文本在图像旁可编辑",
+              "支持且识别准确，可图片转 Word"
+            ],
+            "status": "working",
+            "recordKey": "vs-ocr",
+            "observedAt": "2026-11-23",
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
+          },
+          {
+            "cells": [
+              "扫描件质量处理",
+              "自动边缘检测、可拖角透视校正与图像增强",
+              "边缘检测与画质增强"
+            ],
+            "status": "working",
+            "recordKey": "vs-enhance",
+            "observedAt": "2026-11-23",
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
+          }
+        ],
+        "lastCheckedAt": "2026-11-23"
+      }
+    },
+    {
+      "id": "who-chooses-which",
+      "title": "您该选哪一个",
+      "body": "按您的任务选，不用按功能多少选。三类情况分得很清楚：偶尔扫一份文件、想用免费版的本地处理，或想在电脑上用，本站更合适；每天在手机上处理大量文档、需要批注和图片转 Word，装一个扫描全能王更顺手；量大的人可以看专业版：3.99 美元/月（年付 39.99 美元），含每月 300 页云端处理额度（见[专业版价格](/zh/pricing/)）。",
+      "items": [
+        {
+          "title": "选扫描工具，如果您",
+          "body": "偶尔要交一份身份证扫描件或作业扫描件（怎么做见[身份证扫描指南](/zh/scan-guides/shenfen-zheng/)），不想装 App，也不想装 App。打开网页就能用，免费导出无水印。"
+        },
+        {
+          "title": "选扫描全能王，如果您",
+          "body": "工作流在手机上，每天要扫描、批注、转 Word 多份文档，并且接受高级功能按订阅付费。它是围绕这个场景建的。"
+        },
+        {
+          "title": "量大或要批量处理",
+          "body": "每月超过几百页的稳定用量，免费的本机处理可能不够，看一眼专业版的价格再决定也来得及。"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "用扫描工具需要安装什么吗？",
+      "answer": "不需要。它是网页，手机或电脑的浏览器打开就能用，拍照或上传文档图片后自动裁边、校正并导出 PDF 或 JPG。扫描全能王则需要下载安装 App。"
+    },
+    {
+      "question": "扫描全能王的免费版有什么限制？",
+      "answer": "基础功能免费，高级功能按订阅收费，免费云存储空间有限。具体价格和限制以其官方页面为准（本页核对于 2026-11-23）。"
+    },
+    {
+      "question": "我的文件会被上传吗？",
+      "answer": "只有专业版的云端识别页才把文件发送到网站的服务器处理，页面上会写明；免费版的扫描全程在您的设备上完成。"
+    },
+    {
+      "question": "扫描全能王替代品里，免费且无水印的有哪些？",
+      "answer": "本站是一种：免费使用，导出的 PDF 和 JPG 都无水印，无需注册；只需要合并已有的图片时，[图片转 PDF 工具](/zh/image-to-pdf/)也免费。开源应用如 Document Scanner 也走免费路线，评测见[扫描指南](/zh/scan-guides/)。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "扫描全能王替代品：扫描工具 vs 扫描全能王",
+        "description": "逐项对比扫描工具与扫描全能王的差别，帮您按任务选型。",
+        "inLanguage": "zh-CN",
+        "author": {
+          "@type": "Organization",
+          "name": "扫描工具"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "扫描工具"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "用扫描工具需要安装什么吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不需要。它是网页，手机或电脑的浏览器打开就能用。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "扫描全能王的免费版有什么限制？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "基础功能免费，高级功能按订阅收费，免费云存储空间有限。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "我的文件会被上传吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "免费版的扫描全程在您的设备上完成。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "扫描全能王替代品里，免费且无水印的有哪些？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "本站免费无水印；开源应用如 Document Scanner 也走免费路线。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

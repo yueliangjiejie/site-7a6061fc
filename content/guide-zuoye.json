@@ -1,11 +1,11 @@
 {
-  "title": "作业扫描件怎么做 - 学生作业拍照转 PDF 指南",
-  "description": "作业扫描件怎么做：作业逐页拍照、自动裁边增强、多页合并成一个 PDF 交给老师，手写与铅笔字拍清晰的要点，浏览器内免费完成，无水印。",
-  "h1": "作业扫描件怎么做",
-  "heroText": "交作业最稳的格式是一个 PDF：页数全、顺序对、字迹清楚。这一页只讲作业场景的做法——作业扫描和证件扫描差在哪、逐页怎么拍不漏页、手写与铅笔字怎么拍清、多页怎么按序合成一份 PDF、交老师用什么格式和大小。学生作业拍照转 PDF 在本站浏览器工具里免费完成，无需注册，免费层处理在浏览器内进行，页面图片不上传。",
+  "title": "How to Scan Homework into One PDF – Scan PDF Online",
+  "description": "How to scan homework: photograph each page, auto-crop and enhance, merge the pages into one PDF to hand in; tips for clear handwriting and pencil work, free in your browser, no watermark.",
+  "h1": "How to Scan Homework into One PDF",
+  "heroText": "The safest format for handing in homework is a single PDF: complete pages, right order, legible writing. This page covers only the homework case — how a homework scan differs from an ID scan, how to shoot page by page without missing one, how to get handwriting and pencil marks clear, how to merge pages in order into one PDF, and which format and size to hand in. Students can turn homework photos into a PDF free in our browser tool: no sign-up, free-tier processing happens in the browser, and page images are not uploaded.",
   "ctas": [
     {
-      "label": "现在做作业扫描件",
+      "label": "Scan homework now",
       "href": "/",
       "primary": true
     }
@@ -13,42 +13,42 @@
   "sections": [
     {
       "id": "hw-vs-id",
-      "title": "作业扫描和证件扫描差在哪：多页、手写、批改标记",
-      "body": "证件扫描件的主角是一张卡片：页数固定、内容印刷、边界分明，照着一张卡片的要求拍就行。作业扫描件三样都反过来：一次交的是十几页，字迹以手写为主，页上往往还留着老师上一轮的红笔批改。这三样差别决定了作业的做法：拍摄要按页管理、清晰度要为手写优化、批改标记要当内容保留。",
+      "title": "How a homework scan differs from an ID scan: many pages, handwriting, corrections",
+      "body": "An ID scan centers on one card: a fixed number of sides, printed content, sharp boundaries — one card, one set of rules. Homework is the opposite in all three ways: you hand in a dozen or more pages at once, the writing is mostly handwritten, and the pages often still carry the teacher's red-pen corrections from the last round. Those three differences decide the method: manage shooting page by page, optimize clarity for handwriting, and keep corrections as part of the content.",
       "table": {
-        "caption": "作业扫描和证件扫描的差别",
+        "caption": "Homework scan vs ID scan",
         "columns": [
-          "差异点",
-          "作业扫描",
-          "证件扫描"
+          "Difference",
+          "Homework scan",
+          "ID scan"
         ],
         "rows": [
           {
             "cells": [
-              "页数",
-              "一次 5–20 页，逐页拍、按序合并",
-              "固定 1–2 面"
+              "Pages",
+              "5–20 pages at a time, shot page by page, merged in order",
+              "A fixed 1–2 sides"
             ]
           },
           {
             "cells": [
-              "字迹",
-              "手写、铅笔字多，笔画浅",
-              "印刷体，对比强"
+              "Writing",
+              "Mostly handwriting and pencil, light strokes",
+              "Print, high contrast"
             ]
           },
           {
             "cells": [
-              "批改标记",
-              "红笔勾画是内容的一部分，原样保留",
-              "无"
+              "Corrections",
+              "Red-pen marks are part of the content — keep them",
+              "None"
             ]
           },
           {
             "cells": [
-              "出错代价",
-              "漏页、乱序整份退回重交",
-              "重拍一张即可"
+              "Cost of a mistake",
+              "A missing or out-of-order page sends the whole set back",
+              "Retake one shot"
             ]
           }
         ]
@@ -56,195 +56,195 @@
     },
     {
       "id": "shoot-steps",
-      "title": "逐页拍摄：顺序、编号、别漏页",
-      "body": "作业最常见的退回原因不是拍糊，而是漏页和乱序。把顺序当成拍摄的一部分来管理，合并时才不用返工。",
+      "title": "Shooting page by page: order, numbering, no missing pages",
+      "body": "The most common reason homework gets sent back is not blur — it is missing or out-of-order pages. Treat the order as part of the shoot and you will not have to redo the merge.",
       "steps": [
         {
-          "title": "按页码顺序拍",
-          "body": "从第 1 页拍到最后一页，别跳页。双面写的作业，正面拍完接着拍背面，背面也算一页。"
+          "title": "Shoot in page order",
+          "body": "Shoot from page 1 to the last page without skipping. For double-sided homework, shoot the back right after the front — the back counts as a page."
         },
         {
-          "title": "给页编号",
-          "body": "拍之前在页角用铅笔写个小序号（或按顺序默数）。合并 PDF 前核对页序时，靠它把错位的页找回来。"
+          "title": "Number the pages",
+          "body": "Before shooting, pencil a small number in a corner of each page (or count pages as you go). When you check the page order before merging the PDF, it is how you recover a page that ended up out of place."
         },
         {
-          "title": "一页一张，拍完即查",
-          "body": "每拍一页就看一眼缩略图：四角完整、整页在框里、字迹看得清。不合格当场重拍，别攒到最后统一挑。"
+          "title": "One shot per page, check as you go",
+          "body": "After each shot look at the thumbnail: all four corners in, the whole page in frame, the writing readable. Reshoot on the spot — do not save it all for a single pass at the end."
         },
         {
-          "title": "数一遍再收工",
-          "body": "拍完核对张数和页数。发现漏页，补拍后按序号插回对应位置，别把补拍的页堆在末尾。"
+          "title": "Count before you finish",
+          "body": "When done, count the shots against the pages. If one is missing, reshoot it and insert it by its number — do not pile retakes at the end."
         }
       ],
       "table": {
-        "caption": "逐页拍摄的四步",
-        "columns": ["环节", "做法", "防的错"],
+        "caption": "The four steps of page-by-page shooting",
+        "columns": ["Stage", "What to do", "What it prevents"],
         "rows": [
           {
-            "cells": ["拍前", "页角用铅笔写个小序号，从第 1 页按顺序拍到最后一页", "漏页、乱序"]
+            "cells": ["Before", "Pencil a small number in a page corner; shoot from page 1 to the last in order", "Missing pages, wrong order"]
           },
           {
-            "cells": ["拍中", "一页一张，每拍一页看一眼缩略图：四角完整、字迹看得清才拍下一页", "拍糊、缺角"]
+            "cells": ["While", "One shot per page; glance at each thumbnail — corners complete, writing readable — before the next", "Blur, cut corners"]
           },
           {
-            "cells": ["双面", "正面拍完接着拍背面，背面也算一页", "漏掉背面页"]
+            "cells": ["Double-sided", "Shoot the back right after the front; the back is a page too", "A missing back side"]
           },
           {
-            "cells": ["拍后", "核对张数和页数，漏页补拍后按序号插回对应位置", "补拍的页堆在末尾"]
+            "cells": ["After", "Count shots against pages; reshoot and insert any missing page by its number", "Retakes piled at the end"]
           }
         ]
       }
     },
     {
       "id": "handwriting",
-      "title": "手写与铅笔字怎么拍才清晰（对比度、光线）",
-      "body": "手写作业扫描的成片质量，大半在拍摄时决定：增强只能补，不能救。核心是两条——对比度够，光线别对着字。",
+      "title": "How to get handwriting and pencil clear (contrast and light)",
+      "body": "The quality of a handwritten homework scan is mostly decided at the shoot: enhancement can patch, not rescue. Two rules carry it — enough contrast, and light that does not fight the ink.",
       "items": [
         {
-          "title": "光从侧面来",
-          "body": "台灯在正上方会在纸面投下手影，挪到侧面照；拍照时也别让自己的影子落在正在拍的那页上。"
+          "title": "Light from the side",
+          "body": "A lamp straight overhead casts a hand shadow across the paper; move it to the side. While shooting, keep your own shadow off the page you are shooting."
         },
         {
-          "title": "铅笔字靠对比度",
-          "body": "自动增强会拉开对比，但救不了本来就浅的字。拍前翻看：关键步骤浅的用铅笔加深一遍再拍，或换深色笔重写。"
+          "title": "Pencil needs contrast",
+          "body": "Auto enhancement raises contrast, but it cannot rescue strokes that were too light to begin with. Review before shooting: darken the key steps with pencil and reshoot, or rewrite them in a darker pen."
         },
         {
-          "title": "纸要摊平",
-          "body": "本子卷着拍会有暗影和弯曲的文字。先摊平，手指压住页边固定，别压在字上。"
+          "title": "Lay the paper flat",
+          "body": "Shooting a curled notebook gives dark shadows and warped lines of text. Flatten it first and hold the page edge with your fingers — not on the writing."
         },
         {
-          "title": "深色垫底",
-          "body": "作业纸薄，桌面纹路和下一页的字会透上来。垫一张深色纸再拍，自动裁边更准，背面字迹也不干扰。"
+          "title": "A dark sheet underneath",
+          "body": "Homework paper is thin; the desk grain and the next page's writing show through. Put a dark sheet under the page: auto edge-cropping is more accurate and the back side stops interfering."
         }
       ],
       "image": {
         "src": "/images/homework-page.jpg",
-        "alt": "孩子把写好的作业本摊在木桌上准备拍照",
+        "alt": "A child lays a finished homework notebook flat on a wooden desk ready to photograph",
         "credit": "Yan Krukau via Pexels",
         "sourceUrl": "https://www.pexels.com/photo/a-kid-holding-a-notebook-on-a-wooden-desk-8617992/"
       }
     },
     {
       "id": "merge-export",
-      "title": "多页作业合成为一份 PDF 并核对页序",
-      "body": "多页作业合并成一份 PDF 是核心动作：按拍摄顺序合成，合并后核对一遍页序，确认无误再导出。",
+      "title": "Merging homework pages into one PDF and checking the order",
+      "body": "Merging many pages into one PDF is the core move: merge in shooting order, then check the page order once before exporting.",
       "items": [
         {
-          "title": "本站扫描工具",
-          "body": "作业逐页拍照 → 自动裁边增强 → 按序合成一份 PDF 导出。在本站首页工具里逐页增强后，到图片转PDF页面按顺序合并成一个 PDF，免费、无水印。"
+          "title": "Our scanner tool",
+          "body": "Shoot homework page by page → auto-crop and enhance → merge into one PDF in order and export. Enhance each page in the tool on our home page, then merge them into one PDF on the image-to-PDF page — free, no watermark."
         },
         {
-          "title": "合并后核对页序",
-          "body": "逐页翻一遍：序号连得上、内容接得上（第 3 页的题接着第 2 页做）。发现错序，在合并列表里把页拖回原位再导出。"
+          "title": "Check the order after merging",
+          "body": "Flip through once: the numbers run on and the content follows (page 3 continues page 2's problem). If a page is out of place, drag it back in the merge list before exporting."
         },
         {
-          "title": "卷首加一页封面",
-          "body": "第一页放班级、姓名、日期。老师收到几十份作业时，有封面的那份不会被认错主人。"
+          "title": "Add a cover page",
+          "body": "Put class, name and date on the first page. When a teacher receives dozens of sets, the one with a cover is not mistaken for someone else's."
         }
       ],
       "table": {
-        "caption": "从逐页照片到一份 PDF",
-        "columns": ["环节", "做什么"],
+        "caption": "From page-by-page photos to one PDF",
+        "columns": ["Stage", "What happens"],
         "rows": [
           {
-            "cells": ["拍摄", "作业逐页拍照，按拍摄顺序选入"]
+            "cells": ["Shoot", "Photograph each homework page; select them in shooting order"]
           },
           {
-            "cells": ["增强", "首页工具里逐页自动裁边、增强"]
+            "cells": ["Enhance", "Auto-crop and enhance each page in the home-page tool"]
           },
           {
-            "cells": ["合并", "到图片转PDF页面按顺序合成一个 PDF，免费、无水印"]
+            "cells": ["Merge", "Combine them into one PDF in order on the image-to-PDF page — free, no watermark"]
           },
           {
-            "cells": ["核对", "逐页翻一遍：序号连得上、内容接得上，错序的页拖回原位"]
+            "cells": ["Check", "Flip through once: numbers run on, content follows; drag any misplaced page back"]
           },
           {
-            "cells": ["导出", "导出 PDF，卷首放班级、姓名、日期的封面页"]
+            "cells": ["Export", "Export the PDF with a cover page showing class, name and date"]
           }
         ]
       }
     },
     {
       "id": "ocr-text",
-      "title": "要让文字能被复制：OCR文字识别",
-      "body": "需要在作业内容上写电子批注或检索知识点时，用工具页的 OCR文字识别：拍好的页面在浏览器内识别简体中文和英文，识别出的文本在页面图像旁返回、可编辑复制，文件同样不上传。手写体识别率低于印刷体，重要内容核对一遍再用。"
+      "title": "Making text copyable: OCR",
+      "body": "When you need to add electronic comments to homework content or search a concept, use the OCR tool page: the shot pages are recognized in the browser in Simplified Chinese and English, the recognized text comes back beside the page image, editable and copyable, and the files are still not uploaded. Handwriting recognizes worse than print — check the important parts before you use them."
     },
     {
       "id": "submit-format",
-      "title": "导出后交给老师的常见格式与大小要求",
-      "body": "交之前的最后一公里最容易翻车：格式不对、文件太大发不出去、命名对不上人。导出后照着这几条过一遍再发送。",
+      "title": "Format and size rules when handing homework in",
+      "body": "The last mile before handing in is where things break: wrong format, a file too large to send, a file name that matches no one. Run through these before you send.",
       "items": [
         {
-          "title": "格式",
-          "body": "多页作业交 PDF：不乱序、不被平台二次压缩；单页作业交 JPG 也可以。老师或平台指定了格式，就按指定的来。"
+          "title": "Format",
+          "body": "Multi-page homework goes as PDF: no reordering, no second compression by the platform; single-page homework can go as JPG. If the teacher or platform names a format, use theirs."
         },
         {
-          "title": "大小",
-          "body": "微信、邮件和班级群对附件大小都有限制，几十兆的文件发不出去。导出后看一眼体积，超了就降低清晰度重新导出——字迹可读优先于文件小。"
+          "title": "Size",
+          "body": "Chat apps, email and class groups all cap attachment size; a file of tens of megabytes will not go through. Check the size after export and, if it is over, re-export at lower clarity — legible writing beats a small file."
         },
         {
-          "title": "命名",
-          "body": "班级加姓名加作业名，如「三年二班李明-数学第5周作业.pdf」，别用相机默认的 IMG_2043 这类名字。"
+          "title": "Naming",
+          "body": "Class plus name plus assignment, e.g. \"Class3-2 Li Ming - Math Week5.pdf\" — never the camera default like IMG_2043."
         },
         {
-          "title": "发送前自查",
-          "body": "在手机上把 PDF 翻一遍：能打开、页数对、字看得清，再点发送。"
+          "title": "Self-check before sending",
+          "body": "Flip the PDF once on your phone: it opens, the page count is right, the writing is readable — then send."
         }
       ],
       "table": {
-        "caption": "发送前的四道检查",
-        "columns": ["检查项", "怎么过"],
+        "caption": "Four checks before sending",
+        "columns": ["Check", "How to pass it"],
         "rows": [
           {
-            "cells": ["格式", "多页交 PDF、单页可 JPG；老师或平台指定了，就按指定的来"]
+            "cells": ["Format", "Multi-page as PDF, single page can be JPG; if a format is named, use it"]
           },
           {
-            "cells": ["大小", "附件超了限制就降清晰度重新导出，字迹可读优先"]
+            "cells": ["Size", "Over the attachment cap, re-export at lower clarity; legibility first"]
           },
           {
-            "cells": ["命名", "班级+姓名+作业名，如「三年二班李明-数学第5周作业.pdf」，别用 IMG_2043"]
+            "cells": ["Naming", "Class + name + assignment, e.g. \"Class3-2 Li Ming - Math Week5.pdf\"; not IMG_2043"]
           },
           {
-            "cells": ["发送前", "手机上把 PDF 翻一遍：能打开、页数对、字看得清"]
+            "cells": ["Before sending", "Flip the PDF on your phone: opens, page count right, writing readable"]
           }
         ]
       }
     },
     {
       "id": "faq-scope",
-      "title": "FAQ：作业拍照转 PDF 的要点",
-      "body": "这一页的要点都为作业场景而来，照着做完就能交：手写和铅笔字靠侧光与对比度拍清（见[手写与铅笔字怎么拍才清晰](#handwriting)）；十几页作业按页码顺序逐页拍，合并后在列表里核对页序、错页拖回原位（见[逐页拍摄](#shoot-steps)和[多页作业合成为一份 PDF](#merge-export)）；老师的红笔批改原样保留，拍摄和裁剪都不抹掉；交之前过格式、大小、命名三道检查（见[导出后交给老师的常见格式与大小要求](#submit-format)）。作业拍照成 PDF 的具体步骤不用背：[本站首页扫描工具](/)里上传或拍摄、自动裁边增强、按序合并导出，免费完成。拍摄距离、黑白与彩色这类所有扫描场景通用的选择收在[扫描指南目录](/scan-guides/)，想先掌握合格标准与整套流程，从[手机扫描文件怎么做](/shouji-saomiao/)开始。"
+      "title": "FAQ: the essentials of homework-photos-to-PDF",
+      "body": "Everything on this page serves the homework case, and following it through gets the set handed in: handwriting and pencil come clear with side light and contrast (see [how to get handwriting and pencil clear](#handwriting)); a dozen-plus pages are shot in page order, then the order is checked in the merge list and misplaced pages dragged back (see [shooting page by page](#shoot-steps) and [merging homework into one PDF](#merge-export)); the teacher's red-pen corrections are kept as they are, never erased by shooting or cropping; and before handing in, run the format, size and naming checks (see [format and size rules when handing homework in](#submit-format)). You do not need to memorize the steps: in [the scanner tool on our home page](/) you shoot or upload, auto-crop and enhance, merge in order and export — free. The choices that apply to every scanning job, like shooting distance and color vs black-and-white, are collected in [the scanning guides index](/scan-guides/); to first learn the acceptance standard and the whole workflow, start with [how to scan documents with your phone](/shouji-saomiao/)."
     }
   ],
   "faq": [
     {
-      "question": "作业扫描件要多少页都放进一个 PDF？",
-      "answer": "一次作业一个 PDF。整本练习册分章节各出一份，比一个几百页的大文件更好找，也更容易发出去。"
+      "question": "Should every page of a homework set go into one PDF?",
+      "answer": "One assignment, one PDF. A whole workbook is better split into one file per chapter — easier to find, easier to send — than one giant file of hundreds of pages."
     },
     {
-      "question": "铅笔写的作业拍出来太浅怎么办？",
-      "answer": "拍时把对比度交给图像增强处理，若仍偏浅，用铅笔加深一遍关键步骤再拍，或换深色笔重写。扫描救不了本来就浅的字。"
+      "question": "Pencil homework comes out too light. What now?",
+      "answer": "Let image enhancement raise the contrast at export; if it is still faint, darken the key steps with pencil and reshoot, or rewrite them in a darker pen. No scan can rescue strokes that were too light to begin with."
     },
     {
-      "question": "老师的批改标记要保留还是裁掉？",
-      "answer": "保留。红笔勾画和订正痕迹是作业内容的一部分，很多老师要求在原痕迹旁订正；拍摄时别避开标记页，导出时也别用裁剪把它们抹掉。"
+      "question": "Keep the teacher's corrections or crop them out?",
+      "answer": "Keep them. Red-pen marks and corrections are part of the work — many teachers expect fixes written beside the original marks. Do not skip those pages when shooting, and do not crop the marks away at export."
     },
     {
-      "question": "作业拍照转成 PDF 后还能改成图片吗？",
-      "answer": "作业场景里基本不用改回图片：多页作业合成一份 PDF 交给老师，每页的版面和顺序都固定不变（PDF 的这个特点见 [Adobe 对 PDF 格式的说明](https://www.adobe.com/acrobat/about-pdf.html)）。只有老师单独要某一页照片、或平台只收图片时，才交那一张 JPG——导出时直接选 JPG 就行，不必先合成 PDF 再转回去。"
+      "question": "Can homework PDFs be turned back into images?",
+      "answer": "In the homework case you almost never need to: multi-page homework is merged into one PDF to hand in, and every page's layout and order stay fixed (Adobe explains the PDF format [here](https://www.adobe.com/acrobat/about-pdf.html)). Only if a teacher asks for one page as a photo, or a platform accepts images only, hand in that single JPG — just pick JPG at export; no need to build a PDF and convert it back."
     },
     {
-      "question": "作业扫描件交彩色还是黑白？",
-      "answer": "交彩色。铅笔字和红笔批改在黑白模式下对比度下降，容易看不清；除非老师明确要求黑白，否则保留彩色导出。"
+      "question": "Hand homework in as color or black-and-white?",
+      "answer": "Color. Pencil writing and red-pen corrections lose contrast in black-and-white and become hard to read; unless the teacher explicitly asks for black-and-white, export in color."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "作业扫描件怎么做",
+    "headline": "How to Scan Homework into One PDF",
     "publisher": {
       "@type": "Organization",
-      "name": "扫描工具"
+      "name": "Scan PDF Online"
     },
     "dateModified": "2026-12-12"
   },

@@ -30,8 +30,8 @@ export default function ContactPage({
           </div>
           <div className="contact-grid">
             <div className="contact-form-card">
-              <h2>给我们留言</h2>
-              <ContactForm />
+              <h2>{uiStringsFor(config.language).contactFormHeading}</h2>
+              <ContactForm language={config.language} />
             </div>
             <div className="prose-col contact-aside">
               {content.sections.map((s) => (

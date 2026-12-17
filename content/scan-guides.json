@@ -1,11 +1,11 @@
 {
-  "title": "文档扫描指南：证件、发票、作业扫描件怎么做 - 扫描工具",
-  "description": "文档扫描怎么做？本指南整理身份证、发票、作业等扫描件的拍摄与导出要点，并评测常用扫描应用，手机拍照即可生成无水印 PDF。",
-  "h1": "扫描指南：各类文档扫描件怎么做",
-  "heroText": "这一页是扫描工具的文档扫描指南目录：按你要扫的东西找做法，身份证、发票、学生作业各有专门的页面，讲清拍摄角度、比例和导出格式；扫描应用评测则帮你选工具。所有指南都对应本站的在线扫描工具——手机拍一张照片，浏览器自动裁边、校正、增强，直接得到无水印 PDF 或 JPG，文件不上传、无需注册。先去[首页用工具扫一份](/)试试，再回头看对应指南。",
+  "title": "Document Scan Guides: How to Scan IDs, Receipts and Homework - Scan PDF Online",
+  "description": "How do you make a scanned document? This guide collects shooting and export tips for ID cards, receipts, homework and more, plus reviews of popular scanner apps — phone photos become watermark-free PDFs.",
+  "h1": "Scan Guides: How to Scan Every Kind of Document",
+  "heroText": "This page is the scan-tool directory of document scanning guides: find the method by what you need to scan. ID cards, receipts and student homework each have their own page covering shooting angle, aspect ratio and export format; scanner app reviews help you pick a tool. Every guide maps onto this site's online scanner — take a phone photo and the browser auto-crops, straightens and enhances it into a watermark-free PDF or JPG. Files never upload and no sign-up is needed. Try [scanning a document with the tool on the home page](/) first, then come back to the matching guide.",
   "ctas": [
     {
-      "label": "开始扫描",
+      "label": "Start scanning",
       "href": "/",
       "primary": true
     }
@@ -13,41 +13,41 @@
   "sections": [
     {
       "id": "doc-type-list",
-      "title": "按文档类型找做法",
-      "body": "不同扫描件的要求不一样：证件要完整清晰、比例不能变形，发票要票面信息可读，作业要页序完整、字迹清楚。还不熟悉合格标准与拍摄手法，先读[手机扫描文件怎么做](/shouji-saomiao/)。想先看工具再决定用哪个，可以读 [Document Scanner 评测](/scan-guides/document-scanner/)、[扫描全能王评测](/scan-guides/camscanner/) 或本站工具与它的[逐项对比](/vs-camscanner/)。",
+      "title": "Find the method by document type",
+      "body": "Different documents have different requirements: IDs must be complete, sharp and undistorted; receipts need every printed field readable; homework needs the page order intact and handwriting clear. If you are new to what makes a scan acceptable, read [how to scan documents with a phone](/shouji-saomiao/) first. To compare tools before choosing, read the [Document Scanner review](/scan-guides/document-scanner/), the [CamScanner review](/scan-guides/camscanner/) or our [feature-by-feature comparison](/vs-camscanner/) with it.",
       "items": [
         {
-          "title": "身份证扫描件",
-          "body": "身份证扫描件常用于报名、办事和实名材料。指南讲清正反面怎么拍、黑白还是彩色、比例如何不出错，以及用手机生成一张合规扫描件的完整做法。见[身份证扫描件怎么做](/scan-guides/shenfen-zheng/)。"
+          "title": "ID card scans",
+          "body": "ID scans are used for registrations, applications and identity checks. The guide covers how to shoot both sides, black-and-white vs. color, how to keep the aspect ratio right, and the full method for producing an accepted scan from your phone. See [how to scan an ID card](/scan-guides/shenfen-zheng/)."
         },
         {
-          "title": "发票扫描件",
-          "body": "报销要的发票扫描件，重点是票号、金额、开票方这些信息清晰可读，打印出来不糊。指南覆盖增值税电子发票截图和纸质发票拍照两种情况。见[发票扫描件怎么做](/scan-guides/fapiao/)。"
+          "title": "Receipt and invoice scans",
+          "body": "For expense reimbursement, what matters is that the receipt number, amount and issuer are clearly readable and survive printing. The guide covers both VAT e-invoice screenshots and photographed paper receipts. See [how to scan a receipt](/scan-guides/fapiao/)."
         },
         {
-          "title": "学生作业",
-          "body": "整本作业要按页序合成一个文件交上去。指南讲固定机位、页面摆正、逐页拍照后合成 PDF 的做法，多页批量扫描一次搞定。见[作业扫描件怎么做](/scan-guides/zuoye/)。"
+          "title": "Student homework",
+          "body": "A whole workbook should be merged into one file in page order. The guide covers a fixed camera position, squaring each page, photographing page by page and merging into one PDF — multi-page batch scanning in one go. See [how to scan homework](/scan-guides/zuoye/)."
         },
         {
-          "title": "合同扫描件",
-          "body": "入职、租房、报销和存档常被要求提交合同扫描件。指南讲拍摄方法、裁边校正、增强清晰度和多页合并成 PDF，盖章与签名页也单独讲。见[合同扫描件怎么做](/scan-guides/hetong/)。"
+          "title": "Contract scans",
+          "body": "Onboarding, rentals, expenses and archiving often require a scanned contract. The guide covers shooting method, edge cropping and straightening, clarity enhancement and merging into one PDF, with stamp and signature pages handled separately. See [how to scan a contract](/scan-guides/hetong/)."
         }
       ],
       "table": {
-        "caption": "站内评测过的扫描应用一览",
+        "caption": "Scanner apps reviewed on this site",
         "columns": [
-          "应用",
-          "定位",
-          "价格",
-          "评测"
+          "App",
+          "Positioning",
+          "Price",
+          "Review"
         ],
         "rows": [
           {
             "cells": [
               "Document Scanner",
-              "开源免费扫描应用，支持自动边缘检测与多页 PDF",
-              "完全免费",
-              "已评测"
+              "Free open-source scanner app with automatic edge detection and multi-page PDF",
+              "Completely free",
+              "Reviewed"
             ],
             "status": "working",
             "recordKey": "document-scanner",
@@ -57,9 +57,9 @@
           {
             "cells": [
               "Adobe Scan",
-              "高画质扫描，附 5GB 免费云存储",
-              "免费，存储可付费扩容",
-              "已评测"
+              "High-quality scanning with 5 GB of free cloud storage",
+              "Free; storage expandable for a fee",
+              "Reviewed"
             ],
             "status": "working",
             "recordKey": "adobe-scan",
@@ -68,10 +68,10 @@
           },
           {
             "cells": [
-              "扫描全能王 (CamScanner)",
-              "综合扫描工具，OCR、图片转 Word、手写批注",
-              "基础功能免费，高级功能订阅制",
-              "已评测"
+              "CamScanner",
+              "All-in-one scanner with OCR, image-to-Word and handwriting annotation",
+              "Basics free; advanced features by subscription",
+              "Reviewed"
             ],
             "status": "working",
             "recordKey": "camscanner",
@@ -81,9 +81,9 @@
           {
             "cells": [
               "jscanify",
-              "开源文档扫描库，可在浏览器里做边缘检测",
-              "免费开源",
-              "已评测"
+              "Open-source document scanning library that runs edge detection in the browser",
+              "Free, open source",
+              "Reviewed"
             ],
             "status": "working",
             "recordKey": "jscanify",
@@ -93,9 +93,9 @@
           {
             "cells": [
               "Scanbot SDK",
-              "商业文档扫描 SDK，含 glare 抑制与文档质量分析",
-              "商业授权",
-              "已评测"
+              "Commercial document scanning SDK with glare suppression and document quality analysis",
+              "Commercial license",
+              "Reviewed"
             ],
             "status": "working",
             "recordKey": "scanbot-sdk",
@@ -108,43 +108,43 @@
     },
     {
       "id": "general-tips",
-      "title": "拍照转 PDF 的通用要点",
-      "body": "无论扫什么，画面质量都由拍摄决定，工具只负责校正和增强。这五点做好，扫描件就能直接交差。",
+      "title": "General tips for photo-to-PDF scanning",
+      "body": "Whatever you scan, image quality is decided at the camera; the tool only straightens and enhances. Get these five points right and the scan is ready to submit.",
       "steps": [
         {
-          "title": "光线均匀，避开阴影",
-          "body": "在明亮的漫射光下拍，不要让手或手机在纸面上投影子；反光的塑封证件稍微换个角度，避开白色光斑。"
+          "title": "Even light, no shadows",
+          "body": "Shoot in bright, diffused light and keep your hand or phone from casting a shadow on the page; tilt laminated cards slightly to avoid white glare spots."
         },
         {
-          "title": "纸面摆正、占满画面",
-          "body": "把纸放在纯色背景上，四边留一点空隙。工具会自动裁边并做透视校正，拍歪一点也能拉正，但摆正能保留更多边缘内容。"
+          "title": "Square the page and fill the frame",
+          "body": "Put the paper on a plain background with a little space around all four edges. The tool auto-crops and corrects perspective, so a slightly tilted shot still straightens — but squaring it keeps more of the edges."
         },
         {
-          "title": "一页一拍，页序别乱",
-          "body": "多页材料按顺序逐页拍。需要合并时用[图片转 PDF 工具](/image-to-pdf/)把多张图按页序合成一个文件，支持批量扫描场景。"
+          "title": "One page per shot, keep the order",
+          "body": "Photograph multi-page documents in sequence. When merging, use the [image-to-PDF tool](/image-to-pdf/) to combine shots into one file in page order — built for batch scanning."
         },
         {
-          "title": "导出前检查文字",
-          "body": "增强后放大看一遍关键字段：证件号码、金额、姓名。要让机器读文字的场合，本站工具可在浏览器里做 [OCR 文字识别](/ocr/)，识别简体中文和英文，文件同样不上传。"
+          "title": "Check the text before exporting",
+          "body": "After enhancement, zoom in on the critical fields: ID numbers, amounts, names. Where text must be machine-readable, this site can [recognize text with OCR](/ocr/) in the browser, in Simplified Chinese and English, with the file still never uploaded."
         },
         {
-          "title": "选对输出格式",
-          "body": "交材料通常要 PDF，留档或插进文档用 JPG。本站两种都支持，导出的文件没有水印。"
+          "title": "Pick the right output format",
+          "body": "Submissions usually want PDF; JPG suits archiving or pasting into a document. This site supports both, and exported files carry no watermark."
         }
       ]
     },
     {
       "id": "closing",
-      "title": "开始扫描",
-      "body": "指南看完了，点上面的“开始扫描”，在首页把要扫的那份材料处理掉。"
+      "title": "Start scanning",
+      "body": "Done reading? Hit \"Start scanning\" above and process the document you need on the home page."
     },
     {
       "id": "doc-types-directory",
-      "title": "扫描指南",
+      "title": "Scan guides",
       "body": "",
       "table": {
         "columns": [
-          "名称",
+          "Name",
           "type",
           "key-features",
           "price",
@@ -154,10 +154,10 @@
           {
             "cells": [
               "Document Scanner",
-              "开源免费扫描应用",
-              "自动边缘检测、视角校正、OCR 文字识别、多页 PDF",
-              "完全免费",
-              "支持"
+              "Free open-source scanner app",
+              "Automatic edge detection, perspective correction, OCR, multi-page PDF",
+              "Completely free",
+              "Yes"
             ],
             "recordKey": "rec_document-scanner",
             "evidenceRefs": [
@@ -169,10 +169,10 @@
           {
             "cells": [
               "Adobe Scan",
-              "免费扫描应用",
-              "高画质扫描、边缘检测、背景清理、5GB 云存储",
-              "免费（5GB 云存储，付费升级空间）",
-              "支持"
+              "Free scanner app",
+              "High-quality scanning, edge detection, background cleanup, 5 GB cloud storage",
+              "Free (5 GB cloud storage, paid upgrades available)",
+              "Yes"
             ],
             "recordKey": "rec_adobe-scan",
             "evidenceRefs": [
@@ -183,11 +183,11 @@
           },
           {
             "cells": [
-              "扫描全能王 (CamScanner)",
-              "综合扫描工具",
-              "扫描、OCR、图片转 Word、手写批注、签名",
-              "基础功能免费，高级功能订阅制",
-              "支持且识别准确"
+              "CamScanner",
+              "All-in-one scanning tool",
+              "Scanning, OCR, image-to-Word, handwriting annotation, signatures",
+              "Basics free; advanced features by subscription",
+              "Yes, accurate"
             ],
             "recordKey": "rec_camscanner",
             "evidenceRefs": [
@@ -199,7 +199,7 @@
           {
             "cells": [
               "jscanify",
-              "开源文档扫描库",
+              "Open-source document scanning library",
               "",
               "",
               ""
@@ -214,8 +214,8 @@
           {
             "cells": [
               "Scanbot SDK",
-              "商业文档扫描 SDK",
-              "边缘检测、deskewing、glare 抑制、自动拍摄、用户引导、图像滤镜、文档质量分析",
+              "Commercial document scanning SDK",
+              "Edge detection, deskewing, glare suppression, auto capture, user guidance, image filters, document quality analysis",
               "",
               ""
             ],
@@ -228,7 +228,7 @@
           },
           {
             "cells": [
-              "OCR 文字识别",
+              "OCR text recognition",
               "",
               "",
               "",
@@ -243,7 +243,7 @@
           },
           {
             "cells": [
-              "多页 PDF",
+              "Multi-page PDF",
               "",
               "",
               "",
@@ -258,7 +258,7 @@
           },
           {
             "cells": [
-              "图片转 Word",
+              "Image to Word",
               "",
               "",
               "",
@@ -278,20 +278,20 @@
   ],
   "faq": [
     {
-      "question": "用手机拍文档，能达到扫描件的要求吗？",
-      "answer": "可以。扫描件的核心要求是纸面平整摆正、光线均匀、文字清晰，这几条手机拍摄都能做到。拍完后工具会自动裁边、校正透视并增强对比，导出的 PDF 打印或线上提交都符合常规要求。具体到每一类材料，按对应指南的步骤拍即可。"
+      "question": "Can a phone photo meet the requirements of a scanned document?",
+      "answer": "Yes. The core requirements — a flat, squared page, even light and sharp text — are all achievable with a phone. Afterwards the tool auto-crops, corrects perspective and boosts contrast, and the exported PDF meets normal requirements for print or online submission. Follow the matching guide's steps for each document type."
     },
     {
-      "question": "这份扫描件免费吗？会加水印吗？",
-      "answer": "本站的扫描、图片转 PDF 和文字识别都在浏览器里完成，免费使用，导出的文件没有水印，也不需要注册账号。文件只在你自己的设备上处理，不会上传到服务器。"
+      "question": "Is this scan free? Does it add a watermark?",
+      "answer": "The scanning, image-to-PDF and OCR features all run in your browser, free of charge, with no watermark on exported files and no account required. Files are processed only on your own device and never uploaded to a server."
     },
     {
-      "question": "多页文档怎么合成一个 PDF？",
-      "answer": "逐页拍照后，把图片按页序交给图片转 PDF 工具，一次性合成一个多页 PDF，页序可以调整。作业、合同这类多页材料都这样处理，具体步骤在作业指南里有完整演示。"
+      "question": "How do I combine a multi-page document into one PDF?",
+      "answer": "Photograph the pages one by one, then feed the images to the image-to-PDF tool in page order to merge them into a single multi-page PDF; the order can be adjusted. Homework, contracts and other multi-page documents are handled this way — the homework guide shows the full workflow."
     },
     {
-      "question": "哪款扫描应用适合我？",
-      "answer": "看你的用途：只用基础扫描，开源免费的 Document Scanner 就够；需要文字转 Word、手写批注，扫描全能王功能最全，但高级功能要订阅；介意水印或付费墙，可以直接用本站的免费在线工具，在浏览器里完成扫描和文字识别。"
+      "question": "Which scanner app suits me?",
+      "answer": "Depends on the job: for basic scanning only, the free open-source Document Scanner is enough; for text-to-Word and handwriting annotation, CamScanner has the broadest feature set but charges a subscription for advanced features; if watermarks or paywalls bother you, use this site's free online tool and scan and recognize text right in the browser."
     }
   ],
   "schema": {
@@ -299,16 +299,16 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "扫描指南：各类文档扫描件怎么做",
-        "description": "按文档类型整理扫描件的拍摄与导出要点，并评测常用扫描应用。",
-        "inLanguage": "zh-CN",
+        "headline": "Scan Guides: How to Scan Every Kind of Document",
+        "description": "Shooting and export tips for every document type, plus reviews of popular scanner apps.",
+        "inLanguage": "en",
         "author": {
           "@type": "Organization",
-          "name": "扫描工具"
+          "name": "Scan PDF Online"
         },
         "publisher": {
           "@type": "Organization",
-          "name": "扫描工具"
+          "name": "Scan PDF Online"
         },
         "url": "https://site.example/scan-guides/",
         "mainEntityOfPage": "https://site.example/scan-guides/"

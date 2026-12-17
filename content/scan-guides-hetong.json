@@ -1,11 +1,11 @@
 {
-  "title": "合同扫描件怎么做：手机拍照转清晰 PDF 的完整指南",
-  "description": "手机拍照把纸质合同转成清晰 PDF 扫描件的完整指南：拍摄方法、裁边校正、增强清晰度、多页合并成一个PDF，盖章与签名页处理，免费无水印。",
-  "h1": "合同扫描件怎么做：手机拍照转清晰 PDF 的完整指南",
-  "heroText": "用手机拍照把纸质合同转成清晰的 PDF 扫描件，合同和单页证件不一样：它通常有多页，每一页都要清晰，页序还不能乱。这一页把手机拍合同、裁边校正、增强小字、合并成PDF、处理盖章签名页的做法一次讲清，最后可以在本站工具里直接完成，导出无水印的 PDF。",
+  "title": "How to Scan a Contract into a Clear PDF – Scan PDF Online",
+  "description": "A complete guide to turning a paper contract into a clear PDF scan with your phone: how to shoot it, crop and straighten edges, sharpen the small print, merge the pages into one PDF, and handle stamped and signed pages — free and watermark-free.",
+  "h1": "How to Scan a Contract: A Complete Guide to Turning Phone Photos into a Clear PDF",
+  "heroText": "Turning a paper contract into a clear PDF scan with your phone differs from a single-page ID: a contract usually has many pages, every page must be legible, and the page order must stay intact. This page explains in one pass how to shoot a contract, crop and straighten it, sharpen the small print, merge it into a PDF and handle the stamped and signed pages — and you can finish it right in this site's tool and export a watermark-free PDF.",
   "ctas": [
     {
-      "label": "现在做合同扫描件",
+      "label": "Make a contract scan now",
       "href": "/",
       "primary": true
     }
@@ -13,158 +13,158 @@
   "sections": [
     {
       "id": "key-facts",
-      "title": "合同扫描件的四个关键点",
-      "body": "做之前先记住这四条，每一条都对应后面一节的做法。",
+      "title": "Four things that matter in a contract scan",
+      "body": "Keep these four in mind before you start; each one maps to a section below.",
       "items": [
         {
-          "title": "多页文档",
-          "body": "合同很少只有一页，扫描件要覆盖全部页面，缺页的合同扫描件常被要求重交。"
+          "title": "Every page included",
+          "body": "Contracts are rarely one page, and the scan must cover all of them — an incomplete contract scan is often sent back."
         },
         {
-          "title": "页序正确",
-          "body": "合并PDF时按合同原文顺序排列，第1页在前、签章页在后，对方翻起来才对得上。"
+          "title": "Correct page order",
+          "body": "Arrange the pages in the original contract order when merging into a PDF — page 1 first, the signature page last — so the other side can follow along."
         },
         {
-          "title": "逐页清晰",
-          "body": "条款小字、金额数字、签名笔迹每一页都要放大可读，任何一页糊了整份都可能被退回。"
+          "title": "Sharp on every page",
+          "body": "Clause small print, amounts and signatures must be readable when zoomed on every page; one blurred page can send the whole document back."
         },
         {
-          "title": "红章与签名保真",
-          "body": "盖章页和签名页是合同生效的证据，增强时不能把红章洗白或把笔迹锐化没了。"
+          "title": "Red stamps and signatures preserved",
+          "body": "Stamped and signed pages are the evidence a contract took effect; enhancement must not wash out a red stamp or sharpen away handwriting."
         }
       ]
     },
     {
       "id": "how-to-shoot",
-      "title": "手机拍合同纸质件的正确方法",
-      "body": "拍得好，后面每一步都省事。拍合同和拍证件的道理一样，核心是光稳、面平、一页一张。",
+      "title": "How to shoot a paper contract with your phone",
+      "body": "Shoot well and every later step gets easier. Shooting a contract follows the same rules as shooting an ID: steady light, a flat surface, one page per shot.",
       "items": [
         {
-          "title": "光线充足且均匀",
-          "body": "在明亮的室内拍，让光从侧面照在纸面上。避免只用头顶一盏灯，那会在纸面上投下大片阴影。"
+          "title": "Bright, even light",
+          "body": "Shoot in a bright room with light falling on the paper from the side. Avoid a single overhead lamp — it casts broad shadows across the page."
         },
         {
-          "title": "页面平放不悬空",
-          "body": "把合同整页压平在桌面上，摊开的书脊一侧用手指或重物压住，翘起的纸面会拍出弧形阴影和变形文字。"
+          "title": "Page flat, not hovering",
+          "body": "Press the whole page flat on the desk and hold the open spine down with a finger or a weight; a curled page photographs as a curved shadow with warped text."
         },
         {
-          "title": "一页一张，拍全四边",
-          "body": "每次只拍一页，手机与纸面平行、从正上方拍，四条边都留在画面里。不要为了省事把两页摊开拼在一张照片里，那会给后面裁边添麻烦。"
+          "title": "One page per shot, all four edges in frame",
+          "body": "Shoot one page at a time, phone parallel to the paper from directly above, all four edges inside the frame. Do not cram two pages into one photo — it only complicates cropping later."
         },
         {
-          "title": "避开阴影与反光",
-          "body": "注意自己的影子和手机的影子不要落在纸面上；光面打印纸或覆膜页换个角度侧一点拍，避免灯光直反进镜头。"
+          "title": "Avoid shadows and glare",
+          "body": "Keep your own shadow and the phone's shadow off the paper; shoot glossy or laminated pages at a slight angle so the light does not bounce straight into the lens."
         }
       ]
     },
     {
       "id": "crop-and-keystone",
-      "title": "裁边与透视校正：让页面方正",
-      "body": "手机俯拍总有偏差，直接导出的照片边不齐、纸是斜的，一眼就是拍照而不是扫描件。校正要做两件事：一是自动识别页面边界裁掉多余的桌面背景，二是把拍歪的四边形拉回方正的矩形。校正之后页边距干净、文字横平竖直，看起来就是扫描仪出的件。本站工具的自动裁边和透视校正在浏览器内完成，多数照片识别一次就准，边角没识别到的可以手动拖动调整。"
+      "title": "Cropping and perspective correction: making pages square",
+      "body": "Shooting from above is never perfect — a straight export has ragged edges and a tilted page that reads as a photo, not a scan. Correction does two things: it finds the page boundary and crops away the desk background, and it pulls the skewed quadrilateral back into a true rectangle. After correction the margins are clean and the text sits level, the way a scanner's output looks. This site's automatic cropping and perspective correction run in the browser; most photos snap right on the first pass, and any corner it misses can be dragged by hand."
     },
     {
       "id": "enhance",
-      "title": "增强文字清晰度",
-      "body": "合同里最要紧的是条款小字，而这恰恰是手机照片最容易糊的部分。增强环节用三个手段配合：去阴影把纸面上残留的明暗不均抹平，增白把底色统一成扫描件该有的干净白底，锐化把笔画边缘提清。增强完在屏幕上放大检查金额、日期和签名，小字可读才算过关。",
+      "title": "Sharpening the text",
+      "body": "What matters most in a contract is the clause small print — exactly the part phone photos blur first. Enhancement works three ways together: shadow removal evens out leftover light-and-dark patches, whitening restores the clean white base a scan should have, and sharpening lifts the stroke edges. Afterwards, zoom in on the screen and check amounts, dates and signatures; the small print must be readable to pass.",
       "items": [
         {
-          "title": "去阴影",
-          "body": "拍摄件上书本中缝、手指投下的暗带，去阴影后恢复成均匀底色。"
+          "title": "Shadow removal",
+          "body": "Dark bands from a book spine or a finger across a curled page come back as an even background."
         },
         {
-          "title": "增白",
-          "body": "底色发灰发黄的纸面提回纯白，正反面底色一致，整份PDF看起来统一。"
+          "title": "Whitening",
+          "body": "Grey or yellowed paper returns to pure white, so both sides of the sheet match and the whole PDF looks uniform."
         },
         {
-          "title": "锐化",
-          "body": "笔画边缘提清，条款小字放大后笔画不打架。锐化适度即可，过头会出现白边噪点。"
+          "title": "Sharpening",
+          "body": "Stroke edges lift so clause small print stays legible when zoomed. Sharpen in moderation — too much leaves halos and noise."
         }
       ]
     },
     {
       "id": "merge-pdf",
-      "title": "多页合同合并成一个PDF",
-      "body": "拍完并校正完所有页面后，按合同原文的页码顺序排列，合并导出成一个PDF文件。排列时对照合同页码逐页核对一遍，尤其注意附件、补充协议排在哪。本站的图片转PDF页面（[/image-to-pdf/](/image-to-pdf/)）就是做这一步的：按顺序放入各页，直接导出无水印的PDF，不需要注册，文件全程在你的设备上处理。"
+      "title": "Merging a multi-page contract into one PDF",
+      "body": "Once every page is shot and corrected, arrange them by the contract's own page order and merge into a single PDF. Check each page against the contract's numbering as you arrange — pay particular attention to where annexes and supplementary agreements go. This site's [image-to-PDF page](/image-to-pdf/) does exactly this: load the pages in order and export a watermark-free PDF directly, no sign-up needed, everything processed on your device."
     },
     {
       "id": "stamp-and-signature",
-      "title": "盖章页与签名页的处理要点",
-      "body": "签章页单独多花一点功夫，它是整份合同里最不能出问题的一页。",
+      "title": "Handling stamped and signed pages",
+      "body": "Give the signature page a little extra care — it is the one page of the whole contract that must not go wrong.",
       "items": [
         {
-          "title": "红章颜色要保住",
-          "body": "增强时避免过强的增白和黑白滤镜，那会把红章冲淡甚至洗掉。盖章页用彩色导出，章的红色在屏幕上放大后仍明显可见。"
+          "title": "Keep the red stamp red",
+          "body": "Avoid strong whitening and black-and-white filters during enhancement — they dilute or erase a red stamp. Export stamped pages in colour and confirm the stamp still reads clearly when zoomed."
         },
         {
-          "title": "签名笔迹不丢失",
-          "body": "签名笔画细，锐化不足会糊成一团。签章页单独放大检查笔迹走向清晰可辨，必要时对这一页重拍重导。"
+          "title": "Signature strokes intact",
+          "body": "Signature strokes are thin and blur into a smudge without enough sharpening. Zoom in on the signed page and check the strokes are traceable; reshoot and re-export that page if needed."
         },
         {
-          "title": "骑缝章拍完整",
-          "body": "跨页骑缝章的每一侧都要拍进对应页里，裁边时别把边缘的半个章切掉。"
+          "title": "Catch the whole straddling seal",
+          "body": "A seal that runs across pages must appear on each of them; when cropping, do not slice off the half seal at the edge."
         }
       ]
     },
     {
       "id": "use-cases",
-      "title": "常见的提交场景",
-      "body": "不同场景对合同扫描件的要求侧重不同，交之前对号入座。",
+      "title": "Common submission scenarios",
+      "body": "Different scenarios weigh contract scans differently — match yours before you submit.",
       "items": [
         {
-          "title": "入职合同",
-          "body": "HR归档通常要求全部页数齐全、签章页清晰，PDF按页序合并。入职材料常和身份证扫描件一起交，那份的做法看身份证扫描件指南（[/scan-guides/shenfen-zheng/](/scan-guides/shenfen-zheng/)）。"
+          "title": "Employment contracts",
+          "body": "HR filing usually requires every page present and a clear signature page, merged into a page-ordered PDF. Onboarding paperwork often goes together with an ID scan — see the [ID card scan guide](/scan-guides/shenfen-zheng/)."
         },
         {
-          "title": "租房合同",
-          "body": "房东或中介、办居住证时都要交，重点仍是页序完整和租金、日期、签名清楚。"
+          "title": "Rental contracts",
+          "body": "Landlords, agents and residence-permit offices all ask for one; the priorities stay the same — complete page order and legible rent, dates and signature."
         },
         {
-          "title": "报销与个人存档",
-          "body": "报销常要求合同和发票一起交，发票扫描件的拍法有单独的讲究，看发票扫描件指南（[/scan-guides/fapiao/](/scan-guides/fapiao/)）。个人存档自己留一份，同样按上面的流程导出PDF保存。"
+          "title": "Reimbursement and personal archiving",
+          "body": "Reimbursement often wants the contract and invoices together — receipts have their own shooting rules, covered in the [invoice scan guide](/scan-guides/fapiao/). For your own records, follow the same flow above and keep the exported PDF."
         }
       ]
     },
     {
       "id": "troubleshooting",
-      "title": "常见问题排查",
-      "body": "导出前发现不对，按下面的原因对症处理，不要带着问题交件。",
+      "title": "Fixing common problems",
+      "body": "If something looks wrong before export, match it below — never submit with the problem still in it.",
       "items": [
         {
-          "title": "照片模糊",
-          "body": "多半是手抖或对焦没落到纸面上。拍时手肘找支撑，点一下屏幕让对焦框落在文字上，等清晰了再按快门；糊的页直接重拍，锐化救不回来。"
+          "title": "Blurry photo",
+          "body": "Usually a shaky hand or focus that never landed on the paper. Brace your elbow, tap the screen so the focus box sits on the text, and shoot once it is sharp; reshoot blurred pages — sharpening cannot rescue them."
         },
         {
-          "title": "反光",
-          "body": "光面纸或覆膜页把灯反回镜头了。挪动灯的位置或把纸稍微侧一个角度再拍，反光盖住的字交上去等于没有。"
+          "title": "Glare",
+          "body": "Glossy or laminated paper bounced the lamp back into the lens. Move the light or tilt the paper slightly and reshoot — text under glare is text the reader cannot see."
         },
         {
-          "title": "页序错乱",
-          "body": "照片在相册里不按拍摄顺序排，或者中途插拍了别的页。合并前对照合同页码逐页核对，排错顺序的PDF收件方读起来就是断的。"
+          "title": "Pages out of order",
+          "body": "Albums do not always sort by shooting order, and you may have slipped in an unrelated shot. Verify page by page against the contract before merging; a mis-ordered PDF reads as broken to the recipient."
         }
       ]
     },
     {
       "id": "difference",
-      "title": "和身份证、发票扫描件的不同点",
-      "body": "证件类扫描件是单页或固定两面的卡片，核心是比例和边角完整；发票是单张票据，核心是票面信息和代码数字清晰。合同不一样：它是多页文档，页面大小可能不一（主文和附件常混排），要求也随之变成两条——页序正确、逐页清晰。做好这两条，其余流程（拍摄、裁边、增强、导出）和证件扫描件是同一套。各类扫描件指南的目录在扫描指南页（[/scan-guides/](/scan-guides/)）。"
+      "title": "How contracts differ from ID and invoice scans",
+      "body": "ID documents are a single page or a fixed two-sided card, where aspect ratio and complete corners matter; an invoice is a single slip where the printed fields and codes must be sharp. A contract is different: a multi-page document, often mixing page sizes between main text and annexes, so the requirements become two — correct page order and sharpness on every page. Get those two right and the rest of the flow (shooting, cropping, enhancement, export) is the same as for ID scans. The directory of all scan guides lives on the [scanning guides page](/scan-guides/)."
     }
   ],
   "faq": [
     {
-      "question": "合同扫描件要彩色还是黑白？",
-      "answer": "交彩色。红章和签名都是颜色信息，黑白导出会把章的红色变成灰色，效力辨识打折扣；除非收件方明确要求黑白，否则保留彩色。"
+      "question": "Should a contract scan be colour or black-and-white?",
+      "answer": "Colour. Red stamps and signatures are colour information — a black-and-white export turns the stamp's red into grey and weakens its recognition; keep colour unless the recipient explicitly asks otherwise."
     },
     {
-      "question": "对方要的是PDF还是图片？",
-      "answer": "多页合同一律合成一个PDF交，散页图片容易丢页、乱序；只有对方明确要求单页图片时才按页导出JPG。"
+      "question": "Does the other side want a PDF or images?",
+      "answer": "A multi-page contract always goes as one merged PDF — loose images lose pages and order; export page-by-page JPGs only when the recipient explicitly asks for single-page images."
     },
     {
-      "question": "合同很厚，几十页也要一页一页拍吗？",
-      "answer": "要交的通常是签完的整份合同，那就逐页拍全，压一页拍一页；中途可以歇，拍完的照片都在设备上，最后一次性按页序合并导出。"
+      "question": "The contract is thick — do I really shoot dozens of pages one by one?",
+      "answer": "What you submit is usually the whole signed contract, so shoot every page, pressing one down at a time. You can pause in between: the shots stay on your device, and you merge and export in order at the end."
     },
     {
-      "question": "自己拍的合同扫描件公司或机构会认吗？",
-      "answer": "认的是画面质量。页面方正、逐页清晰、页序正确的手机拍摄件和扫描仪出的件没有区别；被退回的原因几乎都是缺页、模糊、反光或页序错乱。"
+      "question": "Will a company or office accept a phone-shot contract scan?",
+      "answer": "What they accept is image quality. A phone shot with square pages, sharp text on every page and correct page order is no different from a scanner's output; rejections almost always come down to missing pages, blur, glare or wrong order."
     }
   ]
 }

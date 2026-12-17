@@ -145,6 +145,34 @@ export type UiStrings = {
   bmCopy: string;
   bmCopied: string;
   bmDismiss: string;
+  // page chrome: shared headings, links and pricing tier labels
+  toolReturnLine: string;
+  toolReturnGuideLine: string;
+  crumbScanGuides: string;
+  contactFormHeading: string;
+  relatedPagesAria: string;
+  aboutLinkTool: string;
+  aboutLinkPricing: string;
+  aboutLinkGuides: string;
+  aboutLinkContact: string;
+  vsReturnLine: string;
+  shoujiReturnLine: string;
+  ocrReturnLine: string;
+  itpReturnLine: string;
+  noticeReturn: (label: string) => string;
+  noticeContinue: (label: string) => string;
+  noticeDismiss: string;
+  proName: string;
+  proMonthlyName: string;
+  proAnnualName: string;
+  tierFreeName: string;
+  tierProName: string;
+  tierYearlySub: string;
+  tierComingSoon: string;
+  unitMonth: string;
+  unitYear: string;
+  yearlyProBody: string;
+  pricingSalesNote: string;
 };
 
 const zh: UiStrings = {
@@ -292,6 +320,33 @@ const zh: UiStrings = {
   bmCopy: "复制链接",
   bmCopied: "已复制",
   bmDismiss: "关闭收藏提示",
+  toolReturnLine: "打开扫描工具 →",
+  toolReturnGuideLine: "打开扫描工具，拍完就导出 →",
+  crumbScanGuides: "扫描指南",
+  contactFormHeading: "给我们留言",
+  relatedPagesAria: "相关页面",
+  aboutLinkTool: "打开扫描工具，直接扫描",
+  aboutLinkPricing: "专业版价格与免费档说明",
+  aboutLinkGuides: "扫描指南目录",
+  aboutLinkContact: "有疑问？通过联系页面找我们",
+  vsReturnLine: "不装 App，直接用网页版扫描 →",
+  shoujiReturnLine: "按材料找专门做法，见扫描指南目录 →",
+  ocrReturnLine: "不装 App，直接用网页版识别 →",
+  itpReturnLine: "手机拍照直接转 PDF？用首页的扫描工具 →",
+  noticeReturn: (label) => `上次你正准备购买${label}，可以继续。`,
+  noticeContinue: (label) => `继续购买${label}`,
+  noticeDismiss: "不再提醒",
+  proName: "专业版",
+  proMonthlyName: "专业版（月付）",
+  proAnnualName: "专业版（年付）",
+  tierFreeName: "免费",
+  tierProName: "专业版",
+  tierYearlySub: "每年 $39.99",
+  tierComingSoon: "开售后开放购买",
+  unitMonth: "/月",
+  unitYear: "/年",
+  yearlyProBody: "权益与月付档完全一致，同样是每月 300 页云端配额。",
+  pricingSalesNote: "免费档无使用次数限制，直接开始；专业版在销售开放后从本页购买。",
 };
 
 const en: UiStrings = {
@@ -440,6 +495,33 @@ const en: UiStrings = {
   bmCopy: "Copy link",
   bmCopied: "Copied",
   bmDismiss: "Dismiss the bookmark invite",
+  toolReturnLine: "Open the scan tool →",
+  toolReturnGuideLine: "Open the scan tool, shoot and export →",
+  crumbScanGuides: "Scan guides",
+  contactFormHeading: "Leave us a message",
+  relatedPagesAria: "Related pages",
+  aboutLinkTool: "Open the scan tool and scan",
+  aboutLinkPricing: "Pro pricing and the free tier",
+  aboutLinkGuides: "Scan guides index",
+  aboutLinkContact: "Questions? Reach us on the contact page",
+  vsReturnLine: "No app to install — scan in the browser →",
+  shoujiReturnLine: "Find a guide for your document type in the scan guides index →",
+  ocrReturnLine: "No app to install — recognize text in the browser →",
+  itpReturnLine: "Turning phone photos into a PDF? Use the scanner on the home page →",
+  noticeReturn: (label) => `Last time you were about to buy ${label} — you can continue.`,
+  noticeContinue: (label) => `Continue to ${label}`,
+  noticeDismiss: "Don't remind me again",
+  proName: "Pro",
+  proMonthlyName: "Pro (monthly)",
+  proAnnualName: "Pro (annual)",
+  tierFreeName: "Free",
+  tierProName: "Pro",
+  tierYearlySub: "$39.99 once a year",
+  tierComingSoon: "Available when sales open",
+  unitMonth: "/mo",
+  unitYear: "/yr",
+  yearlyProBody: "Exactly the same benefits as the monthly tier, with the same 300-page monthly cloud quota.",
+  pricingSalesNote: "The free tier has no usage limit — start right away; Pro can be bought from this page once sales open.",
 };
 
 const definitions: Record<string, UiStrings> = { zh, en };

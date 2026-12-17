@@ -1,11 +1,11 @@
 {
-  "title": "发票扫描件怎么做 - 报销用发票扫描指南",
-  "description": "报销用的发票扫描件怎么做：拍清发票代码、金额和盖章，多张发票合并成一个 PDF，浏览器内处理，文件不上传、无水印。",
-  "h1": "发票扫描件怎么做",
-  "heroText": "报销被退回，多半不是发票假，是扫描件看不清：发票代码、金额、盖章有一处糊了，财务就要重交。这一页讲报销用的发票扫描件怎么拍、怎么导出才一次通过，最后在本站工具里免费完成，文件不上传、无水印。",
+  "title": "How to Scan Invoices for Reimbursement - a Guide to Expense-Ready Invoice Scans",
+  "description": "How to make invoice scans that pass reimbursement: capture the invoice code, total and stamp clearly, merge several invoices into one PDF, processed in the browser — files are not uploaded and there is no watermark.",
+  "h1": "How to Scan Invoices for Reimbursement",
+  "heroText": "When a reimbursement is rejected, it is usually not a fake invoice but an unreadable scan: one blurred spot in the invoice code, the total or the stamp, and finance asks you to resubmit. This page explains how to shoot and export invoice scans that pass on the first try, then finish free in this site's tool — files are not uploaded and there is no watermark.",
   "ctas": [
     {
-      "label": "现在做发票扫描件",
+      "label": "Make an invoice scan now",
       "href": "/",
       "primary": true
     }
@@ -13,49 +13,49 @@
   "sections": [
     {
       "id": "shoot-steps",
-      "title": "拍发票：三处必须清楚",
+      "title": "Shooting an invoice: three areas must be sharp",
       "body": "",
       "steps": [
         {
-          "title": "发票放平，整张入镜",
-          "body": "压平卷角的发票，四条边和所有内容都留在画面里。发票纸小，镜头贴近点拍，字越大越清楚。"
+          "title": "Lay the invoice flat, whole invoice in frame",
+          "body": "Flatten any curled corners and keep all four edges and all content inside the frame. Invoice paper is small; shoot close so the text is bigger and sharper."
         },
         {
-          "title": "核对三处信息",
-          "body": "拍完放大检查发票代码、价税合计、盖章这三个位置。热敏纸的餐饮小票容易褪色，拍不清楚时先复印或打印一份再拍。"
+          "title": "Check three areas",
+          "body": "After shooting, zoom in on the invoice code, the total including tax, and the stamp. Thermal restaurant receipts fade easily; if they will not photograph clearly, photocopy or reprint one first."
         },
         {
-          "title": "一张发票一张图",
-          "body": "按报销单的顺序一张发票拍一张，别把两张叠着拍。顺序乱了，财务核对时对不上，还是会退回。"
+          "title": "One invoice, one photo",
+          "body": "Shoot one photo per invoice, in the order of the expense form — never stack two in one shot. If the order is scrambled, finance cannot match them and will still send it back."
         }
       ]
     },
     {
       "id": "export-rules",
-      "title": "导出：整理成财务好核对的文件",
-      "body": "导出阶段决定财务拿到手好不好用，三件事做好就够。",
+      "title": "Exporting: organize it the way finance can check",
+      "body": "The export stage decides how usable the file is when finance gets it. Three things done well is enough.",
       "items": [
         {
-          "title": "多张合并一个 PDF",
-          "body": "一次报销的多张发票合并成一个 PDF，顺序和报销单一致。十几个零散图片文件和一个命名清楚的 PDF，财务更愿意收后者。"
+          "title": "Merge multiple invoices into one PDF",
+          "body": "Combine all invoices from one reimbursement into a single PDF, ordered like the expense form. Given a dozen loose image files or one clearly named PDF, finance prefers the latter."
         },
         {
-          "title": "增值税发票用彩色",
-          "body": "增值税专用发票和普通发票都交彩色，抵扣联的票面颜色是判断真伪的一部分。黑白只在单位明确允许时用。"
+          "title": "Use color for VAT invoices",
+          "body": "Submit both special and regular VAT invoices in color; the colors on the deduction copy are part of authenticity checks. Use black and white only if your organization explicitly allows it."
         },
         {
-          "title": "按金额从大到小命名",
-          "body": "文件名带上月份和用途，如「3月差旅发票报销.pdf」，让报销单、金额、附件三者一眼对上。"
+          "title": "Name files so they match the form",
+          "body": "Put the month and the purpose in the file name, e.g. \"March travel invoices.pdf\", so the form, the amounts and the attachments line up at a glance."
         }
       ]
     },
     {
       "id": "batch",
-      "title": "一次报多张：批量扫描怎么省事",
-      "body": "月末集中报销的人，发票常常十几张起。在本站首页工具里，一次选入全部发票照片，自动裁边逐张校正，统一增强后合并导出，扫描成PDF 一个文件交齐，全程浏览器内处理，无需注册；一次报很多页的方案，看[专业版价格](/pricing/)。报销时合同和发票常常一起交，合同那边的做法见[合同扫描件怎么做](/scan-guides/hetong/)。拍照与合成 PDF 的完整流程，见[手机扫描文件怎么做](/shouji-saomiao/)。",
+      "title": "Filing many at once: how batch scanning saves time",
+      "body": "People who file expenses at month end often start at a dozen invoices. In the tool on this site's homepage, select all the invoice photos at once, auto-cropping corrects each one, a single enhancement pass is applied, then they merge into one export — one scanned PDF file to hand in, all processed in the browser with no sign-up. For plans that cover very large monthly volumes, see [Pro pricing](/pricing/). Contracts and invoices often go together at reimbursement time; for the contract side see [how to scan a contract](/scan-guides/hetong/). For the full shoot-and-merge workflow on a phone, see [how to scan documents with your phone](/shouji-saomiao/).",
       "image": {
         "src": "/images/invoice-paper.jpg",
-        "alt": "桌面上摊开待整理的发票和报销单据",
+        "alt": "Invoices and expense documents spread on a desk, ready to organize",
         "credit": "kaboompics via Pexels",
         "sourceUrl": "https://www.pexels.com/photo/receipts-and-documents-on-top-of-a-desk-7680681/"
       }
@@ -63,29 +63,29 @@
   ],
   "faq": [
     {
-      "question": "手机拍的发票财务不收怎么办？",
-      "answer": "先看是哪一项不合格：多数退回是因为模糊或裁掉了发票代码。自动裁边和增强后重新导出一份，若还是被要求「扫描仪扫描件」，问清对方是否接受清晰彩色照片件，很多单位只是没更新要求。"
+      "question": "What if finance rejects phone-shot invoices?",
+      "answer": "First work out which requirement failed: most rejections are blur or an invoice code cropped off. Re-export after auto-cropping and enhancement; if \"scanner-made scans\" are still demanded, ask whether a sharp color photo version is accepted — many organizations simply have not updated their requirements."
     },
     {
-      "question": "热敏纸小票看不清还能用吗？",
-      "answer": "褪色的热敏小票拍照也救不回来。让商家重打一份，或把小票复印在 A4 纸上再扫描件化，复印件的报销接受度比褪色原件照片更高，具体先问财务。"
+      "question": "Can a faded thermal receipt still be used?",
+      "answer": "A faded thermal receipt cannot be rescued by photographing. Ask the merchant to reprint it, or photocopy the receipt onto A4 paper and scan that; a photocopy is usually accepted more readily than a photo of the faded original — confirm with finance first."
     },
     {
-      "question": "发票和报销单要放在一个 PDF 里吗？",
-      "answer": "按单位的要求来。常见做法是报销单在前、发票在后合并成一个 PDF，一页一单或一页一票，顺序与报销单填写的金额一致。"
+      "question": "Should the invoices and the expense form go in one PDF?",
+      "answer": "Follow your organization's rules. The common pattern is the expense form first, then the invoices, merged into one PDF — one page per form or per invoice, ordered to match the amounts on the form."
     },
     {
-      "question": "扫描成 PDF 还是发图片？",
-      "answer": "交 PDF。图片在微信里会被压缩，金额和发票代码容易糊；PDF 保持导出时的清晰度，多张发票也不会乱序。"
+      "question": "Export as PDF or send images?",
+      "answer": "Send a PDF. Images get compressed in chat apps and the amounts and invoice codes blur; a PDF keeps its export sharpness and the invoice order never scrambles."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "发票扫描件怎么做",
+    "headline": "How to Scan Invoices for Reimbursement",
     "publisher": {
       "@type": "Organization",
-      "name": "扫描工具"
+      "name": "Scan PDF Online"
     }
   }
 }

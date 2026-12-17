@@ -1,37 +1,95 @@
 {
-  "title": "Scan PDF Online – Turn Photos into Clean PDFs",
-  "description": "Turn photos into clean, watermark-free PDF scans right in your browser: automatic edge cropping, perspective correction and clarity enhancement. Free, no sign-up, files never leave your device.",
-  "dateModified": "2026-12-10",
-  "h1": "Scan PDF Online",
-  "heroText": "Crop, straighten and combine photos into a PDF.",
+  "title": "Scan PDF Online – Free Online Document Scanning, No-Watermark PDF/JPG",
+  "description": "Free online scanning tool: shoot or upload photos and get automatic edge cropping, perspective correction and clarity enhancement, exported as watermark-free PDF/JPG. Everything runs locally in your browser — files are never uploaded, and no sign-up is needed.",
+  "dateModified": "2026-12-17",
+  "h1": "Free online document scanner — scan from your phone into a watermark-free copy",
+  "heroText": "Turn paper documents into scans you can submit directly, without installing an app. Shoot a photo or upload pictures, and this tool automatically crops the edges, corrects the perspective and sharpens the text, then exports a watermark-free multi-page PDF or a JPG. The whole process runs locally on your device: files are never uploaded, no sign-up is required, and it is free to use.",
+  "hero": {
+    "src": "/images/phone-scan.jpg",
+    "alt": "Scanning a paper document with a phone",
+    "caption": "Start with a photo from your phone",
+    "credit": "Yaroslav Shuraev via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/a-person-holding-a-smartphone-6282081/"
+  },
   "ctas": [
     {
       "label": "Scan a document",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "Read the scanning guides first",
+      "href": "/scan-guides/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How it works",
-      "body": "Four steps, all inside your browser tab. Nothing uploads, nothing to install.",
+      "title": "A scan in four steps",
+      "body": "From photo to export in four steps, entirely inside your browser.",
       "steps": [
         {
-          "title": "Add your photos",
-          "body": "Choose images or use your phone camera. Add as many pages as you need."
+          "title": "Shoot or upload pictures",
+          "body": "Open your phone camera and shoot directly, or pick existing photos from your gallery or computer. You can add several pages in one go."
         },
         {
           "title": "Edges found automatically",
-          "body": "The page outline is detected, cropped and perspective-corrected so pages look straight."
+          "body": "The tool detects the paper's outline and keeps your hand, the desk and the shadows out of the frame; adjust the edges by hand if the detection misses."
         },
         {
-          "title": "Cleaned up",
-          "body": "Contrast and brightness are enhanced so text reads clearly. Tweak colour and paper settings if you want."
+          "title": "Perspective corrected",
+          "body": "A page shot at an angle is pulled back to face you. The four corners can be dragged for fine tuning, so the text no longer looks skewed."
         },
         {
-          "title": "Download PDF",
-          "body": "Pages are combined into one PDF, in your order, with no watermark."
+          "title": "Enhanced and exported",
+          "body": "Enhancement whitens the background and deepens the text, then you export a watermark-free multi-page PDF or a single-page JPG and save it straight to your device."
+        }
+      ]
+    },
+    {
+      "id": "local-processing",
+      "title": "Local processing — your files never leave the browser",
+      "body": "All of the image processing happens on your own device. Four differences that matter:",
+      "items": [
+        {
+          "title": "Nothing uploads",
+          "body": "Edge detection, correction, enhancement and export all run inside the browser. From the moment an image enters the page to the exported file, it never passes through a server."
+        },
+        {
+          "title": "No sign-up",
+          "body": "No account, no login, no use counter — open the page and start."
+        },
+        {
+          "title": "No app to install",
+          "body": "Phone scanning needs no download or installation, takes no storage space, and is gone when you close the tab."
+        },
+        {
+          "title": "Text recognition",
+          "body": "Simplified Chinese and English text can be recognised on your device too, with the result returned next to the page image, ready to copy and edit. Higher-accuracy cloud recognition is part of the [Pro plan](/pricing/) — that is the only tier that sends files to a server."
+        }
+      ]
+    },
+    {
+      "id": "use-cases",
+      "title": "When to use it",
+      "body": "Four everyday jobs, each with its own detailed guide.",
+      "items": [
+        {
+          "title": "Submitting an ID scan",
+          "body": "Offices, employers and schools often ask for a scanned ID. Use the size guide on the ID-card page to shoot a compliant format: [ID card scan guide](/scan-guides/shenfen-zheng/)."
+        },
+        {
+          "title": "Reimbursement receipts",
+          "body": "Crop and enhance photos of invoices or receipts until each one is clearly legible, then combine them into one PDF for finance: [receipt scanning guide](/scan-guides/fapiao/)."
+        },
+        {
+          "title": "Homework and notes",
+          "body": "Students photograph a whole workbook and hand it in as one PDF, with the page order adjustable: [homework scanning guide](/scan-guides/zuoye/)."
+        },
+        {
+          "title": "Many images into one PDF",
+          "body": "Already have a batch of pictures and just want one file? The dedicated merge tool is faster: [image to PDF](/image-to-pdf/)."
         }
       ]
     },
@@ -49,40 +107,121 @@
           "body": "Have photos that only need combining — no crop or enhancement? Use the plain [image-to-PDF converter](/image-to-pdf/)."
         }
       ]
+    },
+    {
+      "id": "compare",
+      "title": "How it compares with installing an app",
+      "body": "If you are choosing between scanning apps, we have listed the feature, price, watermark and privacy differences between this site and CamScanner item by item: [comparison page](/vs-camscanner/). Detailed reviews of the major apps are collected in the [scanning guides](/scan-guides/) — read them before you commit."
+    },
+    {
+      "id": "start-now",
+      "title": "Scan now",
+      "body": "If the document is at hand, go back to the tool at the top of this page and try one shot."
     }
   ],
   "faq": [
     {
-      "question": "Is it really free?",
-      "answer": "Yes. Scanning — crop, straighten, enhance and PDF export with no watermark — is free and needs no account. A Pro plan is planned for high-accuracy cloud OCR; see [pricing](/pricing/)."
+      "question": "Is the free use watermarked or limited in any way?",
+      "answer": "No. Exported PDFs and JPGs carry no watermark, and local processing has no daily or monthly use counter. The only metered feature is the Pro plan's high-accuracy cloud recognition, counted at 300 pages a month."
     },
     {
-      "question": "Do my documents get uploaded?",
-      "answer": "No. The scan runs entirely in your browser: your images never leave your device. Only Pro's cloud OCR sends pages to a server, and it asks before doing so."
+      "question": "Does it work on a phone, or do I need a computer?",
+      "answer": "It opens and runs in a phone browser directly — shooting, cropping, correction and export all happen on the phone. Desktop browsers work the same, and suit the case where you already have photo files to process."
     },
     {
-      "question": "Is there a watermark?",
-      "answer": "No. Free exports are clean PDFs with no watermark and no page limit on this site's part."
+      "question": "Can I edit the recognised text?",
+      "answer": "Yes. Recognition results are shown as editable text beside the page image, so you can copy and paste them into any other software and keep editing."
+    },
+    {
+      "question": "Why is this scanning tool free?",
+      "answer": "Because the scanning and enhancement run on your own device, the site pays no server cost for free use — so the full feature set can stay free. The Pro plan charges for high-accuracy cloud recognition."
+    },
+    {
+      "question": "Something went wrong or the result looks off — how do I report it?",
+      "answer": "Leave a message through the form on the [contact page](/contact/). Describe the photo you used and the result you expected, and we can locate the problem much faster."
     },
     {
       "question": "Which formats work?",
       "answer": "JPG and PNG images in, PDF out. Photos from any phone or camera work; shoot on a dark, plain surface for the best automatic cropping."
-    },
-    {
-      "question": "Can I use my phone?",
-      "answer": "Yes. The page layout adapts to small screens, and the camera button opens your phone's rear camera directly, with a file picker as fallback."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Scan PDF Online",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Any (browser)",
-    "description": "Turn photos into clean, watermark-free PDF scans in your browser.",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Scan PDF Online"
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Scan PDF Online",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free online document scanning: automatic edge cropping, perspective correction and image enhancement, exporting watermark-free PDF/JPG — processed locally on the visitor's device, with files never uploaded.",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the free use watermarked or limited in any way?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Exported PDFs and JPGs carry no watermark, and local processing has no daily or monthly use counter. The only metered feature is the Pro plan's high-accuracy cloud recognition, counted at 300 pages a month."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work on a phone, or do I need a computer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It opens and runs in a phone browser directly — shooting, cropping, correction and export all happen on the phone. Desktop browsers work the same, and suit the case where you already have photo files to process."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I edit the recognised text?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Recognition results are shown as editable text beside the page image, so you can copy and paste them into any other software and keep editing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is this scanning tool free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because the scanning and enhancement run on your own device, the site pays no server cost for free use — so the full feature set can stay free. The Pro plan charges for high-accuracy cloud recognition."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Something went wrong or the result looks off — how do I report it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Leave a message through the form on the contact page. Describe the photo you used and the result you expected, and we can locate the problem much faster."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which formats work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "JPG and PNG images in, PDF out. Photos from any phone or camera work; shoot on a dark, plain surface for the best automatic cropping."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "assetCredits": [
+    {
+      "src": "/images/phone-scan.jpg",
+      "credit": "Yaroslav Shuraev via Pexels",
+      "sourceUrl": "https://www.pexels.com/photo/a-person-holding-a-smartphone-6282081/",
+      "license": "pexels-license"
     }
-  }
+  ]
 }

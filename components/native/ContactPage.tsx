@@ -1,5 +1,6 @@
 // The contact page: the way to reach us lands where the eye does — the form
 // is the page's first content, the approved copy answers around it.
+import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { chromeConfigOf } from "../site/chrome-config";
 import ContactForm from "../site/ContactForm";

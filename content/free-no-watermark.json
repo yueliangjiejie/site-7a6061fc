@@ -1,11 +1,11 @@
 {
-  "title": "免费无水印扫描件怎么做：在线免费扫描工具无水印导出指南",
-  "description": "免费无水印的扫描件是怎么做到的：讲清浏览器内扫描工具为什么导出没有水印，与扫描全能王、Adobe Scan、Microsoft Lens 的免费档逐项对比，附导出清晰度建议与证件、报销、作业等适用场景，免费不限次数、无需注册。",
-  "h1": "免费无水印的扫描件怎么做",
-  "heroText": "很多扫描工具的免费档会在导出的扫描件角落印上软件名或 logo，交材料时还得再想办法去掉。这一页只讲无水印这件事：本站免费扫描工具为什么天生没有水印环节，同类工具的免费档差别在哪，以及怎么导出才清晰够用。想直接开始，[打开首页的免费扫描工具](/)就行。",
+  "title": "How to Get a Watermark-Free Scan for Free: Watermark-Free Export with an Online Scanner",
+  "description": "How watermark-free scans are done: why the in-browser scanner exports without a watermark, a point-by-point comparison of the free tiers of CamScanner, Adobe Scan and Microsoft Lens, plus export-quality tips and the scenarios that need them most — IDs, expense claims, homework. Free without limits, no sign-up.",
+  "h1": "How to Get a Watermark-Free Scan",
+  "heroText": "Many scanners stamp their name or logo in a corner of the free tier's exports, and you still have to find a way to remove it before submitting. This page covers just the watermark question: why this site's free scanner has no watermark step at all, how comparable tools' free tiers differ, and how to export so the result is sharp enough. To start right away, [open the free scanner on the homepage](/).",
   "ctas": [
     {
-      "label": "打开免费扫描工具",
+      "label": "Open the free scanner",
       "href": "/",
       "primary": true
     }
@@ -13,132 +13,132 @@
   "sections": [
     {
       "id": "how",
-      "title": "免费无水印是怎么实现的",
-      "body": "水印不是扫描的必要环节，而是工具自己加的一道工序：图片传到服务器渲染时，服务器在成品上叠一层软件名或 logo。本站的免费扫描工具把整条处理链放在浏览器里完成——自动裁边、透视校正、图像增强、多页合成 PDF，最后在设备本地把结果渲染成 PDF 或 JPG 交给您下载。全程没有服务器渲染这一步，也就没有可以注入水印的位置；这是结构上的区别，不是限时活动，不会哪天开始「免费档也加水印」。",
+      "title": "How watermark-free works",
+      "body": "A watermark is not a required part of scanning; it is an extra step the tool itself adds: when the image is uploaded to a server for rendering, the server overlays the product name or logo on the finished file. This site's free scanner runs the entire processing chain in the browser — automatic edge cropping, perspective correction, image enhancement, multi-page PDF assembly — and finally renders the result locally on your device as a PDF or JPG for download. There is no server-side rendering step anywhere in the chain, so there is no place to inject a watermark. That is a structural difference, not a limited-time offer, and it will not turn into \"the free tier gets a watermark too\" one day.",
       "items": [
         {
-          "title": "不限次数",
-          "body": "没有每天几张、每月几页的配额，扫一张和扫五十张走的是同一条本地处理链，成本不随次数涨。"
+          "title": "No usage limits",
+          "body": "No per-day or per-page quota: scanning one page and scanning fifty run through the same local processing chain, and the cost does not grow with use."
         },
         {
-          "title": "无需注册",
-          "body": "不用账号、不用手机号，打开页面就能用，导出的文件里也不会带任何账号信息或软件标识。"
+          "title": "No sign-up",
+          "body": "No account, no phone number — open the page and use it. Exported files carry no account details or software branding either."
         },
         {
-          "title": "免费档不上传页面图片",
-          "body": "上面整套处理都在设备本地进行，页面图片不上传；只有专业版的云端文字识别会把页面图片送到服务器，这一层的差别在[关于页](/about/)有逐条说明。"
+          "title": "The free tier does not upload page images",
+          "body": "The whole pipeline above runs locally on your device and page images are not uploaded; only the Pro plan's cloud text recognition sends page images to a server. This layering is spelled out item by item on the [about page](/about/)."
         }
       ]
     },
     {
       "id": "compare",
-      "title": "与同类工具的免费档对比",
-      "body": "选工具时，水印、账号、处理位置这三项决定了免费档「能不能直接用」。下表逐项对比常见工具的免费档，竞品信息核对于 2026-12-13。",
+      "title": "Comparing the free tiers of similar tools",
+      "body": "When you pick a scanner, watermark, account and where processing happens decide whether the free tier is directly usable. The table compares common tools' free tiers item by item; competitor information verified on 2026-12-13.",
       "table": {
-        "caption": "常见扫描工具免费档对比（竞品信息核对于 2026-12-13）",
+        "caption": "Free-tier comparison of common scanning tools (competitor information verified on 2026-12-13)",
         "columns": [
-          "工具",
-          "免费档水印",
-          "免费档主要限制",
-          "处理位置"
+          "Tool",
+          "Watermark on the free tier",
+          "Main free-tier limits",
+          "Where processing happens"
         ],
         "rows": [
           {
             "cells": [
-              "本站扫描工具",
-              "无水印",
-              "不限次数，免注册，导出 PDF/JPG",
-              "浏览器本地，页面图片不上传"
+              "Scan PDF Online",
+              "No watermark",
+              "No usage limits, no sign-up, exports PDF/JPG",
+              "In the browser locally; page images are not uploaded"
             ]
           },
           {
             "cells": [
-              "扫描全能王 CamScanner",
-              "免费导出带软件名水印",
-              "需注册账号，批量与高级功能要订阅",
-              "手机 App，可同步其云存储"
+              "CamScanner",
+              "Free exports carry a software-name watermark",
+              "Account required; batch and advanced features need a subscription",
+              "Mobile app, can sync to its cloud storage"
             ]
           },
           {
             "cells": [
               "Adobe Scan",
-              "无水印",
-              "必须登录 Adobe 账号，扫描件存 Adobe 云端",
-              "云端处理，需联网"
+              "No watermark",
+              "Adobe account sign-in required; scans are stored in Adobe's cloud",
+              "Cloud processing, requires internet"
             ]
           },
           {
             "cells": [
               "Microsoft Lens",
-              "无水印",
-              "需安装 App，保存多走 OneDrive 或本机相册",
-              "手机 App 内处理"
+              "No watermark",
+              "App installation required; saving usually goes to OneDrive or the device gallery",
+              "Processed inside the mobile app"
             ]
           }
         ]
       },
       "items": [
         {
-          "title": "卡在水印上的",
-          "body": "扫描全能王的免费导出带「Scanned with CamScanner」水印，交材料前要么订阅去掉、要么手动裁掉，逐条对比见 [/vs-camscanner/](/vs-camscanner/) 与 [/scan-guides/camscanner/](/scan-guides/camscanner/)。"
+          "title": "Blocked by the watermark",
+          "body": "CamScanner's free exports carry a \"Scanned with CamScanner\" watermark; before submitting you either subscribe to remove it or crop it out by hand. For a detailed comparison see [the CamScanner comparison](/vs-camscanner/) and [the CamScanner review](/scan-guides/camscanner/)."
         },
         {
-          "title": "卡在账号和联网上的",
-          "body": "Adobe Scan 本身不加水印，但强制登录、扫描件存云端，断网或不愿建 Adobe 账号就用不了；具体差别见 [/scan-guides/adobe-scan/](/scan-guides/adobe-scan/)。"
+          "title": "Blocked by accounts and connectivity",
+          "body": "Adobe Scan itself adds no watermark, but it forces sign-in and stores scans in the cloud — no connection or no willingness to create an Adobe account means no scan. See [the Adobe Scan review](/scan-guides/adobe-scan/) for the specifics."
         },
         {
-          "title": "想先自己搭的",
-          "body": "开源自库 jscanify 和商业 SDK 的免费档边界各不相同，见 [/scan-guides/jscanify/](/scan-guides/jscanify/)、[/scan-guides/scanbot-sdk/](/scan-guides/scanbot-sdk/) 与 [/scan-guides/document-scanner/](/scan-guides/document-scanner/)。"
+          "title": "Wanting to build it yourself",
+          "body": "The free-tier boundaries of the open-source library jscanify and of commercial SDKs are not the same; see [the jscanify review](/scan-guides/jscanify/), [the Scanbot SDK review](/scan-guides/scanbot-sdk/) and [the document scanner roundup](/scan-guides/document-scanner/)."
         }
       ]
     },
     {
       "id": "export-quality",
-      "title": "导出清晰度建议",
-      "body": "没有水印只是底线，对方能看清才算数。导出时按下面三条选，一次通过的概率最高。",
+      "title": "Export quality tips",
+      "body": "No watermark is only the baseline; the result counts when the other side can read it. Follow the three points below at export and the odds of passing on the first try are highest.",
       "items": [
         {
-          "title": "交材料选 PDF，单页留档选 JPG",
-          "body": "PDF 保持导出时的清晰度，多页顺序不会乱，也不会被聊天工具二次压缩；JPG 适合单页留档或插入文档，但经微信等渠道传输会被压缩，字小的页面容易糊。"
+          "title": "PDF for submissions, JPG for single-page records",
+          "body": "A PDF keeps its export sharpness, never scrambles page order, and is not recompressed by chat apps; a JPG suits single-page records or embedding in documents, but transfer through WeChat and similar channels compresses it, and small text blurs easily."
         },
         {
-          "title": "没有特殊要求就按 A4 比例导出",
-          "body": "A4 比例、内容居中、四周留白，是最不容易被退回的规格；打印类材料尤其如此。证件类材料对方常要求「原比例」，按卡片实际比例导出即可，两种比例在导出时都能选。"
+          "title": "Export at A4 ratio unless told otherwise",
+          "body": "A4 ratio, content centered, margins all around — the spec least likely to be sent back, printed material especially. For ID documents the recipient often asks for the \"original ratio\"; export at the card's actual ratio. Both options are there at export."
         },
         {
-          "title": "清晰度按用途定，不必一味拉高",
-          "body": "屏幕查看和邮件附件，150dpi 左右已经清楚，文件也小，一页几百 KB；要打印的合同、报名表再选更高档位。拍的时候光源均匀、四角完整，比导出后任何增强都管用。"
+          "title": "Match sharpness to the purpose; do not max it out blindly",
+          "body": "For on-screen viewing and email attachments, about 150dpi is already clear and the file is small — a few hundred KB a page; contracts and registration forms destined for print can go to a higher setting. Even, full lighting and complete corners at shooting beat any enhancement after export."
         }
       ]
     },
     {
       "id": "scenarios",
-      "title": "哪些场景最该用无水印扫描",
-      "body": "凡是成品要交给别人的场合，水印都是多余的：轻则显得不正式，重则被办事窗口当成非正规材料退回。下面这些场景对「干净、无标识、能直接交」要求最高，各自的具体做法在对应指南里。",
+      "title": "Where watermark-free scanning matters most",
+      "body": "Wherever the finished file goes to someone else, a watermark is a liability: at best it looks unofficial, at worst the service counter treats it as non-standard material and rejects it. These scenarios demand \"clean, unbranded, directly submittable\" the most; each links to its own guide.",
       "items": [
         {
-          "title": "证件与实名材料",
-          "body": "身份证扫描件常用于报名、办事和开户，成品带其他软件的水印容易被要求重交。做法见 [/scan-guides/shenfen-zheng/](/scan-guides/shenfen-zheng/)。"
+          "title": "Identity and verification documents",
+          "body": "ID card scans are used for registration, applications and account opening; a finished file branded with another product's watermark often means resubmission. How-to in [the ID card scanning guide](/scan-guides/shenfen-zheng/)."
         },
         {
-          "title": "报销发票",
-          "body": "多张发票合并成一个 PDF 交给财务，页脚有别的软件名会让财务多问一句。做法见 [/scan-guides/fapiao/](/scan-guides/fapiao/)。"
+          "title": "Invoices for reimbursement",
+          "body": "Merging several invoices into one PDF for finance goes smoother when no other product's name sits in the footer. How-to in [the invoice scanning guide](/scan-guides/fapiao/)."
         },
         {
-          "title": "学生作业",
-          "body": "逐页拍照合成一份 PDF 交作业，无水印、无页数限制，字迹增强后老师看得清。做法见 [/scan-guides/zuoye/](/scan-guides/zuoye/)。"
+          "title": "Student homework",
+          "body": "Photograph page by page, merge into one PDF to hand in — watermark-free, no page limit, and handwriting enhanced so the teacher can read it. How-to in [the homework scanning guide](/scan-guides/zuoye/)."
         },
         {
-          "title": "合同与签署页",
-          "body": "合同扫描件要盖章、签名页齐全且无第三方标识，打印和归档都干净。做法见 [/scan-guides/hetong/](/scan-guides/hetong/)。"
+          "title": "Contracts and signature pages",
+          "body": "A contract scan needs complete stamp and signature pages and no third-party branding, clean for both printing and archiving. How-to in [the contract scanning guide](/scan-guides/hetong/)."
         },
         {
-          "title": "从扫描件里取文字",
-          "body": "免费的浏览器内 OCR 能把扫描件里的文字提取成可复制文本，中文表格都支持。做法见 [/ocr/](/ocr/)。"
+          "title": "Getting text out of a scan",
+          "body": "Free in-browser OCR extracts the text of a scan into copyable text, Chinese tables included. How-to in [the OCR guide](/ocr/)."
         },
         {
-          "title": "多张图片合成 PDF",
-          "body": "只做「图片转 PDF」这一步时，同样免费无水印、本地合成，不限张数。工具与做法见 [/image-to-pdf/](/image-to-pdf/)；手机端从拍摄到导出的完整流程见 [/shouji-saomiao/](/shouji-saomiao/)。"
+          "title": "Merging images into a PDF",
+          "body": "When you only need the \"images to PDF\" step, it is equally free, watermark-free and merged locally, with no image limit. Tool and how-to at [/image-to-pdf/](/image-to-pdf/); the full phone workflow from shooting to export is in [/shouji-saomiao/](/shouji-saomiao/)."
         }
       ]
     }
@@ -146,10 +146,10 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "免费无水印的扫描件怎么做",
+    "headline": "How to Get a Watermark-Free Scan",
     "publisher": {
       "@type": "Organization",
-      "name": "扫描工具"
+      "name": "Scan PDF Online"
     }
   }
 }

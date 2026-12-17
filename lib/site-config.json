@@ -1236,7 +1236,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "请先放入一张文档图片"
+              "value": "Add a document photo first"
             }
           ],
           "actions": [
@@ -1312,7 +1312,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "请先放入一张文档图片"
+              "value": "Add a document photo first"
             }
           ],
           "actions": [

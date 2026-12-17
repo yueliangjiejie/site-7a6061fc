@@ -272,7 +272,10 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // content; the component map is keyed by the primary path, so look it up
   // without the /{code}/ prefix.
   const nativeBase = splitLocalePath(route.path).basePath;
-  const NativeInterior = nativeRoutes[normalizeRoutePath(nativeBase)] ?? nativeRoutes[route.path];
+  // The registry is keyed by public paths with their trailing slash
+  // ("/vs-camscanner/"), while normalizeRoutePath strips it — try both.
+  const nativeKey = normalizeRoutePath(nativeBase);
+  const NativeInterior = nativeRoutes[nativeKey] ?? nativeRoutes[`${nativeKey}/`] ?? nativeRoutes[route.path];
   if (route.coverageMode !== "redirect" && !NativeInterior) {
     throw new Error(`native_route_missing:${route.path}`);
   }

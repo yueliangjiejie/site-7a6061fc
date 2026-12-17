@@ -2244,13 +2244,17 @@
   ],
   "footerNote": "扫描工具是站长独立运营的免费网页工具，与扫描全能王、Adobe Scan 等应用无隶属关系。免费处理在你自己的设备上完成；专业版按订阅计费，可随时取消，规则见退款政策。",
   "freeFirstLaunch": {
-    "reason": "no_domain",
+    "reason": "accounts_missing",
     "deferred": [
-      "own_domain",
       "google_sign_in"
     ]
   },
   "analyticsTags": {
-    "ga4": "G-WM5D6PXQJ3"
+    "ga4": "G-WM5D6PXQJ3",
+    "clarity": "zujjul10wl",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "scanpdfonline.org"
+    }
   }
 }

@@ -241,7 +241,7 @@ export default function ImagesToPdfTool({ language }: { language: string }) {
             </div>
           ) : null}
           <details className="more-options">
-            <summary>更多选项（顺序 / 方向 / 页边距）</summary>
+            <summary>{t.itpMoreOptions}</summary>
             <div className="pdf-settings">
               <div className="settings-row">
                 <label>

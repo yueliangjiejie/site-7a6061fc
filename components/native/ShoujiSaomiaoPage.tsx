@@ -38,6 +38,7 @@ export default function ShoujiSaomiaoPage({
   config: SiteConfig;
 }) {
   const chrome = chromeConfigOf(config);
+  const zh = (config.language || "zh").toLowerCase().startsWith("zh");
   return (
     <>
       <SiteHeader config={chrome} />
@@ -56,12 +57,12 @@ export default function ShoujiSaomiaoPage({
             ))}
             {content.faq && content.faq.length > 0 ? (
               <section className="prose-section" id="faq">
-                <h2>常见问题</h2>
+                <h2>{zh ? "常见问题" : "FAQ"}</h2>
                 <FaqList faq={content.faq} />
               </section>
             ) : null}
             <p className="tool-return">
-              <a href="/scan-guides/">按材料找专门做法，见扫描指南目录 →</a>
+              <a href="/scan-guides/">{zh ? "按材料找专门做法，见扫描指南目录 →" : "Find a method per document type in the scan-guides directory →"}</a>
             </p>
           </div>
         </div>

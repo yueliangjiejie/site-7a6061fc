@@ -40,6 +40,7 @@ export type UiStrings = {
   scanCardTitle: string;
   pdfCardTitle: string;
   moreOptions: string;
+  itpMoreOptions: string;
   trustLine: string;
   detecting: string;
   pageOf: (i: number, n: number) => string;
@@ -173,6 +174,7 @@ const zh: UiStrings = {
   scanCardTitle: "扫描成 PDF / JPG",
   pdfCardTitle: "图片转 PDF",
   moreOptions: "更多选项",
+  itpMoreOptions: "更多选项（顺序 / 方向 / 页边距）",
   trustLine: "免费 · 无水印 · 无需注册",
   detecting: "正在裁边增强…",
   pageOf: (i, n) => `第 ${i}/${n} 页`,
@@ -310,6 +312,7 @@ const en: UiStrings = {
   scanCardTitle: "Scan to PDF / JPG",
   pdfCardTitle: "Images to PDF",
   moreOptions: "More options",
+  itpMoreOptions: "More options (order / orientation / margins)",
   trustLine: "Free · No watermark · No sign-up",
   detecting: "Cropping and enhancing…",
   pageOf: (i, n) => `Page ${i}/${n}`,

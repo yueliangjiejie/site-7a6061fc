@@ -8,7 +8,7 @@ import type { Route, SiteConfig } from "@/lib/site-config";
 import type { PageContent, PageSection } from "@/lib/content";
 import { Rich, CtaRow, FaqList, CopyTable } from "./parts";
 
-function Body({ s }: { s: PageSection }) {
+function Body({ s, language }: { s: PageSection; language?: string }) {
   return (
     <section className="prose-section" id={s.id}>
       <h2>{s.title}</h2>
@@ -40,7 +40,7 @@ function Body({ s }: { s: PageSection }) {
           </ul>
         )
       ) : null}
-      {s.table ? <CopyTable table={s.table} /> : null}
+      {s.table ? <CopyTable table={s.table} language={language} /> : null}
     </section>
   );
 }
@@ -55,6 +55,7 @@ export default function VsCamScannerPage({
   config: SiteConfig;
 }) {
   const chrome = chromeConfigOf(config);
+  const zh = (config.language || "zh").toLowerCase().startsWith("zh");
   return (
     <>
       <SiteHeader config={chrome} />
@@ -69,16 +70,16 @@ export default function VsCamScannerPage({
           </div>
           <div className="prose-col">
             {content.sections.map((s) => (
-              <Body key={s.id} s={s} />
+              <Body key={s.id} s={s} language={config.language} />
             ))}
             {content.faq && content.faq.length > 0 ? (
               <section className="prose-section" id="faq">
-                <h2>常见问题</h2>
+                <h2>{zh ? "常见问题" : "FAQ"}</h2>
                 <FaqList faq={content.faq} />
               </section>
             ) : null}
             <p className="tool-return">
-              <a href="/#scan-tool">不装 App，直接用网页版扫描 →</a>
+              <a href="/#scan-tool">{zh ? "不装 App，直接用网页版扫描 →" : "No app needed — scan in the browser →"}</a>
             </p>
           </div>
         </div>

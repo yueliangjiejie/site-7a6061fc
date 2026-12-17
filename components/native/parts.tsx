@@ -113,7 +113,14 @@ export function ProseSection({
 }
 
 /** A data table from approved copy, with its lastCheckedAt stated once. */
-export function CopyTable({ table }: { table: NonNullable<import("@/lib/content").PageSection["table"]> }) {
+export function CopyTable({
+  table,
+  language,
+}: {
+  table: NonNullable<import("@/lib/content").PageSection["table"]>;
+  language?: string;
+}) {
+  const zh = !language || language.toLowerCase().startsWith("zh");
   return (
     <div className="table-wrap">
       <table className="table">
@@ -123,7 +130,9 @@ export function CopyTable({ table }: { table: NonNullable<import("@/lib/content"
             {table.lastCheckedAt ? (
               <>
                 {" "}
-                <time dateTime={table.lastCheckedAt}>（核对于 {table.lastCheckedAt.slice(0, 10)}）</time>
+                <time dateTime={table.lastCheckedAt}>
+                  {zh ? `（核对于 ${table.lastCheckedAt.slice(0, 10)}）` : `(checked ${table.lastCheckedAt.slice(0, 10)})`}
+                </time>
               </>
             ) : null}
           </caption>

@@ -37,6 +37,7 @@ export default function OcrPage({
   config: SiteConfig;
 }) {
   const chrome = chromeConfigOf(config);
+  const zh = (config.language || "zh").toLowerCase().startsWith("zh");
   return (
     <>
       <SiteHeader config={chrome} />
@@ -55,12 +56,12 @@ export default function OcrPage({
             ))}
             {content.faq && content.faq.length > 0 ? (
               <section className="prose-section" id="faq">
-                <h2>常见问题</h2>
+                <h2>{zh ? "常见问题" : "FAQ"}</h2>
                 <FaqList faq={content.faq} />
               </section>
             ) : null}
             <p className="tool-return">
-              <a href="/#scan-tool">不装 App，直接用网页版识别 →</a>
+              <a href="/#scan-tool">{zh ? "不装 App，直接用网页版识别 →" : "No app needed — recognize text in the browser →"}</a>
             </p>
           </div>
         </div>

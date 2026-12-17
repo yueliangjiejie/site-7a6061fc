@@ -1,19 +1,225 @@
 {
-  "title": "扫描工具 - 免费、无水印、文件不出浏览器的在线文档扫描",
-  "description": "手机拍照或上传图片，浏览器内自动裁边、透视校正、增强，导出无水印 PDF/JPG。免费不限次，文件不上传。",
-  "brandName": "扫描工具",
+  "title": "Scan PDF Online – Turn Photos into Clean PDFs",
+  "description": "Turn photos into clean, watermark-free PDF scans right in your browser: automatic edge cropping, perspective correction and clarity enhancement. Free, no sign-up, files never leave your device.",
+  "brandName": "Scan PDF Online",
   "domain": "site-7a6061fc.shipsite-preview.dev",
-  "language": "zh",
-  "locales": [],
+  "language": "en",
+  "locales": [
+    {
+      "code": "zh",
+      "label": "中文",
+      "ogLocale": "zh_CN",
+      "routes": [
+        {
+          "path": "/",
+          "translates": "/",
+          "contentKey": "zh-home",
+          "title": "扫描工具 - 免费在线文档扫描，无水印 PDF/JPG",
+          "description": "免费的在线扫描工具：手机拍照或上传图片，自动裁边、透视校正、图像增强，导出无水印 PDF/JPG。全部本地处理，文件不上传，无需注册。",
+          "navLabel": "首页",
+          "index": true
+        },
+        {
+          "path": "/pricing/",
+          "translates": "/pricing/",
+          "contentKey": "zh-pricing",
+          "title": "扫描工具收费与专业版价格 - 扫描工具",
+          "description": "扫描工具收费分两档：免费版在浏览器本地处理，专业版每月 $3.99 含 300 页云端处理，年付更省。价格、配额与取消方式一览。",
+          "navLabel": "专业版",
+          "index": true
+        },
+        {
+          "path": "/image-to-pdf/",
+          "translates": "/image-to-pdf/",
+          "contentKey": "zh-image-to-pdf",
+          "title": "图片转PDF - 免费在线合并工具 - 扫描工具",
+          "description": "扫描工具的图片转PDF在线工具：手机拍照或多张图片批量合并成一个无水印PDF，自动裁边、排序后导出，全部在浏览器本地完成，无需注册。",
+          "navLabel": "图片转PDF",
+          "index": true
+        },
+        {
+          "path": "/vs-camscanner/",
+          "translates": "/vs-camscanner/",
+          "contentKey": "zh-vs-camscanner",
+          "title": "扫描全能王替代品：扫描工具 vs 扫描全能王对比",
+          "description": "扫描全能王替代品怎么选：扫描工具在浏览器里直接扫描，免费无水印，文件不上传；对比两者的功能、价格与适用场景。",
+          "navLabel": "对比",
+          "index": true
+        },
+        {
+          "path": "/scan-guides/",
+          "translates": "/scan-guides/",
+          "contentKey": "zh-scan-guides",
+          "title": "文档扫描指南：证件、发票、作业扫描件怎么做 - 扫描工具",
+          "description": "文档扫描怎么做？本指南整理身份证、发票、作业等扫描件的拍摄与导出要点，并评测常用扫描应用，手机拍照即可生成无水印 PDF。",
+          "navLabel": "扫描指南",
+          "index": true
+        },
+        {
+          "path": "/scan-guides/shenfen-zheng/",
+          "translates": "/scan-guides/shenfen-zheng/",
+          "contentKey": "zh-guide-shenfen-zheng",
+          "title": "身份证扫描件怎么做 - 比例、拍摄与导出指南",
+          "description": "身份证扫描件怎么做：拍摄角度、边框、双面同页与 A4 导出要求一次讲清，用浏览器工具直接出无水印 PDF/JPG，文件不上传。",
+          "navLabel": "身份证",
+          "index": true
+        },
+        {
+          "path": "/scan-guides/fapiao/",
+          "translates": "/scan-guides/fapiao/",
+          "contentKey": "zh-guide-fapiao",
+          "title": "发票扫描件怎么做 - 报销用发票扫描指南",
+          "description": "报销用的发票扫描件怎么做：拍清发票代码、金额和盖章，多张发票合并成一个 PDF，浏览器内处理，文件不上传、无水印。",
+          "navLabel": "发票",
+          "index": true
+        },
+        {
+          "path": "/scan-guides/zuoye/",
+          "translates": "/scan-guides/zuoye/",
+          "contentKey": "zh-guide-zuoye",
+          "title": "作业扫描件怎么做 - 学生作业拍照转 PDF 指南",
+          "description": "作业扫描件怎么做：本子拍照、自动裁边增强、多页合并成一个 PDF，浏览器内免费完成，无水印，文件不上传。",
+          "navLabel": "作业",
+          "index": true
+        },
+        {
+          "path": "/scan-guides/document-scanner/",
+          "translates": "/scan-guides/document-scanner/",
+          "contentKey": "zh-guide-document-scanner",
+          "title": "Document Scanner 评测：开源免费扫描应用",
+          "description": "Document Scanner 评测：开源免费、支持自动裁边、透视校正、OCR文字识别与多页 PDF 导出；与 Adobe Scan、扫描全能王逐项对比。",
+          "navLabel": "Document Scanner",
+          "index": true
+        },
+        {
+          "path": "/scan-guides/adobe-scan/",
+          "translates": "/scan-guides/adobe-scan/",
+          "contentKey": "zh-guide-adobe-scan",
+          "title": "Adobe Scan 评测：免费扫描应用与云存储 - 扫描工具",
+          "description": "Adobe Scan 免费版能做什么：5GB 云存储、OCR 页数限制、订阅解锁项，以及不用安装应用的本地扫描替代方案。",
+          "navLabel": "Adobe Scan",
+          "index": true
+        },
+        {
+          "path": "/scan-guides/camscanner/",
+          "translates": "/scan-guides/camscanner/",
+          "contentKey": "zh-guide-camscanner",
+          "title": "扫描全能王评测：功能、价格与免费版限制 - 扫描工具",
+          "description": "扫描全能王免费版带广告和水印，高级会员按订阅收费。本页说清它的功能边界，以及免费无水印的浏览器扫描替代。",
+          "navLabel": "扫描全能王",
+          "index": true
+        },
+        {
+          "path": "/scan-guides/jscanify/",
+          "translates": "/scan-guides/jscanify/",
+          "contentKey": "zh-guide-jscanify",
+          "title": "jscanify 评测：开源浏览器文档扫描库 - 扫描工具",
+          "description": "jscanify 是开源的 JavaScript 文档扫描库：纸检测、畸变校正、眩光抑制。本页说清它能做什么、不做什么，适合谁。",
+          "navLabel": "jscanify",
+          "index": true
+        },
+        {
+          "path": "/scan-guides/scanbot-sdk/",
+          "translates": "/scan-guides/scanbot-sdk/",
+          "contentKey": "zh-guide-scanbot-sdk",
+          "title": "Scanbot SDK 评测：商业文档扫描 SDK - 扫描工具",
+          "description": "Scanbot SDK 是面向企业的商业文档扫描 SDK：商业授权按年报价、价格不公开，数据在端侧离线处理。本页说清集成成本与选型建议，先在浏览器里试扫描效果。",
+          "navLabel": "Scanbot SDK",
+          "index": true
+        },
+        {
+          "path": "/contact/",
+          "translates": "/contact/",
+          "contentKey": "zh-contact",
+          "title": "联系我们 - 扫描工具",
+          "description": "向扫描工具反馈扫描结果问题、功能建议、隐私请求或付费订阅问题。留言请说明使用的页面、输入与期望结果，方便尽快处理。",
+          "navLabel": "联系我们",
+          "index": true
+        },
+        {
+          "path": "/privacy/",
+          "translates": "/privacy/",
+          "contentKey": "zh-privacy",
+          "title": "隐私政策 - 扫描工具",
+          "description": "扫描工具隐私政策：免费扫描与文字识别在你的设备上完成，文件不上传；云端页面上传的内容仅用于生成结果。",
+          "navLabel": "隐私政策",
+          "index": false
+        },
+        {
+          "path": "/terms/",
+          "translates": "/terms/",
+          "contentKey": "zh-terms",
+          "title": "服务条款 - 扫描工具",
+          "description": "扫描工具服务条款：免费工具按现状提供，用于处理你有权使用的文档；专业版订阅与使用边界见本条款。",
+          "navLabel": "服务条款",
+          "index": false
+        },
+        {
+          "path": "/refund/",
+          "translates": "/refund/",
+          "contentKey": "zh-refund",
+          "title": "退款与取消政策 - 扫描工具",
+          "description": "扫描工具退款与取消政策：专业版可随时取消，取消后服务到当期结束；退款申请通过联系表单提出并附订阅情况。",
+          "navLabel": "退款政策",
+          "index": false
+        },
+        {
+          "path": "/scan-guides/hetong/",
+          "translates": "/scan-guides/hetong/",
+          "contentKey": "zh-scan-guides-hetong",
+          "title": "合同扫描件怎么做：手机拍照转清晰 PDF 的完整指南",
+          "description": "手机拍照把纸质合同转成清晰 PDF 扫描件的完整指南：拍摄方法、裁边校正、增强清晰度、多页合并成一个PDF，盖章与签名页处理，免费无水印。",
+          "navLabel": "合同扫描件",
+          "index": true
+        },
+        {
+          "path": "/ocr/",
+          "translates": "/ocr/",
+          "contentKey": "zh-ocr",
+          "title": "OCR文字识别：图片/扫描件转文字免费指南 - 扫描工具",
+          "description": "OCR文字识别是什么？这份指南教你用免费在线扫描工具，把手机拍的图片或扫描件里的文字提取成可复制的文本：包括中文识别技巧、表格与身份证等常见场景的做法、识别效果不好时的常见原因与解决办法，全程在浏览器本地处理，无需注册、无需安装，文件不上传服务器。",
+          "navLabel": "OCR文字识别",
+          "index": true
+        },
+        {
+          "path": "/about/",
+          "translates": "/about/",
+          "contentKey": "zh-about",
+          "title": "关于扫描工具 - 站长、工作原理与数据去向",
+          "description": "了解扫描工具是谁做的、工具怎么工作、数据留在哪里。我们是浏览器端文档扫描工具，照片与证件在设备本地处理、不上传服务器；免费档无水印导出 PDF/JPG、无需注册，专业版 $3.99/月。有问题可联系我们。",
+          "navLabel": "关于",
+          "index": true
+        },
+        {
+          "path": "/shouji-saomiao/",
+          "translates": "/shouji-saomiao/",
+          "contentKey": "zh-shouji-saomiao",
+          "title": "手机扫描文件怎么做：拍照转合格扫描件 PDF 指南",
+          "description": "手机扫描文件怎么做？本指南讲清合格扫描件的标准、光线与边角拍摄技巧、按页拍摄与顺序整理、把照片合成 PDF 并导出命名，以及常见驳回原因与补救方法。站内图片转 PDF 工具免费、无水印、无需注册、本地处理，手机拍的文件逐页合成多页 PDF，直接交给学校、单位或办事窗口。",
+          "navLabel": "手机扫描文件",
+          "index": true
+        },
+        {
+          "path": "/free-no-watermark/",
+          "translates": "/free-no-watermark/",
+          "contentKey": "zh-free-no-watermark",
+          "title": "免费无水印扫描件怎么做：在线免费扫描工具无水印导出指南",
+          "description": "免费无水印的扫描件是怎么做到的：讲清浏览器内扫描工具为什么导出没有水印，与扫描全能王、Adobe Scan、Microsoft Lens 的免费档逐项对比，附导出清晰度建议与证件、报销、作业等适用场景，免费不限次数、无需注册。",
+          "navLabel": "免费无水印扫描",
+          "index": true
+        }
+      ]
+    }
+  ],
   "routes": [
     {
       "path": "/",
       "contentKey": "home",
-      "title": "扫描工具 - 免费在线文档扫描，无水印 PDF/JPG",
-      "description": "免费的在线扫描工具：手机拍照或上传图片，自动裁边、透视校正、图像增强，导出无水印 PDF/JPG。全部本地处理，文件不上传，无需注册。",
+      "title": "Scan PDF Online – Turn Photos into Clean PDFs",
+      "description": "Turn photos into clean, watermark-free PDF scans right in your browser: automatic edge cropping, perspective correction and clarity enhancement. Free, no sign-up, files never leave your device.",
       "index": true,
       "canonical": "/",
-      "navLabel": "首页",
+      "navLabel": "Scan tool",
       "role": "home",
       "routeArchetype": "home_tool",
       "indexPolicy": "index",
@@ -47,11 +253,11 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "扫描工具收费与专业版价格 - 扫描工具",
-      "description": "扫描工具收费分两档：免费版在浏览器本地处理，专业版每月 $3.99 含 300 页云端处理，年付更省。价格、配额与取消方式一览。",
+      "title": "Pricing – Scan PDF Online",
+      "description": "Scanning is free with no watermark. The Pro plan adds high-accuracy cloud OCR with searchable PDF export — $3.99/month or $39.99/year, cancel anytime.",
       "index": true,
       "canonical": "/pricing/",
-      "navLabel": "专业版",
+      "navLabel": "Pricing",
       "role": "pricing",
       "routeArchetype": "pricing",
       "indexPolicy": "index",
@@ -76,11 +282,11 @@
     {
       "path": "/image-to-pdf/",
       "contentKey": "image-to-pdf",
-      "title": "图片转PDF - 免费在线合并工具 - 扫描工具",
-      "description": "扫描工具的图片转PDF在线工具：手机拍照或多张图片批量合并成一个无水印PDF，自动裁边、排序后导出，全部在浏览器本地完成，无需注册。",
+      "title": "JPG to PDF – Merge Images into One PDF",
+      "description": "Combine JPG or PNG photos into a single PDF in your browser — reorder pages, set margins and orientation. No watermark, files stay on your device.",
       "index": true,
       "canonical": "/image-to-pdf/",
-      "navLabel": "图片转PDF",
+      "navLabel": "Images to PDF",
       "role": "tool",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
@@ -104,11 +310,11 @@
     {
       "path": "/vs-camscanner/",
       "contentKey": "vs-camscanner",
-      "title": "扫描全能王替代品：扫描工具 vs 扫描全能王对比",
-      "description": "扫描全能王替代品怎么选：扫描工具在浏览器里直接扫描，免费无水印，文件不上传；对比两者的功能、价格与适用场景。",
+      "title": "Scan PDF Online vs CamScanner (2026)",
+      "description": "How this free browser-based scanner compares with CamScanner on watermark, price, privacy and features — verified December 2026.",
       "index": true,
       "canonical": "/vs-camscanner/",
-      "navLabel": "对比",
+      "navLabel": "vs CamScanner",
       "role": "compare",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
@@ -132,11 +338,11 @@
     {
       "path": "/scan-guides/",
       "contentKey": "scan-guides",
-      "title": "文档扫描指南：证件、发票、作业扫描件怎么做 - 扫描工具",
-      "description": "文档扫描怎么做？本指南整理身份证、发票、作业等扫描件的拍摄与导出要点，并评测常用扫描应用，手机拍照即可生成无水印 PDF。",
+      "title": "Scanning Guides – Scan PDF Online",
+      "description": "Practical guides for turning paper into clean scans with your phone: ID cards, invoices, homework, contracts — plus reviews of popular scanner apps.",
       "index": true,
       "canonical": "/scan-guides/",
-      "navLabel": "扫描指南",
+      "navLabel": "Guides",
       "role": "directory",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
@@ -160,11 +366,11 @@
     {
       "path": "/scan-guides/shenfen-zheng/",
       "contentKey": "guide-shenfen-zheng",
-      "title": "身份证扫描件怎么做 - 比例、拍摄与导出指南",
-      "description": "身份证扫描件怎么做：拍摄角度、边框、双面同页与 A4 导出要求一次讲清，用浏览器工具直接出无水印 PDF/JPG，文件不上传。",
+      "title": "How to Scan an ID Card – a Compliant Scan",
+      "description": "Produce an ID-card scan offices accept: dark background, even light, correct A4 proportions and both sides in one PDF. Updated December 2026.",
       "index": true,
       "canonical": "/scan-guides/shenfen-zheng/",
-      "navLabel": "身份证",
+      "navLabel": "ID card scanning",
       "role": "detail",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
@@ -188,11 +394,11 @@
     {
       "path": "/scan-guides/fapiao/",
       "contentKey": "guide-fapiao",
-      "title": "发票扫描件怎么做 - 报销用发票扫描指南",
-      "description": "报销用的发票扫描件怎么做：拍清发票代码、金额和盖章，多张发票合并成一个 PDF，浏览器内处理，文件不上传、无水印。",
+      "title": "How to Scan Receipts and Invoices for Reimbursement",
+      "description": "Scan receipts and invoices so finance can read every line: lighting, one photo per receipt, multi-page PDF export and filing tips. Updated December 2026.",
       "index": true,
       "canonical": "/scan-guides/fapiao/",
-      "navLabel": "发票",
+      "navLabel": "Invoice scanning",
       "role": "detail",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
@@ -216,11 +422,11 @@
     {
       "path": "/scan-guides/zuoye/",
       "contentKey": "guide-zuoye",
-      "title": "作业扫描件怎么做 - 学生作业拍照转 PDF 指南",
-      "description": "作业扫描件怎么做：本子拍照、自动裁边增强、多页合并成一个 PDF，浏览器内免费完成，无水印，文件不上传。",
+      "title": "How to Scan Homework into One PDF – Scan PDF Online",
+      "description": "Turn a stack of handwritten homework into one clear PDF: page order, handwriting contrast, side lighting and export settings that survive submission portals.",
       "index": true,
       "canonical": "/scan-guides/zuoye/",
-      "navLabel": "作业",
+      "navLabel": "Homework scanning",
       "role": "detail",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
@@ -244,11 +450,11 @@
     {
       "path": "/scan-guides/document-scanner/",
       "contentKey": "guide-document-scanner",
-      "title": "Document Scanner 评测：开源免费扫描应用",
-      "description": "Document Scanner 评测：开源免费、支持自动裁边、透视校正、OCR文字识别与多页 PDF 导出；与 Adobe Scan、扫描全能王逐项对比。",
+      "title": "Document Scanner App Review (2026) – Scan PDF Online",
+      "description": "The Document Scanner app reviewed: features, free-tier limits, watermark and pricing, checked December 2026 — plus a no-install alternative.",
       "index": true,
       "canonical": "/scan-guides/document-scanner/",
-      "navLabel": "Document Scanner",
+      "navLabel": "Document Scanner review",
       "role": "detail",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
@@ -272,11 +478,11 @@
     {
       "path": "/scan-guides/adobe-scan/",
       "contentKey": "guide-adobe-scan",
-      "title": "Adobe Scan 评测：免费扫描应用与云存储 - 扫描工具",
-      "description": "Adobe Scan 免费版能做什么：5GB 云存储、OCR 页数限制、订阅解锁项，以及不用安装应用的本地扫描替代方案。",
+      "title": "Adobe Scan Review (2026) – Scan PDF Online",
+      "description": "What Adobe Scan does well, what it needs (an Adobe account, watermarks on some exports) and when a browser-based scanner is the better fit. Verified December 2026.",
       "index": true,
       "canonical": "/scan-guides/adobe-scan/",
-      "navLabel": "Adobe Scan",
+      "navLabel": "Adobe Scan review",
       "role": "detail",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
@@ -300,11 +506,11 @@
     {
       "path": "/scan-guides/camscanner/",
       "contentKey": "guide-camscanner",
-      "title": "扫描全能王评测：功能、价格与免费版限制 - 扫描工具",
-      "description": "扫描全能王免费版带广告和水印，高级会员按订阅收费。本页说清它的功能边界，以及免费无水印的浏览器扫描替代。",
+      "title": "CamScanner Review (2026) – Scan PDF Online",
+      "description": "CamScanner's features, pricing and export limits reviewed in December 2026 — and what a free browser-based alternative does differently.",
       "index": true,
       "canonical": "/scan-guides/camscanner/",
-      "navLabel": "扫描全能王",
+      "navLabel": "CamScanner review",
       "role": "detail",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
@@ -328,11 +534,11 @@
     {
       "path": "/scan-guides/jscanify/",
       "contentKey": "guide-jscanify",
-      "title": "jscanify 评测：开源浏览器文档扫描库 - 扫描工具",
-      "description": "jscanify 是开源的 JavaScript 文档扫描库：纸检测、畸变校正、眩光抑制。本页说清它能做什么、不做什么，适合谁。",
+      "title": "jscanify Review: Open-Source Document Scanning",
+      "description": "jscanify reviewed: what the open-source document scanner does, what you need to run it, and how it compares with this site's browser tool. Verified December 2026.",
       "index": true,
       "canonical": "/scan-guides/jscanify/",
-      "navLabel": "jscanify",
+      "navLabel": "jscanify review",
       "role": "detail",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
@@ -356,11 +562,11 @@
     {
       "path": "/scan-guides/scanbot-sdk/",
       "contentKey": "guide-scanbot-sdk",
-      "title": "Scanbot SDK 评测：商业文档扫描 SDK - 扫描工具",
-      "description": "Scanbot SDK 是面向企业的商业文档扫描 SDK：商业授权按年报价、价格不公开，数据在端侧离线处理。本页说清集成成本与选型建议，先在浏览器里试扫描效果。",
+      "title": "Scanbot SDK Review (2026) – Scan PDF Online",
+      "description": "Scanbot SDK reviewed for developers: features, licensing and platform support, checked December 2026 — with a note on adding scanning to your own web app.",
       "index": true,
       "canonical": "/scan-guides/scanbot-sdk/",
-      "navLabel": "Scanbot SDK",
+      "navLabel": "Scanbot SDK review",
       "role": "detail",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
@@ -384,11 +590,11 @@
     {
       "path": "/contact/",
       "contentKey": "contact",
-      "title": "联系我们 - 扫描工具",
-      "description": "向扫描工具反馈扫描结果问题、功能建议、隐私请求或付费订阅问题。留言请说明使用的页面、输入与期望结果，方便尽快处理。",
+      "title": "Contact Scan PDF Online",
+      "description": "Report a bug, ask about the scanner or reach the owner. We read every message and reply by email.",
       "index": true,
       "canonical": "/contact/",
-      "navLabel": "联系我们",
+      "navLabel": "Contact",
       "role": "contact",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
@@ -412,11 +618,11 @@
     {
       "path": "/privacy/",
       "contentKey": "privacy",
-      "title": "隐私政策 - 扫描工具",
-      "description": "扫描工具隐私政策：免费扫描与文字识别在你的设备上完成，文件不上传；云端页面上传的内容仅用于生成结果。",
+      "title": "Privacy Policy – Scan PDF Online",
+      "description": "What Scan PDF Online stores, what it never stores, and how the free and Pro tiers differ on data handling.",
       "index": false,
       "canonical": "/privacy/",
-      "navLabel": "隐私政策",
+      "navLabel": "Privacy",
       "role": "legal",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
@@ -440,11 +646,11 @@
     {
       "path": "/terms/",
       "contentKey": "terms",
-      "title": "服务条款 - 扫描工具",
-      "description": "扫描工具服务条款：免费工具按现状提供，用于处理你有权使用的文档；专业版订阅与使用边界见本条款。",
+      "title": "Terms of Service – Scan PDF Online",
+      "description": "The terms that govern your use of Scan PDF Online: the free tool, the Pro subscription and both parties' responsibilities.",
       "index": false,
       "canonical": "/terms/",
-      "navLabel": "服务条款",
+      "navLabel": "Terms",
       "role": "legal",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
@@ -468,11 +674,11 @@
     {
       "path": "/refund/",
       "contentKey": "refund",
-      "title": "退款与取消政策 - 扫描工具",
-      "description": "扫描工具退款与取消政策：专业版可随时取消，取消后服务到当期结束；退款申请通过联系表单提出并附订阅情况。",
+      "title": "Refund Policy – Scan PDF Online",
+      "description": "When and how Pro subscriptions are refunded, how to cancel, and what happens to files you have already made.",
       "index": false,
       "canonical": "/refund/",
-      "navLabel": "退款政策",
+      "navLabel": "Refund policy",
       "role": "legal",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
@@ -497,10 +703,10 @@
       "path": "/scan-guides/hetong/",
       "contentKey": "scan-guides-hetong",
       "role": "detail",
-      "title": "合同扫描件怎么做：手机拍照转清晰 PDF 的完整指南",
-      "description": "手机拍照把纸质合同转成清晰 PDF 扫描件的完整指南：拍摄方法、裁边校正、增强清晰度、多页合并成一个PDF，盖章与签名页处理，免费无水印。",
+      "title": "How to Scan and Sign Contracts – Scan PDF Online",
+      "description": "Turn signed contracts into clean, readable PDFs: page order, stamp and signature clarity, A4 export and archiving practice. Updated December 2026.",
       "index": true,
-      "navLabel": "合同扫描件",
+      "navLabel": "Contract scanning",
       "lastModified": "2026-12-10",
       "canonical": "/scan-guides/hetong/"
     },
@@ -508,10 +714,10 @@
       "path": "/ocr/",
       "contentKey": "ocr",
       "role": "guide",
-      "title": "OCR文字识别：图片/扫描件转文字免费指南 - 扫描工具",
-      "description": "OCR文字识别是什么？这份指南教你用免费在线扫描工具，把手机拍的图片或扫描件里的文字提取成可复制的文本：包括中文识别技巧、表格与身份证等常见场景的做法、识别效果不好时的常见原因与解决办法，全程在浏览器本地处理，无需注册、无需安装，文件不上传服务器。",
+      "title": "OCR Online – Extract Text from Images (Free)",
+      "description": "Recognize text in JPG or PNG scans in your browser. Simplified Chinese and English supported; local OCR never uploads your files.",
       "index": true,
-      "navLabel": "OCR文字识别",
+      "navLabel": "OCR",
       "lastModified": "2026-12-11",
       "canonical": "/ocr/"
     },
@@ -519,10 +725,10 @@
       "path": "/about/",
       "contentKey": "about",
       "role": "about",
-      "title": "关于扫描工具 - 站长、工作原理与数据去向",
-      "description": "了解扫描工具是谁做的、工具怎么工作、数据留在哪里。我们是浏览器端文档扫描工具，照片与证件在设备本地处理、不上传服务器；免费档无水印导出 PDF/JPG、无需注册，专业版 $3.99/月。有问题可联系我们。",
+      "title": "About Scan PDF Online",
+      "description": "Who runs Scan PDF Online, how the tool works, and the principles behind it: local processing, honest limits, no dark patterns.",
       "index": true,
-      "navLabel": "关于",
+      "navLabel": "About",
       "lastModified": "2026-12-13",
       "canonical": "/about/"
     },
@@ -530,10 +736,10 @@
       "path": "/shouji-saomiao/",
       "contentKey": "shouji-saomiao",
       "role": "guide",
-      "title": "手机扫描文件怎么做：拍照转合格扫描件 PDF 指南",
-      "description": "手机扫描文件怎么做？本指南讲清合格扫描件的标准、光线与边角拍摄技巧、按页拍摄与顺序整理、把照片合成 PDF 并导出命名，以及常见驳回原因与补救方法。站内图片转 PDF 工具免费、无水印、无需注册、本地处理，手机拍的文件逐页合成多页 PDF，直接交给学校、单位或办事窗口。",
+      "title": "How to Scan Documents with Your Phone – Scan PDF Online",
+      "description": "From phone camera to compliant scan: framing, lighting, edge cropping and PDF export — a practical walkthrough for phone scanning.",
       "index": true,
-      "navLabel": "手机扫描文件",
+      "navLabel": "Phone scanning",
       "lastModified": "2026-12-13",
       "canonical": "/shouji-saomiao/"
     },
@@ -541,65 +747,35 @@
       "path": "/free-no-watermark/",
       "contentKey": "free-no-watermark",
       "role": "guide",
-      "title": "免费无水印扫描件怎么做：在线免费扫描工具无水印导出指南",
-      "description": "免费无水印的扫描件是怎么做到的：讲清浏览器内扫描工具为什么导出没有水印，与扫描全能王、Adobe Scan、Microsoft Lens 的免费档逐项对比，附导出清晰度建议与证件、报销、作业等适用场景，免费不限次数、无需注册。",
+      "title": "Free No-Watermark Document Scanning – Scan PDF Online",
+      "description": "How to get watermark-free scans for free: why web tools can skip the watermark, what to check before you trust one, and how this site's free tier works.",
       "index": true,
-      "navLabel": "免费无水印扫描",
+      "navLabel": "No-watermark scanning",
       "lastModified": "2026-12-13",
       "canonical": "/free-no-watermark/"
     }
   ],
   "nav": [
     {
-      "label": "首页",
-      "href": "/"
+      "label": "Tools",
+      "href": "/scan-guides/"
     },
     {
-      "label": "专业版",
+      "label": "Pricing",
       "href": "/pricing/"
     },
     {
-      "label": "关于",
+      "label": "About",
       "href": "/about/"
     }
   ],
-  "navGroups": [
-    {
-      "label": "指南",
-      "items": [
-        {
-          "label": "扫描指南",
-          "href": "/scan-guides/"
-        },
-        {
-          "label": "手机扫描文件",
-          "href": "/shouji-saomiao/"
-        },
-        {
-          "label": "合同扫描件",
-          "href": "/scan-guides/hetong/"
-        },
-        {
-          "label": "图片转PDF",
-          "href": "/image-to-pdf/"
-        },
-        {
-          "label": "OCR文字识别",
-          "href": "/ocr/"
-        },
-        {
-          "label": "对比",
-          "href": "/vs-camscanner/"
-        }
-      ]
-    }
-  ],
+  "navGroups": [],
   "navMore": [],
   "design": {
-    "background": "#eef1f4",
+    "background": "#f8f5ef",
     "surface": "#ffffff",
-    "text": "#22303a",
-    "accent": "#0d665c",
+    "text": "#1b2a41",
+    "accent": "#2563eb",
     "font": "system-ui, sans-serif"
   },
   "visual": {
@@ -2155,98 +2331,89 @@
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
     {
-      "title": "工具",
+      "title": "Tools",
       "links": [
         {
-          "label": "在线扫描工具",
+          "label": "Online scanner",
           "href": "/"
         },
         {
-          "label": "图片转PDF",
+          "label": "Images to PDF",
           "href": "/image-to-pdf/"
         },
         {
-          "label": "专业版价格",
+          "label": "OCR text recognition",
+          "href": "/ocr/"
+        },
+        {
+          "label": "Pro pricing",
           "href": "/pricing/"
         }
       ]
     },
     {
-      "title": "扫描指南",
+      "title": "Guides",
       "links": [
         {
-          "label": "指南目录",
+          "label": "All guides",
           "href": "/scan-guides/"
         },
         {
-          "label": "手机扫描文件",
+          "label": "Scan PDF Online vs CamScanner",
+          "href": "/vs-camscanner/"
+        },
+        {
+          "label": "Scan with your phone",
           "href": "/shouji-saomiao/"
         },
         {
-          "label": "免费无水印扫描",
+          "label": "Free no-watermark scanning",
           "href": "/free-no-watermark/"
         },
         {
-          "label": "OCR文字识别",
-          "href": "/ocr/"
-        },
-        {
-          "label": "身份证扫描件",
+          "label": "ID card scan",
           "href": "/scan-guides/shenfen-zheng/"
         },
         {
-          "label": "发票扫描件",
+          "label": "Invoice scan",
           "href": "/scan-guides/fapiao/"
         },
         {
-          "label": "作业扫描件",
+          "label": "Homework scan",
           "href": "/scan-guides/zuoye/"
-        },
-        {
-          "label": "合同扫描件",
-          "href": "/scan-guides/hetong/"
-        },
-        {
-          "label": "扫描应用评测",
-          "href": "/scan-guides/camscanner/"
         }
       ]
     },
     {
-      "title": "对比与支持",
+      "title": "Site",
       "links": [
         {
-          "label": "扫描全能王对比",
-          "href": "/vs-camscanner/"
-        },
-        {
-          "label": "关于本站",
+          "label": "About",
           "href": "/about/"
         },
         {
-          "label": "联系我们",
+          "label": "Contact",
           "href": "/contact/"
         },
         {
-          "label": "隐私政策",
+          "label": "Privacy policy",
           "href": "/privacy/"
         },
         {
-          "label": "服务条款",
+          "label": "Terms of service",
           "href": "/terms/"
         },
         {
-          "label": "退款政策",
+          "label": "Refund policy",
           "href": "/refund/"
         }
       ]
     }
   ],
-  "footerNote": "扫描工具是站长独立运营的免费网页工具，与扫描全能王、Adobe Scan 等应用无隶属关系。免费处理在你自己的设备上完成；专业版按订阅计费，可随时取消，规则见退款政策。",
+  "footerNote": "Scan PDF Online is an independent, free web tool run by its owner. It is not affiliated with CamScanner, Adobe Scan or any other app. Free processing happens on your own device; Pro bills as a subscription you can cancel anytime — see the refund policy.",
   "freeFirstLaunch": {
-    "reason": "no_domain",
+    "reason": "accounts_missing",
     "deferred": [
-      "own_domain",
       "google_sign_in"
     ]
   },

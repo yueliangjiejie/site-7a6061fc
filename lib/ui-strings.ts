@@ -8,6 +8,16 @@ export type UiStrings = {
   menuOpen: string;
   menuClose: string;
   headerCta: string;
+  useCamera: string;
+  cameraFallback: string;
+  moveUp: string;
+  moveDown: string;
+  replacePage: string;
+  backToTool: string;
+  lastChecked: string;
+  langSwitchTo: string;
+  navAria: string;
+  homeAria: string;
   footerDeviceNote: string;
   // scan instrument
   chooseFiles: string;
@@ -137,11 +147,21 @@ export type UiStrings = {
 };
 
 const zh: UiStrings = {
-  brandName: "扫描工具",
+  brandName: "Scan PDF Online",
   skipToMain: "跳到主要内容",
   menuOpen: "打开菜单",
   menuClose: "关闭菜单",
   headerCta: "免费开始扫描",
+  useCamera: "使用相机",
+  cameraFallback: "无法调用相机，请改用选择图片",
+  moveUp: "前移一页",
+  moveDown: "后移一页",
+  replacePage: "更换这张图片",
+  backToTool: "回到扫描工具",
+  lastChecked: "内容最近核对",
+  langSwitchTo: "English",
+  navAria: "站内导航",
+  homeAria: "Scan PDF Online 首页",
   footerDeviceNote: "免费层的扫描与识别都在你的浏览器内完成，文件不上传；专业版云端识别会把页面图像发送至服务器",
   chooseFiles: "选择图片",
   dropTitle: "拖放照片到这里，或点击选择",
@@ -273,11 +293,21 @@ const zh: UiStrings = {
 };
 
 const en: UiStrings = {
-  brandName: "Scan Tool",
+  brandName: "Scan PDF Online",
   skipToMain: "Skip to main content",
   menuOpen: "Open menu",
   menuClose: "Close menu",
   headerCta: "Start scanning free",
+  useCamera: "Use camera",
+  cameraFallback: "Camera unavailable — choose images instead",
+  moveUp: "Move page earlier",
+  moveDown: "Move page later",
+  replacePage: "Replace this image",
+  backToTool: "Back to the scanner",
+  lastChecked: "Content last reviewed",
+  langSwitchTo: "中文",
+  navAria: "Site navigation",
+  homeAria: "Scan PDF Online home",
   footerDeviceNote: "Free-tier scanning and OCR run inside your browser and files never upload; Pro cloud recognition sends page images to a server",
   chooseFiles: "Choose images",
   dropTitle: "Drop photos here, or click to choose",
@@ -412,7 +442,7 @@ const en: UiStrings = {
 const definitions: Record<string, UiStrings> = { zh, en };
 
 export function uiStringsFor(language: string): UiStrings {
-  const key = (language || "zh").toLowerCase();
+  const key = (language || "en").toLowerCase();
   if (key.startsWith("zh")) return zh;
-  return definitions[key] ?? zh;
+  return definitions[key] ?? en;
 }

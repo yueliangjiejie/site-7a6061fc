@@ -3,10 +3,34 @@
 // The shared chrome: header (brand mark left, nav links grouped, phone menu)
 // and footer (link groups, smallprint). Look lives in recipe-styles.ts
 // (.nav, .nav-links, .menu-btn, footer, .foot-grid, .foot-note) and
-// app/compositions.css.
+// app/compositions.css. Chrome wording follows the page language the
+// renderer passes in (ChromeConfig.language), never the visitor's browser.
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import type { ChromeConfig } from "./chrome-config";
+
+const CHROME_STRINGS = {
+  en: {
+    skip: "Skip to main content",
+    navAria: "Site navigation",
+    homeAria: "Scan PDF Online home",
+    menuOpen: "Menu",
+    menuClose: "Close",
+    langLabel: "中文",
+    langHref: "/zh/",
+    langTitle: "Switch to Chinese",
+  },
+  zh: {
+    skip: "跳到正文",
+    navAria: "站内导航",
+    homeAria: "Scan PDF Online 首页",
+    menuOpen: "菜单",
+    menuClose: "关闭",
+    langLabel: "English",
+    langHref: "/",
+    langTitle: "切换到英文",
+  },
+} as const;
 
 function normalize(pathname: string): string {
   return pathname.length > 1 && pathname.endsWith("/") ? pathname : `${pathname}/`;
@@ -23,17 +47,19 @@ export function SiteHeader({
   const pathname = currentPath ?? routePathname ?? "/";
   const current = normalize(pathname);
   const [open, setOpen] = useState(false);
+  const s = CHROME_STRINGS[config.language === "zh" ? "zh" : "en"];
+  const otherLang = config.language === "zh" ? "en" : "zh";
 
   return (
     <>
-      <a className="skip-link" href="#main">跳到正文</a>
+      <a className="skip-link" href="#main">{s.skip}</a>
       <header className="nav">
       <div className="container nav-inner">
-        <a className="brand" href="/" aria-label={`${config.brandName} 首页`}>
+        <a className="brand" href="/" aria-label={s.homeAria}>
           <img src={config.brandLogo} alt="" width={28} height={28} />
           <span>{config.brandName}</span>
         </a>
-        <nav className="nav-links" aria-label="站内导航">
+        <nav className="nav-links" aria-label={s.navAria}>
           {config.nav.map((link) => {
             const href = link.href.length > 1 && !link.href.endsWith("/") ? `${link.href}/` : link.href;
             const isCurrent = current === href;
@@ -43,6 +69,15 @@ export function SiteHeader({
               </a>
             );
           })}
+          <a
+            className="lang-link"
+            href={s.langHref}
+            lang={otherLang}
+            hrefLang={otherLang}
+            title={s.langTitle}
+          >
+            {s.langLabel}
+          </a>
         </nav>
         <button
           type="button"
@@ -51,7 +86,7 @@ export function SiteHeader({
           aria-controls="site-menu"
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? "关闭" : "菜单"}
+          {open ? s.menuClose : s.menuOpen}
         </button>
       </div>
       {open ? (
@@ -61,6 +96,9 @@ export function SiteHeader({
               {link.label}
             </a>
           ))}
+          <a className="lang-link" href={s.langHref} lang={otherLang} hrefLang={otherLang} onClick={() => setOpen(false)}>
+            {s.langLabel}
+          </a>
           {config.footerGroups.flatMap((group) =>
             group.links
               .filter((link) => !config.nav.some((n) => n.href === link.href))

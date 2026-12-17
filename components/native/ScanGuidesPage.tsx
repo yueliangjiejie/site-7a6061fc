@@ -48,7 +48,7 @@ export default function ScanGuidesPage({
                   const href = firstHref(item.body);
                   const card = (
                     <>
-                      <h3>{item.title}</h3>
+                      <h3>{href ? <a href={href}>{item.title}</a> : item.title}</h3>
                       <p>
                         <Rich text={item.body} />
                       </p>
@@ -56,7 +56,7 @@ export default function ScanGuidesPage({
                   );
                   return (
                     <li key={item.title} className="guide-card">
-                      {href ? <a href={href}>{card}</a> : card}
+                      {card}
                     </li>
                   );
                 })}

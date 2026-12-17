@@ -85,7 +85,7 @@
     {
       "id": "licensing",
       "title": "授权与计费模式：按什么付费",
-      "body": "Scanbot SDK 商业授权按固定年费计，扫描次数不限，报价按用例和接入的应用数量定制。Scanbot SDK 价格不公开：官网没有标价页，报价要走官方销售，签的是企业授权合同，不是按月订阅。评估采购时，把预算模型建立在「一次年费、覆盖全量扫描」上，而不是按张计费。"
+      "body": "Scanbot SDK offers annual commercial licensing. Request a quote for your use case and the number of apps you plan to integrate."
     },
     {
       "id": "integration",

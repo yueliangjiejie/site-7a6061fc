@@ -80,7 +80,7 @@
     {
       "id": "free-local",
       "title": "Free and online, with nothing uploaded",
-      "body": "All of the steps above happen in the browser: open the page and use it — no sign-up, no app to install. Recognition runs on your device, in your browser — photos are not uploaded to a server, and documents like contracts and IDs stay in your hands from start to finish. What is live today is free, on-device recognition, sufficient for everyday printed text; recognition is unlimited, only its speed is not promised, and your device's performance affects the wait. The exported scan files are equally free and watermark-free."
+      "body": "All of the steps above happen in the browser: open the page and use it — no sign-up, no app to install. Recognition runs on your device, in your browser — photos are not uploaded to a server, and documents like contracts and IDs stay in your hands from start to finish. What is live today is free, on-device recognition, sufficient for everyday printed text; the free tier sets no page quota, only its speed is not promised, and your device's performance affects the wait. The exported scan files are equally free and watermark-free."
     },
     {
       "id": "troubleshoot",

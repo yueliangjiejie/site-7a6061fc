@@ -5,6 +5,7 @@ import type { Route, SiteConfig } from "@/lib/site-config";
 
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { chromeConfigOf } from "../site/chrome-config";
+import { uiStringsFor } from "@/lib/ui-strings";
 import PricingTiers from "./PricingTiers";
 import AbandonedCheckoutNotice from "../site/AbandonedCheckoutNotice";
 import { CopyTable, CtaRow, FaqList, ProseSection, Rich } from "./parts";
@@ -27,24 +28,31 @@ export default function PricingPage({
   config: SiteConfig;
 }) {
   const chrome = chromeConfigOf(config);
+  const t = uiStringsFor(chrome.language);
+  const zh = chrome.language.toLowerCase().startsWith("zh");
+  const sentMark = zh ? "。" : ". ";
   const plans = content.sections.find((s) => s.id === "plans");
   const items = (plans?.items ?? []) as Item[];
-  const freeItem = items.find((i) => i.title === "免费");
-  const proItem = items.find((i) => i.title === "专业版");
+  const freeItem = items.find((i) => i.title === (zh ? "免费" : "Free"));
+  const proItem = items.find((i) => i.title === (zh ? "专业版" : "Pro"));
   const comparison = content.sections.find((s) => s.id === "comparison");
   const other = content.sections.filter((s) => s.id !== "plans" && s.id !== "comparison");
-  const yearItem = ((comparison?.items ?? []) as Item[]).find((i) => i.title === "年付怎么算");
+  const yearItem =
+    ((comparison?.items ?? []) as Item[]).find((i) => i.title === (zh ? "年付怎么算" : "How yearly billing works")) ??
+    items.find((i) => (zh ? false : i.title === "Pro, billed yearly"));
 
   // Tier views parsed from the approved copy: "…price…，sub。body。"
   const freeSub = freeItem
-    ? before(freeItem.body, "。")[0].replace(/^\$0[，。]?$/, "").replace(/^\$0，/, "")
+    ? before(freeItem.body, sentMark)[0].replace(zh ? /^\$0[，。]?$/ : /^\$0[,.]? ?$/, "").replace(/^\$0，/, "")
     : "";
-  const freeBody = freeItem ? before(freeItem.body, "。")[1] : "";
+  const freeBody = freeItem ? before(freeItem.body, sentMark)[1] : "";
   const proPrice = proItem ? (proItem.body.match(/^\$[\d.]+/) ?? [""])[0] : "";
-  const proRest = proItem ? proItem.body.slice(proPrice.length).replace(/^[ /月]*/, "") : "";
-  const proSub = before(proRest, "。")[0];
-  const proBody = before(proRest, "。")[1];
-  const yearSub = yearItem ? yearItem.body.split("；").pop() ?? "" : "";
+  const proRest = proItem
+    ? proItem.body.slice(proPrice.length).replace(zh ? /^[ /月]*/ : /^[ /]*month[,.]?\s*/, "")
+    : "";
+  const proSub = before(proRest, sentMark)[0];
+  const proBody = before(proRest, sentMark)[1];
+  const yearSub = yearItem ? yearItem.body.split(zh ? "；" : "—").pop() ?? "" : "";
 
 
   return (
@@ -65,27 +73,27 @@ export default function PricingPage({
             {/* 挽回提醒（orq_rvt91l01kb）：回访且离开时点了购买的访客，在专业版卡上方一行提醒。 */}
             <AbandonedCheckoutNotice />
             <PricingTiers
-              free={{ name: "免费", priceBig: "$0", unit: "", sub: freeSub, body: freeBody }}
+              free={{ name: t.tierFreeName, priceBig: "$0", unit: "", sub: freeSub, body: freeBody }}
               proMonthly={{
-                name: "专业版",
+                name: t.tierProName,
                 priceBig: proPrice || "$3.99",
-                unit: "/月",
+                unit: t.unitMonth,
                 sub: proSub,
                 body: proBody,
               }}
               proYearly={{
-                name: "专业版",
+                name: t.tierProName,
                 priceBig: "$39.99",
-                unit: "/年",
+                unit: t.unitYear,
                 sub: yearSub,
-                body: "权益与月付档完全一致，同样是每月 300 页云端配额。",
+                body: t.yearlyProBody,
               }}
-              comingSoonLabel="开售后开放购买"
-              salesNote="免费档无使用次数限制，直接开始；专业版在销售开放后从本页购买。"
-              freeCtaLabel={content.ctas[0]?.label ?? "免费开始扫描"}
-              monthlyLabel="按月付费"
-              yearlyLabel="按年付费"
-              recommendedLabel="推荐"
+              comingSoonLabel={t.tierComingSoon}
+              salesNote={t.pricingSalesNote}
+              freeCtaLabel={content.ctas[0]?.label ?? t.freeCta}
+              monthlyLabel={t.billingMonthly}
+              yearlyLabel={t.billingYearly}
+              recommendedLabel={t.recommended}
             />
           </div>
         </div>
@@ -115,7 +123,7 @@ export default function PricingPage({
             ))}
             {content.faq && content.faq.length > 0 ? (
               <section id="faq" className="prose-section">
-                <h2>常见问题</h2>
+                <h2>{t.faqTitle}</h2>
                 <FaqList faq={content.faq} />
               </section>
             ) : null}

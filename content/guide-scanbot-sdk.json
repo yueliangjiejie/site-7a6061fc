@@ -85,7 +85,7 @@
     {
       "id": "licensing",
       "title": "Licensing and billing model: what you pay for",
-      "body": "Scanbot SDK's commercial license is charged as a fixed annual fee with unlimited scans; quotes are customized per use case and the number of apps integrated. Scanbot SDK prices are not public: the website has no price page, quotes go through official sales, and what you sign is an enterprise license agreement, not a monthly subscription. When budgeting procurement, build the model on \"one annual fee covering all scans\", not per-page billing."
+      "body": "Scanbot SDK's commercial license is charged as a fixed annual fee with the scan volume set in each contract; quotes are customized per use case and the number of apps integrated. Scanbot SDK prices are not public: the website has no price page, quotes go through official sales, and what you sign is an enterprise license agreement, not a monthly subscription. When budgeting procurement, build the model on \"one annual fee covering all scans\", not per-page billing."
     },
     {
       "id": "integration",

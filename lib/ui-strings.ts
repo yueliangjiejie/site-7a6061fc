@@ -103,6 +103,9 @@ export type UiStrings = {
   ocrRemoveFile: string;
   ocrCopied: string;
   faqTitle: string;
+  dropFormatHint: string;
+  ocrFoldSummary: string;
+  moreOptionsFull: string;
   recommended: string;
   billingMonthly: string;
   billingYearly: string;
@@ -347,6 +350,9 @@ const zh: UiStrings = {
   unitYear: "/年",
   yearlyProBody: "权益与月付档完全一致，同样是每月 300 页云端配额。",
   pricingSalesNote: "免费档无使用次数限制，直接开始；专业版在销售开放后从本页购买。",
+  dropFormatHint: "JPG、PNG 或 WebP · 全程在本设备处理",
+  ocrFoldSummary: "用云端文字识别提取文本",
+  moreOptionsFull: "更多选项（顺序 / 方向 / 页边距）",
 };
 
 const en: UiStrings = {
@@ -522,6 +528,9 @@ const en: UiStrings = {
   unitYear: "/yr",
   yearlyProBody: "Exactly the same benefits as the monthly tier, with the same 300-page monthly cloud quota.",
   pricingSalesNote: "The free tier has no usage limit — start right away; Pro can be bought from this page once sales open.",
+  dropFormatHint: "JPG, PNG or WebP · Processed on this device",
+  ocrFoldSummary: "Extract text with cloud OCR",
+  moreOptionsFull: "More options (order / orientation / margins)",
 };
 
 const definitions: Record<string, UiStrings> = { zh, en };

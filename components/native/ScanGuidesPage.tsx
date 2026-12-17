@@ -46,17 +46,12 @@ export default function ScanGuidesPage({
               <ul className="guide-card-grid">
                 {docList.items?.map((item) => {
                   const href = firstHref(item.body);
-                  const card = (
-                    <>
-                      <h3>{item.title}</h3>
+                  return (
+                    <li key={item.title} className="guide-card">
+                      <h3>{href ? <a href={href}>{item.title}</a> : item.title}</h3>
                       <p>
                         <Rich text={item.body} />
                       </p>
-                    </>
-                  );
-                  return (
-                    <li key={item.title} className="guide-card">
-                      {href ? <a href={href}>{card}</a> : card}
                     </li>
                   );
                 })}

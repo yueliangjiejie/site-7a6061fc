@@ -132,6 +132,7 @@ export type UiStrings = {
   weeklyExportsPre: string;
   weeklyExportsPost: string;
   exampleLoad: string;
+  useCamera: string;
   creditPre: string;
   itpCreditPre: string;
   creditLink: string;
@@ -272,6 +273,7 @@ const zh: UiStrings = {
   weeklyExportsPre: "近 7 天真实完成导出 ",
   weeklyExportsPost: " 次",
   exampleLoad: "试试示例",
+  useCamera: "用手机拍摄",
   creditPre: "示例图片：《独立宣言》扫描件与林肯像，来自 ",
   itpCreditPre: "示例图片来自 ",
   creditLink: "Wikimedia Commons",
@@ -413,6 +415,7 @@ const en: UiStrings = {
   weeklyExportsPre: "",
   weeklyExportsPost: " real exports completed in the last 7 days",
   exampleLoad: "Try a sample",
+  useCamera: "Use camera",
   creditPre: "Sample images: a scan of the Declaration of Independence and a Lincoln portrait, from ",
   itpCreditPre: "Sample images from ",
   creditLink: "Wikimedia Commons",

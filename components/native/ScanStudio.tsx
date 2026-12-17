@@ -559,6 +559,20 @@ export default function ScanStudio({ language }: { language: string }) {
             </span>
           </label>
 
+          <label className="btn btn-secondary btn-sm camera-row">
+            <input
+              type="file"
+              accept="image/*"
+              capture="environment"
+              multiple
+              className="file-input"
+              onChange={(e) => {
+                if (e.target.files) addFiles(e.target.files);
+              }}
+            />
+            {t.useCamera}
+          </label>
+
           {error ? (
             <p className="tool-error" role="alert">
               {error}

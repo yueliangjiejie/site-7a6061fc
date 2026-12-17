@@ -250,8 +250,8 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // hreflang cluster for this page: empty on single-language sites and on
   // pages no locale translated, so those emit no alternate markup at all.
   const alternates = hreflangAlternates(route.path);
-  const pageLanguage = locale?.code ?? (config.language || "en");
-  const ogLocale = locale ? ogLocaleFor(locale.code, locale.ogLocale) : ogLocaleFor(config.language || "en");
+  const pageLanguage = locale?.code ?? content.language ?? (config.language || "en");
+  const ogLocale = locale ? ogLocaleFor(locale.code, locale.ogLocale) : ogLocaleFor(content.language ?? (config.language || "en"));
   const ogLocaleAlternates = [...new Set(alternates
     .filter((alt) => alt.hrefLang !== "x-default")
     .map((alt) => {
@@ -316,11 +316,18 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // the template invents nothing site-specific.
   const isHome = normalizeRoutePath(route.path) === "/";
   const homeUrl = absoluteSiteUrl("/");
+  // An English page answers with the English brand (draft chg_cf5a): the
+  // chrome, og:site_name and the identity schema below all say Scan PDF
+  // Online there, never the site-wide Chinese brand. Every Chinese page
+  // keeps the config values byte-for-byte.
+  const brandName = pageLanguage === "en" ? "Scan PDF Online" : config.brandName;
+  const siteTitle = pageLanguage === "en" ? (content.title || config.title || brandName) : (config.title || config.brandName);
+  const siteDescription = pageLanguage === "en" ? (content.description || pageDescription) : config.description;
   const organizationSchema = isHome ? {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": `${homeUrl}#organization`,
-    name: config.brandName,
+    name: brandName,
     url: homeUrl,
     ...(config.brandLogo ? { logo: absoluteSiteUrl(config.brandLogo) } : {}),
   } : null;
@@ -328,8 +335,8 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${homeUrl}#website`,
-    name: config.title || config.brandName,
-    description: config.description,
+    name: siteTitle,
+    description: siteDescription,
     url: homeUrl,
     publisher: { "@id": `${homeUrl}#organization` },
   } : null;
@@ -400,7 +407,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             without self-hosting. display=swap already rides in each URL. */}
         {fontLinks.map((href) => <link key={`preload-${href}`} rel="preload" as="style" href={href} />)}
         {fontLinks.map((href) => <link key={href} rel="stylesheet" href={href} />)}
-        <meta property="og:site_name" content={config.brandName} />
+        <meta property="og:site_name" content={brandName} />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />
         <meta property="og:type" content="website" />

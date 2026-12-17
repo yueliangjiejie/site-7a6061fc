@@ -2,7 +2,7 @@
 // one sentence beside the tool card, the card overlapping into the light
 // band below), then the page's sections in content order.
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
-import { chromeConfigOf } from "../site/chrome-config";
+import { chromeConfigOf, englishChromeOf } from "../site/chrome-config";
 import ScanStudio from "./ScanStudio";
 import OcrCard from "./OcrCard";
 import { FaqList, Rich } from "./parts";
@@ -10,10 +10,10 @@ import type { NativeRouteProps } from "./registry";
 import type { PageSection } from "@/lib/content";
 
 const CASE_IMAGES: Record<string, { src: string; alt: string }> = {
-  "证件扫描件": { src: "/images/id-photo.jpg", alt: "证件资料页平放在浅色桌面上的照片" },
-  "报销票据": { src: "/images/receipts-flatlay.jpg", alt: "几张发票和收据平铺摆放" },
-  "作业与笔记": { src: "/images/homework-page.jpg", alt: "手写作业本的一页" },
-  "合同与资料": { src: "/images/paper-stack.jpg", alt: "一叠纸质合同文件" },
+  "ID document scans": { src: "/images/id-photo.jpg", alt: "A passport-style document lying flat on a light desk" },
+  "Receipts for reimbursement": { src: "/images/receipts-flatlay.jpg", alt: "Several invoices and receipts laid out flat" },
+  "Homework and notes": { src: "/images/homework-page.jpg", alt: "A handwritten homework page" },
+  "Merge images into a PDF": { src: "/images/paper-stack.jpg", alt: "A stack of paper contracts" },
 };
 
 function Section({ s }: { s: PageSection }) {
@@ -71,7 +71,10 @@ function Section({ s }: { s: PageSection }) {
 }
 
 export default function HomePage({ content, config }: NativeRouteProps) {
-  const chrome = chromeConfigOf(config);
+  // The home is the site's English page: chrome, tool and fixed literals all
+  // in English, over the same links the rest of the site ships.
+  const chrome = { ...chromeConfigOf(config), ...englishChromeOf(config) };
+  const lang = chrome.lang ?? "en";
   return (
     <>
       <div className="band">
@@ -79,7 +82,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         <div className="container hero-col">
           <h1>{content.h1}</h1>
           <div className="hero-tool" id="scan-tool">
-            <ScanStudio language={config.language} />
+            <ScanStudio language={lang} />
           </div>
           <p className="lede"><Rich text={content.heroText} /></p>
         </div>
@@ -90,29 +93,29 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         ))}
         <section id="ocr-tool" className="section">
           <div className="container section-inner">
-            <h2>文字识别</h2>
-            <OcrCard language={config.language} />
+            <h2>Text recognition (OCR)</h2>
+            <OcrCard language={lang} />
           </div>
         </section>
         {content.faq && content.faq.length > 0 ? (
           <section id="faq" className="section">
             <div className="container section-inner narrow">
-              <h2>常见问题</h2>
+              <h2>Frequently asked questions</h2>
               <FaqList faq={content.faq} />
             </div>
           </section>
         ) : null}
-        <section className="section closing" aria-label="开始使用">
+        <section className="section closing" aria-label="Get started">
           <div className="container closing-inner">
-            <h2>现在就拍一张</h2>
+            <h2>Scan a page now</h2>
             <p className="section-body">
-              <Rich text={content.ctas.find((c) => c.primary)?.label ?? "开始扫描"} />
+              <Rich text={content.ctas.find((c) => c.primary)?.label ?? "Start scanning"} />
             </p>
             <a className="btn btn-primary btn-lg" href="#scan-tool">
-              回到扫描工具
+              Back to the scanner
             </a>
             <p className="example-credit">
-              <time dateTime={content.dateModified ?? "2026-12-05"}>内容最近核对：{content.dateModified ?? "2026-12-05"}</time>
+              <time dateTime={content.dateModified ?? "2026-12-17"}>Content last reviewed: {content.dateModified ?? "2026-12-17"}</time>
             </p>
           </div>
         </section>

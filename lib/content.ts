@@ -69,6 +69,8 @@ export type PageContent = {
   title?: string;
   description?: string;
   dateModified?: string;
+  /** This page's own language (BCP-47), when it differs from the site's. */
+  language?: string;
   eyebrow?: string;
   h1: string;
   heroText: string;

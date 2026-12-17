@@ -23,17 +23,18 @@ export function SiteHeader({
   const pathname = currentPath ?? routePathname ?? "/";
   const current = normalize(pathname);
   const [open, setOpen] = useState(false);
+  const en = config.lang === "en";
 
   return (
     <>
-      <a className="skip-link" href="#main">跳到正文</a>
+      <a className="skip-link" href="#main">{en ? "Skip to content" : "跳到正文"}</a>
       <header className="nav">
       <div className="container nav-inner">
-        <a className="brand" href="/" aria-label={`${config.brandName} 首页`}>
+        <a className="brand" href="/" aria-label={en ? `${config.brandName} home` : `${config.brandName} 首页`}>
           <img src={config.brandLogo} alt="" width={28} height={28} />
           <span>{config.brandName}</span>
         </a>
-        <nav className="nav-links" aria-label="站内导航">
+        <nav className="nav-links" aria-label={en ? "Site navigation" : "站内导航"}>
           {config.nav.map((link) => {
             const href = link.href.length > 1 && !link.href.endsWith("/") ? `${link.href}/` : link.href;
             const isCurrent = current === href;
@@ -51,7 +52,7 @@ export function SiteHeader({
           aria-controls="site-menu"
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? "关闭" : "菜单"}
+          {open ? (en ? "Close" : "关闭") : (en ? "Menu" : "菜单")}
         </button>
       </div>
       {open ? (

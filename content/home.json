@@ -105,7 +105,7 @@
     },
     {
       "question": "Does it work on a phone, or do I need a computer?",
-      "answer": "Open it in a mobile browser and everything — shooting, cropping, correction, export — happens on the phone. Desktop browsers work too, which suits processing photo files you already have."
+      "answer": "Open it in a mobile browser and everything — shooting, cropping, correction, export — happens on the phone. The scan-and-compose step runs entirely on the CPU (no WebGPU needed) and usually finishes in a few seconds on a mid-range phone; text recognition works there too and takes a little longer, since it loads a small recognition model first. Desktop browsers work too, which suits processing photo files you already have."
     },
     {
       "question": "Can I edit the recognized text?",
@@ -152,7 +152,7 @@
             "name": "Does it work on a phone, or do I need a computer?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Open it in a mobile browser and everything — shooting, cropping, correction, export — happens on the phone. Desktop browsers work too, which suits processing photo files you already have."
+              "text": "Open it in a mobile browser and everything — shooting, cropping, correction, export — happens on the phone. The scan-and-compose step runs entirely on the CPU (no WebGPU needed) and usually finishes in a few seconds on a mid-range phone; text recognition works there too and takes a little longer, since it loads a small recognition model first. Desktop browsers work too, which suits processing photo files you already have."
             }
           },
           {

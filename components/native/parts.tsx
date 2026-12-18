@@ -58,8 +58,8 @@ export function CtaRow({
 export function FaqList({ faq }: { faq: { question: string; answer: string }[] }) {
   return (
     <div className="faq">
-      {faq.map((item) => (
-        <details key={item.question}>
+      {faq.map((item, i) => (
+        <details key={item.question} id={`faq-${i + 1}`}>
           <summary>{item.question}</summary>
           <p>
             <Rich text={item.answer} />
@@ -97,9 +97,9 @@ export function ProseSection({
       ) : null}
       {items && items.length > 0 ? (
         <ul className="plain-list">
-          {items.map((item) => (
+          {items.map((item, i) => (
             <li key={item.title}>
-              <h3>{item.title}</h3>
+              <h3 id={id ? `${id}-item-${i + 1}` : undefined}>{item.title}</h3>
               <p>
                 <Rich text={item.body} />
               </p>

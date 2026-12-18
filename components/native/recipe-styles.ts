@@ -44,6 +44,8 @@ footer{background:var(--surface);border-top:1px solid #e3e9f4;color:#475569;padd
 .tool-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
 .tool-actions .btn-lg{flex:1 1 100%}
 .example-row-empty{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:16px;text-align:center}
+/* 面板的主操作要大而醒目：240px ≈ 750px 面板的 32%，同时不撑破窄屏。 */
+.example-row-empty .btn-primary{min-width:240px;max-width:100%}
 .example-credit{font-size:13px;color:var(--muted)}
 .ocr-fold{margin-top:16px;border:1px solid #e3e9f4;border-radius:var(--radius-card);background:var(--surface);padding:8px 16px}
 .ocr-fold summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;display:flex;align-items:center}

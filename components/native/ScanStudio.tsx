@@ -590,7 +590,7 @@ export default function ScanStudio({ language }: { language: string }) {
             <span className="guide-frame" data-guide-frame={preset === "passport" ? "td3" : "off"} aria-hidden="true" />
             {preset === "passport" ? <span className="frame-hint">{t.guideFrameHint}</span> : null}
             <span className="dropzone-actions">
-              <label className="choose-file btn btn-primary">
+              <label className="choose-file btn btn-secondary">
                 <input
                   ref={inputRef}
                   type="file"
@@ -716,17 +716,19 @@ export default function ScanStudio({ language }: { language: string }) {
 
           {pages.length === 0 && scanPhase !== "working" ? (
             <div className="example-row example-row-empty">
-              <button type="button" className="btn btn-secondary btn-sm" data-shipsite-example="" onClick={loadExample}>
-                {t.exampleLoad}
-              </button>
-              {/* 空页时的主导出入口：点了走 compose 的 errNoPages 提示，不静默失败。 */}
+              {/* 空页时的主导出入口：点了走 compose 的 errNoPages 提示，不静默失败。
+                  aria-disabled 说明此刻还没有可导出的页面。 */}
               <button
                 type="button"
-                className="btn btn-secondary btn-sm"
+                className="btn btn-primary btn-lg"
                 data-jtbd-action=""
+                aria-disabled="true"
                 onClick={compose}
               >
                 {t.composeReady}
+              </button>
+              <button type="button" className="btn btn-secondary" data-shipsite-example="" onClick={loadExample}>
+                {t.exampleLoad}
               </button>
               {usedSample ? (
                 <p className="example-credit" data-shipsite-example-credit="">

@@ -344,17 +344,10 @@
 .choose-file {
   min-height: 44px;
   padding: 0 20px;
-  border: 0;
-  border-radius: var(--radius-ctl);
-  background: var(--accent);
-  color: #fff;
   font: inherit;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
-}
-.choose-file:hover {
-  background: #1243ad;
 }
 .chosen-line,
 .small-note,
@@ -473,6 +466,22 @@
   gap: 12px;
   align-items: center;
   margin-top: 12px;
+}
+/* 同一组行动按钮一个布局：桌面横排换行，窄屏整列同宽（390px 上两条同宽）。 */
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+@media (max-width: 480px) {
+  .cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cta-row .btn {
+    width: 100%;
+  }
 }
 .example-credit {
   font-size: 12px;

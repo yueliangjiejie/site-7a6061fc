@@ -49,10 +49,17 @@
   font-weight: 700;
   font-size: 17px;
   text-decoration: none;
+  min-width: 0;
 }
 .brand img {
   border-radius: 8px;
   display: block;
+  flex-shrink: 0;
+}
+.brand span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .nav-links {
   display: flex;
@@ -85,6 +92,8 @@
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .site-menu {
   display: flex;
@@ -106,6 +115,14 @@
 @media (max-width: 900px) {
   .menu-btn {
     display: inline-flex;
+  }
+  .header-account {
+    display: none;
+  }
+}
+@media (min-width: 901px) {
+  .site-menu {
+    display: none;
   }
 }
 

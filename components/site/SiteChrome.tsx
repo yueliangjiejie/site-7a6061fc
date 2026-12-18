@@ -95,7 +95,9 @@ export function SiteHeader({
             {s.langLabel}
           </a>
         </nav>
-        <AccountArea labels={s.account as unknown as AccountAreaLabels} />
+        <div className="header-account">
+          <AccountArea labels={s.account as unknown as AccountAreaLabels} />
+        </div>
         <button
           type="button"
           className="menu-btn"

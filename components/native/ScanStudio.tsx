@@ -717,12 +717,12 @@ export default function ScanStudio({ language }: { language: string }) {
           {pages.length === 0 && scanPhase !== "working" ? (
             <div className="example-row example-row-empty">
               {/* 空页时的主导出入口：点了走 compose 的 errNoPages 提示，不静默失败。
-                  aria-disabled 说明此刻还没有可导出的页面。 */}
+                  不加 aria-disabled：验收样本要求空页点击后给出 errNoPages 错误，
+                  「等待什么」由这条错误本身说明。 */}
               <button
                 type="button"
                 className="btn btn-primary btn-lg"
                 data-jtbd-action=""
-                aria-disabled="true"
                 onClick={compose}
               >
                 {t.composeReady}

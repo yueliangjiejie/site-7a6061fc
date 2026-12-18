@@ -23,6 +23,8 @@ NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-340fb799-35e-site-7a6061fc.yue
 SHIPSITE_ENVIRONMENT = "production"
 PAYMENT_MODE = "prod"
 SHIPSITE_PROJECT_ID = "prj_340fb799-35e"
+# This site's own Waffo store (owner-accounts.md store command, run 2026-12: 扫描工具 prj_340fb799-35e).
+WAFFO_STORE_ID = "STO_3XpCn4LzIbug4EDwSn8T5i"
 
 [env.preview]
 name = "shipsite-site-prj-340fb799-35e-site-7a6061fc-preview"
@@ -44,12 +46,14 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-340fb799-35e-site-7a6061fc.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 PAYMENT_MODE = "test"
+PUBLIC_SALES_ALLOWED = "true"
 SHIPSITE_PROJECT_ID = "prj_340fb799-35e"
+WAFFO_STORE_ID = "STO_3XpCn4LzIbug4EDwSn8T5i"
 
 [[env.preview.d1_databases]]
 binding = "DB"
-database_name = "scan-7a6061fc-prod"
-database_id = "1b0b3b9f-214d-454c-b03f-442d08c34101"
+database_name = "scan-7a6061fc-preview"
+database_id = "3191081b-1403-422a-b617-305857c8fe55"
 
 [env.production]
 name = "shipsite-site-prj-340fb799-35e-site-7a6061fc"
@@ -71,7 +75,12 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-340fb799-35e-site-7a6061fc.yueliangjiejie520.workers.dev"
 SHIPSITE_ENVIRONMENT = "production"
 PAYMENT_MODE = "prod"
+# The owner keeps sales paused on production: every checkout answers
+# sales_paused and no paid tier is purchasable, while the free tool and
+# Google sign-in stay on (owner direction, 2026-12: 免费登录与付费能力解耦).
+PUBLIC_SALES_ALLOWED = "false"
 SHIPSITE_PROJECT_ID = "prj_340fb799-35e"
+WAFFO_STORE_ID = "STO_3XpCn4LzIbug4EDwSn8T5i"
 
 [[env.production.d1_databases]]
 binding = "DB"

@@ -554,12 +554,21 @@ function authConfigured(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 }
 
+// GET /api/auth/config: what the header's account area asks before it shows
+// the Sign in control (sign_in_ready) instead of a dead button.
+function authConfigHandler(request, env) {
+  return new Response(JSON.stringify({ sign_in_ready: authConfigured(env) }), {
+    status: 200,
+    headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+  });
+}
+
 function authStart(request, env) {
   if (!authConfigured(env)) {
     return json({ error: "google_not_connected", state: "google_auth_not_configured" }, 503);
   }
   const url = new URL(request.url);
-  const next = url.searchParams.get("next") || "/";
+  const next = url.searchParams.get("returnTo") || url.searchParams.get("next") || "/";
   const state = randomId("st_");
   const target =
     "https://accounts.google.com/o/oauth2/v2/auth?" +
@@ -635,6 +644,9 @@ async function authCallback(request, env) {
   const next = cookieValue(request, "g_next") || "/";
   const headers = new Headers({ Location: next.startsWith("/") ? next : "/" });
   headers.append("Set-Cookie", `session=${sessionId}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${30 * 24 * 3600}`);
+  // Readable hint cookie: the header asks /api/auth/me only when it is set,
+  // so a signed-out visit logs no 401.
+  headers.append("Set-Cookie", `shipsite_session_hint=1; Path=/; SameSite=Lax; Max-Age=${30 * 24 * 3600}`);
   headers.append("Set-Cookie", "g_state=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0");
   headers.append("Set-Cookie", "g_next=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0");
   return new Response(null, { status: 302, headers });
@@ -642,12 +654,19 @@ async function authCallback(request, env) {
 
 async function authMe(request, env) {
   const session = await getSession(request, env);
-  if (!session) return json({ user: { email: null, tier: "free" } });
-  return json({ user: { email: session.email, tier: session.tier || "free" } });
+  if (!session) return json({ signedIn: false }, 401);
+  return json({
+    signedIn: true,
+    user: { email: session.email, name: null, picture: null },
+    plan: session.tier || "free",
+    subscription: (session.tier || "free") !== "free",
+  });
 }
 
 async function authLogout(request, env) {
   const sid = cookieValue(request, "session");
+  const clearCookies =
+    "session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0, shipsite_session_hint=; Path=/; SameSite=Lax; Max-Age=0";
   if (sid && env.DB) {
     try {
       await (await db(env)).prepare("DELETE FROM sessions WHERE id = ?").bind(sid).run();
@@ -655,12 +674,21 @@ async function authLogout(request, env) {
       /* clearing the cookie below is what matters for the visitor */
     }
   }
+  // A browser navigation (form post or link, an Accept for text/html, no fetch
+  // marker) leaves no raw {"ok":true} page on screen: it goes home. A fetch
+  // (the header's Sign out button) keeps the JSON answer.
+  const browserNavigation =
+    (request.headers.get("accept") || "").includes("text/html") &&
+    request.headers.get("x-requested-with") !== "fetch";
+  if (browserNavigation) {
+    return new Response(null, { status: 303, headers: { Location: "/", "Set-Cookie": clearCookies, "Cache-Control": "no-store" } });
+  }
   return new Response(JSON.stringify({ ok: true }), {
     status: 200,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store",
-      "Set-Cookie": "session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0",
+      "Set-Cookie": clearCookies,
     },
   });
 }
@@ -1218,6 +1246,7 @@ export async function handleApi(request, env) {
     if (path === "/api/usage" && method === "GET") return usage(request, env);
     if (path === "/api/ocr/status" && method === "GET") return ocrStatus(env);
     if (path === "/api/ocr" && method === "POST") return ocr(request, env);
+    if (path === "/api/auth/config") return authConfigHandler(request, env);
     if (path === "/api/auth/google/start") return authStart(request, env);
     if (path === "/api/auth/google/callback") return authCallback(request, env);
     if (path === "/api/auth/me") return authMe(request, env);

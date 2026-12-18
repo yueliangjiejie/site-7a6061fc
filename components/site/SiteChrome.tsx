@@ -8,6 +8,7 @@
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import type { ChromeConfig } from "./chrome-config";
+import { AccountArea, type AccountAreaLabels } from "../AccountArea";
 
 const CHROME_STRINGS = {
   en: {
@@ -19,6 +20,15 @@ const CHROME_STRINGS = {
     langLabel: "中文",
     langHref: "/zh/",
     langTitle: "Switch to Chinese",
+    account: {
+      signIn: "Sign in",
+      comingSoon: "Sign-in coming soon",
+      signOut: "Sign out",
+      manage: "Manage subscription",
+      upgrade: "Upgrade",
+      account: "Account",
+      plan: (name) => `Plan: ${name}`,
+    },
   },
   zh: {
     skip: "跳到正文",
@@ -29,6 +39,15 @@ const CHROME_STRINGS = {
     langLabel: "English",
     langHref: "/",
     langTitle: "切换到英文",
+    account: {
+      signIn: "登录",
+      comingSoon: "登录功能即将开放",
+      signOut: "退出登录",
+      manage: "管理订阅",
+      upgrade: "升级",
+      account: "账户",
+      plan: (name) => `方案：${name}`,
+    },
   },
 } as const;
 
@@ -76,6 +95,7 @@ export function SiteHeader({
             {s.langLabel}
           </a>
         </nav>
+        <AccountArea labels={s.account as unknown as AccountAreaLabels} />
         <button
           type="button"
           className="menu-btn"
@@ -96,6 +116,7 @@ export function SiteHeader({
           <a className="lang-link" href={s.langHref} onClick={() => setOpen(false)}>
             {s.langLabel}
           </a>
+          <AccountArea layout="list" labels={s.account as unknown as AccountAreaLabels} />
           {config.footerGroups.flatMap((group) =>
             group.links
               .filter((link) => !config.nav.some((n) => n.href === link.href))

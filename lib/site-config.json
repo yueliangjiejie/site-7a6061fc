@@ -2413,12 +2413,6 @@
   ],
   "footerNote": "Scan PDF Online is an independent, free web tool run by its owner. It is not affiliated with CamScanner, Adobe Scan or any other app. Free processing happens on your own device; Pro bills as a subscription you can cancel anytime — see the refund policy.",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-WM5D6PXQJ3",
     "clarity": "zujjul10wl",
@@ -2427,5 +2421,11 @@
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "scanpdfonline.org"
     }
+  },
+  "freeFirstLaunch": {
+    "reason": "accounts_missing",
+    "deferred": [
+      "google_sign_in"
+    ]
   }
 }

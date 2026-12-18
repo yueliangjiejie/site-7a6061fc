@@ -48,7 +48,6 @@ export function SiteHeader({
   const current = normalize(pathname);
   const [open, setOpen] = useState(false);
   const s = CHROME_STRINGS[config.language === "zh" ? "zh" : "en"];
-  const otherLang = config.language === "zh" ? "en" : "zh";
 
   return (
     <>
@@ -72,8 +71,6 @@ export function SiteHeader({
           <a
             className="lang-link"
             href={s.langHref}
-            lang={otherLang}
-            hrefLang={otherLang}
             title={s.langTitle}
           >
             {s.langLabel}
@@ -96,7 +93,7 @@ export function SiteHeader({
               {link.label}
             </a>
           ))}
-          <a className="lang-link" href={s.langHref} lang={otherLang} hrefLang={otherLang} onClick={() => setOpen(false)}>
+          <a className="lang-link" href={s.langHref} onClick={() => setOpen(false)}>
             {s.langLabel}
           </a>
           {config.footerGroups.flatMap((group) =>

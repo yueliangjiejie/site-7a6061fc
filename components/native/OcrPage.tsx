@@ -8,6 +8,7 @@ import type { Route, SiteConfig } from "@/lib/site-config";
 import type { PageContent, PageSection } from "@/lib/content";
 import { Rich, CtaRow, FaqList } from "./parts";
 import { uiStringsFor } from "@/lib/ui-strings";
+import OcrCard from "./OcrCard";
 
 function Body({ s }: { s: PageSection }) {
   return (
@@ -51,6 +52,9 @@ export default function OcrPage({
             </p>
             <CtaRow ctas={content.ctas} routes={config.routes} />
           </div>
+          <div id="ocr-tool">
+            <OcrCard language={config.language} />
+          </div>
           <div className="prose-col">
             {content.sections.map((s) => (
               <Body key={s.id} s={s} />
@@ -62,7 +66,7 @@ export default function OcrPage({
               </section>
             ) : null}
             <p className="tool-return">
-              <a href="/#scan-tool">{t.ocrReturnLine}</a>
+              <a href="#ocr-tool">{t.ocrReturnLine}</a>
             </p>
           </div>
         </div>

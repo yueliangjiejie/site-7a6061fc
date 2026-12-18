@@ -2,11 +2,11 @@
   "title": "OCR Online – Extract Text from Images (Free) – Scan PDF Online",
   "description": "What is OCR? This guide shows how to use a free online scanning tool to extract the text in photos of documents, screenshots and scanned files into copyable text: tips for recognizing Chinese, tables and ID documents, plus the common causes of poor results and how to fix them — all processed locally in your browser, no sign-up, nothing uploaded.",
   "h1": "OCR: Extract the Text in Images and Scans for Free",
-  "heroText": "OCR turns the words in a picture into copyable text. A file you photographed, a screenshot you received, a paper document shot again — after recognition, the paragraphs in the image become editable text you can paste anywhere, with no retyping character by character. This guide starts at the photo: how to shoot, straighten and recognize, and how to handle the most common content types — Chinese text, tables and ID documents. Recognition runs in our web tool: free, no sign-up, and you can follow the steps right now.",
+  "heroText": "Extract text from a photo or screenshot in your browser. Copy the result or save a TXT file. No upload or sign-up.",
   "ctas": [
     {
       "label": "Open the text recognition tool",
-      "href": "/",
+      "href": "ocr-tool",
       "primary": true
     },
     {

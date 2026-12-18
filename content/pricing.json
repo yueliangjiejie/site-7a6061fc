@@ -33,7 +33,7 @@
     {
       "id": "comparison",
       "title": "Where the plans differ",
-      "body": "Each row below names one difference. Payments are handled by Stripe, and you can cancel anytime.",
+      "body": "Each row below names one difference. Pro is not yet available for purchase. You can scan and export for free without entering payment details.",
       "table": {
         "caption": "Free vs Pro",
         "columns": [

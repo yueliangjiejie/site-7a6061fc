@@ -5,9 +5,10 @@ import { chromeConfigOf } from "../site/chrome-config";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import type { PageContent, PageSection } from "@/lib/content";
 import { Rich, CtaRow, ProseSection, CopyTable } from "./parts";
+import { uiStringsFor } from "@/lib/ui-strings";
 import ImagesToPdfTool from "./ImagesToPdfTool";
 
-function Section({ s }: { s: PageSection }) {
+function Section({ s, language }: { s: PageSection; language?: string }) {
   return (
     <ProseSection id={s.id} title={s.title} body={s.body} items={s.items}>
       {s.steps ? (
@@ -20,7 +21,7 @@ function Section({ s }: { s: PageSection }) {
           ))}
         </ol>
       ) : null}
-      {s.table ? <CopyTable table={s.table} /> : null}
+      {s.table ? <CopyTable table={s.table} language={language} /> : null}
     </ProseSection>
   );
 }
@@ -35,6 +36,7 @@ export default function ImageToPdfPage({
   config: SiteConfig;
 }) {
   const chrome = chromeConfigOf(config);
+  const t = uiStringsFor(config.language);
   return (
     <>
       <SiteHeader config={chrome} />
@@ -49,16 +51,16 @@ export default function ImageToPdfPage({
               <Rich text={content.heroText} />
             </p>
             <p className="example-credit">
-              <time dateTime={content.dateModified}>内容最近核对：{content.dateModified}</time>
+              <time dateTime={content.dateModified}>{t.lastChecked}: {content.dateModified}</time>
             </p>
           </div>
           <CtaRow ctas={content.ctas} routes={config.routes} />
           <div className="prose-col">
             {content.sections.map((s) => (
-              <Section key={s.id} s={s} />
+              <Section key={s.id} s={s} language={config.language} />
             ))}
             <p className="tool-return">
-              <a href="/#scan-tool">手机拍照直接转 PDF？用首页的扫描工具 →</a>
+              <a href="/#scan-tool">{t.itpReturnLine}</a>
             </p>
           </div>
         </div>

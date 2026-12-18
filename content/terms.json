@@ -1,11 +1,11 @@
 {
-  "title": "服务条款 - 扫描工具",
-  "description": "扫描工具服务条款：免费工具按现状提供，用于处理你有权使用的文档；专业版订阅与使用边界见本条款。",
-  "h1": "服务条款",
-  "heroText": "使用扫描工具即表示你同意本条款。条款说明服务的用途边界、订阅规则与责任限制。",
+  "title": "Terms of Service - Scan PDF Online",
+  "description": "The Scan PDF Online terms of service: the free tools are provided as-is for documents you have the right to process; the Pro subscription and its limits are set out here.",
+  "h1": "Terms of Service",
+  "heroText": "By using Scan PDF Online you agree to these terms. They cover what the service may be used for, subscription rules, and limits on liability.",
   "ctas": [
     {
-      "label": "返回首页",
+      "label": "Back to home",
       "href": "/",
       "primary": true
     }
@@ -13,32 +13,32 @@
   "sections": [
     {
       "id": "service",
-      "title": "服务内容",
-      "body": "扫描工具提供两项免费能力：在浏览器内把文档图片校正、增强后导出为无水印的多页 PDF 或 JPG；在浏览器内识别文档图片中的简体中文与英文文字并返回可编辑文本。两项都在你的设备上完成。专业版按月或按年订阅，提供每月 300 页的云端处理额度。"
+      "title": "What the service provides",
+      "body": "Scan PDF Online provides two free capabilities: correcting and enhancing document images in the browser and exporting watermark-free multi-page PDFs or JPGs; and recognizing Simplified Chinese and English text in document images in the browser and returning editable text. Both run on your device. Pro is a monthly or annual subscription that adds a 300-page-per-month cloud processing allowance."
     },
     {
       "id": "acceptable-use",
-      "title": "使用边界",
-      "body": "你只可处理自己拥有或有权使用的文档。不得利用本服务伪造、变造证件或票据，不得处理法律法规禁止的内容。违反边界的请求会被拒绝，由此产生的后果由使用者承担。"
+      "title": "Acceptable use",
+      "body": "You may process only documents you own or have the right to use. You must not use the service to forge or alter identity documents or receipts, or to process anything the law prohibits. Requests that cross these boundaries are refused, and the consequences of such use rest with the user."
     },
     {
       "id": "subscription",
-      "title": "订阅规则",
-      "body": "专业版每月 3.99 美元或每年 39.99 美元，含每月 300 页云端处理额度，额度每月重置，不结转。订阅可随时取消，取消后服务持续到当期结束。退款与取消的细节见退款政策页。"
+      "title": "Subscription rules",
+      "body": "Pro costs $3.99 per month or $39.99 per year and includes a 300-page cloud processing allowance that resets monthly and does not roll over. You can cancel at any time; after cancelling, the service runs until the end of the current period. For details on refunds and cancellation, see the refund policy page."
     },
     {
       "id": "liability",
-      "title": "责任限制",
-      "body": "服务按现状提供，不作任何明示或默示的保证。扫描结果仅供参考，重要用途（如官方机构提交）请自行核对结果。在法律允许的最大范围内，站长不对使用或无法使用本服务造成的损失承担责任。"
+      "title": "Limitation of liability",
+      "body": "The service is provided as-is, with no express or implied warranty. Scan results are for reference only; check them yourself before any high-stakes use (such as submitting to an official body). To the maximum extent permitted by law, the site operator is not liable for losses arising from use of, or inability to use, the service."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "服务条款 - 扫描工具",
+    "name": "Terms of Service - Scan PDF Online",
     "publisher": {
       "@type": "Organization",
-      "name": "扫描工具"
+      "name": "Scan PDF Online"
     }
   }
 }

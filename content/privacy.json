@@ -1,11 +1,11 @@
 {
-  "title": "隐私政策 - 扫描工具",
-  "description": "扫描工具隐私政策：免费扫描与文字识别在你的设备上完成，文件不上传；云端页面上传的内容仅用于生成结果。",
-  "h1": "隐私政策",
-  "heroText": "本政策说明扫描工具处理哪些数据、在哪里处理、保留多久，以及你如何提出删除请求。最后更新：2026-12-05。",
+  "title": "Privacy Policy - Scan PDF Online",
+  "description": "The Scan PDF Online privacy policy: free scanning and OCR run on your device and files are never uploaded; anything uploaded for cloud pages is used only to produce your result.",
+  "h1": "Privacy Policy",
+  "heroText": "This policy explains what data Scan PDF Online processes, where it is processed, how long it is kept, and how you can request deletion. Last updated: 2026-12-05.",
   "ctas": [
     {
-      "label": "提出隐私请求",
+      "label": "Make a privacy request",
       "href": "/contact/",
       "primary": true
     }
@@ -13,47 +13,47 @@
   "sections": [
     {
       "id": "free-lane",
-      "title": "免费扫描与文字识别",
-      "body": "免费工具在你的设备浏览器内运行：自动裁边、透视校正、图像增强、生成 PDF/JPG，以及简体中文与英文的文字识别，全部在本地完成。文件不上传到任何服务器，站长也看不到你扫了什么。",
+      "title": "Free scanning and OCR",
+      "body": "The free tools run inside your device's browser: auto-cropping, perspective correction, image enhancement, PDF/JPG export, and OCR for Simplified Chinese and English all happen locally. Files are never uploaded to any server, and the site operator cannot see what you scanned.",
       "items": [
         {
-          "title": "无需注册",
-          "body": "使用免费工具无需注册，不收集账号信息，也没有使用记录。"
+          "title": "No sign-up",
+          "body": "The free tools need no account, collect no account information, and keep no usage history."
         },
         {
-          "title": "本地处理",
-          "body": "照片和文档图片不离开你的设备，断网也能完成一次扫描。"
+          "title": "Local processing",
+          "body": "Photos and document images never leave your device — a scan completes even while you are offline."
         }
       ]
     },
     {
       "id": "cloud-lane",
-      "title": "云端页面",
-      "body": "少数页面把你的输入发送到本站服务器处理（每个这样的页面会在页面上说明）。上传内容仅用于生成你请求的结果，处理完成后不作他用。文件保留时长按页面标注为准，未标注的即用即删。"
+      "title": "Cloud pages",
+      "body": "A few pages send your input to this site's server for processing (each such page says so on the page itself). Uploaded content is used only to produce the result you asked for and is not used for anything else once processing completes. Where a page states a retention period, that period applies; anything not marked is deleted right after use."
     },
     {
       "id": "contact-data",
-      "title": "你主动留下的信息",
-      "body": "通过联系表单留言时，站长收到留言内容和你留下的联系方式，仅用于回复该留言。提出删除请求后，对应留言会被删除。站长是谁、站点如何运营，见[关于扫描工具](/about/)。"
+      "title": "Information you give us",
+      "body": "When you send a message through the contact form, the site operator receives the message and the contact details you leave, and uses them only to reply. After a deletion request, the corresponding message is deleted. Who the operator is and how the site is run: see [About Scan PDF Online](/about/)."
     },
     {
       "id": "changes",
-      "title": "政策变更",
-      "body": "本政策更新时在此页公布并更新日期。重大变更会在首页提示。对政策的疑问或删除请求，通过联系表单提出。"
+      "title": "Changes to this policy",
+      "body": "Updates to this policy are published on this page and dated. Major changes are announced on the home page. Questions about the policy or deletion requests go through the contact form."
     },
     {
       "id": "your-files",
-      "title": "你的文件",
-      "body": "通过云端处理的文件会上传到本站运营者自己的存储中。上传时开关默认打开：打开时，文件最多保留 7 天，仅用于测试和改进本工具的质量，不会提供给任何其他方，到期后自动删除并核实已删除；关闭时，文件在处理完成后立即删除。在你设备上运行的处理不会上传任何文件。本站只匿名记录每次处理的概况（如时长、格式、是否成功），不记录文件内容或文件名。"
+      "title": "Your files",
+      "body": "Files processed through cloud pages are uploaded to storage run by this site's own operator. The switch is on by default when you upload: with it on, files are kept for at most 7 days, solely to test and improve the quality of the tool, never shared with any other party, and automatically deleted when they expire with deletion verified; with it off, files are deleted immediately after processing. Processing that runs on your device never uploads any file. The site keeps only anonymous summaries of each processing run (such as duration, format, and success), never file contents or file names."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "隐私政策 - 扫描工具",
+    "name": "Privacy Policy - Scan PDF Online",
     "publisher": {
       "@type": "Organization",
-      "name": "扫描工具"
+      "name": "Scan PDF Online"
     }
   }
 }

@@ -1,11 +1,11 @@
 {
-  "title": "Adobe Scan 评测：免费扫描应用与云存储 - 扫描工具",
-  "description": "Adobe Scan 免费版能做什么：5GB 云存储、OCR 页数限制、订阅解锁项，以及不用安装应用的本地扫描替代方案。",
-  "h1": "Adobe Scan 评测：免费扫描应用与云存储",
-  "heroText": "Adobe Scan 是 Adobe 出品的免费手机扫描应用，iOS 和 Android 都能用。它的画质和自动边缘检测属于第一梯队，免费注册即得 5GB 云存储。本页把免费版的真实边界、订阅到底解锁什么一次说清，并在最后给出不用安装任何应用的浏览器扫描方案。",
+  "title": "Adobe Scan Review: a Free Scanning App with Cloud Storage - Scan PDF Online",
+  "description": "What Adobe Scan's free tier can do: 5GB of cloud storage, the OCR page limit, what a subscription unlocks, and a local scanning alternative that installs no app.",
+  "h1": "Adobe Scan Review: a Free Scanning App with Cloud Storage",
+  "heroText": "Adobe Scan is Adobe's free mobile scanning app for iOS and Android. Its image quality and automatic edge detection are first-rate, and a free registration gets you 5GB of cloud storage. This page sets out the real boundaries of the free tier and exactly what a subscription unlocks, and ends with a browser-based scanning option that installs nothing.",
   "ctas": [
     {
-      "label": "不用安装，直接扫描",
+      "label": "Scan without installing anything",
       "href": "/",
       "primary": true
     }
@@ -13,18 +13,18 @@
   "sections": [
     {
       "id": "at-a-glance",
-      "title": "一眼看清",
-      "body": "先给结论。下表是 Adobe Scan 的核心事实，均来自 Adobe 官方文档与帮助页。",
+      "title": "At a glance",
+      "body": "The conclusion first. The table below holds Adobe Scan's core facts, all from Adobe's official documentation and help pages.",
       "table": {
-        "caption": "Adobe Scan 核心信息",
+        "caption": "Adobe Scan core facts",
         "columns": [
-          "项目",
-          "内容"
+          "Item",
+          "Detail"
         ],
         "rows": [
           {
             "cells": [
-              "平台",
+              "Platforms",
               "iOS / Android"
             ],
             "status": "working",
@@ -38,8 +38,8 @@
           },
           {
             "cells": [
-              "收费",
-              "应用免费，高级功能需订阅"
+              "Pricing",
+              "The app is free; advanced features require a subscription"
             ],
             "status": "working",
             "recordKey": "adobe-price",
@@ -51,8 +51,8 @@
           },
           {
             "cells": [
-              "云存储",
-              "免费 5GB，订阅后 20GB"
+              "Cloud storage",
+              "5GB free, 20GB with a subscription"
             ],
             "status": "working",
             "recordKey": "adobe-storage",
@@ -65,8 +65,8 @@
           },
           {
             "cells": [
-              "OCR 免费额度",
-              "5 页，订阅后提高到 100 页"
+              "Free OCR quota",
+              "5 pages, raised to 100 pages with a subscription"
             ],
             "status": "working",
             "recordKey": "adobe-ocr",
@@ -78,8 +78,8 @@
           },
           {
             "cells": [
-              "扫描结果去向",
-              "保存到 Adobe 云存储"
+              "Where scans go",
+              "Saved to Adobe cloud storage"
             ],
             "status": "working",
             "recordKey": "adobe-cloud",
@@ -95,74 +95,74 @@
     },
     {
       "id": "free-vs-premium",
-      "title": "免费版与订阅的分界",
-      "body": "Adobe 官方订阅说明列得很清楚：免费版覆盖日常拍摄扫描，订阅解锁的是高级处理项。",
+      "title": "Where the free tier ends and the subscription begins",
+      "body": "Adobe's official subscription notes are clear: the free tier covers everyday capture and scanning, and the subscription unlocks the advanced processing items.",
       "items": [
         {
-          "title": "免费版能做",
-          "body": "自动边缘检测、背景清理、多页 PDF、基础 OCR、5GB 云存储同步。日常归档和报销票据拍摄够用。"
+          "title": "What the free tier can do",
+          "body": "Automatic edge detection, background cleanup, multi-page PDF, basic OCR, 5GB of synced cloud storage. Enough for everyday filing and photographing expense receipts."
         },
         {
-          "title": "订阅解锁",
-          "body": "PDF 转存为其他格式、更高的 OCR 上限（到 100 页）、压缩 PDF、云存储从 5GB 加到 20GB。按月或按年自动扣费。"
+          "title": "What the subscription unlocks",
+          "body": "Exporting PDFs to other formats, a higher OCR limit (up to 100 pages), PDF compression, and cloud storage raised from 5GB to 20GB. Billed automatically monthly or yearly."
         },
         {
-          "title": "要注意",
-          "body": "扫描件默认存到 Adobe 云端，部分功能需要联网。对敏感证件，上传是很多人犹豫的原因。"
+          "title": "What to watch out for",
+          "body": "Scans are saved to Adobe's cloud by default and some features need internet. For sensitive identity documents, that upload is what makes many people hesitate."
         }
       ]
     },
     {
       "id": "how-to-use",
-      "title": "使用流程",
-      "body": "官方 Android 文档描述的流程很短，上手门槛低。",
+      "title": "How the workflow runs",
+      "body": "The official Android documentation describes a short flow with a low learning curve.",
       "steps": [
         {
-          "title": "打开应用等相机就绪",
-          "body": "自动捕获模式下，应用检测到文档放正后会自动拍摄。"
+          "title": "Open the app and let the camera get ready",
+          "body": "In auto-capture mode the app takes the picture by itself once it detects a document placed steady."
         },
         {
-          "title": "查看与修改",
-          "body": "拍完点缩略图检查，可调整裁切边界后保存。"
+          "title": "Review and adjust",
+          "body": "Tap the thumbnail after shooting to check; you can adjust the crop boundaries before saving."
         },
         {
-          "title": "自动存入云端",
-          "body": "图像转成 PDF 后保存到 Adobe 云存储，多设备可访问。"
+          "title": "Saved to the cloud automatically",
+          "body": "The images are turned into a PDF and saved to Adobe cloud storage, reachable from your other devices."
         }
       ]
     },
     {
       "id": "when-browser-instead",
-      "title": "什么情况不用装应用",
-      "body": "如果只是偶尔把一份文件拍成 PDF，装一个应用再注册账号就显得重了。[扫描工具](/)在浏览器里完成裁边、校正和增强，文件不上传，导出的 PDF 和 JPG 无水印，也不用注册。iOS 和 Android 手机浏览器都能直接用。",
+      "title": "When you do not need the app",
+      "body": "If you only occasionally turn a paper document into a PDF, installing an app and registering an account is heavy. [Scan PDF Online](/) does the cropping, correction and enhancement in the browser, files are not uploaded, the exported PDF and JPG carry no watermark, and no sign-up is needed. It works directly in the mobile browsers of both iOS and Android.",
       "items": [
         {
-          "title": "适合直接用本站",
-          "body": "临时扫描一两页、不想上传云端、只要干净的 PDF 或图片结果。"
+          "title": "Better suited to this site",
+          "body": "A one-off scan of a page or two, no desire to upload anything to the cloud, and you just want a clean PDF or image."
         },
         {
-          "title": "适合 Adobe Scan",
-          "body": "长期归档、要跨设备同步、或需要订阅级的 OCR 量。"
+          "title": "Better suited to Adobe Scan",
+          "body": "Long-term filing, cross-device sync, or subscription-level OCR volume."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "Adobe Scan 免费版真的免费吗？",
-      "answer": "应用本体免费，拍摄、边缘检测、多页 PDF 和 5GB 云存储都不收费。但免费 OCR 只到 5 页，导出其他格式、压缩 PDF 和更大存储需要订阅，订阅按月或按年自动扣费。"
+      "question": "Is Adobe Scan's free tier really free?",
+      "answer": "The app itself is free: capture, edge detection, multi-page PDF and 5GB of cloud storage cost nothing. But free OCR stops at 5 pages, and exporting to other formats, compressing PDFs and more storage require a subscription that bills automatically monthly or yearly."
     },
     {
-      "question": "用 Adobe Scan 扫描的文件会传到哪里？",
-      "answer": "官方文档说明扫描结果会保存到 Adobe 云存储，免费版有 5GB。也就是说文件会离开手机；如果希望文件完全不离开设备，需要选本地处理的工具。"
+      "question": "Where do files scanned with Adobe Scan go?",
+      "answer": "The official documentation says scan results are saved to Adobe cloud storage, 5GB on the free tier. In other words, the files leave your phone; if you want files to never leave your device at all, pick a tool that processes locally."
     },
     {
-      "question": "不想注册账号，怎么把文件拍成扫描件？",
-      "answer": "可以用浏览器方案：在扫描工具的首页打开相机或选照片，页面自动裁边、校正并生成无水印 PDF，全程在设备上完成，无需注册，也没有页数扣减。"
+      "question": "How can I turn a document into a scan without registering an account?",
+      "answer": "Use the browser option: open the camera or pick photos on Scan PDF Online's homepage and the page auto-crops, corrects and produces a watermark-free PDF — all on your device, no sign-up, no page deductions."
     },
     {
-      "question": "Adobe Scan 能识别中文吗？",
-      "answer": "可以。中文 OCR 在免费版受 5 页额度限制，订阅后上限到 100 页。识别结果是文本层，可复制和检索。"
+      "question": "Can Adobe Scan recognize Chinese?",
+      "answer": "Yes. Chinese OCR is limited to 5 pages on the free tier and the cap rises to 100 pages with a subscription. The result is a text layer you can copy and search."
     }
   ],
   "schema": {
@@ -170,14 +170,14 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "Adobe Scan 评测：免费扫描应用与云存储",
+        "headline": "Adobe Scan Review: a Free Scanning App with Cloud Storage",
         "author": {
           "@type": "Organization",
-          "name": "扫描工具"
+          "name": "Scan PDF Online"
         },
         "publisher": {
           "@type": "Organization",
-          "name": "扫描工具"
+          "name": "Scan PDF Online"
         },
         "url": "https://site.example/scan-guides/adobe-scan/"
       },
@@ -186,18 +186,18 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Adobe Scan 免费版真的免费吗？",
+            "name": "Is Adobe Scan's free tier really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "应用本体免费，拍摄、边缘检测、多页 PDF 和 5GB 云存储都不收费。但免费 OCR 只到 5 页，导出其他格式、压缩 PDF 和更大存储需要订阅。"
+              "text": "The app itself is free: capture, edge detection, multi-page PDF and 5GB of cloud storage cost nothing. But free OCR stops at 5 pages, and exporting to other formats, compressing PDFs and more storage require a subscription."
             }
           },
           {
             "@type": "Question",
-            "name": "用 Adobe Scan 扫描的文件会传到哪里？",
+            "name": "Where do files scanned with Adobe Scan go?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "官方文档说明扫描结果会保存到 Adobe 云存储，免费版有 5GB。"
+              "text": "The official documentation says scan results are saved to Adobe cloud storage, 5GB on the free tier."
             }
           }
         ]

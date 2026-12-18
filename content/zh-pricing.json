@@ -1,0 +1,181 @@
+{
+  "title": "扫描工具收费与专业版价格 - 扫描工具",
+  "description": "扫描工具收费分两档：免费版在浏览器本地处理，专业版每月 $3.99 含 300 页云端处理，年付更省。价格、配额与取消方式一览。",
+  "h1": "扫描工具收费：免费版与专业版价格",
+  "heroText": "免费版在浏览器里完成全部处理，不需要注册，也没有次数限制。专业版面向把扫描件用在报销、归档等正式场合的常客，提供云端处理配额。",
+  "ctas": [
+    {
+      "label": "免费开始使用",
+      "href": "/zh/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "两档方案",
+      "body": "免费版和专业版输出的文件都没有水印。已经有照片要合并时，也可以直接用[图片转 PDF 工具](/zh/image-to-pdf/)。",
+      "items": [
+        {
+          "title": "免费 · $0",
+          "body": "在你的设备浏览器里运行：自动裁边、拖角校正、图像增强后导出无水印的多页 PDF 或 JPG，可识别简体中文与英文文字。免费版无需注册，没有每月页数计数，处理全程在你的设备浏览器里完成。"
+        },
+        {
+          "title": "专业版 · $3.99 /月",
+          "body": "每月 300 页云端处理，适合手机性能有限或一次要处理几十页的场合。按月计费，可随时取消。"
+        },
+        {
+          "title": "专业版 · $3.33 /月（按年计费）",
+          "body": "按年一次支付 $39.99，折合每月 $3.33，比月付省 16%，配额与月付相同。"
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "两档差在哪",
+      "body": "下面每一行只说一个差异。支付由 Stripe 处理，可随时取消。",
+      "table": {
+        "caption": "免费版与专业版差异",
+        "columns": [
+          "差异",
+          "免费版",
+          "专业版"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "处理位置",
+              "免费档在访客设备上完成全部核心扫描与导出",
+              "专业版云端识别会把你的文件发送到网站的服务器"
+            ],
+            "status": "working",
+            "recordKey": "pricing-lane",
+            "observedAt": "2026-12-05"
+          },
+          {
+            "cells": [
+              "注册",
+              "不需要",
+              "购买时创建账号"
+            ],
+            "status": "working",
+            "recordKey": "pricing-signin",
+            "observedAt": "2026-12-05"
+          },
+          {
+            "cells": [
+              "页数",
+              "无计数",
+              "每月 300 页"
+            ],
+            "status": "working",
+            "recordKey": "pricing-quota",
+            "observedAt": "2026-12-05"
+          },
+          {
+            "cells": [
+              "计费周期",
+              "不涉及",
+              "按月或按年"
+            ],
+            "status": "working",
+            "recordKey": "pricing-billing",
+            "observedAt": "2026-12-05"
+          }
+        ],
+        "lastCheckedAt": "2026-12-05"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "用免费版处理，我的文件会上传吗？",
+      "answer": "不会。免费版的裁边、校正、增强和文字识别都在你的设备浏览器里完成，生成的 PDF 或 JPG 保存在你自己的设备上。只有专业版的云端处理页会把图片发到网站服务器。"
+    },
+    {
+      "question": "当月配额用完了怎么办？",
+      "answer": "配额在下个计费周期开始时自动恢复。等待期间，你仍可以在设备上用免费版继续处理，功能相同，只是速度取决于你的手机或电脑。"
+    },
+    {
+      "question": "怎么取消专业版订阅？",
+      "answer": "随时可以取消。取消后，专业版配额保留到当前计费周期结束，之后不再扣费，也不会再收取下一期费用。"
+    },
+    {
+      "question": "可以退款吗？",
+      "answer": "退款按[退款与取消政策](/zh/refund/)执行。购买前如对某个细节不确定，欢迎通过[联系我们](/zh/contact/)页面先问清楚再决定。"
+    },
+    {
+      "question": "买之前能不能先试用？",
+      "answer": "可以。免费版没有次数限制，直接在[首页](/zh/)处理几页看看效果；和扫描全能王等工具的差异，见[对比页](/zh/vs-camscanner/)。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "扫描工具 专业版",
+        "description": "在线文档扫描工具的付费方案：云端处理配额，无水印 PDF/JPG 输出。",
+        "brand": {
+          "@type": "Brand",
+          "name": "扫描工具"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "专业版月付",
+            "price": "3.99",
+            "priceCurrency": "USD",
+            "billingIncrement": "P1M",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "专业版年付",
+            "price": "39.99",
+            "priceCurrency": "USD",
+            "billingIncrement": "P1Y",
+            "availability": "https://schema.org/InStock"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "用免费版处理，我的文件会上传吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不会。免费版的裁边、校正、增强和文字识别都在你的设备浏览器里完成，生成的 PDF 或 JPG 保存在你自己的设备上。只有专业版的云端处理页会把图片发到网站服务器。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "当月配额用完了怎么办？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "配额在下个计费周期开始时自动恢复。等待期间，你仍可以在设备上用免费版继续处理，功能相同，只是速度取决于你的手机或电脑。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "怎么取消专业版订阅？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "随时可以取消。取消后，专业版配额保留到当前计费周期结束，之后不再扣费，也不会再收取下一期费用。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "可以退款吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "退款按退款与取消政策执行。购买前如对某个细节不确定，欢迎通过联系我们页面先问清楚再决定。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

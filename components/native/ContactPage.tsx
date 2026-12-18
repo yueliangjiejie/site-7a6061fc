@@ -1,5 +1,6 @@
 // The contact page: the way to reach us lands where the eye does — the form
 // is the page's first content, the approved copy answers around it.
+import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { chromeConfigOf } from "../site/chrome-config";
 import ContactForm from "../site/ContactForm";
@@ -30,8 +31,8 @@ export default function ContactPage({
           </div>
           <div className="contact-grid">
             <div className="contact-form-card">
-              <h2>给我们留言</h2>
-              <ContactForm />
+              <h2>{uiStringsFor(config.language).contactFormHeading}</h2>
+              <ContactForm language={config.language} />
             </div>
             <div className="prose-col contact-aside">
               {content.sections.map((s) => (

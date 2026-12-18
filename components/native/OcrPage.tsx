@@ -7,6 +7,7 @@ import { chromeConfigOf } from "../site/chrome-config";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import type { PageContent, PageSection } from "@/lib/content";
 import { Rich, CtaRow, FaqList } from "./parts";
+import { uiStringsFor } from "@/lib/ui-strings";
 
 function Body({ s }: { s: PageSection }) {
   return (
@@ -37,6 +38,7 @@ export default function OcrPage({
   config: SiteConfig;
 }) {
   const chrome = chromeConfigOf(config);
+  const t = uiStringsFor(config.language);
   return (
     <>
       <SiteHeader config={chrome} />
@@ -55,12 +57,12 @@ export default function OcrPage({
             ))}
             {content.faq && content.faq.length > 0 ? (
               <section className="prose-section" id="faq">
-                <h2>常见问题</h2>
+                <h2>{t.faqTitle}</h2>
                 <FaqList faq={content.faq} />
               </section>
             ) : null}
             <p className="tool-return">
-              <a href="/#scan-tool">不装 App，直接用网页版识别 →</a>
+              <a href="/#scan-tool">{t.ocrReturnLine}</a>
             </p>
           </div>
         </div>

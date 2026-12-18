@@ -1,12 +1,12 @@
 {
-  "title": "图片转PDF - 免费在线合并工具 - 扫描工具",
-  "description": "扫描工具的图片转PDF在线工具：手机拍照或多张图片批量合并成一个无水印PDF，自动裁边、排序后导出，全部在浏览器本地完成，无需注册。",
-  "h1": "图片转PDF，多张照片合并成一个文件",
+  "title": "Image to PDF - Free Online Merge Tool - Scan PDF Online",
+  "description": "Scan PDF Online's image-to-PDF tool: merge phone photos or multiple images into one watermark-free PDF, with automatic cropping and ordering before export — all done locally in the browser, no sign-up.",
+  "h1": "Image to PDF: Merge Multiple Photos into One File",
   "dateModified": "2026-12-11",
-  "heroText": "把手机拍的照片或多张图片按顺序合并成一个 PDF，用下面的工具几十秒就能完成，无需注册，图片全程留在你的浏览器里。",
+  "heroText": "Merge phone photos or multiple images into one PDF in order with the tool below — done in seconds, no sign-up, and the images stay in your browser the whole time.",
   "ctas": [
     {
-      "label": "开始合并图片",
+      "label": "Start merging images",
       "href": "/image-to-pdf/",
       "primary": true
     }
@@ -14,96 +14,101 @@
   "sections": [
     {
       "id": "steps",
-      "title": "四步完成拍照转PDF",
-      "body": "不用装应用，也不用注册账号。手机拍的、截图、收到的图片都可以，按下面的顺序操作。要做身份证、发票、作业这类完整的文档扫描流程，见[各类文档扫描指南](/scan-guides/)。",
+      "title": "Four steps from photos to PDF",
+      "body": "No app to install, no account to create. Phone shots, screenshots and images you received all work — follow the order below. For complete document-scanning workflows like ID cards, invoices and homework, see [the document scanning guides](/scan-guides/).",
       "steps": [
         {
-          "title": "拍摄或选择图片",
-          "body": "用手机对准纸质文档拍几张照片，也可以直接选择相册或电脑里已有的图片；iPhone 的 HEIC 照片同样支持，格式细节见[苹果官方对 HEIF/HEIC 的说明](https://support.apple.com/en-us/116944)。拍照时尽量让纸的四条边都留在画面里，光线均匀，这样后面自动裁边更准。"
+          "title": "Shoot or select images",
+          "body": "Point your phone at the paper document and take a few photos, or pick images already in your gallery or on your computer. Keep all four paper edges in frame and the light even so automatic cropping is more accurate later."
         },
         {
-          "title": "自动裁边与校正",
-          "body": "工具检测每张照片里文档的边缘，把倾斜的纸面拉正。四个角也可以手动拖动微调，遇到深色桌面或褶皱的纸时比自动检测更稳。"
+          "title": "Automatic cropping and correction",
+          "body": "The tool detects the document edges in each photo and straightens the tilted page. The four corners can also be dragged by hand — steadier than auto-detection on a dark desk or wrinkled paper."
         },
         {
-          "title": "调整顺序、增删页面",
-          "body": "多张图片按拍摄顺序排好，拖动缩略图就能调换前后，拍糊的或多余的删掉。页面的先后顺序就是导出 PDF 后的页码顺序。"
+          "title": "Reorder, add or remove pages",
+          "body": "Multiple images come in ordered as shot; drag thumbnails to swap them and delete blurred or extra shots. The page order here is the page order of the exported PDF."
         },
         {
-          "title": "导出 PDF",
-          "body": "确认页面顺序后一键导出，得到一个多页 PDF 文件，直接保存在你的设备上。没有水印，也不限制页数，之后可以发给学校、公司或报销系统。"
+          "title": "Export the PDF",
+          "body": "Confirm the page order and export in one tap for a multi-page PDF saved directly on your device. No watermark, no page limit — ready to send to school, work, or an expense system."
         }
       ]
     },
     {
       "id": "batch-and-reorder",
-      "title": "批量扫描与页面排序",
-      "body": "一次作业十几页、一沓报销票据几十张，都按一个文件处理：批量加入、批量裁边、一次导出。",
+      "title": "Batch scanning and page ordering",
+      "body": "A dozen-page assignment, a stack of expense receipts — treat it as one file: batch import, batch cropping, one export.",
       "items": [
         {
-          "title": "一次加入多张",
-          "body": "支持一次选择几十张图片批量加入，扫描成PDF时每张图片对应一页，顺序保持你选择的顺序。拍反了就拖回去，不用重新拍。"
+          "title": "Add many at once",
+          "body": "Select dozens of images in one go; each becomes one page of the scanned PDF, in the order you chose. Shot out of order? Drag it back — no reshooting."
         },
         {
-          "title": "拍糊了就删一页",
-          "body": "批量扫描时总有一两张虚了。在页面列表里直接删除那一页，剩下的继续导出，不影响整个文件。"
+          "title": "Delete a blurred page",
+          "body": "One or two blurred shots are inevitable in a batch. Delete that page straight from the page list and export the rest — the whole file is unaffected."
         },
         {
-          "title": "图像增强让字更清楚",
-          "body": "导出前工具会增强每一页：白底更干净、笔画更黑，打印或在线查看都更接近真正的扫描件效果。"
+          "title": "Enhancement makes text clearer",
+          "body": "Before export the tool enhances every page: whiter background, darker strokes — closer to a true scan whether printed or viewed online."
         }
       ],
       "table": {
-        "caption": "常见场景怎么设置",
-        "columns": ["场景", "一次加入", "排序方式", "导出"],
+        "caption": "Settings for common scenarios",
+        "columns": [
+          "Scenario",
+          "Batch import",
+          "Ordering",
+          "Export"
+        ],
         "rows": [
-          { "cells": ["十几页作业", "整本逐页拍完一次选入", "按拍摄页码升序", "一个多页 PDF"] },
-          { "cells": ["一沓报销票据", "几十张一起批量加入", "按报销顺序拖动调换", "一个 PDF 或按张导出"] },
-          { "cells": ["合同与签字页", "正文加签字页一起加入", "按页码顺序", "一个 PDF 发给对方"] }
+          { "cells": ["A dozen-page assignment", "Photograph every page, then select them all at once", "Ascending by page shot", "One multi-page PDF"] },
+          { "cells": ["A stack of expense receipts", "Add dozens in one batch", "Drag to order by reimbursement sequence", "One PDF or per-page export"] },
+          { "cells": ["Contract and signature pages", "Add the body and the signature page together", "By page number", "One PDF to send over"] }
         ]
       }
     },
     {
       "id": "local-processing",
-      "title": "本地处理，图片不离开你的浏览器",
-      "body": "整个图片转PDF过程在你的浏览器里完成，图片不经过任何服务器。",
+      "title": "Processed locally — images never leave your browser",
+      "body": "The whole image-to-PDF process happens in your browser; images never pass through any server.",
       "items": [
         {
-          "title": "隐私由处理方式保证",
-          "body": "免费页面的照片从相册到生成 PDF 都发生在你自己的设备上，断网也能继续用。身份证、合同、成绩单这类敏感文件不必担心留在别人服务器上。要把一份合同整理成扫描件，见[合同扫描件怎么做](/scan-guides/hetong/)。"
+          "title": "Privacy guaranteed by the way it processes",
+          "body": "On the free page, photos go from gallery to finished PDF entirely on your own device, and it keeps working offline. Sensitive documents like ID cards, contracts and transcripts never end up sitting on someone else's server. To turn a contract into a scan, see [how to scan a contract](/scan-guides/hetong/)."
         },
         {
-          "title": "无需注册",
-          "body": "打开页面就能用，没有账号，也不需要先登录。需要云端 OCR 文字识别的页面配额时再考虑专业版，那些页面会把图片发到网站服务器处理。"
+          "title": "Upload-and-convert on this page, no account ever",
+          "body": "This page is itself the image-to-PDF tool: add images, drag to reorder, export the PDF — no account or sign-in needed from opening the page to holding the file. Cropping, enhancement and PDF assembly run on the browser's own canvas interface ([MDN: Canvas API](https://developer.mozilla.org/zh-CN/docs/Web/API/Canvas_API)), and the tool at the top of the page is ready to try now."
         }
       ]
     },
     {
       "id": "start-now",
-      "title": "现在就合并你的图片",
-      "body": "图片都在手机里了就现在动手：拖进上面的工具，按顺序排好，几十秒拿到 PDF。拍作业页前可以先看[作业扫描指南](/scan-guides/zuoye/)。"
+      "title": "Merge your images now",
+      "body": "If the photos are already on your phone, start now: drop them into the tool above, put them in order, and have a PDF in seconds. Before shooting assignment pages, skim the [homework scanning guide](/scan-guides/zuoye/)."
     }
   ],
   "faq": [
     {
-      "question": "图片转PDF支持哪些图片格式？",
-      "answer": "常见的 JPG、PNG、WebP 等浏览器能打开的图片格式都可以直接加入，iPhone 的 HEIC 照片也能处理。每张图片生成 PDF 中的一页，顺序就是导出后的页码。"
+      "question": "Which image formats does image-to-PDF support?",
+      "answer": "Any format the browser can open — JPG, PNG, WebP and more — and iPhone HEIC photos work too. Each image becomes one page of the PDF, in the order it is exported."
     },
     {
-      "question": "导出的 PDF 有水印吗？",
-      "answer": "没有。扫描工具生成的 PDF 和 JPG 都不带水印，也没有页数限制，免费使用即可导出完整文件。"
+      "question": "Does the exported PDF have a watermark?",
+      "answer": "No. PDFs and JPGs produced by Scan PDF Online carry no watermark and no page limit — the free tier exports the complete file."
     },
     {
-      "question": "和扫描全能王的图片转PDF有什么区别？",
-      "answer": "主要区别在处理位置：扫描全能王要把图片传到它的云端处理；这里的图片转PDF属于免费版，在浏览器本地完成，打开页面直接就能用。详细的逐项对比见[扫描工具与扫描全能王对比](/vs-camscanner/)。"
+      "question": "How is this different from CamScanner's image-to-PDF?",
+      "answer": "The main difference is where processing happens: CamScanner uploads images to its cloud for processing; the image-to-PDF here is part of the free tier and runs locally in the browser, ready the moment the page opens. For the detailed comparison see [Scan PDF Online vs CamScanner](/vs-camscanner/)."
     },
     {
-      "question": "能把扫描成的PDF里的文字识别出来吗？",
-      "answer": "合并工具只负责把图片变成 PDF。如果你还需要可复制、可编辑的文字，用[首页扫描工具](/)的 [OCR 文字识别](/ocr/)，支持识别简体中文和英文，识别结果在页面图像旁返回。"
+      "question": "Can I recognize the text in the scanned PDF?",
+      "answer": "The merge tool only turns images into a PDF. If you also need copyable, editable text, use the [OCR text recognition](/ocr/) of the [homepage scanning tool](/) — it recognizes simplified Chinese and English and returns the text beside the page image."
     },
     {
-      "question": "手机上能用吗？",
-      "answer": "能。页面在手机浏览器里就是完整工具，拍照后直接加入、排序、导出，生成的 PDF 保存在手机本地，通过微信、邮件或学校、公司的系统提交即可。"
+      "question": "Does it work on a phone?",
+      "answer": "Yes. The page is the full tool in a mobile browser: shoot, add, order and export, with the PDF saved locally on the phone, ready to submit via WeChat, email, or school and company systems."
     }
   ],
   "schema": {
@@ -111,7 +116,7 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "扫描工具 图片转PDF",
+        "name": "Scan PDF Online image to PDF",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Web",
         "offers": {
@@ -125,42 +130,42 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "图片转PDF支持哪些图片格式？",
+            "name": "Which image formats does image-to-PDF support?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "常见的 JPG、PNG、WebP 等浏览器能打开的图片格式都可以直接加入，iPhone 的 HEIC 照片也能处理。每张图片生成 PDF 中的一页，顺序就是导出后的页码。"
+              "text": "Any format the browser can open — JPG, PNG, WebP and more — and iPhone HEIC photos work too. Each image becomes one page of the PDF, in the order it is exported."
             }
           },
           {
             "@type": "Question",
-            "name": "导出的 PDF 有水印吗？",
+            "name": "Does the exported PDF have a watermark?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "没有。扫描工具生成的 PDF 和 JPG 都不带水印，也没有页数限制，免费使用即可导出完整文件。"
+              "text": "No. PDFs and JPGs produced by Scan PDF Online carry no watermark and no page limit — the free tier exports the complete file."
             }
           },
           {
             "@type": "Question",
-            "name": "和扫描全能王的图片转PDF有什么区别？",
+            "name": "How is this different from CamScanner's image-to-PDF?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "主要区别在处理位置：扫描全能王要把图片传到它的云端处理；这里的图片转PDF属于免费版，在浏览器本地完成，打开页面直接就能用。详细的逐项对比见扫描全能王对比页。"
+              "text": "The main difference is where processing happens: CamScanner uploads images to its cloud; the image-to-PDF here is part of the free tier and runs locally in the browser, ready the moment the page opens."
             }
           },
           {
             "@type": "Question",
-            "name": "能把扫描成的PDF里的文字识别出来吗？",
+            "name": "Can I recognize the text in the scanned PDF?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "合并工具只负责把图片变成 PDF。如果你还需要可复制、可编辑的文字，用首页扫描工具的 OCR 文字识别，支持识别简体中文和英文，识别结果在页面图像旁返回。"
+              "text": "The merge tool only turns images into a PDF. If you also need copyable, editable text, use the homepage scanning tool's OCR text recognition — it recognizes simplified Chinese and English and returns the text beside the page image."
             }
           },
           {
             "@type": "Question",
-            "name": "手机上能用吗？",
+            "name": "Does it work on a phone?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "能。页面在手机浏览器里就是完整工具，拍照后直接加入、排序、导出，生成的 PDF 保存在手机本地，通过微信、邮件或学校、公司的系统提交即可。"
+              "text": "Yes. The page is the full tool in a mobile browser: shoot, add, order and export, with the PDF saved locally on the phone, ready to submit via WeChat, email, or school and company systems."
             }
           }
         ]

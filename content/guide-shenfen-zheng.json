@@ -1,11 +1,11 @@
 {
-  "title": "身份证扫描件怎么做 - 比例、拍摄与导出指南",
-  "description": "身份证扫描件怎么做：拍摄角度、边框、双面同页与 A4 导出要求一次讲清，用浏览器工具直接出无水印 PDF/JPG。",
-  "h1": "身份证扫描件怎么做",
-  "heroText": "身份证扫描件要被受理，关键在三件事：正反两面清晰、按要求的纸张比例导出、边角完整不缺。这一页把拍摄、校正和导出的做法一次讲清，最后可以直接在本站的免费扫描工具里完成，无水印。",
+  "title": "How to Make an ID Card Scan - Aspect Ratio, Shooting and Export Guide",
+  "description": "How to make an ID card scan that gets accepted: shooting angle, edges, both sides on one page and A4 export requirements explained in one place, with the browser tool producing a watermark-free PDF/JPG directly.",
+  "h1": "How to Make an ID Card Scan",
+  "heroText": "For an ID card scan to be accepted, three things matter: both sides sharp, exported at the required paper ratio, and corners complete. This page covers shooting, correction and export in one pass, and you can finish right in this site's free scanning tool — watermark-free.",
   "ctas": [
     {
-      "label": "现在做身份证扫描件",
+      "label": "Make an ID card scan now",
       "href": "/",
       "primary": true
     }
@@ -13,49 +13,49 @@
   "sections": [
     {
       "id": "shoot-steps",
-      "title": "三步拍出合格的照片",
+      "title": "Three steps to a passing photo",
       "body": "",
       "steps": [
         {
-          "title": "垫在深色平面上",
-          "body": "把身份证放在深色桌面或深色纸上，边缘和卡片分得开，自动裁边才切得准。避免放在反光的玻璃或浅色桌布上。"
+          "title": "Place it on a dark, flat surface",
+          "body": "Put the ID card on a dark desk or a sheet of dark paper so its edges separate clearly from the background and automatic cropping cuts accurately. Avoid reflective glass or light tablecloths."
         },
         {
-          "title": "正面俯拍，不悬太远",
-          "body": "手机与卡片平行，从正上方拍。镜头离卡片 10–15 厘米，照片里卡片占画面大半，四条边都留在画面内。"
+          "title": "Shoot straight down, not from far away",
+          "body": "Keep the phone parallel to the card and shoot from directly above, lens 10–15 cm away. The card should fill most of the frame with all four edges visible."
         },
         {
-          "title": "避开反光和阴影",
-          "body": "关掉会照在卡片上的灯，让光源从侧面来。芯片面反光是身份证扫描件最常见的退回原因，换个角度再拍一张备着。"
+          "title": "Avoid glare and shadows",
+          "body": "Turn off lights that hit the card and let the light come from the side. Glare on the chip side is the most common reason ID card scans get sent back — reshoot from another angle and keep a spare."
         }
       ]
     },
     {
       "id": "export-rules",
-      "title": "导出时的比例与双面要求",
-      "body": "多数单位收扫描件时有明确的纸张和页数要求，导出前照着对一遍，一次过。",
+      "title": "Aspect ratio and both-sides requirements at export",
+      "body": "Most organizations receiving scans have explicit paper and page requirements; check the list before exporting and pass on the first try.",
       "items": [
         {
-          "title": "比例",
-          "body": "没有特殊说明时用 A4 纸比例导出，身份证居中，四周留白。要求原件比例的场合就选原始比例，不拉伸。"
+          "title": "Aspect ratio",
+          "body": "With no special instruction, export at A4 ratio with the ID card centered and margins all around. Where the original ratio is required, keep the card's own landscape ratio without stretching."
         },
         {
-          "title": "双面同页",
-          "body": "常见要求是正面在上、反面在下排进同一页；也有单位要求正反各一页。先确认对方要哪种，再决定是合成一页还是两页。"
+          "title": "Both sides on one page",
+          "body": "The common requirement is front on top and back below on the same page; some organizations want each side on its own page. Confirm which one they want before deciding to merge into one page or keep two."
         },
         {
-          "title": "方向与清晰度",
-          "body": "文字横平竖直，头像素码、住址和有效期在屏幕上放大后能看清。模糊、缺角、变形的照片先重拍，别指望导出补救。"
+          "title": "Orientation and sharpness",
+          "body": "Text must sit straight, and the portrait, address and expiry date must be readable when zoomed on screen. Reshoot anything blurred, corner-cut or warped — do not count on export to fix it."
         }
       ]
     },
     {
       "id": "use-the-tool",
-      "title": "用扫描工具直接出件",
-      "body": "在本站首页的免费工具里，拍好或选好的身份证照片在浏览器内自动裁边、透视校正和图像增强，扫描成PDF 或 JPG 导出，无水印，无需注册，都在你的设备上完成。正反两张合成一页就在图片转PDF页面按顺序合并。入职材料除了身份证还常要一份合同扫描件，做法见[合同扫描件怎么做](/scan-guides/hetong/)。整套拍摄、合成与命名的流程，见[手机扫描文件怎么做](/shouji-saomiao/)。一次整理大量证件页时的方案，看[专业版价格](/pricing/)。",
+      "title": "Produce the scan right in the tool",
+      "body": "In the free tool on this site's homepage, the ID card photos you shoot or select are auto-cropped, perspective-corrected and enhanced in the browser, then exported as a PDF or JPG — watermark-free, no sign-up, all on your device. To merge the front and back into one page, combine them in order on the image-to-PDF page. Onboarding packets often need a contract scan besides the ID card; see [how to scan a contract](/scan-guides/hetong/). For the full shooting, merging and naming workflow, see [how to scan documents with your phone](/shouji-saomiao/). For organizing large batches of document pages at once, see [Pro pricing](/pricing/).",
       "image": {
         "src": "/images/id-photo.jpg",
-        "alt": "在桌面文件旁检查身份证等证件材料",
+        "alt": "Checking an ID card and other documents next to a desktop file",
         "credit": "Mikhail Nilov via Pexels",
         "sourceUrl": "https://www.pexels.com/photo/a-close-up-shot-of-people-reviewing-documents-8730981/"
       }
@@ -63,33 +63,33 @@
   ],
   "faq": [
     {
-      "question": "身份证扫描件必须是 A4 吗？",
-      "answer": "不一定，看收件方的要求。多数线上提交系统默认按 A4 预览，所以导出成 A4 比例最稳；明确要求原件比例的，就保持卡片本身的横版比例导出。"
+      "question": "Does an ID card scan have to be A4?",
+      "answer": "Not necessarily — it depends on the recipient. Most online submission systems preview at A4 by default, so exporting at A4 ratio is the safest choice; where the original ratio is explicitly required, keep the card's own landscape ratio."
     },
     {
-      "question": "黑白还是彩色？",
-      "answer": "交彩色。身份证本身是彩色的，头像、国徽和防伪图案黑白打印后常被判不清晰。除非单位书面要求黑白，否则保留彩色。"
+      "question": "Black-and-white or color?",
+      "answer": "Submit in color. An ID card is a color document, and the portrait, emblem and security patterns are often judged unclear once printed in black and white. Keep color unless the organization asks for black-and-white in writing."
     },
     {
-      "question": "自己拍的身份证扫描件对方会认吗？",
-      "answer": "认的是画面质量，不是拍摄设备。边角完整、文字清晰、比例正确的手机拍摄件和扫描仪出的件没有区别；判定不通过的原因几乎都是模糊、反光或缺角。"
+      "question": "Will they accept a phone-shot ID card scan?",
+      "answer": "They judge the image quality, not the device. A phone shot with complete corners, sharp text and the right ratio is no different from a scanner's output; nearly every rejection comes down to blur, glare or a missing corner."
     },
     {
-      "question": "正反两面怎么放进同一个 PDF？",
-      "answer": "在本站首页工具里先导出正、反两张图，再到图片转PDF页面按正面在前、反面在后的顺序合并成一个 PDF。需要正反同一页的，先在扫描工具里排进一页再导出。"
+      "question": "How do I put both sides into the same PDF?",
+      "answer": "Export the front and back as two images in the homepage tool, then merge them front-first on the image-to-PDF page into one PDF. If both sides must share one page, arrange them onto a single page in the scanning tool before exporting."
     },
     {
-      "question": "文件名怎么取？",
-      "answer": "用收件方能对上人的写法：姓名加身份证扫描件，比如「王小明身份证扫描件.pdf」。避免 IMG_2043 这类相机默认名，附件多时容易被收错。"
+      "question": "What should the file name be?",
+      "answer": "Use a name the recipient can match to a person: name plus \"ID card scan\", e.g. \"Xiaoming Wang ID card scan.pdf\". Avoid camera defaults like IMG_2043 — with many attachments they get mixed up easily."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "身份证扫描件怎么做",
+    "headline": "How to Make an ID Card Scan",
     "publisher": {
       "@type": "Organization",
-      "name": "扫描工具"
+      "name": "Scan PDF Online"
     }
   },
   "dateModified": "2026-12-05"

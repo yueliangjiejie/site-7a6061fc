@@ -1,17 +1,24 @@
 {
-  "title": "扫描工具 - 免费在线文档扫描，无水印 PDF/JPG",
-  "dateModified": "2026-12-05",
-  "description": "免费的在线扫描工具：手机拍照或上传图片，自动裁边、透视校正、图像增强，导出无水印 PDF/JPG。全部本地处理，文件不上传，无需注册。",
-  "h1": "免费在线扫描工具，手机拍照出无水印扫描件",
-  "heroText": "把纸质文件变成能直接提交的扫描件，不用装 App。拍照或上传图片，这里自动裁边、校正透视、增强清晰度，导出无水印的多页 PDF 或 JPG。整个过程在你的设备上本地处理，文件不上传，无需注册，免费可用。",
+  "title": "Scan PDF Online – Turn Photos Into Clean PDFs",
+  "description": "Scan documents online for free. Crop photos and save a multi-page PDF or JPG in your browser, with no sign-up or watermark.",
+  "dateModified": "2026-12-17",
+  "h1": "Scan PDF Online",
+  "heroText": "Crop, straighten and combine photos into a PDF.",
+  "hero": {
+    "src": "/images/phone-scan.jpg",
+    "alt": "Scanning a paper document with a phone",
+    "caption": "Start with a photo from your phone",
+    "credit": "Yaroslav Shuraev via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/a-person-holding-a-smartphone-6282081/"
+  },
   "ctas": [
     {
-      "label": "开始扫描",
+      "label": "Scan a document",
       "href": "/",
       "primary": true
     },
     {
-      "label": "先看扫描指南",
+      "label": "Read the scanning guides first",
       "href": "/scan-guides/",
       "primary": false
     }
@@ -19,104 +26,123 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "四步得到扫描件",
-      "body": "从拍照到导出，四步完成，全程在浏览器里。",
+      "title": "A scan in four steps",
+      "body": "From photo to export in four steps, entirely inside your browser.",
       "steps": [
         {
-          "title": "拍照或上传图片",
-          "body": "打开手机摄像头直接拍，或从相册、电脑里选已有的照片。一次可以放进多页。"
+          "title": "Shoot or upload pictures",
+          "body": "Open your phone camera and shoot directly, or pick existing photos from your gallery or computer. You can add several pages in one go."
         },
         {
-          "title": "自动裁边",
-          "body": "工具自动找出纸的边缘，把手、桌面和阴影留在框外；框不准时可以手动调。"
+          "title": "Edges found automatically",
+          "body": "The tool detects the paper's outline and keeps your hand, the desk and the shadows out of the frame; adjust the edges by hand if the detection misses."
         },
         {
-          "title": "透视校正",
-          "body": "斜着拍的页面被拉回正前方，四个角可拖动微调，文字不再变形。"
+          "title": "Perspective corrected",
+          "body": "A page shot at an angle is pulled back to face you. The four corners can be dragged for fine tuning, so the text no longer looks skewed."
         },
         {
-          "title": "增强并导出",
-          "body": "图像增强把底色压白、字迹提深，然后导出无水印的多页 PDF 或单页 JPG，直接保存到设备。"
+          "title": "Enhanced and exported",
+          "body": "Enhancement whitens the background and deepens the text, then you export a watermark-free multi-page PDF or a single-page JPG and save it straight to your device."
         }
       ]
     },
     {
       "id": "local-processing",
-      "title": "本地处理，文件不出浏览器",
-      "body": "图片的处理全部发生在你自己的设备上。具体差别有四点：",
+      "title": "Local processing — your files never leave the browser",
+      "body": "All of the image processing happens on your own device. Four differences that matter:",
       "items": [
         {
-          "title": "不上传",
-          "body": "边缘检测、校正、增强、导出都在浏览器内完成，图片从进入页面到导出成文件，不经过任何服务器。"
+          "title": "Nothing uploads",
+          "body": "Edge detection, correction, enhancement and export all run inside the browser. From the moment an image enters the page to the exported file, it never passes through a server."
         },
         {
-          "title": "无需注册",
-          "body": "不用账号、不登录、不数次数，打开页面就能用。"
+          "title": "No sign-up",
+          "body": "No account, no login, no use counter — open the page and start."
         },
         {
-          "title": "不装 App",
-          "body": "手机扫描不用下载安装包，不占存储空间，用完即走。"
+          "title": "No app to install",
+          "body": "Phone scanning needs no download or installation, takes no storage space, and is gone when you close the tab."
         },
         {
-          "title": "识别文字",
-          "body": "在设备上也能识别简体中文和英文，结果在页面图像旁返回，可编辑复制。更高精度的云端识别属于[专业版](/pricing/)，那一档才会把文件发送到服务器处理。"
+          "title": "Text recognition",
+          "body": "Simplified Chinese and English text can be recognised on your device too, with the result returned next to the page image, ready to copy and edit. Higher-accuracy cloud recognition is part of the [Pro plan](/pricing/) — that is the only tier that sends files to a server."
         }
       ]
     },
     {
       "id": "use-cases",
-      "title": "这些时候用它",
-      "body": "四类常见用途，每类都有对应的详细指南。",
+      "title": "When to use it",
+      "body": "Four everyday jobs, each with its own detailed guide.",
       "items": [
         {
-          "title": "交证件扫描件",
-          "body": "办事、入职、报名常要身份证扫描件。用身份证页面的比例说明拍出合规格式：[身份证扫描件指南](/scan-guides/shenfen-zheng/)。"
+          "title": "Submitting an ID scan",
+          "body": "Offices, employers and schools often ask for a scanned ID. Use the size guide on the ID-card page to shoot a compliant format: [ID card scan guide](/scan-guides/shenfen-zheng/)."
         },
         {
-          "title": "报销票据",
-          "body": "发票拍照后裁边增强，一张张清楚可辨，整理成 PDF 交给财务：[发票扫描指南](/scan-guides/fapiao/)。"
+          "title": "Reimbursement receipts",
+          "body": "Crop and enhance photos of invoices or receipts until each one is clearly legible, then combine them into one PDF for finance: [receipt scanning guide](/scan-guides/fapiao/)."
         },
         {
-          "title": "作业与笔记",
-          "body": "学生把整本作业拍照转成 PDF 上交，页序可调：[作业扫描指南](/scan-guides/zuoye/)。"
+          "title": "Homework and notes",
+          "body": "Students photograph a whole workbook and hand it in as one PDF, with the page order adjustable: [homework scanning guide](/scan-guides/zuoye/)."
         },
         {
-          "title": "多张图合成 PDF",
-          "body": "手头已有一批图片想合成一个文件，用专门的合并工具更快：[图片转 PDF](/image-to-pdf/)。"
+          "title": "Many images into one PDF",
+          "body": "Already have a batch of pictures and just want one file? The dedicated merge tool is faster: [image to PDF](/image-to-pdf/)."
+        }
+      ]
+    },
+    {
+      "id": "go-further",
+      "title": "Go further",
+      "body": "Need text out of a scan, or a plain image-to-PDF merge without the scan cleanup? Both tools run in the browser too.",
+      "items": [
+        {
+          "title": "Extract text with OCR",
+          "body": "Recognise text in scanned pages and export it alongside the PDF. Basic recognition runs locally; see the [OCR tool](/ocr/)."
+        },
+        {
+          "title": "Merge images into a PDF",
+          "body": "Have photos that only need combining — no crop or enhancement? Use the plain [image-to-PDF converter](/image-to-pdf/)."
         }
       ]
     },
     {
       "id": "compare",
-      "title": "和装 App 比一比",
-      "body": "如果你在几个扫描应用之间挑，我们把本站和扫描全能王的功能、价格、水印与隐私差异逐项列了表：[对比页](/vs-camscanner/)。各主流应用的详细评测收在[扫描指南](/scan-guides/)里，先看清楚再用。"
+      "title": "How it compares with installing an app",
+      "body": "If you are choosing between scanning apps, we have listed the feature, price, watermark and privacy differences between this site and CamScanner item by item: [comparison page](/vs-camscanner/). Detailed reviews of the major apps are collected in the [scanning guides](/scan-guides/) — read them before you commit."
     },
     {
       "id": "start-now",
-      "title": "现在就扫",
-      "body": "文件在手边的话，回到页面顶部的工具，拍一张试试。"
+      "title": "Scan now",
+      "body": "If the document is at hand, go back to the tool at the top of this page and try one shot."
     }
   ],
   "faq": [
     {
-      "question": "免费使用有水印或次数限制吗？",
-      "answer": "没有。导出的 PDF 和 JPG 都不带水印，本地处理也没有每日或每月次数计数。唯一会计量的功能是专业版的云端高精度识别，按每月 300 页计。"
+      "question": "Is the free use watermarked or limited in any way?",
+      "answer": "No. Exported PDFs and JPGs carry no watermark, and local processing has no daily or monthly use counter. The only metered feature is the Pro plan's high-accuracy cloud recognition, counted at 300 pages a month."
     },
     {
-      "question": "手机能用吗？还是必须用电脑？",
-      "answer": "手机浏览器直接打开就能用，拍照、裁边、校正、导出都在手机上完成。电脑浏览器同样可用，适合处理已有照片文件的场合。"
+      "question": "Does it work on a phone, or do I need a computer?",
+      "answer": "It opens and runs in a phone browser directly — shooting, cropping, correction and export all happen on the phone. Desktop browsers work the same, and suit the case where you already have photo files to process."
     },
     {
-      "question": "识别出来的文字可以编辑吗？",
-      "answer": "可以。识别结果以可编辑文本的形式显示在页面图像旁边，可以直接复制粘贴到别的软件里继续编辑。"
+      "question": "Can I edit the recognised text?",
+      "answer": "Yes. Recognition results are shown as editable text beside the page image, so you can copy and paste them into any other software and keep editing."
     },
     {
-      "question": "为什么这个扫描工具免费？",
-      "answer": "因为扫描和增强在你自己的设备上完成，本站不用为免费使用支付服务器成本，所以可以把完整功能免费开放。专业版收取的是云端高精度识别的费用。"
+      "question": "Why is this scanning tool free?",
+      "answer": "Because the scanning and enhancement run on your own device, the site pays no server cost for free use — so the full feature set can stay free. The Pro plan charges for high-accuracy cloud recognition."
     },
     {
-      "question": "遇到问题或结果不对，怎么反馈？",
-      "answer": "通过[联系我们](/contact/)页面的表单留言，把当时用的照片和期望的结果写清楚，我们能更快定位问题。"
+      "question": "Something went wrong or the result looks off — how do I report it?",
+      "answer": "Leave a message through the form on the [contact page](/contact/). Describe the photo you used and the result you expected, and we can locate the problem much faster."
+    },
+    {
+      "question": "Which formats work?",
+      "answer": "JPG and PNG images in, PDF out. Photos from any phone or camera work; shoot on a dark, plain surface for the best automatic cropping."
     }
   ],
   "schema": {
@@ -124,7 +150,7 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "扫描工具",
+        "name": "Scan PDF Online",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Web",
         "offers": {
@@ -132,7 +158,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "免费在线文档扫描工具：自动裁边、透视校正、图像增强，导出无水印 PDF/JPG，全程在访客设备上本地处理，文件不上传。",
+        "description": "Free online document scanning: automatic edge cropping, perspective correction and image enhancement, exporting watermark-free PDF/JPG — processed locally on the visitor's device, with files never uploaded.",
         "url": "https://site.example/"
       },
       {
@@ -140,54 +166,55 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "免费使用有水印或次数限制吗？",
+            "name": "Is the free use watermarked or limited in any way?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "没有。导出的 PDF 和 JPG 都不带水印，本地处理也没有每日或每月次数计数。唯一会计量的功能是专业版的云端高精度识别，按每月 300 页计。"
+              "text": "No. Exported PDFs and JPGs carry no watermark, and local processing has no daily or monthly use counter. The only metered feature is the Pro plan's high-accuracy cloud recognition, counted at 300 pages a month."
             }
           },
           {
             "@type": "Question",
-            "name": "手机能用吗？还是必须用电脑？",
+            "name": "Does it work on a phone, or do I need a computer?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "手机浏览器直接打开就能用，拍照、裁边、校正、导出都在手机上完成。电脑浏览器同样可用，适合处理已有照片文件的场合。"
+              "text": "It opens and runs in a phone browser directly — shooting, cropping, correction and export all happen on the phone. Desktop browsers work the same, and suit the case where you already have photo files to process."
             }
           },
           {
             "@type": "Question",
-            "name": "识别出来的文字可以编辑吗？",
+            "name": "Can I edit the recognised text?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "可以。识别结果以可编辑文本的形式显示在页面图像旁边，可以直接复制粘贴到别的软件里继续编辑。"
+              "text": "Yes. Recognition results are shown as editable text beside the page image, so you can copy and paste them into any other software and keep editing."
             }
           },
           {
             "@type": "Question",
-            "name": "为什么这个扫描工具免费？",
+            "name": "Why is this scanning tool free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "因为扫描和增强在你自己的设备上完成，本站不用为免费使用支付服务器成本，所以可以把完整功能免费开放。专业版收取的是云端高精度识别的费用。"
+              "text": "Because the scanning and enhancement run on your own device, the site pays no server cost for free use — so the full feature set can stay free. The Pro plan charges for high-accuracy cloud recognition."
             }
           },
           {
             "@type": "Question",
-            "name": "遇到问题或结果不对，怎么反馈？",
+            "name": "Something went wrong or the result looks off — how do I report it?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "通过联系我们页面的表单留言，把当时用的照片和期望的结果写清楚，我们能更快定位问题。"
+              "text": "Leave a message through the form on the contact page. Describe the photo you used and the result you expected, and we can locate the problem much faster."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which formats work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "JPG and PNG images in, PDF out. Photos from any phone or camera work; shoot on a dark, plain surface for the best automatic cropping."
             }
           }
         ]
       }
     ]
-  },
-  "hero": {
-    "src": "/images/phone-scan.jpg",
-    "alt": "用手机扫描纸质文件的场景",
-    "caption": "手机拍照即可开始",
-    "credit": "Yaroslav Shuraev via Pexels",
-    "sourceUrl": "https://www.pexels.com/photo/a-person-holding-a-smartphone-6282081/"
   },
   "assetCredits": [
     {

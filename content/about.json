@@ -1,77 +1,77 @@
 {
-  "title": "关于扫描工具 - 站长、工作原理与数据去向",
-  "description": "了解扫描工具是谁做的、工具怎么工作、数据留在哪里。我们是浏览器端文档扫描工具，照片与证件在设备本地处理、不上传服务器；免费档无水印导出 PDF/JPG、无需注册，专业版 $3.99/月。有问题可联系我们。",
-  "h1": "关于扫描工具",
-  "heroText": "这个页面回答三个问题：扫描工具是谁做的、它是怎么工作的、您的文件去了哪里。简单说：这是一个在浏览器里完成扫描的网页工具，拍照或上传之后，裁边、校正、增强、导出全部在您自己的设备上完成，照片不出您的浏览器。做这件事的原因很直接——需要交证件或文件扫描件的人，手里往往只有一部手机，而市面上的 App 要么在导出件上盖水印，要么要求把证件传到陌生的服务器。我们想把这两件事都去掉。",
+  "title": "About Scan PDF Online – who runs it, how it works, where data stays",
+  "description": "Who built Scan PDF Online, how the tool works and where your files stay. A browser-based document scanner: photos and ID documents are processed on your device, never uploaded; the free tier exports watermark-free PDF/JPG with no sign-up, Pro is $3.99/month.",
+  "h1": "About Scan PDF Online",
+  "heroText": "This page answers three questions: who runs Scan PDF Online, how it works, and where your files go. In short: it is a web tool that scans inside your browser — after you shoot or upload a photo, cropping, straightening, enhancement and export all happen on your own device, and the photos never leave your browser. The reason for building it is direct: people who need to submit a scanned document usually have only a phone, and the apps on the market either stamp a watermark on the export or ask you to upload your ID to an unfamiliar server. We wanted to remove both.",
   "ctas": [
     {
-      "label": "打开扫描工具",
+      "label": "Open the scan tool",
       "href": "/",
       "primary": true
     },
     {
-      "label": "联系我们",
+      "label": "Contact us",
       "href": "/contact/"
     }
   ],
   "sections": [
     {
       "id": "who-we-are",
-      "title": "站长与站点定位",
-      "body": "扫描工具是一个浏览器端的文档扫描工具，由一个小团队独立开发与维护。它不是一个 App，也不用下载安装：打开网页就能用，手机和电脑都可以。站点的定位只有一句话——给需要交证件或文件扫描件的中文个人用户，做一份免费、无水印、文件不出浏览器的扫描件。我们不做证件真伪鉴别，也不代办任何政务或签证业务；工具只负责把您手里的纸面材料，变成一份比例正确、底色干净、可以直接提交的电子扫描件。"
+      "title": "Who runs the site",
+      "body": "Scan PDF Online is a browser-based document scanner, built and maintained by a small independent team. It is not an app and needs no download or install: open the page and use it, on a phone or a computer. The site's purpose is one sentence — for individual users who need to submit a scanned ID or document, produce a scan that is free, watermark-free, and never leaves the browser. We do not verify whether a document is genuine and we do not handle any government or visa paperwork on your behalf; the tool's only job is to turn the paper documents in your hands into an electronic scan with the right proportions and a clean background, ready to submit."
     },
     {
       "id": "how-it-works",
-      "title": "工具怎么工作，数据去了哪里",
-      "body": "从一张照片到一份扫描件，中间是这几步，全部在您的浏览器内完成：",
+      "title": "How the tool works, and where the data goes",
+      "body": "From one photo to one scanned document, these are the steps — all of them inside your browser:",
       "items": [
         {
-          "title": "拍照或上传",
-          "body": "打开工具页，用手机对着文件拍摄，或从相册选择一张已拍好的照片。"
+          "title": "Shoot or upload",
+          "body": "Open the tool page, photograph the document with your phone, or pick an already-taken photo from your gallery."
         },
         {
-          "title": "自动裁边与透视校正",
-          "body": "工具自动找到纸张边缘，把拍歪的页面拉回正常比例。证件类材料还有比例引导框，帮助您把身份证、护照拍在合规的位置上。"
+          "title": "Automatic edge cropping and perspective correction",
+          "body": "The tool finds the paper edges by itself and pulls a skewed page back to its proper proportions. For ID-type documents a proportion guide frame helps you place an ID card or passport correctly in the shot."
         },
         {
-          "title": "图像增强",
-          "body": "增强滤镜压掉阴影、把纸面增白、把笔画锐化，让扫描件的底色均匀、文字清楚。"
+          "title": "Image enhancement",
+          "body": "The enhancement filter flattens shadows, whitens the paper and sharpens the strokes, so the scan has an even background and legible text."
         },
         {
-          "title": "导出",
-          "body": "导出 PDF 或 JPG，多页材料可以合并成一个文件。导出的文件不带任何水印，也没有站名印记。"
+          "title": "Export",
+          "body": "Export as PDF or JPG; multi-page documents can be merged into one file. Exported files carry no watermark and no site mark of any kind."
         }
       ]
     },
     {
       "id": "where-data-stays",
-      "title": "您的数据全程留在您的设备上",
-      "body": "上面每一步处理都发生在您自己的设备上、由您的浏览器完成。照片不上传服务器，我们不在服务器上存储、转发您的图像，也不会把它们用于任何训练。您关闭页面之后，处理过的图像只留在您设备上您选择的位置——导出的文件在您的下载目录，其余的随页面关闭结束。这也是我们把「文件不出浏览器」写进定位的原因：证件和合同属于您最私密的材料，它们从头到尾应该留在您手里。"
+      "title": "Your data stays on your device the whole time",
+      "body": "Every processing step above happens on your own device, done by your browser. Photos are not uploaded to a server; we do not store or forward your images anywhere server-side, and we never use them for training. After you close the page, the images you processed stay only where you chose to keep them on your device — the exported files are in your downloads folder, and the rest ends when the page closes. This is why \"your files never leave the browser\" is written into our purpose: IDs and contracts are your most private documents, and they should stay in your hands from beginning to end."
     },
     {
       "id": "free-tier",
-      "title": "免费档包含什么",
-      "body": "免费档不是试用版，功能是完整的：自动裁边、透视校正、图像增强、导出无水印的 PDF 和 JPG，多页合并也在其中。使用不需要注册，打开网页即可，不限次数。唯一不承诺的是速度——处理耗时取决于您设备的性能，这一点我们不隐瞒，也不拿它做付费的理由。"
+      "title": "What the free tier includes",
+      "body": "The free tier is not a trial — its features are complete: automatic edge cropping, perspective correction, image enhancement, export to PDF and JPG without a watermark, and multi-page merging are all included. Using it needs no sign-up: open the page and go, with no usage limit. The only thing we do not promise is speed — processing time depends on your device's performance, and we say so openly rather than using it as a reason to pay."
     },
     {
       "id": "pro",
-      "title": "专业版的定位",
-      "body": "免费档的成本很低，所以我们能长期把它完整地免费下去。专业版 $3.99/月，服务的是免费档覆盖不了的场景：云端强识别，用于本机识别效果不佳的扫描件；批量处理，用于页数较多的材料；跨设备云归档，用于需要在多台设备之间取用的情况。付费支撑的是这些需要服务器算力的功能的实际开销，而不是解锁本已免费的核心功能——裁边、校正、增强和无水印导出，永远在免费档里。"
+      "title": "What Pro is for",
+      "body": "The free tier costs us very little, which is why we can keep it complete and free for the long term. Pro costs $3.99/month and serves the cases the free tier cannot cover: high-accuracy cloud recognition, for scans where on-device recognition falls short; batch processing, for documents with many pages; and cross-device cloud archiving, for people who need their scans on more than one device. What you pay for is the real cost of these server-side features, not an unlock for what is already free — cropping, straightening, enhancement and watermark-free export stay in the free tier for good."
     },
     {
       "id": "contact",
-      "title": "有问题，直接找我们",
-      "body": "扫描件被退回、导出文件打不开、对数据去向还有疑问，或者只是想提一个功能建议——都可以通过[联系页面](/contact/)找到我们，我们逐条阅读来信。如果您的疑问更偏「怎么做」，比如护照扫描件的角度和比例要求，[扫描指南](/scan-guides/)里有各类证件的分篇说明。这个网站存在的目的，是让任何一个收到「请提供扫描件」要求的人，用一部手机、一分钟，交出一份不丢人也不担心的扫描件。其余的时间，工具就在那里，打开即用。"
+      "title": "Questions? Come straight to us",
+      "body": "A scan was rejected, an exported file will not open, you still have questions about where data goes, or you simply want to suggest a feature — reach us through the [contact page](/contact/); we read every message. If your question is more of a \"how do I\", such as the angle and proportion rules for passport scans, the [scan guides](/scan-guides/) explain each document type in its own article. This site exists so that anyone handed a \"please provide a scan\" request can use one phone and one minute to deliver a scan they are neither embarrassed by nor worried about. The rest of the time, the tool is right there — open it and use it."
     }
   ],
   "faq": [
     {
-      "question": "你们与 CamScanner 等扫描 App 有关系吗？",
-      "answer": "没有。扫描工具是独立开发的网页工具，与任何扫描 App 或品牌没有官方关联，也不提供其账号或会员的互通。"
+      "question": "Are you connected to CamScanner or other scanning apps?",
+      "answer": "No. Scan PDF Online is an independently developed web tool, has no official association with any scanning app or brand, and offers no interconnection with their accounts or memberships."
     },
     {
-      "question": "工具能鉴别证件真伪或代办政务手续吗？",
-      "answer": "不能，也不打算做。工具只负责把您手里的证件和文件扫描成合规的电子件；真伪鉴别属于法定机关的职权，政务与签证手续请您通过官方渠道办理。"
+      "question": "Can the tool verify a document's authenticity or handle government paperwork?",
+      "answer": "No, and it does not aim to. The tool only turns the IDs and documents in your hands into a compliant electronic scan; authenticity verification belongs to the statutory authorities, and government and visa procedures should go through their official channels."
     }
   ]
 }

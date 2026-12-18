@@ -6,6 +6,7 @@ import { chromeConfigOf } from "../site/chrome-config";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import type { PageContent } from "@/lib/content";
 import { Rich, CtaRow, FaqList, CopyTable } from "./parts";
+import { uiStringsFor } from "@/lib/ui-strings";
 
 function firstHref(text: string): string | undefined {
   const m = /\[[^\]]*\]\(([^)]+)\)/.exec(String(text ?? ""));
@@ -46,17 +47,20 @@ export default function ScanGuidesPage({
               <ul className="guide-card-grid">
                 {docList.items?.map((item) => {
                   const href = firstHref(item.body);
-                  const card = (
-                    <>
-                      <h3>{item.title}</h3>
+                  // 标题才是链接：外层包 a 会把段落里的 Rich 链接嵌进另一个 a
+                  // （React 会告警且点击行为错乱），改为仅 h3 可点，段落同级渲染。
+                  return (
+                    <li key={item.title} className="guide-card">
+                      {href ? (
+                        <a href={href}>
+                          <h3>{item.title}</h3>
+                        </a>
+                      ) : (
+                        <h3>{item.title}</h3>
+                      )}
                       <p>
                         <Rich text={item.body} />
                       </p>
-                    </>
-                  );
-                  return (
-                    <li key={item.title} className="guide-card">
-                      {href ? <a href={href}>{card}</a> : card}
                     </li>
                   );
                 })}
@@ -81,7 +85,7 @@ export default function ScanGuidesPage({
             <section className="prose-section" id={directory.id}>
               <h2>{directory.title}</h2>
               {directory.body ? <p>{directory.body}</p> : null}
-              <CopyTable table={directory.table} />
+              <CopyTable table={directory.table} language={config.language} />
             </section>
           ) : null}
           {rest.map((s) => (
@@ -92,12 +96,12 @@ export default function ScanGuidesPage({
           ))}
           {content.faq && content.faq.length > 0 ? (
             <section className="prose-section" id="faq">
-              <h2>常见问题</h2>
+              <h2>{uiStringsFor(config.language).faqTitle}</h2>
               <FaqList faq={content.faq} />
             </section>
           ) : null}
           <p className="tool-return">
-            <a href="/#scan-tool">打开扫描工具 →</a>
+            <a href="/#scan-tool">{uiStringsFor(config.language).toolReturnLine}</a>
           </p>
         </div>
       </main>

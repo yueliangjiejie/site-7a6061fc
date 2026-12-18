@@ -1,11 +1,11 @@
 {
-  "title": "Scanbot SDK 评测：商业文档扫描 SDK - 扫描工具",
-  "description": "Scanbot SDK 是面向企业的商业文档扫描 SDK：商业授权按年报价、价格不公开，数据默认在端侧离线处理。本页说清集成成本与选型建议，先在浏览器里试扫描效果。",
-  "h1": "Scanbot SDK 评测：商业文档扫描 SDK",
-  "heroText": "Scanbot SDK 是面向企业客户的商业文档扫描 SDK，主打自动拍摄、用户引导、图像滤镜、文档质量分析等成熟能力，默认处理在设备端离线完成。本页从授权计费、集成成本和数据边界三方面说清它适合谁。",
+  "title": "Scanbot SDK Review: A Commercial Document-Scanning SDK - Scan PDF Online",
+  "description": "Scanbot SDK is a commercial document-scanning SDK for enterprises: commercial licensing quoted annually with no public prices, and data processed offline on-device by default. This page clarifies integration cost and selection advice — try the scan quality in your browser first.",
+  "h1": "Scanbot SDK Review: A Commercial Document-Scanning SDK",
+  "heroText": "Scanbot SDK is a commercial document-scanning SDK for enterprise customers, built around mature capabilities like auto-capture, user guidance, image filters and document quality analysis, with processing done offline on the device by default. This page clarifies who it suits across three angles: licensing and billing, integration cost, and data boundaries.",
   "ctas": [
     {
-      "label": "看个人免费方案",
+      "label": "See the personal free option",
       "href": "/",
       "primary": true
     }
@@ -13,21 +13,21 @@
   "sections": [
     {
       "id": "at-a-glance",
-      "title": "一眼看清：与开源库 jscanify 的决策差异",
-      "body": "两张评测页各有分工：jscanify 评测页讲开源库本身的能力与边界，这一页只回答选型问题——什么情况下商业 SDK 才值得进采购清单。jscanify 一侧的详细事实以[本站 jscanify 评测页](/scan-guides/jscanify/)为准，下面只把决策要看的几件事并排放在一起。",
+      "title": "At a glance: the decision differences vs the open-source library jscanify",
+      "body": "The two review pages divide the work: the jscanify review page covers the open-source library's own capabilities and limits, while this page answers only the selection question — under what circumstances a commercial SDK earns a place on the procurement list. For detailed facts on the jscanify side, [this site's jscanify review page](/scan-guides/jscanify/) is the reference; below, only the things a decision turns on are placed side by side.",
       "table": {
-        "caption": "Scanbot SDK 与 jscanify 决策对照",
+        "caption": "Scanbot SDK vs jscanify decision comparison",
         "columns": [
-          "决策点",
+          "Decision point",
           "Scanbot SDK",
           "jscanify"
         ],
         "rows": [
           {
             "cells": [
-              "费用与授权",
-              "商业授权：固定年费、按用例报价，无公开标价",
-              "免费开源，无授权费"
+              "Cost and licensing",
+              "Commercial license: fixed annual fee, quoted per use case, no public price list",
+              "Free and open source, no license fee"
             ],
             "status": "working",
             "recordKey": "scanbot-sdk",
@@ -36,9 +36,9 @@
           },
           {
             "cells": [
-              "试用",
-              "7 天自助试用许可，无需登录或邮箱",
-              "浏览器直接跑官方示例"
+              "Trial",
+              "7-day self-service trial license, no login or email required",
+              "Run the official demo directly in the browser"
             ],
             "status": "working",
             "recordKey": "scanbot-sdk",
@@ -47,9 +47,9 @@
           },
           {
             "cells": [
-              "数据处理",
-              "默认端侧离线（100% 离线、无使用追踪）",
-              "本地运算，图像不离开设备"
+              "Data handling",
+              "Offline on-device by default (100% offline, no usage tracking)",
+              "Local computation; images never leave the device"
             ],
             "status": "working",
             "recordKey": "scanbot-sdk",
@@ -58,9 +58,9 @@
           },
           {
             "cells": [
-              "开箱能力",
-              "拍摄引导、质量分析、滤镜与成片导出成套给到",
-              "只做纸张检测与校正，界面和导出都要自建"
+              "Out-of-the-box capabilities",
+              "Capture guidance, quality analysis, filters and finished-file export delivered as a set",
+              "Only paper detection and correction; interface and export are built yourself"
             ],
             "status": "working",
             "recordKey": "scanbot-sdk",
@@ -69,9 +69,9 @@
           },
           {
             "cells": [
-              "适合谁",
-              "要把扫描做进商业产品的团队",
-              "做原型或内部工具的开发者"
+              "Who it suits",
+              "Teams embedding scanning into a commercial product",
+              "Developers building prototypes or internal tools"
             ],
             "status": "working",
             "recordKey": "scanbot-sdk",
@@ -84,62 +84,62 @@
     },
     {
       "id": "licensing",
-      "title": "授权与计费模式：按什么付费",
-      "body": "Scanbot SDK 商业授权按固定年费计，扫描次数不限，报价按用例和接入的应用数量定制。Scanbot SDK 价格不公开：官网没有标价页，报价要走官方销售，签的是企业授权合同，不是按月订阅。评估采购时，把预算模型建立在「一次年费、覆盖全量扫描」上，而不是按张计费。"
+      "title": "Licensing and billing model: what you pay for",
+      "body": "Scanbot SDK's commercial license is charged as a fixed annual fee with the scan volume set in each contract; quotes are customized per use case and the number of apps integrated. Scanbot SDK prices are not public: the website has no price page, quotes go through official sales, and what you sign is an enterprise license agreement, not a monthly subscription. When budgeting procurement, build the model on \"one annual fee covering all scans\", not per-page billing."
     },
     {
       "id": "integration",
-      "title": "集成成本与平台支持",
-      "body": "对工程团队来说，真正的成本大头不是授权费，而是集成投入：决策差异一节列出的开箱能力把拍摄引导、复核和滤镜界面直接给到，能明显缩短集成路径。平台覆盖 Android、iOS、Windows、网页端、React Native、Flutter 和服务器端，见官方对比页的平台清单。注意服务器端部署属于另一条处理路径：这一档会把文件发送到服务器处理，与默认端侧部署的隐私界线不同，选型时要分开核对。"
+      "title": "Integration cost and platform support",
+      "body": "For engineering teams the biggest cost is not the license fee but integration effort: the out-of-the-box capabilities listed under the decision differences deliver capture guidance, review and filter interfaces directly and noticeably shorten the integration path. Platform coverage spans Android, iOS, Windows, the web, React Native, Flutter and server-side — see the platform list on the official comparison page. Note that server-side deployment is a separate processing path: that tier sends files to a server for processing, a different privacy boundary from the default on-device deployment, so verify it separately when selecting."
     },
     {
       "id": "data-privacy",
-      "title": "数据是否上传：端侧与云的界线",
-      "body": "Scanbot SDK 数据隐私的口径要分层说：默认部署处理发生在端侧，官方对比页说明它是 100% 离线处理、无使用追踪，默认集成中文档图像不经过云端服务器——做合规评估时，这条声明可以直接拿去核对。但它的平台清单里包含服务器端部署，那一档会把文件发送到服务器处理，界线以你接入的部署方式为准，不能一刀切说「文件全程不离开设备」。本站工具的分层口径一致：免费层识别在浏览器内完成，文件不上传；专业版云端识别会把页面图像发送至服务器。与开源的 jscanify 相比，两者默认部署都不上传；差别不在隐私，而在能力与授权。"
+      "title": "Is data uploaded: the on-device vs cloud boundary",
+      "body": "Scanbot SDK's data privacy story has to be told in layers: in the default deployment, processing happens on the device — the official comparison page states it is 100% offline processing with no usage tracking, and in the default integration document images never pass through cloud servers — a claim you can check directly in a compliance review. But its platform list includes server-side deployment, and that tier sends files to a server for processing; the boundary follows the deployment you integrate, so a blanket \"files never leave the device\" claim would be wrong. This site's tools use the same layered approach: free-tier recognition runs in the browser and files are not uploaded; the Pro plan's cloud recognition sends page images to a server. Compared with open-source jscanify, neither default deployment uploads anything; the difference is not privacy but capability and licensing."
     },
     {
       "id": "who-it-is-for",
-      "title": "适合谁、不适合谁",
-      "body": "如果你在给自己的产品加扫描能力，Scanbot SDK 是值得认真评估的商业方案：7 天试用无需登录或邮箱，跑通评估流程后再进采购。如果你只是想把一份文件拍成扫描件，它的企业定位就绕远了：[扫描工具](/)把同类端侧处理做成了现成页面，打开就能自动裁边、校正和增强，[导出成无水印的多页 PDF](/image-to-pdf/)。",
+      "title": "Who it suits, who it does not",
+      "body": "If you are adding scanning to your own product, Scanbot SDK is a commercial option worth serious evaluation: the 7-day trial needs no login or email, so run the evaluation through before procurement. If you just want to turn one document into a scan, its enterprise positioning is the long way round: [Scan PDF Online](/) turns the same kind of on-device processing into a ready page — open it and get automatic cropping, correction and enhancement, and [export a watermark-free multi-page PDF](/image-to-pdf/).",
       "items": [
         {
-          "title": "值得买它的团队",
-          "body": "要把扫描做进面向客户的商业产品、需要成套界面与质量分析、需要技术支持兜底的工程团队。"
+          "title": "Teams worth buying it",
+          "body": "Engineering teams embedding scanning into a customer-facing commercial product, who need a complete interface and quality analysis set and technical support as a safety net."
         },
         {
-          "title": "不值得买的场景",
-          "body": "个人偶尔扫一份文件，或者只想验证扫描效果：先用免费的浏览器工具，结论一样可靠，成本为零。"
+          "title": "Cases not worth buying",
+          "body": "An individual occasionally scanning one document, or someone only verifying scan quality: use the free browser tool first — the conclusion is just as reliable and the cost is zero."
         }
       ]
     },
     {
       "id": "try-first",
-      "title": "试用路径：先在浏览器里试扫描效果",
-      "body": "评估 SDK 本身走官方渠道：7 天自助试用许可，无需登录或邮箱，接入项目即可跑通。但如果你要判断的只是「扫描效果值不值这个授权」，先不用装任何东西——打开[本站的浏览器扫描工具](/#scan-tool)，拍一张真实文档，当场看裁边、校正和增强的成片质量。同一类端侧处理在浏览器里就能实测，测完再决定要不要把扫描能力做进产品。",
+      "title": "Trial path: test the scan quality in your browser first",
+      "body": "To evaluate the SDK itself, go through official channels: a 7-day self-service trial license, no login or email, and it runs as soon as it is wired into a project. But if all you are judging is whether the scan quality is worth the license, install nothing yet — open [this site's browser scanning tool](/#scan-tool), photograph a real document, and see the finished quality of cropping, correction and enhancement on the spot. The same kind of on-device processing can be tested right in the browser; test it, then decide whether to build scanning into your product.",
       "items": [
         {
-          "title": "评估后想立即试效果",
-          "body": "想立即试效果，用站内浏览器扫描工具实测扫描质量：打开[本站浏览器扫描工具](/#scan-tool)，拍一张真实文档，当场看自动裁边、透视校正和增强后的成片质量，测完再决定是否把扫描能力做进产品。"
+          "title": "Want to test the quality right after the evaluation",
+          "body": "To test the quality immediately, measure it with the site's browser scanning tool: open [the browser scanning tool](/#scan-tool), photograph a real document, and see the finished quality of automatic cropping, perspective correction and enhancement on the spot, then decide whether to build scanning into your product."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "个人用户能用 Scanbot SDK 吗？",
-      "answer": "能试用：官方提供 7 天自助试用许可，无需登录或邮箱。但它是企业授权产品，个人只想扫一份文件不值得走这条路——先用[浏览器扫描工具](/#scan-tool)免费试效果更合适。"
+      "question": "Can individual users use Scanbot SDK?",
+      "answer": "You can trial it: the official 7-day self-service trial license needs no login or email. But it is an enterprise-licensed product, and an individual who just wants to scan one document should not take this route — trying the [browser scanning tool](/#scan-tool) free first is the better fit."
     },
     {
-      "question": "Scanbot SDK 的文件会不会传到云端？",
-      "answer": "分层看：默认端侧部署不会上传——官方对比页说明它是 100% 离线处理、无使用追踪，文档图像不经过云端服务器；服务器端部署属于云端处理，会把文件发送到服务器。"
+      "question": "Is Scanbot SDK data uploaded?",
+      "answer": "Layer by layer: the default on-device deployment does not upload — the official comparison page states it is 100% offline processing with no usage tracking and document images never pass through cloud servers; server-side deployment is cloud processing and does send files to a server."
     },
     {
-      "question": "Scanbot SDK 能接进哪些平台？",
-      "answer": "官方对比页列出的平台覆盖 Android、iOS、Windows、网页端、React Native、Flutter 和服务器端，逐项见上方「集成成本与平台支持」一节。"
+      "question": "Which platforms does Scanbot SDK support?",
+      "answer": "The platforms listed on the official comparison page cover Android, iOS, Windows, the web, React Native, Flutter and server-side, item by item in the \"Integration cost and platform support\" section above."
     },
     {
-      "question": "Scanbot SDK 还是 jscanify：采购分界在哪",
-      "answer": "看阶段：做原型验证选免费开源的 jscanify；要把扫描做成正式产品功能、在意集成速度和技术支持时，Scanbot SDK 的商业授权才划算。决策依据见上方「一眼看清」一节，jscanify 的详情见[本站评测页](/scan-guides/jscanify/)。"
+      "question": "Scanbot SDK or jscanify — how to choose?",
+      "answer": "By stage: for prototype validation pick the free, open-source jscanify; when scanning becomes a formal product feature and integration speed and technical support matter, Scanbot SDK's commercial license pays off. The decision factors are in the \"At a glance\" section above, and jscanify details are in [this site's review page](/scan-guides/jscanify/)."
     }
   ],
   "dateModified": "2026-12-12",
@@ -148,14 +148,14 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "Scanbot SDK 评测：商业文档扫描 SDK",
+        "headline": "Scanbot SDK Review: A Commercial Document-Scanning SDK",
         "author": {
           "@type": "Organization",
-          "name": "扫描工具"
+          "name": "Scan PDF Online"
         },
         "publisher": {
           "@type": "Organization",
-          "name": "扫描工具"
+          "name": "Scan PDF Online"
         },
         "url": "https://site.example/scan-guides/scanbot-sdk/",
         "dateModified": "2026-12-12"
@@ -165,34 +165,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "个人用户能用 Scanbot SDK 吗？",
+            "name": "Can individual users use Scanbot SDK?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "能试用：官方提供 7 天自助试用许可，无需登录或邮箱。但它是企业授权产品，个人只想扫一份文件不值得走这条路。"
+              "text": "You can trial it: the official 7-day self-service trial license needs no login or email. But it is an enterprise-licensed product, and an individual who just wants to scan one document should not take this route."
             }
           },
           {
             "@type": "Question",
-            "name": "Scanbot SDK 的文件会不会传到云端？",
+            "name": "Is Scanbot SDK data uploaded?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "分层看：默认端侧部署不会上传——官方对比页说明它是 100% 离线处理、无使用追踪，文档图像不经过云端服务器；服务器端部署会把文件发送到服务器。"
+              "text": "Layer by layer: the default on-device deployment does not upload — the official comparison page states it is 100% offline processing with no usage tracking and document images never pass through cloud servers; server-side deployment sends files to a server."
             }
           },
           {
             "@type": "Question",
-            "name": "Scanbot SDK 能接进哪些平台？",
+            "name": "Which platforms does Scanbot SDK support?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "官方对比页列出的平台覆盖 Android、iOS、Windows、网页端、React Native、Flutter 和服务器端。"
+              "text": "The platforms listed on the official comparison page cover Android, iOS, Windows, the web, React Native, Flutter and server-side."
             }
           },
           {
             "@type": "Question",
-            "name": "Scanbot SDK 还是 jscanify：采购分界在哪",
+            "name": "Scanbot SDK or jscanify — how to choose?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "看阶段：做原型验证选免费开源的 jscanify；要把扫描做成正式产品功能、在意集成速度和技术支持时，Scanbot SDK 的商业授权才划算。"
+              "text": "By stage: for prototype validation pick the free, open-source jscanify; when scanning becomes a formal product feature and integration speed and technical support matter, Scanbot SDK's commercial license pays off."
             }
           }
         ]

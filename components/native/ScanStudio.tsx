@@ -131,6 +131,7 @@ export default function ScanStudio({ language }: { language: string }) {
   // 云端识别密钥未接入时为 true：这是受控的未连接状态，不是错误。
   const [ocrGate, setOcrGate] = useState(false);
   const [dragOver, setDragOver] = useState(false);
+  const [usedSample, setUsedSample] = useState(false);
   // 输出设置默认收起为「更多选项」折叠组：常用项只有选图、开始扫描与结果/下载，
   // 这些不常用设置仍在 DOM 中（原生监听兜底不变），访客需要时自行展开。
   const [openMore, setOpenMore] = useState(false);
@@ -416,44 +417,83 @@ export default function ScanStudio({ language }: { language: string }) {
   const runOcr = async () => {
     if (!ocrFile || ocrPhase === "working") return;
     setOcrPhase("working");
+    // 先清掉上一轮的提示与 ocrGate，避免旧状态顶着新请求显示。
     setOcrMsg(null);
-    try {
-      // 先问 /api/ocr/status（200）：密钥未配置就不打 /api/ocr，
-      // 页面不会发出一个注定 503 的请求。
-      const st = await fetch("/api/ocr/status");
-      if (st.ok) {
-        const sj = (await st.json()) as { connected?: boolean };
-        if (!sj.connected) {
-          setOcrGate(true);
-          setOcrMsg(t.ocrCloudNote);
-          setOcrPhase("success");
-          return;
-        }
-      }
-      const fd = new FormData();
-      fd.append("file", ocrFile);
-      const res = await fetch("/api/ocr", { method: "POST", body: fd });
-      if (res.status === 503) {
-        // /api/ocr 只在密钥缺失时回 503 api_key_missing：归入未连接状态，
-        // 不当作工具出错。
-        setOcrGate(true);
-        setOcrMsg(t.ocrCloudNote);
-        setOcrPhase("success");
-        return;
-      }
-      if (!res.ok) {
-        setOcrMsg(t.ocrCloudNote);
-        setOcrPhase("error");
-        return;
-      }
-      const data = (await res.json()) as { text?: string };
-      setOcrMsg(data.text ?? t.ocrCloudNote);
-      setOcrPhase("success");
-    } catch {
+    setOcrGate(false);
+    // 只有 /api/ocr/status 明确 connected===true 才发图片；其余每种结果
+    // 都给一条本语言的说明，绝不当作识别成功。
+    const notConnected = () => {
       setOcrGate(true);
       setOcrMsg(t.ocrCloudNote);
-      setOcrPhase("success");
+      setOcrPhase("idle");
+    };
+    const failed = (msg: string) => {
+      setOcrGate(false);
+      setOcrMsg(msg);
+      setOcrPhase("error");
+    };
+    let st: Response;
+    try {
+      st = await fetch("/api/ocr/status");
+    } catch {
+      notConnected();
+      return;
     }
+    if (!st.ok) {
+      notConnected();
+      return;
+    }
+    let connected = false;
+    try {
+      const sj = (await st.json()) as { connected?: boolean };
+      connected = sj.connected === true;
+    } catch {
+      connected = false;
+    }
+    if (!connected) {
+      notConnected();
+      return;
+    }
+    const fd = new FormData();
+    // 后端 /api/ocr 读 formData.get("image")：字段名必须一致，
+    // 且只 append 一次，Content-Type 交给 fetch 按带 boundary 的 multipart 写。
+    fd.append("image", ocrFile);
+    let res: Response;
+    try {
+      res = await fetch("/api/ocr", { method: "POST", body: fd });
+    } catch {
+      failed(t.ocrFailed);
+      return;
+    }
+    if (res.status === 503) {
+      // /api/ocr 只在密钥缺失时回 503 api_key_missing：归入未连接状态，
+      // 不当作工具出错。
+      notConnected();
+      return;
+    }
+    if (res.status === 401 || res.status === 403) {
+      failed(t.ocrDenied);
+      return;
+    }
+    if (!res.ok) {
+      failed(t.ocrFailed);
+      return;
+    }
+    let text = "";
+    try {
+      const data = (await res.json()) as { text?: string };
+      text = (data.text ?? "").trim();
+    } catch {
+      failed(t.ocrFailed);
+      return;
+    }
+    if (!text) {
+      failed(t.ocrEmpty);
+      return;
+    }
+    setOcrGate(false);
+    setOcrMsg(text);
+    setOcrPhase("success");
   };
 
   // 试试示例：取一张站点自带的公有领域示例图，作为访客的输入。
@@ -463,6 +503,7 @@ export default function ScanStudio({ language }: { language: string }) {
       const res = await fetch(src);
       const blob = await res.blob();
       await addFiles([new File([blob], src.split("/").pop() ?? "example.jpg", { type: "image/jpeg" })]);
+      setUsedSample(true);
     } catch {
       /* 网络失败时访客仍可手动选文件，不打断 */
     }
@@ -515,8 +556,8 @@ export default function ScanStudio({ language }: { language: string }) {
         data-state={scanPhase}
       >
         <div className="tool-scope">
-          <label
-            className={`dropzone${dragOver ? " is-over" : ""}`}
+          <div
+            className={`dropzone${dragOver ? " is-over" : ""}${pages.length > 0 ? " compact" : ""}`}
             onDragOver={(e) => {
               e.preventDefault();
               setDragOver(true);
@@ -528,35 +569,63 @@ export default function ScanStudio({ language }: { language: string }) {
               addFiles(e.dataTransfer.files);
             }}
           >
-            <input
-              ref={inputRef}
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              multiple
-              data-tool-input="pages"
-              className="file-input"
-              onChange={(e) => {
-                if (e.target.files) addFiles(e.target.files);
-                // keep the selection: the file list stays readable afterwards and a re-pick of the same files fires again
-              }}
-            />
-            <svg className="dropzone-icon" width="30" height="30" viewBox="0 0 26 26" fill="none" aria-hidden="true">
-              <path
-                d="M2 7V4a2 2 0 0 1 2-2h3M19 2h3a2 2 0 0 1 2 2v3M24 19v3a2 2 0 0 1-2 2h-3M7 24H4a2 2 0 0 1-2-2v-3"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-              />
-              <path d="M13 7v9m0 0-3.5-3.5M13 16l3.5-3.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            {pages.length === 0 ? (
+              <svg className="dropzone-icon" width="30" height="30" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+                <path
+                  d="M2 7V4a2 2 0 0 1 2-2h3M19 2h3a2 2 0 0 1 2 2v3M24 19v3a2 2 0 0 1-2 2h-3M7 24H4a2 2 0 0 1-2-2v-3"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                />
+                <path d="M13 7v9m0 0-3.5-3.5M13 16l3.5-3.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            ) : null}
             <span className="dropzone-title">{pages.length > 0 ? t.filesChosen(pages.length) : t.dropTitle}</span>
-            <span className="dropzone-hint">{t.dropHint}</span>
+            {pages.length === 0 ? (
+              <>
+                <span className="dropzone-format">{t.dropFormatHint}</span>
+                <span className="dropzone-hint">{t.dropHint}</span>
+              </>
+            ) : null}
             <span className="guide-frame" data-guide-frame={preset === "passport" ? "td3" : "off"} aria-hidden="true" />
             {preset === "passport" ? <span className="frame-hint">{t.guideFrameHint}</span> : null}
-            <span className="choose-file btn btn-secondary btn-sm">
-              {pages.length > 0 ? t.rechoose : t.chooseFiles}
+            <span className="dropzone-actions">
+              <label className="choose-file btn btn-primary">
+                <input
+                  ref={inputRef}
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  multiple
+                  data-tool-input="pages"
+                  className="file-input"
+                  onChange={(e) => {
+                    if (e.target.files) addFiles(e.target.files);
+                    // keep the selection: the file list stays readable afterwards and a re-pick of the same files fires again
+                  }}
+                />
+                {pages.length > 0 ? t.rechoose : t.chooseFiles}
+              </label>
+            {/* 独立的相机入口：手机上直接调起后置摄像头，无相机的设备仍走同一 addFiles 选图。 */}
+              <label className="camera-file btn btn-secondary">
+                <input
+                  type="file"
+                  accept="image/*"
+                  capture="environment"
+                  className="file-input"
+                  aria-label={t.useCamera}
+                  onChange={(e) => {
+                    if (e.target.files) addFiles(e.target.files);
+                    e.target.value = "";
+                  }}
+                />
+                <svg className="camera-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 8h3l2-3h6l2 3h3v11H4V8Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+                  <circle cx="12" cy="13" r="3.5" stroke="currentColor" strokeWidth="2" />
+                </svg>
+                {t.useCamera}
+              </label>
             </span>
-          </label>
+          </div>
 
           {error ? (
             <p className="tool-error" role="alert">
@@ -615,6 +684,29 @@ export default function ScanStudio({ language }: { language: string }) {
             ) : null}
             {pages.length > 0 ? (
               <div className="tool-actions">
+                <button
+                  type="button"
+                  className="btn btn-primary btn-lg"
+                  data-jtbd-action=""
+                  aria-disabled={composing}
+                  onClick={compose}
+                >
+                  {primaryLabel}
+                </button>
+                {pdfUrl ? (
+                  <a
+                    className="btn btn-secondary btn-lg"
+                    download={exportInfo?.kind === "passport" ? "passport.pdf" : "scan.pdf"}
+                    href={pdfUrl}
+                  >
+                    {t.downloadPdf}
+                  </a>
+                ) : null}
+                {jpgUrls.map((j, i) => (
+                  <a key={j.url} className="btn btn-secondary btn-lg" download={j.name} href={j.url}>
+                    {i === 0 ? t.downloadJpg : `${t.downloadJpg} · ${i + 1}`}
+                  </a>
+                ))}
                 <button type="button" className="btn btn-secondary" onClick={downloadAll}>
                   {t.downloadAll}
                 </button>
@@ -622,18 +714,31 @@ export default function ScanStudio({ language }: { language: string }) {
             ) : null}
           </div>
 
-          <div className="example-row">
-            <button type="button" className="btn btn-secondary btn-sm" data-shipsite-example="" onClick={loadExample}>
-              {t.exampleLoad}
-            </button>
-            <p className="example-credit" data-shipsite-example-credit="">
-              {t.creditPre}
-              <a href="https://commons.wikimedia.org/wiki/Main_Page" target="_blank" rel="noreferrer">
-                {t.creditLink}
-              </a>
-              {t.creditPost}
-            </p>
-          </div>
+          {pages.length === 0 && scanPhase !== "working" ? (
+            <div className="example-row example-row-empty">
+              <button type="button" className="btn btn-secondary btn-sm" data-shipsite-example="" onClick={loadExample}>
+                {t.exampleLoad}
+              </button>
+              {/* 空页时的主导出入口：点了走 compose 的 errNoPages 提示，不静默失败。 */}
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                data-jtbd-action=""
+                onClick={compose}
+              >
+                {t.composeReady}
+              </button>
+              {usedSample ? (
+                <p className="example-credit" data-shipsite-example-credit="">
+                  {t.creditPre}
+                  <a href="https://commons.wikimedia.org/wiki/Main_Page" target="_blank" rel="noreferrer">
+                    {t.creditLink}
+                  </a>
+                  {t.creditPost}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
           <div className="pdf-settings">
             <details
               className="more-options"
@@ -691,33 +796,6 @@ export default function ScanStudio({ language }: { language: string }) {
                 </label>
               </div>
             </details>
-            <button
-              type="button"
-              className="btn btn-primary btn-lg"
-              data-jtbd-action=""
-              aria-disabled={composing}
-              onClick={compose}
-            >
-              {primaryLabel}
-            </button>
-            {pdfUrl ? (
-              <a
-                className="btn btn-secondary btn-lg"
-                download={exportInfo?.kind === "passport" ? "passport.pdf" : "scan.pdf"}
-                href={pdfUrl}
-              >
-                {t.downloadPdf}
-              </a>
-            ) : null}
-            {jpgUrls.length > 0 ? (
-              <div className="export-links">
-                {jpgUrls.map((j, i) => (
-                  <a key={j.url} className="btn btn-secondary btn-lg" download={j.name} href={j.url}>
-                    {i === 0 ? t.downloadJpg : `${t.downloadJpg} · ${i + 1}`}
-                  </a>
-                ))}
-              </div>
-            ) : null}
             {composing ? (
               <div className="tool-progress">
                 <div
@@ -807,6 +885,8 @@ export default function ScanStudio({ language }: { language: string }) {
         </div>
       </div>
     </form>
+      <details className="ocr-fold">
+        <summary>{t.ocrFoldSummary}</summary>
       <div className="ocr-strip" data-instrument="" data-capability="cloud-ocr" data-operation="tool-spec" data-state={ocrPhase} data-cloud-panel="" data-tool-blocker={ocrGate ? "api_key_missing" : undefined}>
         <p className="ocr-strip-quota">{t.cloudQuota}</p>
         <p className="ocr-strip-title">{t.ocrTitle}</p>
@@ -855,6 +935,7 @@ export default function ScanStudio({ language }: { language: string }) {
           </p>
         ) : null}
       </div>
+      </details>
     </>
   );
 }

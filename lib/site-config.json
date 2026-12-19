@@ -254,7 +254,7 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Pricing – Scan PDF Online",
+      "title": "Pricing – Scan PDF Online | 扫描工具收费",
       "description": "Scanning is free with no watermark. The Pro plan adds high-accuracy cloud OCR with searchable PDF export — $3.99/month or $39.99/year, cancel anytime.",
       "index": true,
       "canonical": "/pricing/",

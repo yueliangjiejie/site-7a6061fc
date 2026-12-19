@@ -14,23 +14,23 @@
     {
       "id": "doc-type-list",
       "title": "Find the method by document type",
-      "body": "Different documents have different requirements: IDs must be complete, sharp and undistorted; receipts need every printed field readable; homework needs the page order intact and handwriting clear. If you are new to what makes a scan acceptable, read [how to scan documents with a phone](/shouji-saomiao/) first. To compare tools before choosing, read the [Document Scanner review](/scan-guides/document-scanner/), the [CamScanner review](/scan-guides/camscanner/) or our [feature-by-feature comparison](/vs-camscanner/) with it.",
+      "body": "Different documents have different requirements: IDs must be complete, sharp and undistorted; receipts need every printed field readable; homework needs the page order intact and handwriting clear. If you are new to what makes a scan acceptable, read [how to scan documents with a phone](/shouji-saomiao/) first. To compare tools before choosing, read the [Document Scanner review](/scan-guides/document-scanner/), the [CamScanner review](/scan-guides/camscanner/) or our [feature-by-feature comparison](/vs-camscanner/) with it. Whatever the document, an acceptable scan shows the same four marks: all four corners inside the frame, text still sharp when you zoom in, the page neither stretched nor keystoned, and no glare over a critical field. If a shot fails one of these, reshoot it before export instead of trying to fix it afterwards — that one habit removes most rejections. Each guide below states the pass bar for its material and points to the tool step that produces it.",
       "items": [
         {
           "title": "ID card scans",
-          "body": "ID scans are used for registrations, applications and identity checks. The guide covers how to shoot both sides, black-and-white vs. color, how to keep the aspect ratio right, and the full method for producing an accepted scan from your phone. See [how to scan an ID card](/scan-guides/shenfen-zheng/)."
+          "body": "ID scans are used for registrations, applications and identity checks. The guide covers how to shoot both sides, black-and-white vs. color, how to keep the aspect ratio right, and the full method for producing an accepted scan from your phone. See [how to scan an ID card](/scan-guides/shenfen-zheng/). Pass bar: both sides complete, the portrait and ID number readable after zooming, no glare over the chip or photo, exported at the ratio the recipient names."
         },
         {
           "title": "Receipt and invoice scans",
-          "body": "For expense reimbursement, what matters is that the receipt number, amount and issuer are clearly readable and survive printing. The guide covers both VAT e-invoice screenshots and photographed paper receipts. See [how to scan a receipt](/scan-guides/fapiao/)."
+          "body": "For expense reimbursement, what matters is that the receipt number, amount and issuer are clearly readable and survive printing. The guide covers both VAT e-invoice screenshots and photographed paper receipts. See [how to scan a receipt](/scan-guides/fapiao/). Pass bar: the receipt number, date, amount and issuer all legible in the photo, and the paper flat enough that the print stays crisp when the file is printed again."
         },
         {
           "title": "Student homework",
-          "body": "A whole workbook should be merged into one file in page order. The guide covers a fixed camera position, squaring each page, photographing page by page and merging into one PDF — multi-page batch scanning in one go. See [how to scan homework](/scan-guides/zuoye/)."
+          "body": "A whole workbook should be merged into one file in page order. The guide covers a fixed camera position, squaring each page, photographing page by page and merging into one PDF — multi-page batch scanning in one go. See [how to scan homework](/scan-guides/zuoye/). Pass bar: every page present and in order, handwriting and teacher marks crisp, no page half out of frame — merge only after the last page passes."
         },
         {
           "title": "Contract scans",
-          "body": "Onboarding, rentals, expenses and archiving often require a scanned contract. The guide covers shooting method, edge cropping and straightening, clarity enhancement and merging into one PDF, with stamp and signature pages handled separately. See [how to scan a contract](/scan-guides/hetong/)."
+          "body": "Onboarding, rentals, expenses and archiving often require a scanned contract. The guide covers shooting method, edge cropping and straightening, clarity enhancement and merging into one PDF, with stamp and signature pages handled separately. See [how to scan a contract](/scan-guides/hetong/). Pass bar: every page complete to its edges, stamps and signatures not cropped, pages exported in reading order so the file reads like the paper copy."
         }
       ],
       "table": {
@@ -109,27 +109,27 @@
     {
       "id": "general-tips",
       "title": "General tips for photo-to-PDF scanning",
-      "body": "Whatever you scan, image quality is decided at the camera; the tool only straightens and enhances. Get these five points right and the scan is ready to submit.",
+      "body": "Whatever you scan, image quality is decided at the camera; the tool only straightens and enhances. Get these five points right and the scan is ready to submit. Treat the five points as the checklist you run before every export: light, framing, order, field check, format. Fix any failure at the camera — a reshoot takes ten seconds, a rejected scan costs a day.",
       "steps": [
         {
           "title": "Even light, no shadows",
-          "body": "Shoot in bright, diffused light and keep your hand or phone from casting a shadow on the page; tilt laminated cards slightly to avoid white glare spots."
+          "body": "Shoot in bright, diffused light and keep your hand or phone from casting a shadow on the page; tilt laminated cards slightly to avoid white glare spots. Daylight beside a window is the most even indoor source; with a lamp, put it to the side of the page rather than over it so shadows fall off the paper."
         },
         {
           "title": "Square the page and fill the frame",
-          "body": "Put the paper on a plain background with a little space around all four edges. The tool auto-crops and corrects perspective, so a slightly tilted shot still straightens — but squaring it keeps more of the edges."
+          "body": "Put the paper on a plain background with a little space around all four edges. The tool auto-crops and corrects perspective, so a slightly tilted shot still straightens — but squaring it keeps more of the edges. Hold the phone so the page edges run parallel with the screen edges — that one alignment does most of the perspective correction before the tool even starts."
         },
         {
           "title": "One page per shot, keep the order",
-          "body": "Photograph multi-page documents in sequence. When merging, use the [image-to-PDF tool](/image-to-pdf/) to combine shots into one file in page order — built for batch scanning."
+          "body": "Photograph multi-page documents in sequence. When merging, use the [image-to-PDF tool](/image-to-pdf/) to combine shots into one file in page order — built for batch scanning. Shoot a page, glance at the thumbnail, turn the page; finding a skipped or duplicated page after merging costs far more than checking as you go."
         },
         {
           "title": "Check the text before exporting",
-          "body": "After enhancement, zoom in on the critical fields: ID numbers, amounts, names. Where text must be machine-readable, this site can [recognize text with OCR](/ocr/) in the browser, in Simplified Chinese and English, with the file still never uploaded."
+          "body": "After enhancement, zoom in on the critical fields: ID numbers, amounts, names. Where text must be machine-readable, this site can [recognize text with OCR](/ocr/) in the browser, in Simplified Chinese and English, with the file still never uploaded. Zoom to 200% on the smallest line on the page: if you can read it there, the recipient's reviewer — and any OCR pass — can read it too."
         },
         {
           "title": "Pick the right output format",
-          "body": "Submissions usually want PDF; JPG suits archiving or pasting into a document. This site supports both, and exported files carry no watermark."
+          "body": "Submissions usually want PDF; JPG suits archiving or pasting into a document. This site supports both, and exported files carry no watermark. Unsure which format a submission system takes? PDF is the safe default: it keeps the page order and prints exactly as exported."
         }
       ]
     },
@@ -314,5 +314,6 @@
         "mainEntityOfPage": "https://site.example/scan-guides/"
       }
     ]
-  }
+  },
+  "dateModified": "2026-12-19"
 }

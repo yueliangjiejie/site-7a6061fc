@@ -14,38 +14,38 @@
     {
       "id": "shoot-steps",
       "title": "Three steps to a passing photo",
-      "body": "",
+      "body": "Three habits decide whether an ID card scan passes on the first try: the card sits on a surface its edges stand out from, the camera stays square to the card rather than at an angle, and no light reflects into the lens. Do these three and the automatic crop, perspective correction and enhancement have clean material to work with; skip one and no export setting can rescue the shot. Shoot both sides in the same session and the same spot, so the two images match in brightness and size.",
       "steps": [
         {
           "title": "Place it on a dark, flat surface",
-          "body": "Put the ID card on a dark desk or a sheet of dark paper so its edges separate clearly from the background and automatic cropping cuts accurately. Avoid reflective glass or light tablecloths."
+          "body": "Put the ID card on a dark desk or a sheet of dark paper so its edges separate clearly from the background and automatic cropping cuts accurately. Avoid reflective glass or light tablecloths. A dark notebook cover or a sheet of dark construction paper works; lay the card completely flat — a corner riding up on a card holder reads as a missing corner once cropped."
         },
         {
           "title": "Shoot straight down, not from far away",
-          "body": "Keep the phone parallel to the card and shoot from directly above, lens 10–15 cm away. The card should fill most of the frame with all four edges visible."
+          "body": "Keep the phone parallel to the card and shoot from directly above, lens 10–15 cm away. The card should fill most of the frame with all four edges visible. Tap the card on the screen to lock focus before shooting and take two or three shots in a row; keep the one where every character is crisp instead of trusting the first."
         },
         {
           "title": "Avoid glare and shadows",
-          "body": "Turn off lights that hit the card and let the light come from the side. Glare on the chip side is the most common reason ID card scans get sent back — reshoot from another angle and keep a spare."
+          "body": "Turn off lights that hit the card and let the light come from the side. Glare on the chip side is the most common reason ID card scans get sent back — reshoot from another angle and keep a spare. If the chip side keeps throwing a white spot whatever the angle, hold a sheet of plain paper above the card to soften the light, or shoot under a diffuse ceiling light rather than a desk lamp."
         }
       ]
     },
     {
       "id": "export-rules",
       "title": "Aspect ratio and both-sides requirements at export",
-      "body": "Most organizations receiving scans have explicit paper and page requirements; check the list before exporting and pass on the first try.",
+      "body": "Most organizations receiving scans have explicit paper and page requirements; check the list before exporting and pass on the first try. The checks below take under a minute and cover what reviewers actually reject scans for; run them in order, and when one fails, the fix is a reshoot, not an export tweak.",
       "items": [
         {
           "title": "Aspect ratio",
-          "body": "With no special instruction, export at A4 ratio with the ID card centered and margins all around. Where the original ratio is required, keep the card's own landscape ratio without stretching."
+          "body": "With no special instruction, export at A4 ratio with the ID card centered and margins all around. Where the original ratio is required, keep the card's own landscape ratio without stretching. Exporting at A4 with the card centered also leaves margin for the recipient's stamp or note; stretching a shot until the card fills the page is the fastest way to look like a doctored scan."
         },
         {
           "title": "Both sides on one page",
-          "body": "The common requirement is front on top and back below on the same page; some organizations want each side on its own page. Confirm which one they want before deciding to merge into one page or keep two."
+          "body": "The common requirement is front on top and back below on the same page; some organizations want each side on its own page. Confirm which one they want before deciding to merge into one page or keep two. When both sides share one page, keep a clear gap between them so no character from one side touches the other — reviewers zoom in, and a merged page that reads as one card gets queried."
         },
         {
           "title": "Orientation and sharpness",
-          "body": "Text must sit straight, and the portrait, address and expiry date must be readable when zoomed on screen. Reshoot anything blurred, corner-cut or warped — do not count on export to fix it."
+          "body": "Text must sit straight, and the portrait, address and expiry date must be readable when zoomed on screen. Reshoot anything blurred, corner-cut or warped — do not count on export to fix it. Check the portrait photo and the smallest line on the card — the validity period — at 200% zoom; when those two pass, the rest of the card passes with them."
         }
       ]
     },
@@ -92,5 +92,5 @@
       "name": "Scan PDF Online"
     }
   },
-  "dateModified": "2026-12-05"
+  "dateModified": "2026-12-19"
 }

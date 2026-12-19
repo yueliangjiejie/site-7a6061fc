@@ -719,10 +719,11 @@ export default function ScanStudio({ language }: { language: string }) {
               <button type="button" className="btn btn-secondary btn-sm" data-shipsite-example="" onClick={loadExample}>
                 {t.exampleLoad}
               </button>
-              {/* 空页时的主导出入口：点了走 compose 的 errNoPages 提示，不静默失败。 */}
+              {/* 空页时的主导出入口：点了走 compose 的 errNoPages 提示，不静默失败。
+                  面板的主操作放大成主按钮（example-cta），不再是小号次要按钮。 */}
               <button
                 type="button"
-                className="btn btn-secondary btn-sm"
+                className="btn btn-primary example-cta"
                 data-jtbd-action=""
                 onClick={compose}
               >

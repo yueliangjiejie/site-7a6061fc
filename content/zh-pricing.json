@@ -113,11 +113,11 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product",
+        "@type": "Service",
         "name": "扫描工具 专业版",
         "description": "在线文档扫描工具的付费方案：云端处理配额，无水印 PDF/JPG 输出。",
-        "brand": {
-          "@type": "Brand",
+        "provider": {
+          "@type": "Organization",
           "name": "扫描工具"
         },
         "offers": [

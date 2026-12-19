@@ -590,7 +590,7 @@ export default function ScanStudio({ language }: { language: string }) {
             <span className="guide-frame" data-guide-frame={preset === "passport" ? "td3" : "off"} aria-hidden="true" />
             {preset === "passport" ? <span className="frame-hint">{t.guideFrameHint}</span> : null}
             <span className="dropzone-actions">
-              <label className="choose-file btn btn-primary">
+              <label className="choose-file btn btn-secondary">{pages.length > 0 ? t.rechoose : t.chooseFiles}</label>
                 <input
                   ref={inputRef}
                   type="file"
@@ -603,9 +603,7 @@ export default function ScanStudio({ language }: { language: string }) {
                     // keep the selection: the file list stays readable afterwards and a re-pick of the same files fires again
                   }}
                 />
-                {pages.length > 0 ? t.rechoose : t.chooseFiles}
-              </label>
-            {/* 独立的相机入口：手机上直接调起后置摄像头，无相机的设备仍走同一 addFiles 选图。 */}
+              {/* 独立的相机入口：手机上直接调起后置摄像头，无相机的设备仍走同一 addFiles 选图。 */}
               <label className="camera-file btn btn-secondary">
                 <input
                   type="file"

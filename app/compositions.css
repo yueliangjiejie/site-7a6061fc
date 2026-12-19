@@ -341,20 +341,13 @@
   opacity: 0;
   overflow: hidden;
 }
+/* 390px 修复：整站只保留一个实心主按钮（加载页面后的「Export PDF」），
+   「Choose images」在各工具里一律用描边的 btn-secondary；底色/描边交给
+   btn-primary / btn-secondary 变体类，这里只留不冲突的形制。 */
 .choose-file {
-  min-height: 44px;
-  padding: 0 20px;
-  border: 0;
-  border-radius: var(--radius-ctl);
-  background: var(--accent);
-  color: #fff;
   font: inherit;
-  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
-}
-.choose-file:hover {
-  background: #1243ad;
 }
 .chosen-line,
 .small-note,

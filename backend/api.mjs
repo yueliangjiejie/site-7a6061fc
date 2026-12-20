@@ -1225,7 +1225,7 @@ const TEST_PRODUCT_PLANS = {
 // T("users") is always test_users, T("pay_orders") always test_pay_orders.
 const T = (name) => `test_${name}`;
 
-async function ensureTestTables(database) {
+export async function ensureTestTables(database) {
   // Mirrors the prod schemas (migrations/0001–0003), created lazily and
   // idempotently, in the isolated preview database / test_ tables only.
   for (const sql of [
@@ -1262,6 +1262,19 @@ async function ensureTestTables(database) {
       props TEXT,
       occurred_at TEXT NOT NULL,
       sid TEXT
+    )`,
+    // subscription.payment_succeeded accounting lives here: idempotent by
+    // (event_id, order_id) and fully separate from the webhook_events dedup
+    // markers, so a generic marker an older build already wrote can never
+    // block the charge from being back-filled on replay.
+    `CREATE TABLE IF NOT EXISTS ${T("payment_ledger")} (
+      event_id TEXT NOT NULL,
+      order_id TEXT,
+      plan TEXT,
+      amount_usd REAL,
+      currency TEXT,
+      recorded_at TEXT NOT NULL,
+      PRIMARY KEY (event_id, order_id)
     )`,
   ]) {
     await database.prepare(sql).run();
@@ -1312,6 +1325,112 @@ export async function grantTestEvent(database, event) {
   const type = typeof event?.eventType === "string" && event.eventType.trim() !== "" ? event.eventType : "";
   const eventId = typeof event?.eventId === "string" && event.eventId.trim() !== "" ? event.eventId : "";
   if (!type || !eventId) return json({ ok: true, test: true, ignored: "bad_envelope" });
+  const recordPayEvent = async (name, props) => {
+    await database
+      .prepare(`INSERT INTO ${T("shipsites_events")} (id, name, path, visitor_key, props, occurred_at) VALUES (?, ?, ?, ?, ?, ?)`)
+      .bind(funnelEventId(), name, "/api/pay/webhook-test", "webhook-test", JSON.stringify({ ...props, test: true }), nowIso())
+      .run();
+  };
+  // ── subscription.payment_succeeded: dedicated accounting branch, placed
+  // BEFORE the generic dedup lookup and BEFORE the product whitelist, and
+  // never using the seen/finish marker shortcut (orq_r9laa8mmwt /
+  // orq_rds1l6p16u / orq_rhiem2w1oz). A real Waffo payment_succeeded delivery
+  // carries only orderId / productName / currency / periodNumber /
+  // chargedAmount / listPrice.total — no productId, no billingPeriod, no
+  // planPrice — and may arrive BEFORE subscription.activated or AFTER the
+  // buyer canceled. A generic dedup marker an older build already wrote into
+  // webhook_events must not swallow the charge, so this branch's idempotency
+  // lives entirely in the isolated test_payment_ledger; the old marker row is
+  // never read, written, altered or deleted here.
+  if (type === "subscription.payment_succeeded") {
+    const cents = (value) => {
+      const n = Number(value);
+      return Number.isFinite(n) ? Math.round(n * 100) : NaN;
+    };
+    const charged = Number(data.chargedAmount ?? data.listPrice?.total ?? data.planPrice?.total);
+    const amountUsd = Number.isFinite(charged) ? charged : null;
+    const currency = String(data.currency || "").toUpperCase();
+    const paymentProductName = String(data.productName ?? "").trim();
+    // (a) The order may already exist (payment after checkout, after
+    // activation, or after cancel): its plan column is the source of truth.
+    const orderId = String(data.orderId ?? "").trim();
+    const order = orderId
+      ? await database.prepare(`SELECT plan, status FROM ${T("pay_orders")} WHERE provider_ref = ? LIMIT 1`).bind(orderId).first()
+      : null;
+    let plan = order ? order.plan ?? null : null;
+    const orderMatched = Boolean(order);
+    // (b) Without a matched order, map strictly by THIS event's own fields
+    // only: the exact known productName, chargedAmount == listPrice.total ==
+    // the tier's price, currency USD. Anything else (simulated samples,
+    // foreign products, unmatched) is acknowledged 200 ignored:unknown_product
+    // and writes NOTHING — no ledger row, no funnel event, no marker.
+    if (!order) {
+      const tuple =
+        paymentProductName === "Scan PDF Online Pro — Monthly"
+          ? { plan: "pro", cents: 399 }
+          : paymentProductName === "Scan PDF Online Pro — Annual"
+            ? { plan: "pro-annual", cents: 3999 }
+            : null;
+      if (
+        !tuple ||
+        cents(data.listPrice?.total) !== tuple.cents ||
+        cents(data.chargedAmount) !== tuple.cents ||
+        currency !== "USD"
+      ) {
+        return json({ ok: true, test: true, eventType: type, ignored: "unknown_product" });
+      }
+      plan = tuple.plan;
+    }
+    // Idempotency: a ledger key already present → dedup, nothing rewritten,
+    // no second funnel event. Reads only, so the response still reports the
+    // order's current state for reconciliation.
+    const ledgerKey = await database
+      .prepare(`SELECT amount_usd FROM ${T("payment_ledger")} WHERE event_id = ? AND order_id = ?`)
+      .bind(eventId, orderId)
+      .first();
+    let orderStatus = order ? order.status ?? null : null;
+    if (ledgerKey) {
+      // A replay: report the amount already on the ledger when this
+      // envelope itself carries no chargedAmount.
+      const recordedAmount = ledgerKey.amount_usd ?? null;
+      return json({
+        ok: true,
+        test: true,
+        eventType: type,
+        recorded: false,
+        dedup: true,
+        orderMatched,
+        orderStatus,
+        plan,
+        amountUsd: amountUsd ?? recordedAmount,
+      });
+    }
+    // Accounting only: the ledger row, the charge on the order (only a
+    // positive amount overwrites), and a pending/unpaid order marked paid —
+    // never a user, never a tier change, never period_end, never a reset of
+    // an active or canceled status.
+    await database
+      .prepare(`INSERT OR IGNORE INTO ${T("payment_ledger")} (event_id, order_id, plan, amount_usd, currency, recorded_at) VALUES (?, ?, ?, ?, ?, ?)`)
+      .bind(eventId, orderId, plan, amountUsd, currency || null, nowIso())
+      .run();
+    if (order && amountUsd !== null && amountUsd > 0) {
+      await database
+        .prepare(`UPDATE ${T("pay_orders")} SET amount_usd = ? WHERE provider_ref = ?`)
+        .bind(amountUsd, orderId)
+        .run();
+      if (order.status === "pending" || order.status === "unpaid") {
+        await database
+          .prepare(`UPDATE ${T("pay_orders")} SET status = 'paid' WHERE provider_ref = ? AND status IN ('pending', 'unpaid')`)
+          .bind(orderId)
+          .run();
+        orderStatus = "paid";
+      }
+    }
+    const props = { plan, amount_usd: amountUsd };
+    if (currency) props.currency = currency;
+    await recordPayEvent("payment", props);
+    return json({ ok: true, test: true, eventType: type, recorded: true, dedup: false, orderMatched, orderStatus, plan, amountUsd });
+  }
   // Dedup: check first, and write the marker only AFTER the event has
   // processed (see finish below). A throw must not leave a marker row, or
   // Waffo's retry would come back dedup:true and the event would be lost.
@@ -1392,12 +1511,6 @@ export async function grantTestEvent(database, event) {
     }
   }
 
-  const recordPayEvent = async (name, props) => {
-    await database
-      .prepare(`INSERT INTO ${T("shipsites_events")} (id, name, path, visitor_key, props, occurred_at) VALUES (?, ?, ?, ?, ?, ?)`)
-      .bind(funnelEventId(), name, "/api/pay/webhook-test", "webhook-test", JSON.stringify({ ...props, test: true }), nowIso())
-      .run();
-  };
   const checkoutRef = String(data.orderId || data.checkoutSessionId || "");
   const sessionRef = String(data.checkoutSessionId || "");
   const rawPeriodEnd =

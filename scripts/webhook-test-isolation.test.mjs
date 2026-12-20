@@ -11,7 +11,7 @@
 // Run: node scripts/webhook-test-isolation.test.mjs
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
-import { handleApi, grantTestEvent } from "../backend/api.mjs";
+import { handleApi, grantTestEvent, ensureTestTables } from "../backend/api.mjs";
 
 const TEST_STORE_ID = "STO_2Tfc9ulmYlKOBIvtScEx4Q";
 
@@ -297,6 +297,164 @@ const ok = (name) => {
   ok("real-envelope failures (store foreign/missing, mode missing/prod, empty eventType/eventId) → 200 ignored, zero rows");
 }
 
+// 14. Out-of-order / late subscription.payment_succeeded (orq_r9laa8mmwt /
+// orq_rds1l6p16u / orq_rhiem2w1oz). A real Waffo payment_succeeded delivery
+// (owner-verified) carries ONLY orderId, productName, currency,
+// periodNumber, chargedAmount and listPrice.total — no productId, no
+// billingPeriod, no planPrice — and may arrive BEFORE the granting event or
+// AFTER the buyer canceled. An eventId an older build already marked as
+// processed in test_webhook_events must still back-fill its accounting.
+{
+  const db = fakeD1();
+  const oos = envelope({
+    eventType: "subscription.payment_succeeded",
+    eventId: "evt_oos_1",
+    data: {
+      orderId: "ord_test_oos1",
+      productName: "Scan PDF Online Pro — Monthly",
+      currency: "USD",
+      periodNumber: 1,
+      chargedAmount: "3.99",
+      listPrice: { total: "3.99" },
+    },
+  });
+  // A stale marker from an old run sits there BEFORE delivery; it must not
+  // swallow the charge, and it must stay in place afterwards.
+  await ensureTestTables(db); // same setup grantTestEvent itself performs
+  await db
+    .prepare("INSERT INTO test_webhook_events (id, processed_at) VALUES (?, ?)")
+    .bind("subscription.payment_succeeded:evt_oos_1", "2026-01-01T00:00:00.000Z")
+    .run();
+  const first = await grant(db, oos);
+  assert.equal(first.ignored, undefined, "payment_succeeded must not come back ignored:unknown_product");
+  assert.equal(first.recorded, true);
+  assert.equal(first.dedup, false);
+  assert.equal(first.plan, "pro");
+  assert.equal(first.amountUsd, 3.99);
+  assert.equal(first.orderMatched, false, "payment may arrive before the order exists");
+  assert.equal(first.orderStatus, null);
+  // Exactly one ledger row, keyed by the payment event, with the real charge.
+  const ledger = await db
+    .prepare("SELECT event_id, order_id, plan, amount_usd, currency FROM test_payment_ledger")
+    .all();
+  assert.equal(ledger.length, 1);
+  assert.deepEqual(ledger[0], {
+    event_id: "evt_oos_1",
+    order_id: "ord_test_oos1",
+    plan: "pro",
+    amount_usd: 3.99,
+    currency: "USD",
+  });
+  // Accounting only: no user, no order row, no tier, no grant events.
+  assert.equal(await countOf(db, "test_users"), 0);
+  assert.equal(await countOf(db, "test_pay_orders"), 0);
+  assert.equal(await countWhere(db, "test_shipsites_events", "name = 'purchase'"), 0);
+  assert.equal(await countWhere(db, "test_shipsites_events", "name = 'payment'"), 1);
+  // The stale marker row is untouched (never deleted, never altered).
+  assert.equal(await countOf(db, "test_webhook_events"), 1);
+  // Replay of the same eventId → dedup, still exactly one ledger row.
+  const replay = await grant(db, oos);
+  assert.equal(replay.dedup, true);
+  assert.equal(replay.recorded, false);
+  assert.equal(await countOf(db, "test_payment_ledger"), 1);
+  assert.equal(await countWhere(db, "test_shipsites_events", "name = 'payment'"), 1);
+
+  // Payment BEFORE activation: the later granting event still grants as
+  // usual, and the earlier accounting did not pre-grant anything.
+  const db2 = fakeD1();
+  assert.equal((await grant(db2, oos)).recorded, true);
+  assert.equal(await countOf(db2, "test_users"), 0, "payment before activation must not create users");
+  const activatedAfter = await grant(db2, {
+    ...orderCompleted,
+    eventId: "evt_oos_act",
+    data: { ...orderCompleted.data, orderId: "ord_test_oos1" },
+  });
+  assert.equal(activatedAfter.plan, "pro");
+  const order2 = await db2.prepare("SELECT status, amount_usd FROM test_pay_orders").first();
+  assert.equal(order2.status, "active");
+  assert.equal(await countWhere(db2, "test_shipsites_events", "name = 'purchase'"), 1);
+
+  // Payment AFTER cancel: accounting lands, cancel status stays canceled.
+  const db3 = fakeD1();
+  await grant(db3, orderCompleted); // ord_waffo_123 → active, pro
+  await grant(db3, {
+    ...envelope({ eventType: "subscription.canceled", eventId: "evt_oos_cancel" }),
+    data: { ...orderCompleted.data, orderId: "ord_waffo_123" },
+  });
+  const late = await grant(db3, { ...oos, eventId: "evt_oos_2", data: { ...oos.data, orderId: "ord_waffo_123" } });
+  assert.equal(late.recorded, true);
+  assert.equal(late.orderMatched, true);
+  assert.equal(late.plan, "pro");
+  assert.equal(late.amountUsd, 3.99);
+  const order3 = await db3.prepare("SELECT status, amount_usd FROM test_pay_orders").first();
+  assert.equal(order3.status, "canceled", "payment after cancel must not reset the cancel status");
+  assert.equal(order3.amount_usd, 3.99);
+  const user3 = await db3.prepare("SELECT tier FROM test_users").first();
+  assert.equal(user3.tier, "free", "payment_succeeded must never change tier");
+  assert.equal(await countWhere(db3, "test_shipsites_events", "name = 'purchase'"), 1, "no second grant");
+
+  // Simulated sample / foreign product → ignored, and NOTHING is written
+  // anywhere (no ledger row, no dedup marker, no funnel event).
+  const db4 = fakeD1();
+  const foreign = await grant(db4, {
+    ...oos,
+    eventId: "evt_oos_foreign",
+    data: { ...oos.data, productName: "Mystery Bundle", chargedAmount: "9.99", listPrice: { total: "9.99" } },
+  });
+  assert.deepEqual(foreign, {
+    ok: true,
+    test: true,
+    eventType: "subscription.payment_succeeded",
+    ignored: "unknown_product",
+  });
+  for (const t of ["test_users", "test_pay_orders", "test_payment_ledger", "test_webhook_events", "test_shipsites_events"]) {
+    assert.equal(await countOf(db4, t), 0, `${t} must stay empty for a foreign payment_succeeded`);
+  }
+  // Full-match discipline: the annual tuple maps only at 39.99/39.99 USD.
+  const db4b = fakeD1();
+  const annualMiss = await grant(db4b, {
+    ...oos,
+    eventId: "evt_oos_annual_bad",
+    data: {
+      ...oos.data,
+      productName: "Scan PDF Online Pro — Annual",
+      chargedAmount: "39.99",
+      listPrice: { total: "39.90" },
+    },
+  });
+  assert.equal(annualMiss.ignored, "unknown_product");
+  assert.equal(await countOf(db4b, "test_payment_ledger"), 0);
+
+  // A pending order matched by orderId: marks payment received, still no
+  // entitlements, and a distinct renewal eventId accounts separately.
+  const db5 = fakeD1();
+  await ensureTestTables(db5);
+  await db5
+    .prepare(
+      "INSERT INTO test_pay_orders (id, plan, amount_usd, status, provider_ref, created_at) VALUES (?, 'pro', NULL, 'pending', 'ord_test_oos1', ?)"
+    )
+    .bind("ord_local_1", new Date().toISOString())
+    .run();
+  const paid = await grant(db5, oos);
+  assert.equal(paid.recorded, true);
+  assert.equal(paid.orderMatched, true);
+  assert.equal(paid.plan, "pro");
+  assert.equal(paid.amountUsd, 3.99);
+  assert.equal(paid.orderStatus, "paid");
+  const order5 = await db5.prepare("SELECT amount_usd, status FROM test_pay_orders").first();
+  assert.equal(order5.amount_usd, 3.99);
+  assert.equal(order5.status, "paid");
+  assert.equal(await countOf(db5, "test_users"), 0, "payment_succeeded must not create users");
+  assert.equal(await countWhere(db5, "test_shipsites_events", "name = 'payment'"), 1);
+  const renewal = await grant(db5, { ...oos, eventId: "evt_oos_3" });
+  assert.equal(renewal.recorded, true);
+  assert.equal(await countWhere(db5, "test_payment_ledger", "order_id = 'ord_test_oos1'"), 2);
+  assert.equal(await countWhere(db5, "test_shipsites_events", "name = 'payment'"), 2);
+  assert.equal((await db5.prepare("SELECT tier FROM test_users").first())?.tier, undefined, "no user ever created");
+
+  ok("out-of-order/late payment_succeeded: ledger idempotent, stale marker replay back-fills, accounting only, entitlements untouched");
+}
+
 // 11. No productId: strict TEST-only mapping by the FULL tuple (orq_rbn1rbr1rl).
 {
   const db = fakeD1();
@@ -394,7 +552,17 @@ const ok = (name) => {
     ...envelope({ eventType: "subscription.payment_succeeded", eventId: "evt_pay_2" }),
     data: { ...activated.data, currentPeriodEnd: "2031-06-30T00:00:00Z" },
   });
-  assert.deepEqual(replay, { ok: true, test: true, dedup: true, eventType: "subscription.payment_succeeded" });
+  assert.deepEqual(replay, {
+    ok: true,
+    test: true,
+    eventType: "subscription.payment_succeeded",
+    recorded: false,
+    dedup: true,
+    orderMatched: true,
+    orderStatus: "active",
+    plan: "pro",
+    amountUsd: 3.99,
+  });
   assert.equal(await countWhere(db, "test_shipsites_events", "name = 'payment'"), 1, "replay is deduped");
   ok("payment_succeeded records the payment only; period_end and tier stay with activated; replay dedups");
 }

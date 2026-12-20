@@ -1,6 +1,6 @@
 {
-  "title": "How to Scan Documents with Your Phone: From Photos to an Acceptable PDF - Scan PDF Online",
-  "description": "How to scan documents with your phone: what makes a scan acceptable, lighting and corner shooting technique, page-by-page shooting and ordering, merging photos into a named PDF, plus common rejection reasons and fixes. This site's image-to-PDF tool is free, watermark-free, sign-up-free and local — phone shots merge page by page into a multi-page PDF you can hand straight to school, work or a service counter.",
+  "title": "How to Scan Documents with Your Phone – Scan PDF Online",
+  "description": "How to scan documents with your phone: what makes a scan acceptable, lighting and corner technique, page-by-page shooting, and common rejection fixes.",
   "h1": "How to Scan Documents with Your Phone: Produce an Acceptable PDF for School, Work and Service Counters",
   "heroText": "Scanning documents with a phone is, at bottom, turning paper into a PDF that looks like it came off a scanner: pages straight, all four edges complete, background clean, multiple pages merged in order into one file. Homework for school, packets for work, proofs for the counter — that is what they all want. This guide walks through each step in order: first what counts as acceptable, then shooting, organizing, and merging to export. The merging uses this site's image-to-PDF tool; follow the steps and the result is ready to submit.",
   "ctas": [
@@ -121,5 +121,6 @@
       "question": "Do specific documents like ID cards, invoices and homework need their own shooting method?",
       "answer": "They do. Identity documents need ratio guidance and sensitive-information care; invoices need the fine print and the amount areas sharp; homework needs handwriting legibility. Each scenario has its own page: [ID card scans](/scan-guides/shenfen-zheng/), [invoice scans](/scan-guides/fapiao/), [homework scans](/scan-guides/zuoye/) — open the guide for your document when you need it, and see the [scanning guides](/scan-guides/) index for more."
     }
-  ]
+  ],
+  "dateModified": "2026-12-20"
 }

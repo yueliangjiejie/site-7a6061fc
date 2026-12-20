@@ -1,6 +1,6 @@
 {
-  "title": "How to Scan Invoices for Reimbursement - a Guide to Expense-Ready Invoice Scans",
-  "description": "How to make invoice scans that pass reimbursement: capture the invoice code, total and stamp clearly, merge several invoices into one PDF, processed in the browser — files are not uploaded and there is no watermark.",
+  "title": "How to Scan Receipts and Invoices for Reimbursement",
+  "description": "Invoice scans that pass reimbursement: capture the code, total and stamp clearly, and merge several invoices into one PDF — in-browser, watermark-free.",
   "h1": "How to Scan Invoices for Reimbursement",
   "heroText": "When a reimbursement is rejected, it is usually not a fake invoice but an unreadable scan: one blurred spot in the invoice code, the total or the stamp, and finance asks you to resubmit. This page explains how to shoot and export invoice scans that pass on the first try, then finish free in this site's tool — files are not uploaded and there is no watermark.",
   "ctas": [
@@ -87,5 +87,6 @@
       "@type": "Organization",
       "name": "Scan PDF Online"
     }
-  }
+  },
+  "dateModified": "2026-12-20"
 }

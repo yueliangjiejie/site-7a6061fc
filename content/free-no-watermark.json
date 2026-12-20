@@ -1,6 +1,6 @@
 {
-  "title": "How to Get a Watermark-Free Scan for Free: Watermark-Free Export with an Online Scanner",
-  "description": "How watermark-free scans are done: why the in-browser scanner exports without a watermark, a point-by-point comparison of the free tiers of CamScanner, Adobe Scan and Microsoft Lens, plus export-quality tips and the scenarios that need them most — IDs, expense claims, homework. Free without limits, no sign-up.",
+  "title": "Free No-Watermark Document Scanning – Scan PDF Online",
+  "description": "How to get watermark-free scans for free: why a browser scanner can skip the watermark, and how the CamScanner and Adobe Scan free tiers compare.",
   "h1": "How to Get a Watermark-Free Scan",
   "heroText": "Many scanners stamp their name or logo in a corner of the free tier's exports, and you still have to find a way to remove it before submitting. This page covers just the watermark question: why this site's free scanner has no watermark step at all, how comparable tools' free tiers differ, and how to export so the result is sharp enough. To start right away, [open the free scanner on the homepage](/).",
   "ctas": [
@@ -151,5 +151,6 @@
       "@type": "Organization",
       "name": "Scan PDF Online"
     }
-  }
+  },
+  "dateModified": "2026-12-20"
 }

@@ -1,6 +1,6 @@
 {
   "title": "Terms of Service - Scan PDF Online",
-  "description": "The Scan PDF Online terms of service: the free tools are provided as-is for documents you have the right to process; the Pro subscription and its limits are set out here.",
+  "description": "The Scan PDF Online terms of service: the free tools are provided as-is for documents you may process; the Pro subscription and its limits are set out here.",
   "h1": "Terms of Service",
   "heroText": "By using Scan PDF Online you agree to these terms. They cover what the service may be used for, subscription rules, and limits on liability.",
   "ctas": [
@@ -40,5 +40,6 @@
       "@type": "Organization",
       "name": "Scan PDF Online"
     }
-  }
+  },
+  "dateModified": "2026-12-20"
 }

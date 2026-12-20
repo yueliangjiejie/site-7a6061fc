@@ -1,6 +1,6 @@
 {
-  "title": "Adobe Scan Review: a Free Scanning App with Cloud Storage - Scan PDF Online",
-  "description": "What Adobe Scan's free tier can do: 5GB of cloud storage, the OCR page limit, what a subscription unlocks, and a local scanning alternative that installs no app.",
+  "title": "Adobe Scan Review (2026) – Scan PDF Online",
+  "description": "What Adobe Scan's free tier can do: 5GB of cloud storage, the OCR page limit, what a subscription unlocks, and a browser alternative with no install.",
   "h1": "Adobe Scan Review: a Free Scanning App with Cloud Storage",
   "heroText": "Adobe Scan is Adobe's free mobile scanning app for iOS and Android. Its image quality and automatic edge detection are first-rate, and a free registration gets you 5GB of cloud storage. This page sets out the real boundaries of the free tier and exactly what a subscription unlocks, and ends with a browser-based scanning option that installs nothing.",
   "ctas": [
@@ -203,5 +203,6 @@
         ]
       }
     ]
-  }
+  },
+  "dateModified": "2026-12-20"
 }

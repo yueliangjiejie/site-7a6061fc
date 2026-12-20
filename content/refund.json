@@ -1,6 +1,6 @@
 {
   "title": "Refund Policy — Scan PDF Online",
-  "description": "The Scan PDF Online refund policy: data practices, commitments, and how to reach us.",
+  "description": "When and how Pro subscriptions are refunded and how to cancel: what to include in a request and what happens to files you have already made.",
   "h1": "Refund Policy",
   "heroText": "This page explains the refund policy for Scan PDF Online. For the latest update see the copyright year in the footer; if practices change, this page is updated first.",
   "ctas": [],
@@ -26,5 +26,6 @@
     "@type": "WebPage",
     "name": "Refund Policy",
     "dateModified": "2026-12-09"
-  }
+  },
+  "dateModified": "2026-12-20"
 }

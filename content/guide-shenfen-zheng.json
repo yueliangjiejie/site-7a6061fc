@@ -1,6 +1,6 @@
 {
-  "title": "How to Make an ID Card Scan - Aspect Ratio, Shooting and Export Guide",
-  "description": "How to make an ID card scan that gets accepted: shooting angle, edges, both sides on one page and A4 export requirements explained in one place, with the browser tool producing a watermark-free PDF/JPG directly.",
+  "title": "How to Scan an ID Card – a Compliant Scan",
+  "description": "How to make an ID card scan offices accept: shooting angle, both sides on one page and A4 export — a watermark-free PDF/JPG from the browser tool.",
   "h1": "How to Make an ID Card Scan",
   "heroText": "For an ID card scan to be accepted, three things matter: both sides sharp, exported at the required paper ratio, and corners complete. This page covers shooting, correction and export in one pass, and you can finish right in this site's free scanning tool — watermark-free.",
   "ctas": [
@@ -92,5 +92,5 @@
       "name": "Scan PDF Online"
     }
   },
-  "dateModified": "2026-12-19"
+  "dateModified": "2026-12-20"
 }

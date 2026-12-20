@@ -1,8 +1,8 @@
 {
   "title": "Image to PDF - Free Online Merge Tool - Scan PDF Online",
-  "description": "Scan PDF Online's image-to-PDF tool: merge phone photos or multiple images into one watermark-free PDF, with automatic cropping and ordering before export — all done locally in the browser, no sign-up.",
+  "description": "Merge phone photos or multiple images into one watermark-free PDF: automatic cropping, page ordering and export, all locally in the browser.",
   "h1": "Image to PDF: Merge Multiple Photos into One File",
-  "dateModified": "2026-12-11",
+  "dateModified": "2026-12-20",
   "heroText": "Merge phone photos or multiple images into one PDF in order with the tool below — done in seconds, no sign-up, and the images stay in your browser the whole time.",
   "ctas": [
     {
@@ -62,9 +62,30 @@
           "Export"
         ],
         "rows": [
-          { "cells": ["A dozen-page assignment", "Photograph every page, then select them all at once", "Ascending by page shot", "One multi-page PDF"] },
-          { "cells": ["A stack of expense receipts", "Add dozens in one batch", "Drag to order by reimbursement sequence", "One PDF or per-page export"] },
-          { "cells": ["Contract and signature pages", "Add the body and the signature page together", "By page number", "One PDF to send over"] }
+          {
+            "cells": [
+              "A dozen-page assignment",
+              "Photograph every page, then select them all at once",
+              "Ascending by page shot",
+              "One multi-page PDF"
+            ]
+          },
+          {
+            "cells": [
+              "A stack of expense receipts",
+              "Add dozens in one batch",
+              "Drag to order by reimbursement sequence",
+              "One PDF or per-page export"
+            ]
+          },
+          {
+            "cells": [
+              "Contract and signature pages",
+              "Add the body and the signature page together",
+              "By page number",
+              "One PDF to send over"
+            ]
+          }
         ]
       }
     },

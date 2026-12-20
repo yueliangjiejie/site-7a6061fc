@@ -1,6 +1,6 @@
 {
   "title": "CamScanner Review (2026) – Scan PDF Online",
-  "description": "CamScanner's free version carries ads and a watermark, and premium works on a subscription. This page sets out what the free version can and cannot do, and the free watermark-free browser scanning alternative.",
+  "description": "CamScanner's free version carries ads and a watermark, and premium works on a subscription. Its limits, and a free watermark-free browser alternative.",
   "h1": "CamScanner Review: Features, Pricing and Free-Version Limits",
   "heroText": "CamScanner is one of the most-used phone scanning apps, covering scanning, OCR, image-to-Word, handwritten annotation and signing. Its own FAQ states the free version's cost plainly: ads, an export watermark and a limited number of OCR runs. This page sets out in one place what the free version gets you and what premium unlocks.",
   "ctas": [
@@ -198,5 +198,6 @@
         ]
       }
     ]
-  }
+  },
+  "dateModified": "2026-12-20"
 }

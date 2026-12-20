@@ -1,6 +1,6 @@
 {
-  "title": "Contact Scan PDF Online",
-  "description": "Report a scanning result problem, suggest a feature, send a privacy request or raise a billing question about Scan PDF Online. Say which page you used, what you put in and what you expected, so we can respond quickly.",
+  "title": "Contact Scan PDF Online – Support & Feedback",
+  "description": "Report a scanning result problem, a feature suggestion, a privacy request or a billing question. Tell us the page, the input and the expected result.",
   "h1": "Contact Scan PDF Online",
   "heroText": "Scan PDF Online is run independently by its owner. The form below carries your message straight to them — describe the problem and the situation around it, and you will get a reply that addresses it.",
   "ctas": [
@@ -53,5 +53,6 @@
       "@type": "Organization",
       "name": "Scan PDF Online"
     }
-  }
+  },
+  "dateModified": "2026-12-20"
 }

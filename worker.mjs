@@ -128,6 +128,21 @@ export default {
       if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
       return new Response(apiResponse.body, { status: apiResponse.status, statusText: apiResponse.statusText, headers });
     }
+    // IndexNow verification file: a key file proves control of this host to
+    // IndexNow-participating engines, so it only exists where the public key
+    // is real (production). A preview answers 404 and is never submitted.
+    if (
+      request.method === "GET" &&
+      env.SHIPSITE_ENVIRONMENT === "production" &&
+      typeof env.INDEXNOW_KEY === "string" &&
+      /^[A-Za-z0-9]{8,128}$/.test(env.INDEXNOW_KEY) &&
+      (url.pathname === `/${env.INDEXNOW_KEY}.txt` || url.pathname === "/indexnow-key.txt")
+    ) {
+      return new Response(env.INDEXNOW_KEY, {
+        status: 200,
+        headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" },
+      });
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

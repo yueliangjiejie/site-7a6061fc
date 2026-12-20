@@ -1,6 +1,6 @@
 {
   "title": "Pricing & Pro Plans – Scan PDF Online",
-  "description": "Scan PDF Online pricing has two tiers: the free tier processes everything in your browser, Pro is $3.99/month with 300 cloud-processed pages, and the yearly plan costs less. Prices, quota and cancellation at a glance.",
+  "description": "Scanning is free with no watermark; Pro adds high-accuracy cloud OCR with searchable PDF export — $3.99/month or $39.99/year, cancel anytime.",
   "h1": "Scan PDF Online pricing: free and Pro plans",
   "heroText": "The free tier does all processing in your browser — no sign-up and no usage counter. Pro is for regular users who put scans into expense reports or archives, and adds a cloud processing quota.",
   "ctas": [
@@ -82,8 +82,7 @@
             "recordKey": "pricing-billing",
             "observedAt": "2026-12-05"
           }
-        ],
-        "lastCheckedAt": "2026-12-05"
+        ]
       }
     }
   ],
@@ -177,5 +176,6 @@
         ]
       }
     ]
-  }
+  },
+  "dateModified": "2026-12-20"
 }

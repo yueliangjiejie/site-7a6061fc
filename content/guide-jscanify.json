@@ -1,6 +1,6 @@
 {
-  "title": "jscanify Review: an Open-Source Browser Document-Scanning Library - Scan PDF Online",
-  "description": "jscanify is an open-source JavaScript document-scanning library: paper detection, distortion correction, glare suppression. This page covers what it can and cannot do, and who it suits.",
+  "title": "jscanify Review: Open-Source Document Scanning",
+  "description": "The open-source JavaScript scanning library: paper detection, distortion correction, glare suppression — what jscanify can and cannot do, and who it suits.",
   "h1": "jscanify Review: an Open-Source Browser Document-Scanning Library",
   "heroText": "jscanify is a free, open-source JavaScript document-scanning library built on OpenCV.js that runs in the browser and in Node.js. It detects the paper in a photo and corrects its distortion, but it is a library for developers, not a ready-to-use scanning app. This page lays out its capability boundaries and what ordinary visitors should use instead.",
   "ctas": [
@@ -198,5 +198,6 @@
         ]
       }
     ]
-  }
+  },
+  "dateModified": "2026-12-20"
 }

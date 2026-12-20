@@ -82,8 +82,7 @@
             "recordKey": "pricing-billing",
             "observedAt": "2026-12-05"
           }
-        ],
-        "lastCheckedAt": "2026-12-05"
+        ]
       }
     }
   ],
@@ -177,5 +176,6 @@
         ]
       }
     ]
-  }
+  },
+  "dateModified": "2026-12-20"
 }

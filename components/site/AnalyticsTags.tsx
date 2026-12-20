@@ -30,6 +30,8 @@ export default function AnalyticsTags() {
       clarity?: ((...args: unknown[]) => void) & { q?: unknown[] };
     };
     const load = (src: string) => {
+      // Never append the same vendor tag twice (hot reload, remounts).
+      if (document.head.querySelector(`script[src="${src}"]`)) return null;
       const el = document.createElement("script");
       el.async = true;
       el.src = src;
@@ -71,13 +73,13 @@ export default function AnalyticsTags() {
     // Cloudflare Web Analytics: the beacon with its token attribute.
     if (tags.cloudflare) {
       const el = load("https://static.cloudflareinsights.com/beacon.min.js");
-      el.setAttribute("data-cf-beacon", JSON.stringify({ token: tags.cloudflare }));
+      el?.setAttribute("data-cf-beacon", JSON.stringify({ token: tags.cloudflare }));
     }
 
     // Plausible: the src and domain come from the config, never written here.
     if (tags.plausible?.src) {
       const el = load(tags.plausible.src);
-      if (tags.plausible.domain) {
+      if (el && tags.plausible.domain) {
         el.setAttribute("data-domain", tags.plausible.domain);
       }
     }

@@ -42,6 +42,7 @@ export const SANCTIONED_SCRIPT_URL_PREFIXES = Object.freeze([
 // impaired by CSP.
 export const CSP_EXTRA_SCRIPT_HOSTS = Object.freeze([
   "https://*.google-analytics.com",
+  "https://*.analytics.google.com",
   "https://www.google-analytics.com",
   "https://*.googletagmanager.com",
   "https://*.googlesyndication.com",

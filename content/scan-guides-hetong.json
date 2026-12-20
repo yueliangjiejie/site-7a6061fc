@@ -37,7 +37,7 @@
     {
       "id": "how-to-shoot",
       "title": "How to shoot a paper contract with your phone",
-      "body": "Shoot well and every later step gets easier. Shooting a contract follows the same rules as shooting an ID: steady light, a flat surface, one page per shot.",
+      "body": "Shoot well and every later step gets easier. Shooting a contract follows the same rules as shooting an ID: steady light, a flat surface, one page per shot. The phone's built-in scanners follow the same pattern — Apple's [Notes scanning guide](https://support.apple.com/en-us/108963) and Google's [Drive scan help](https://support.google.com/drive/answer/3145835?hl=en) both describe shooting one page at a time and checking the corners before saving.",
       "items": [
         {
           "title": "Bright, even light",
@@ -60,7 +60,21 @@
     {
       "id": "crop-and-keystone",
       "title": "Cropping and perspective correction: making pages square",
-      "body": "Shooting from above is never perfect — a straight export has ragged edges and a tilted page that reads as a photo, not a scan. Correction does two things: it finds the page boundary and crops away the desk background, and it pulls the skewed quadrilateral back into a true rectangle. After correction the margins are clean and the text sits level, the way a scanner's output looks. This site's automatic cropping and perspective correction run in the browser; most photos snap right on the first pass, and any corner it misses can be dragged by hand."
+      "body": "Shooting from above is never perfect — a straight export has ragged edges and a tilted page that reads as a photo, not a scan. Correction does two things, and this site's automatic cropping and perspective correction run in the browser:",
+      "items": [
+        {
+          "title": "Find the boundary and crop",
+          "body": "The page edge is found and the desk background cropped away."
+        },
+        {
+          "title": "Square the page",
+          "body": "The skewed quadrilateral is pulled back into a true rectangle, so the margins are clean and the text sits level, the way a scanner's output looks."
+        },
+        {
+          "title": "When a corner is missed",
+          "body": "Most photos snap right on the first pass, and any corner the tool misses can be dragged by hand."
+        }
+      ]
     },
     {
       "id": "enhance",

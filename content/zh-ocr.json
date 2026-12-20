@@ -85,7 +85,7 @@
     {
       "id": "troubleshoot",
       "title": "识别效果不好时的常见原因与解决办法",
-      "body": "识别结果乱、漏字、错字多，几乎都能归结到下面几个原因。对照排查，多数情况重拍一次就能解决。",
+      "body": "识别结果乱、漏字、错字多，几乎都能归结到下面几个原因。对照排查，多数情况重拍一次就能解决。想进一步了解扫描件质量对文字识别的影响，Tesseract 官方文档有一份系统说明：[ImproveQuality](https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html)。",
       "items": [
         {
           "title": "清晰度不够",

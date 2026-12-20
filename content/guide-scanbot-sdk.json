@@ -47,7 +47,7 @@
           {
             "cells": [
               "Data handling",
-              "Offline on-device by default (100% offline, no usage tracking)",
+              "Offline on-device by default (details under Data boundaries)",
               "Local computation; images never leave the device"
             ],
             "status": "working",
@@ -126,7 +126,7 @@
     },
     {
       "question": "Is Scanbot SDK data uploaded?",
-      "answer": "Layer by layer: the default on-device deployment does not upload — the official comparison page states it is 100% offline processing with no usage tracking and document images never pass through cloud servers; server-side deployment is cloud processing and does send files to a server."
+      "answer": "Layer by layer: in the default on-device deployment nothing uploads, while server-side deployment is cloud processing and does send files to a server. The exact claim and its source are in the [data boundaries section](#data-privacy)."
     },
     {
       "question": "Which platforms does Scanbot SDK support?",
@@ -171,7 +171,7 @@
             "name": "Is Scanbot SDK data uploaded?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Layer by layer: the default on-device deployment does not upload — the official comparison page states it is 100% offline processing with no usage tracking and document images never pass through cloud servers; server-side deployment sends files to a server."
+              "text": "Layer by layer: in the default on-device deployment nothing uploads, while server-side deployment is cloud processing and does send files to a server. The exact claim and its source are in the data boundaries section."
             }
           },
           {

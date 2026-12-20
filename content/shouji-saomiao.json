@@ -64,7 +64,21 @@
     {
       "id": "pages-and-order",
       "title": "Multi-page packets: shoot page by page, then check the order",
-      "body": "For contracts, assignments and multi-page proofs, shoot every page as its own photo — one page per shot, all pages shot, then process together. Do not rush to merge: first run through the gallery in order — page one, page two — checking for missing pages, duplicates and scrambled order. The PDF the recipient sees follows your gallery order; one missing page or one wrong order and the packet comes back — the most common problem with multi-page scans. Once it checks out, import the photos into the tool in order, and it is done in one pass."
+      "body": "For contracts, assignments and multi-page proofs, shoot every page as its own photo — one page per shot, all pages shot, then process together. The phone's built-in scanners follow the same pattern: Apple's [Notes scanning guide](https://support.apple.com/en-us/108963) and Google's [Drive scan help](https://support.google.com/drive/answer/3145835?hl=en) both describe shooting page by page and reviewing every page before saving.",
+      "items": [
+        {
+          "title": "Do not rush to merge",
+          "body": "First run through the gallery in order — page one, page two — checking for missing pages, duplicates and scrambled order."
+        },
+        {
+          "title": "The PDF follows your gallery order",
+          "body": "One missing page or one wrong order and the packet comes back — the most common problem with multi-page scans."
+        },
+        {
+          "title": "Once it checks out",
+          "body": "Import the photos into the tool in order, and the merge is done in one pass."
+        }
+      ]
     },
     {
       "id": "make-pdf",

@@ -19,7 +19,7 @@
           "navLabel": "首页",
           "index": true,
           "lastModified": "2026-12-20",
-          "sourceHash": "533bd7abf634c774"
+          "sourceHash": "b78be15fcbfce54d"
         },
         {
           "path": "/pricing/",
@@ -74,7 +74,7 @@
           "navLabel": "身份证",
           "index": true,
           "lastModified": "2026-12-20",
-          "sourceHash": "047980533d6d5969"
+          "sourceHash": "4d0de04e6f76e68e"
         },
         {
           "path": "/scan-guides/fapiao/",
@@ -85,7 +85,7 @@
           "navLabel": "发票",
           "index": true,
           "lastModified": "2026-12-20",
-          "sourceHash": "c054bdd7e4062c23"
+          "sourceHash": "09a0f05357bf0069"
         },
         {
           "path": "/scan-guides/zuoye/",
@@ -96,7 +96,7 @@
           "navLabel": "作业",
           "index": true,
           "lastModified": "2026-12-20",
-          "sourceHash": "b0459c1f199cedd5"
+          "sourceHash": "a37f0c7db8e02c89"
         },
         {
           "path": "/scan-guides/document-scanner/",
@@ -107,7 +107,7 @@
           "navLabel": "Document Scanner",
           "index": true,
           "lastModified": "2026-12-20",
-          "sourceHash": "9cc661ec7d1261ce"
+          "sourceHash": "c2ab73ec393e479c"
         },
         {
           "path": "/scan-guides/adobe-scan/",
@@ -151,7 +151,7 @@
           "navLabel": "Scanbot SDK",
           "index": true,
           "lastModified": "2026-12-20",
-          "sourceHash": "fad697b8222d6f0e"
+          "sourceHash": "b6d41a75f3e6c71c"
         },
         {
           "path": "/contact/",
@@ -206,7 +206,7 @@
           "navLabel": "合同扫描件",
           "index": true,
           "lastModified": "2026-12-20",
-          "sourceHash": "beaba04e05a3bae8"
+          "sourceHash": "3d855a1db68e2a22"
         },
         {
           "path": "/ocr/",
@@ -217,7 +217,7 @@
           "navLabel": "OCR文字识别",
           "index": true,
           "lastModified": "2026-12-20",
-          "sourceHash": "49e35e3b65b4ff49"
+          "sourceHash": "262ce5c65529ce9a"
         },
         {
           "path": "/about/",
@@ -228,7 +228,7 @@
           "navLabel": "关于",
           "index": true,
           "lastModified": "2026-12-20",
-          "sourceHash": "c4af4fce063a8b53"
+          "sourceHash": "92ab831ea1065605"
         },
         {
           "path": "/shouji-saomiao/",
@@ -239,7 +239,7 @@
           "navLabel": "手机扫描文件",
           "index": true,
           "lastModified": "2026-12-20",
-          "sourceHash": "13c0479e1a6b29a1"
+          "sourceHash": "171c35167b9c6974"
         },
         {
           "path": "/free-no-watermark/",

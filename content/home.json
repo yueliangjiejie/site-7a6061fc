@@ -54,7 +54,7 @@
       "items": [
         {
           "title": "Nothing uploads",
-          "body": "Edge detection, correction, enhancement and export all run inside the browser. From the moment an image enters the page to the exported file, it never passes through a server."
+          "body": "Edge detection, correction, enhancement and export all run inside the browser. From the moment an image enters the page to the exported file, it never passes through a server — the mechanics are browser standards: files are read with the [File API](https://developer.mozilla.org/en-US/docs/Web/API/File_API/Using_files_from_web_applications) and exports are written from a canvas with [toBlob](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob), both documented on MDN."
         },
         {
           "title": "No sign-up",

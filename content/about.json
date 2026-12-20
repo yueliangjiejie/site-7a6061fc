@@ -18,7 +18,7 @@
     {
       "id": "who-we-are",
       "title": "Who runs the site",
-      "body": "Scan PDF Online is a browser-based document scanner, built and maintained by a small independent team. It is not an app and needs no download or install: open the page and use it, on a phone or a computer. The site's purpose is one sentence — for individual users who need to submit a scanned ID or document, produce a scan that is free, watermark-free, and never leaves the browser. We do not verify whether a document is genuine and we do not handle any government or visa paperwork on your behalf; the tool's only job is to turn the paper documents in your hands into an electronic scan with the right proportions and a clean background, ready to submit."
+      "body": "Scan PDF Online is a browser-based document scanner, built and maintained by a small independent team. It is not an app and needs no download or install: open the page and use it, on a phone or a computer. The site's purpose is one sentence — for individual users who need to submit a scanned ID or document, produce a scan that is free, watermark-free, and never leaves the browser: the tool's only job is to turn the paper documents in your hands into an electronic scan with the right proportions and a clean background, ready to submit. What the tool does not do — verify whether a document is genuine or handle government or visa paperwork — is answered plainly in the FAQ below."
     },
     {
       "id": "how-it-works",
@@ -46,7 +46,7 @@
     {
       "id": "where-data-stays",
       "title": "Your data stays on your device the whole time",
-      "body": "Every processing step above happens on your own device, done by your browser. Photos are not uploaded to a server; we do not store or forward your images anywhere server-side, and we never use them for training. After you close the page, the images you processed stay only where you chose to keep them on your device — the exported files are in your downloads folder, and the rest ends when the page closes. This is why \"your files never leave the browser\" is written into our purpose: IDs and contracts are your most private documents, and they should stay in your hands from beginning to end."
+      "body": "Every processing step above happens on your own device, done by your browser. Photos are not uploaded to a server; we do not store or forward your images anywhere server-side, and we never use them for training. After you close the page, the images you processed stay only where you chose to keep them on your device — the exported files are in your downloads folder, and the rest ends when the page closes. This is why \"your files never leave the browser\" is written into our purpose: IDs and contracts are your most private documents, and they should stay in your hands from beginning to end. None of this is a custom promise — it is standard browser behavior: the page reads the files you pick with the [File API](https://developer.mozilla.org/en-US/docs/Web/API/File_API/Using_files_from_web_applications) and writes the export from a canvas with [toBlob](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob), both documented on MDN."
     },
     {
       "id": "free-tier",

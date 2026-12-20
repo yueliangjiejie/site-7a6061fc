@@ -47,7 +47,7 @@
       "items": [
         {
           "title": "不上传",
-          "body": "边缘检测、校正、增强、导出都在浏览器内完成，图片从进入页面到导出成文件，不经过任何服务器。"
+          "body": "边缘检测、校正、增强、导出都在浏览器内完成，图片从进入页面到导出成文件，不经过任何服务器。想核对技术细节，MDN 有两页系统说明：[从网页应用使用文件](https://developer.mozilla.org/en-US/docs/Web/API/File_API/Using_files_from_web_applications) 与 [canvas.toBlob()](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob)。"
         },
         {
           "title": "无需注册",

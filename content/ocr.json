@@ -85,7 +85,7 @@
     {
       "id": "troubleshoot",
       "title": "Why recognition goes wrong, and how to fix it",
-      "body": "Garbled results, missing words, many wrong characters — nearly all of it traces back to the causes below. Check against the list and, in most cases, one reshoot solves it.",
+      "body": "Garbled results, missing words, many wrong characters — nearly all of it traces back to the causes below. Check against the list and, in most cases, one reshoot solves it. For the underlying principles, the open-source Tesseract engine's own documentation on [improving OCR quality](https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html) covers the same factors — sharpness, even light, level text.",
       "items": [
         {
           "title": "Not sharp enough",

@@ -22,7 +22,7 @@
         },
         {
           "title": "Check three areas",
-          "body": "After shooting, zoom in on the invoice code, the total including tax, and the stamp. Thermal restaurant receipts fade easily; if they will not photograph clearly, photocopy or reprint one first."
+          "body": "After shooting, zoom in on the invoice code, the total including tax, and the stamp. Thermal restaurant receipts fade easily; if they will not photograph clearly, photocopy or reprint one first. For the image qualities that keep fine print reliably readable — sharpness, contrast, even light — the open-source Tesseract engine's [image-quality guide](https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html) is the reference."
         },
         {
           "title": "One invoice, one photo",

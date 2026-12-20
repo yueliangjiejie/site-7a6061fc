@@ -210,7 +210,7 @@
     {
       "id": "submit-format",
       "title": "Format and size rules when handing homework in",
-      "body": "The last mile before handing in is where things break: wrong format, a file too large to send, a file name that matches no one. Run through these before you send.",
+      "body": "The last mile before handing in is where things break: wrong format, a file too large to send, a file name that matches no one. Run through these before you send. If your class collects work through Google Classroom, its own student help page covers handing in a file there: [Turn in an assignment](https://support.google.com/edu/classroom/answer/6020285?hl=en).",
       "items": [
         {
           "title": "Format",
@@ -276,7 +276,7 @@
     },
     {
       "question": "Pencil homework comes out too light. What now?",
-      "answer": "Let image enhancement raise the contrast at export; if it is still faint, darken the key steps with pencil and reshoot, or rewrite them in a darker pen. No scan can rescue strokes that were too light to begin with."
+      "answer": "Let image enhancement raise the contrast at export; if it is still faint, reshoot with darker strokes as described in the [handwriting section](#handwriting) above — no scan can rescue strokes that were too light to begin with."
     },
     {
       "question": "Keep the teacher's corrections or crop them out?",

@@ -2,7 +2,7 @@
   "title": "Document Scanner App Review (2026) – Scan PDF Online",
   "description": "Document Scanner review: open source, free, with edge cropping, perspective correction, OCR and PDF export — compared with Adobe Scan and CamScanner.",
   "h1": "Document Scanner Review",
-  "heroText": "Document Scanner is a fully open-source, free Android scanning app: automatic edge detection, perspective correction, OCR and multi-page PDF all come with no paywall, installed from Google Play or F-Droid. This page checks its promises feature by feature, compares it with Adobe Scan and CamScanner, and gives each need a basis for choosing.",
+  "heroText": "Document Scanner is a fully open-source, free Android scanning app: automatic edge detection, perspective correction, OCR and multi-page PDF all come with no paywall, installed from Google Play or F-Droid.",
   "ctas": [
     {
       "label": "Try free scanning in the browser",
@@ -19,7 +19,7 @@
     {
       "id": "what-it-is",
       "title": "What it is, and where it is free",
-      "body": "Document Scanner's core selling point is \"fully open source and free\": the everyday capabilities — scanning, OCR, multi-page PDF export — cost nothing, and there is no cloud-storage tie-in, so scans stay on the device. For anyone who does not want an account or a subscription, this is the most fundamental difference between it and commercial scanning apps.",
+      "body": "This review's scope is the page you are reading: it checks Document Scanner's promises feature by feature, compares it with Adobe Scan and CamScanner, and gives each need a basis for choosing. The claim under test is \"fully open source and free\" — the everyday capabilities (scanning, OCR, multi-page PDF export) cost nothing, and there is no cloud-storage tie-in, so scans stay on the device. For anyone who does not want an account or a subscription, this is the most fundamental difference between it and commercial scanning apps.",
       "image": {
         "src": "/images/browser-workspace.jpg",
         "alt": "Organizing scanned documents in a desktop browser",

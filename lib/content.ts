@@ -69,6 +69,7 @@ export type PageContent = {
   title?: string;
   description?: string;
   dateModified?: string;
+  datePublished?: string;
   eyebrow?: string;
   h1: string;
   heroText: string;

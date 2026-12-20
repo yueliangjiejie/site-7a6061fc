@@ -23,6 +23,7 @@ export default function ScanGuidesPage({
   config: SiteConfig;
 }) {
   const chrome = chromeConfigOf(config);
+  const t = uiStringsFor(config.language);
   const docList = content.sections.find((s) => s.id === "doc-type-list");
   const tips = content.sections.find((s) => s.id === "general-tips");
   const directory = content.sections.find((s) => s.id === "doc-types-directory");
@@ -39,6 +40,11 @@ export default function ScanGuidesPage({
               <Rich text={content.heroText} />
             </p>
             <CtaRow ctas={content.ctas} routes={config.routes} />
+            {content.datePublished ? (
+              <p className="example-credit">
+                <time dateTime={content.datePublished}>{t.published}: {content.datePublished}</time>
+              </p>
+            ) : null}
           </div>
           {docList ? (
             <section className="guide-cards" id={docList.id}>

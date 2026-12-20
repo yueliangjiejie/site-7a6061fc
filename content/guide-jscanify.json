@@ -45,19 +45,19 @@
             "evidenceRefs": [
               "ev_099"
             ],
-            "sourceUrl": "https://medevel.com/jscanify-document-scanner"
+            "sourceUrl": "https://github.com/puffinsoft/jscanify"
           },
           {
             "cells": [
               "Current version",
-              "1.4.3"
+              "1.4.3 — latest on npm (published 2026-07-20); the official repo\u2019s master package.json matches at 1.4.3"
             ],
             "status": "working",
             "recordKey": "js-version",
             "evidenceRefs": [
               "ev_098"
             ],
-            "sourceUrl": "https://github.com/puffinsoft/jscanify/blob/master/package.json"
+            "sourceUrl": "https://registry.npmjs.org/jscanify"
           },
           {
             "cells": [

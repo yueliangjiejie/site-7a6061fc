@@ -2023,6 +2023,18 @@ const TEST_ORDER_STATUS = {
   refunded: "已退款",
 };
 
+/**
+ * Sanitized Waffo checkout failure for the TEST page (owner orq_r1u2ojkz1q):
+ * the type comes from the SDK error's layer (or the error class name), the
+ * code from the error's code or HTTP status — never the raw message, token,
+ * URL, personal data or stack.
+ */
+function sanitizeWaffoCheckoutError(e) {
+  const type = String(e?.errors?.[0]?.layer || e?.name || "UnknownError").slice(0, 80);
+  const code = String(e?.errors?.[0]?.code ?? e?.status ?? "unknown").slice(0, 32);
+  return { type, code };
+}
+
 async function testBillingPage(request, env, notice = "") {
   if (environmentFor(env) !== "test") return json({ error: "not_found" }, 404);
   const session = await testSession(request, env);
@@ -2207,6 +2219,9 @@ async function testBillingCheckout(request, env) {
       origin: url.origin,
       projectId: env.SHIPSITE_PROJECT_ID || "",
       metadata: { test_entry: "1", shipsite_plan: plan },
+      // The preview TEST checkout page is English (owner orq_rbwqk8slc6); the
+      // production checkout path keeps buildCheckoutRequest's zh-CN default.
+      language: "en",
     });
     if (!req) return json({ error: "bad_plan" }, 400);
     // Return to the test page itself, so the refresh there shows the granted
@@ -2214,10 +2229,13 @@ async function testBillingCheckout(request, env) {
     req.successUrl = `${url.origin}/api/test-billing?returned=1`;
     created = await pay.client.checkout.authenticated.create(req);
   } catch (e) {
-    // Never swallow silently: the real error goes to the Worker logs so the
-    // 1101-class failures stay diagnosable, while the visitor keeps a page.
-    console.error("[testBillingCheckout]", e?.stack || e);
-    return testBillingPage(request, env, "Waffo TEST 收银台暂时不可用，请稍后再试。");
+    // Never swallow silently, and never leak (owner orq_r1u2ojkz1q): the page
+    // shows ONLY a sanitized Waffo error type and code — never the raw
+    // message, token, URL, personal data or stack. The server log carries the
+    // same non-sensitive marker, nothing more.
+    const t = sanitizeWaffoCheckoutError(e);
+    console.error(`[testBillingCheckout] waffo checkout failed: type=${t.type} code=${t.code}`);
+    return testBillingPage(request, env, `Waffo TEST 错误类型: ${t.type}，错误码: ${t.code}`);
   }
   if (!created?.checkoutUrl) return testBillingPage(request, env, "Waffo TEST 没有返回收银台地址，请稍后再试。");
   const database = await db(env);
@@ -2238,33 +2256,37 @@ export async function handleApi(request, env) {
   const path = url.pathname;
   const method = request.method;
   try {
-    if (path === "/api/_site/contact" && method === "POST") return contact(request, env);
-    if (path === "/api/_site/events" && method === "POST") return events(request, env);
+    // Every handler is awaited INSIDE the try: `return promise` would let a
+    // rejection escape this catch and surface as a Worker 1101 instead of a
+    // 500 the provider can retry (webhook storage failure must be surfaced,
+    // never swallowed).
+    if (path === "/api/_site/contact" && method === "POST") return await contact(request, env);
+    if (path === "/api/_site/events" && method === "POST") return await events(request, env);
     // A visitor who opens the events endpoint by hand gets the site, not raw JSON.
     if (path === "/api/_site/events") return Response.redirect(new URL("/", request.url).toString(), 302);
-    if (path === "/api/pay/plan" && method === "GET") return payPlan(request, env);
-    if (path === "/api/usage" && method === "GET") return usage(request, env);
-    if (path === "/api/ocr/status" && method === "GET") return ocrStatus(env);
-    if (path === "/api/ocr" && method === "POST") return ocr(request, env);
-    if (path === "/api/auth/google/start") return authStart(request, env);
-    if (path === "/api/auth/google/callback") return authCallback(request, env);
-    if (path === "/api/auth/me") return authMe(request, env);
-    if (path === "/api/auth/logout" && method === "POST") return authLogout(request, env);
-    if (path === "/api/pay/checkout") return payCheckout(request, env);
-    if (path === "/api/pay/return") return payReturn(request, env);
-    if (path === "/api/pay/portal") return payPortal(request, env);
-    if (path === "/api/pay/webhook" && method === "POST") return payWebhook(request, env);
+    if (path === "/api/pay/plan" && method === "GET") return await payPlan(request, env);
+    if (path === "/api/usage" && method === "GET") return await usage(request, env);
+    if (path === "/api/ocr/status" && method === "GET") return await ocrStatus(env);
+    if (path === "/api/ocr" && method === "POST") return await ocr(request, env);
+    if (path === "/api/auth/google/start") return await authStart(request, env);
+    if (path === "/api/auth/google/callback") return await authCallback(request, env);
+    if (path === "/api/auth/me") return await authMe(request, env);
+    if (path === "/api/auth/logout" && method === "POST") return await authLogout(request, env);
+    if (path === "/api/pay/checkout") return await payCheckout(request, env);
+    if (path === "/api/pay/return") return await payReturn(request, env);
+    if (path === "/api/pay/portal") return await payPortal(request, env);
+    if (path === "/api/pay/webhook" && method === "POST") return await payWebhook(request, env);
     // The preview-only TEST billing entry (404 anywhere else; see
     // testBillingPage): its own Google sign-in, sessions, orders and
     // entitlements, all in the test_ tables.
-    if (path === "/api/test-billing") return testBillingPage(request, env);
-    if (path === "/api/test-billing/google/start") return testBillingAuthStart(request, env);
-    if (path === "/api/test-billing/google/callback") return testBillingAuthCallback(request, env);
-    if (path === "/api/test-billing/logout" && method === "POST") return testBillingLogout(request, env);
-    if (path === "/api/test-billing/checkout" && method === "POST") return testBillingCheckout(request, env);
+    if (path === "/api/test-billing") return await testBillingPage(request, env);
+    if (path === "/api/test-billing/google/start") return await testBillingAuthStart(request, env);
+    if (path === "/api/test-billing/google/callback") return await testBillingAuthCallback(request, env);
+    if (path === "/api/test-billing/logout" && method === "POST") return await testBillingLogout(request, env);
+    if (path === "/api/test-billing/checkout" && method === "POST") return await testBillingCheckout(request, env);
     // The Waffo TEST sandbox callback (preview only; 404 anywhere else).
-    if (path === "/api/pay/webhook-test" && method === "POST") return payWebhookTest(request, env);
-    if (path === "/api/pay/webhook/test" && method === "POST") return payWebhookTest(request, env);
+    if (path === "/api/pay/webhook-test" && method === "POST") return await payWebhookTest(request, env);
+    if (path === "/api/pay/webhook/test" && method === "POST") return await payWebhookTest(request, env);
     return json({ error: "not_found" }, 404);
   } catch (error) {
     const detail = String(error?.message || error);

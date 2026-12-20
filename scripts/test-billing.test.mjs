@@ -3,8 +3,9 @@
 // logout routes, owner request orq_r7itovmbht).
 //
 // Run: node --import ./scripts/waffo-mock-loader.mjs scripts/test-billing.test.mjs
-// The loader swaps @waffo/pancake-ts for a stub that captures the checkout
-// call — no real SDK call, no real order, no network.
+// The loader keeps the REAL @waffo/pancake-ts SDK and stubs ONLY its HTTP
+// transport, so the captured checkout call still goes through the real SDK
+// validation — no network, no real order, no charge.
 //
 // The D1 below is a trap: ANY unprefixed production table (users, sessions,
 // pay_orders, …) touched by these routes throws, so test_-table isolation is
@@ -22,6 +23,10 @@ try {
 
 register("./waffo-mock-loader.mjs", import.meta.url);
 const { handleApi, grantTestEvent, ensureTestTables } = await import("../backend/api.mjs");
+// Under the loader hook this is the patched real SDK (real validation,
+// stubbed transport) — used by the 6b regression below.
+const { WaffoPancake } = await import("@waffo/pancake-ts");
+const { buildCheckoutRequest, resolvePlan } = await import("../backend/plans.mjs");
 
 const PROD_TABLES =
   /\b(users|sessions|pay_orders|pay_products|payment_ledger|contact_messages|events|webhook_events)\b/;
@@ -73,6 +78,17 @@ await db
   .run();
 
 const ORIGIN = "https://scanpdfonline-preview.example.workers.dev";
+// A throwaway RSA key generated offline (never a credential, never shipped):
+// the REAL SDK's HttpClient parses the private key and signs the stubbed
+// transport calls with it, so the placeholder PEM is no longer accepted at
+// construction.
+const TEST_RSA_PRIVATE_KEY = (
+  await import("node:crypto")
+).generateKeyPairSync("rsa", {
+  modulusLength: 2048,
+  privateKeyEncoding: { type: "pkcs8", format: "pem" },
+  publicKeyEncoding: { type: "spki", format: "pem" },
+}).privateKey;
 const req = (path, { method = "GET", body, headers = {}, env } = {}) =>
   new Request(`${ORIGIN}${path}`, {
     method,
@@ -85,10 +101,11 @@ const cookie = (name, value) => ({ cookie: `${name}=${value}` });
 const baseEnv = () => ({
   DB: db,
   PAYMENT_MODE: "test",
-  PAYMENT_TEST_MERCHANT_ID: "MER_Ab1cd2Ef3Gh4Ij5Kl6Mn7Op",
-  PAYMENT_MERCHANT_ID: "MER_Ab1cd2Ef3Gh4Ij5Kl6Mn7Op",
-  PAYMENT_TEST_PRIVATE_KEY:
-    "-----BEGIN PRIVATE KEY-----\nMIIBVAIBADANBgkqhkiG9w0BAQEFAASCAT4wggE6AgEAAkEA0VWf7AK2XcQCLGw0\nAQIDBAUF\n-----END PRIVATE KEY-----\n",
+  // Valid Waffo short id (MER_ + exactly 22 chars): the REAL SDK constructor
+  // validates it now that the loader keeps the real module.
+  PAYMENT_TEST_MERCHANT_ID: "MER_Ab1cd2Ef3Gh4Ij5Kl6Mn7O",
+  PAYMENT_MERCHANT_ID: "MER_Ab1cd2Ef3Gh4Ij5Kl6Mn7O",
+  PAYMENT_TEST_PRIVATE_KEY: TEST_RSA_PRIVATE_KEY,
   GOOGLE_CLIENT_ID: "test-client-id.apps.googleusercontent.com",
   GOOGLE_CLIENT_SECRET: "test-client-secret",
 });
@@ -183,12 +200,14 @@ const expect = (cond, name, extra) => (cond ? ok(name) : fail(name, extra));
   const order = await db.prepare("SELECT * FROM test_pay_orders WHERE provider_ref = 'cs_mock_1'").first();
   const okAll =
     r.status === 302 &&
-    loc === "https://sandbox.waffo.example/c/cs_mock_1" &&
+    loc === "https://sandbox.waffo.example/c/cs_mock_1#token=tok_mock_1" &&
     captured &&
     captured.req.productId === PRO_MONTHLY &&
     captured.req.buyerIdentity === "tusr_1" &&
-    captured.req.priceSnapshot?.amount === "3.99" &&
-    captured.req.priceSnapshot?.currency === "USD" &&
+    !("priceSnapshot" in captured.req) &&
+    captured.req.currency === "USD" &&
+    captured.req.language === "en" &&
+    Object.values(captured.req.metadata ?? {}).every((v) => typeof v === "string" && v.trim() !== "") &&
     captured.req.successUrl === `${ORIGIN}/api/test-billing?returned=1` &&
     captured.req.metadata?.shipsite_tier_id === "pro" &&
     order &&
@@ -197,6 +216,53 @@ const expect = (cond, name, extra) => (cond ? ok(name) : fail(name, extra));
     Number(order.amount_usd) === 3.99 &&
     order.status === "pending";
   expect(okAll, "checkout 302 → TEST checkoutUrl; captured req binds PRO_MONTHLY/buyer/successUrl; pending test_pay_orders row", JSON.stringify({ loc, req: captured?.req, order: order && { status: order.status, amt: order.amount_usd } }));
+}
+
+// ── 6b. Regression: BOTH plans pass the REAL SDK's authenticated create()
+// with NO priceSnapshot — Waffo must read the fixed store price and tax
+// category from the trusted productId, never from a client snapshot. A
+// request built without a projectId carries no empty shipsite_project_id
+// metadata key. This create() is the real SDK's (only its transport is
+// stubbed), so a missing required field would throw offline instead of
+// faking a success.
+{
+  const PROD_ANNUAL = "PROD_2Y9ggzZMWGKw7H9zZo9dFD";
+  const client = new WaffoPancake(globalThis.__WAFFO_MOCK_OPTS);
+  const cases = [
+    { plan: "pro", product: PRO_MONTHLY },
+    { plan: "pro-annual", product: PROD_ANNUAL },
+  ];
+  for (const c of cases) {
+    const spec = resolvePlan(c.plan);
+    const built = buildCheckoutRequest(spec, { product_id: c.product }, {
+      buyerIdentity: "tusr_1",
+      origin: ORIGIN,
+      // projectId deliberately omitted: an empty shipsite_project_id key
+      // must be absent, never sent as ""
+      metadata: { test_entry: "1", shipsite_plan: c.plan },
+      language: "en",
+    });
+    built.successUrl = `${ORIGIN}/api/test-billing?returned=1`;
+    let err = null;
+    try {
+      await client.checkout.authenticated.create(built);
+    } catch (e) {
+      err = e;
+    }
+    expect(
+      !!built &&
+        !err &&
+        !("priceSnapshot" in built) &&
+        !("taxCategory" in built) &&
+        built.currency === "USD" &&
+        built.language === "en" &&
+        !("shipsite_project_id" in (built.metadata ?? {})) &&
+        Object.values(built.metadata ?? {}).every((v) => typeof v === "string" && v.trim() !== "") &&
+        built.successUrl === `${ORIGIN}/api/test-billing?returned=1`,
+      `real-SDK create passes for ${c.plan} with no priceSnapshot and no empty metadata key`,
+      err ? `${err.name} status=${err.status ?? "?"}` : JSON.stringify(Object.keys(built ?? {})),
+    );
+  }
 }
 
 // ── 7. Checkout requires the in-site test session. ──────────────────────────

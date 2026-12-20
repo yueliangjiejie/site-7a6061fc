@@ -40,19 +40,29 @@ export function buildCheckoutRequest(spec, product, opts = {}) {
   // A spec without a real price (or a plan/mode with no product) can never
   // build a chargeable request — rejection tests, never a crash.
   if (!spec || !product || typeof spec.amountUsd !== "number" || !Number.isFinite(spec.amountUsd)) return null;
+  // Legal metadata fields only; the object is built first, then any key whose
+  // value is empty is dropped (owner orq_rbwqk8slc6: 只发送合法非空 metadata 字段).
+  const metadata = {
+    shipsite_tier_id: spec.planId,
+    shipsite_project_id: opts.projectId || "",
+    shipsite_plan: spec.planId,
+    ...(opts.metadata || {}),
+  };
+  for (const key of Object.keys(metadata)) {
+    const value = metadata[key];
+    if (value === undefined || value === null || (typeof value === "string" && value.trim() === "")) delete metadata[key];
+  }
   return {
     productId: product.product_id,
     currency: "USD",
-    priceSnapshot: { amount: spec.amountUsd.toFixed(2), currency: "USD" },
+    // No priceSnapshot, ever: our products have fixed prices in the store, so
+    // Waffo reads the price and the tax category from the trusted productId
+    // (the real SDK only requires priceSnapshot.taxCategory when a snapshot
+    // is sent — we never send one and never guess a tax category).
     buyerEmail: opts.buyerEmail,
     buyerIdentity: opts.buyerIdentity,
     successUrl: `${opts.origin || ""}/api/pay/return`,
-    metadata: {
-      shipsite_tier_id: spec.planId,
-      shipsite_project_id: opts.projectId || "",
-      shipsite_plan: spec.planId,
-      ...(opts.metadata || {}),
-    },
+    metadata,
     language: opts.language || "zh-CN",
     expiresInSeconds: 60 * 60 * 24,
   };

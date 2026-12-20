@@ -122,10 +122,17 @@ if (contractLoaded && plans.length > 0) {
       ok(`${entry.planId}/${mode} request built and captured`, !!call);
       ok(`${entry.planId}/${mode} charges product ${product.product_id}`, call?.productId === product.product_id);
       ok(
-        `${entry.planId}/${mode} price snapshot $${Number(entry.amountUsd).toFixed(2)} USD`,
-        call?.priceSnapshot?.amount === Number(entry.amountUsd).toFixed(2) && call?.priceSnapshot?.currency === "USD",
+        `${entry.planId}/${mode} has NO priceSnapshot (store price/tax read from the trusted productId) and charges USD`,
+        !("priceSnapshot" in call) && call?.currency === "USD",
       );
-      ok(`${entry.planId}/${mode} binds tier ${entry.planId} to this project`, call?.metadata?.shipsite_tier_id === entry.planId && typeof call.metadata.shipsite_project_id === "string");
+      ok(
+        `${entry.planId}/${mode} binds tier ${entry.planId} to this project`,
+        call?.metadata?.shipsite_tier_id === entry.planId && call.metadata.shipsite_project_id === "prj_offline_test",
+      );
+      ok(
+        `${entry.planId}/${mode} metadata carries only non-empty legal fields`,
+        Object.values(call?.metadata ?? {}).every((v) => typeof v === "string" && v.trim() !== ""),
+      );
       ok(`${entry.planId}/${mode} success URL returns to this site`, call?.successUrl === "https://scan.example/api/pay/return");
     }
   }

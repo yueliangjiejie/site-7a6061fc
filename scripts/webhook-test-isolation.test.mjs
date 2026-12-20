@@ -908,8 +908,8 @@ const liveReq = (event, key) =>
 const liveEnvelope = (eventType, eventId, data) => ({ storeId: LIVE_STORE_ID, mode: "live", eventType, eventId, data });
 const liveEnv = (over = {}) => ({
   PAYMENT_MODE: "live",
-  PAYMENT_MERCHANT_ID: "MER_harness_live_merchant",
-  PAYMENT_PRIVATE_KEY: "harness-not-a-secret", // verify needs only the public key
+  PAYMENT_MERCHANT_ID: "MER_harnessLiveMerchant012",
+  PAYMENT_PRIVATE_KEY: livePriv.export({ type: "pkcs8", format: "pem" }), // throwaway offline key generated above; the real SDK parses it at construction, verify uses the webhook public key
   ...over,
 });
 
@@ -931,6 +931,7 @@ function prodD1({ seed = true, failOnce } = {}) {
     s.prepare("INSERT INTO pay_products VALUES ('prod', 'pro', 'pro', 'month', ?, ?, NULL, '2029-12-01T00:00:00Z')").run(LIVE_PRODUCT_ID, LIVE_STORE_ID);
     s.prepare("INSERT INTO pay_orders VALUES ('ord_live_1', 'u_buyer', 'pro', NULL, 'pending', 'ord_waffo_live_1', '2030-01-31T00:00:00Z', NULL, '2029-12-20T00:00:00Z', 'checkout')").run();
     s.prepare("INSERT INTO pay_orders VALUES ('ord_live_2', 'u_other', 'pro', 3.99, 'active', 'ord_waffo_live_2', '2030-02-28T00:00:00Z', NULL, '2029-12-20T00:00:00Z', 'checkout')").run();
+    s.prepare("INSERT INTO pay_orders VALUES ('ord_live_3', 'u_ghost', 'pro', NULL, 'pending', 'ord_waffo_live_3', '2030-01-31T00:00:00Z', NULL, '2029-12-20T00:00:00Z', 'checkout')").run();
   }
   let failed = false;
   const exec = (stmt, args, method) => {
@@ -1046,14 +1047,14 @@ const identity = { merchantProvidedBuyerIdentity: "buyer-live@example.com" };
     currency: "USD",
     subscription: { currentPeriodEnd: "2030-01-31T00:00:00Z" },
   });
-  const b1 = await (await handleApi(liveReq(pay), liveEnv({ DB: db }))).json();
+  const b1 = await (await handleApi(liveReq(pay), liveEnv({ PUBLIC_SALES_ALLOWED: "true", DB: db }))).json();
   assert.equal(b1.recorded, true);
   assert.equal(b1.dedup, false);
   assert.equal(b1.orderMatched, true);
   assert.equal(b1.orderStatus, "paid");
   assert.equal(b1.plan, "pro");
   const ledger = await db
-    .prepare("SELECT amount_usd, currency, plan FROM payment_ledger WHERE event_id = 'evt_live_pay_1' AND order_id = 'ord_live_1'")
+    .prepare("SELECT amount_usd, currency, plan FROM payment_ledger WHERE event_id = 'evt_live_pay_1' AND order_id = 'ord_waffo_live_1'")
     .first();
   assert.equal(ledger.amount_usd, 3.99);
   assert.equal(await liveUser(db, "u_buyer"), "free"); // accounting only: no entitlement
@@ -1067,7 +1068,7 @@ const identity = { merchantProvidedBuyerIdentity: "buyer-live@example.com" };
     ...identity,
     subscription: { currentPeriodEnd: "2030-02-28T00:00:00Z" },
   });
-  const b2 = await (await handleApi(liveReq(act), liveEnv({ DB: db }))).json();
+  const b2 = await (await handleApi(liveReq(act), liveEnv({ PUBLIC_SALES_ALLOWED: "true", DB: db }))).json();
   assert.equal(b2.ok, true);
   assert.equal(b2.plan, "pro");
   assert.equal(b2.periodEnd, "2030-02-28T00:00:00Z");
@@ -1194,7 +1195,7 @@ const identity = { merchantProvidedBuyerIdentity: "buyer-live@example.com" };
     ...identity,
     subscription: { currentPeriodEnd: "2030-03-31T00:00:00Z" },
   });
-  const bl = await (await handleApi(liveReq(late), liveEnv({ DB: db }))).json();
+  const bl = await (await handleApi(liveReq(late), liveEnv({ PUBLIC_SALES_ALLOWED: "true", DB: db }))).json();
   assert.equal(bl.ignored, "order_terminal");
   assert.equal((await liveOrder(db, "ord_live_1")).status, "canceled");
   assert.equal(await liveUser(db, "u_buyer"), "free");
@@ -1205,10 +1206,32 @@ const identity = { merchantProvidedBuyerIdentity: "buyer-live@example.com" };
     ...identity,
     subscription: { currentPeriodEnd: "2030-03-31T00:00:00Z" },
   });
-  assert.equal((await (await handleApi(liveReq(cross), liveEnv({ DB: db }))).json()).ignored, "user_order_mismatch");
+  // Trusted-order semantics (orq_rtzghdqijr): the grant goes to the user the
+  // matched order belongs to; an email in merchantProvidedBuyerIdentity is
+  // never authorization, so the cross event never moves entitlements to the
+  // email's account.
+  const crossResp = await (await handleApi(liveReq(cross), liveEnv({ PUBLIC_SALES_ALLOWED: "true", DB: db }))).json();
+  assert.equal(crossResp.ok, true);
+  assert.equal(crossResp.plan, "pro");
+  assert.equal(crossResp.periodEnd, "2030-03-31T00:00:00Z");
+  assert.equal(await liveUser(db, "u_buyer"), "free"); // the email identity never grants
+  assert.equal(await liveUser(db, "u_other"), "pro"); // the order's own bound user is granted
+  assert.equal((await liveOrder(db, "ord_live_2")).status, "active");
+  assert.equal((await liveOrder(db, "ord_live_2")).period_end, "2030-03-31T00:00:00Z");
+  // A verifiable identity id that names a DIFFERENT account than the order's
+  // bound user is refused outright when the order's own user does not
+  // resolve — entitlements never cross accounts.
+  const orphan = liveEnvelope("subscription.activated", "evt_live_orphan_1", {
+    orderId: "ord_waffo_live_3",
+    productId: LIVE_PRODUCT_ID,
+    currency: "USD",
+    merchantProvidedBuyerIdentity: "u_buyer",
+    subscription: { currentPeriodEnd: "2030-04-30T00:00:00Z" },
+  });
+  const orphanResp = await (await handleApi(liveReq(orphan), liveEnv({ PUBLIC_SALES_ALLOWED: "true", DB: db }))).json();
+  assert.equal(orphanResp.ignored, "user_order_mismatch");
   assert.equal(await liveUser(db, "u_buyer"), "free");
-  assert.equal(await liveUser(db, "u_other"), "free");
-  assert.equal((await liveOrder(db, "ord_live_2")).status, "active"); // untouched
+  assert.equal((await liveOrder(db, "ord_live_3")).status, "pending"); // untouched
   ok("LIVE: out-of-order activated never overwrites a terminal state; entitlements never move across orders");
 }
 

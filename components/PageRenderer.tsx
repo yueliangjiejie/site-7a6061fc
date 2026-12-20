@@ -88,6 +88,11 @@ function latestCheckedAt(content: PageContent): string | null {
       if (match) candidates.push(match[0]);
     }
   };
+  // The committed date the page's own copy declares is authoritative: it
+  // feeds the visible marker and the graph, and it must count even when a
+  // section table also carries an observedAt (it is not a fallback for
+  // date-less copy only).
+  add(content.dateModified);
   add(content.heroText);
   for (const section of content.sections ?? []) {
     add(section.body);
@@ -392,7 +397,18 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
       : synchronizedSchema.value,
     origin,
   ), jsonLdCtx);
-  const pageGraph = mergeJsonLdGraph(ownSchema, [faqSchema, organizationSchema, websiteSchema, breadcrumbSchema]
+  // completeJsonLd stamps the checked date on WebPage and Article nodes only.
+  // Copy that declares just entities beside the page itself (a pricing graph
+  // of Product + FAQPage) then leaves the page undescribed: the committed
+  // last-updated marker renders nowhere in the graph. Declare the page
+  // itself, with the date, and let the merge place it beside the copy's nodes.
+  const ownPageUndated = Boolean(synchronizedSchema.value)
+    && !isRedundantWebPageSchema(synchronizedSchema.value)
+    && !(["WebPage", "Article", "NewsArticle", "BlogPosting"] as const).some((type) => jsonLdDeclares(synchronizedSchema.value, type));
+  const ownPageSchema = ownPageUndated
+    ? { "@context": "https://schema.org", "@type": "WebPage", name: content.h1, url: canonical, ...(lastChecked ? { dateModified: lastChecked } : {}) }
+    : null;
+  const pageGraph = mergeJsonLdGraph(ownSchema, [ownPageSchema, faqSchema, organizationSchema, websiteSchema, breadcrumbSchema]
     .filter(Boolean)
     .map((schema) => rewritePlaceholderJsonLd(schema, origin)));
   return (

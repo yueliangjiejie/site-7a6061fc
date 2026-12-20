@@ -719,13 +719,13 @@ export default function ScanStudio({ language }: { language: string }) {
               <button type="button" className="btn btn-secondary btn-sm" data-shipsite-example="" onClick={loadExample}>
                 {t.exampleLoad}
               </button>
-              {/* 未选图时导出是明显的禁用样式（点了仍给 errNoPages 提示，不静默失败）；
+              {/* 未选图时导出按钮保持可点：点了给出 errNoPages 提示（验收样例
+                  no-file-error 正是点它得到错误提示），不静默失败；
                   只突出「选择图片」这个入口。 */}
               <button
                 type="button"
                 className="btn btn-primary example-cta"
                 data-jtbd-action=""
-                aria-disabled="true"
                 onClick={compose}
               >
                 {t.composeReady}

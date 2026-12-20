@@ -940,6 +940,12 @@ li {
     display: block;
     min-width: 0;
   }
+  /* 对照表在手机上是 display:block 的普通块盒：<caption> 若仍是
+     table-caption 会塌成约 12px 宽的一列碎字；让它做普通块级标题，
+     占满表格宽度正常换行 */
+  .table.compare caption {
+    display: block;
+  }
   .table.compare thead {
     position: absolute;
     width: 1px;

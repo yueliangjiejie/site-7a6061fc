@@ -55,7 +55,7 @@ export function SiteHeader({
       <header className="nav">
       <div className="container nav-inner">
         <a className="brand" href="/" aria-label={s.homeAria}>
-          <img src={config.brandLogo} alt="" width={28} height={28} />
+          <img src={`${config.brandLogo}?v=20261220blue`} alt="" width={28} height={28} />
           <span>{config.brandName}</span>
         </a>
         <nav className="nav-links" aria-label={s.navAria}>

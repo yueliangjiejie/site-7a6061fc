@@ -33,7 +33,7 @@
               "ev_086",
               "ev_093"
             ],
-            "sourceUrl": "https://helpx.adobe.com/cn/mobile-apps/help/adobe-scan-faq.html"
+            "sourceUrl": "https://helpx.adobe.com/mobile-apps/help/adobe-scan-faq.html"
           },
           {
             "cells": [
@@ -45,7 +45,7 @@
             "evidenceRefs": [
               "ev_088"
             ],
-            "sourceUrl": "https://www.adobe.com/devnet-docs/adobescan/ios/tw/managingsubscriptions.html"
+            "sourceUrl": "https://www.adobe.com/devnet-docs/adobescan/ios/en/managingsubscriptions.html"
           },
           {
             "cells": [
@@ -58,7 +58,7 @@
               "ev_088",
               "ev_093"
             ],
-            "sourceUrl": "https://helpx.adobe.com/cn/mobile-apps/help/adobe-scan-faq.html"
+            "sourceUrl": "https://helpx.adobe.com/mobile-apps/help/adobe-scan-faq.html"
           },
           {
             "cells": [
@@ -82,7 +82,7 @@
             "evidenceRefs": [
               "ev_095"
             ],
-            "sourceUrl": "https://www.adobe.com/devnet-docs/adobescan/android/cn/scan.html"
+            "sourceUrl": "https://www.adobe.com/devnet-docs/adobescan/android/en/scan.html"
           }
         ]
       }

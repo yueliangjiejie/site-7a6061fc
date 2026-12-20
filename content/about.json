@@ -56,7 +56,7 @@
     {
       "id": "pro",
       "title": "What Pro is for",
-      "body": "The free tier costs us very little, which is why we can keep it complete and free for the long term. Pro costs $3.99/month and serves the cases the free tier cannot cover: high-accuracy cloud recognition, for scans where on-device recognition falls short; batch processing, for documents with many pages; and cross-device cloud archiving, for people who need their scans on more than one device. What you pay for is the real cost of these server-side features, not an unlock for what is already free — cropping, straightening, enhancement and watermark-free export stay in the free tier for good."
+      "body": "The free tier is complete on purpose: cropping, straightening, enhancement and watermark-free export stay free for good, with no page limit pushed at you. Pro costs $3.99/month and serves the cases the free tier cannot cover: high-accuracy cloud recognition, for scans where on-device recognition falls short; batch processing, for documents with many pages; and cross-device cloud archiving, for people who need their scans on more than one device. What you pay for is those server-side features, not an unlock for anything already free."
     },
     {
       "id": "contact",

@@ -149,13 +149,30 @@ export function CopyTable({
           </tr>
         </thead>
         <tbody>
-          {table.rows.map((row, i) => (
-            <tr key={i}>
-              {row.cells.map((cell, j) => (
-                <td key={j}>{cell}</td>
-              ))}
-            </tr>
-          ))}
+          {table.rows.map((row, i) => {
+            // The approved copy carries each row's verification source as a
+            // plain https URL; render it as a real anchor beside the fact it
+            // backs (never dropped, never a bare string).
+            const rawSource = typeof row.sourceUrl === "string" ? row.sourceUrl.trim() : "";
+            const source = /^https:\/\//i.test(rawSource) ? rawSource : undefined;
+            return (
+              <tr key={i}>
+                {row.cells.map((cell, j) => (
+                  <td key={j}>
+                    {cell}
+                    {j === row.cells.length - 1 && source ? (
+                      <span className="row-source">
+                        {" "}
+                        <a href={source} rel="noopener noreferrer">
+                          {zh ? "来源" : "source"}
+                        </a>
+                      </span>
+                    ) : null}
+                  </td>
+                ))}
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>

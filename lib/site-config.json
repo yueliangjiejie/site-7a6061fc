@@ -30,7 +30,7 @@
           "navLabel": "专业版",
           "index": true,
           "lastModified": "2026-12-20",
-          "sourceHash": "584a8ccd654c5773"
+          "sourceHash": "4bb024fed7931097"
         },
         {
           "path": "/image-to-pdf/",
@@ -52,7 +52,7 @@
           "navLabel": "对比",
           "index": true,
           "lastModified": "2026-12-20",
-          "sourceHash": "70ae3e88b608c461"
+          "sourceHash": "6869277d3e22c714"
         },
         {
           "path": "/scan-guides/",
@@ -63,7 +63,7 @@
           "navLabel": "扫描指南",
           "index": true,
           "lastModified": "2026-12-20",
-          "sourceHash": "148d7b71bdad801f"
+          "sourceHash": "e6ac3e7b21b60095"
         },
         {
           "path": "/scan-guides/shenfen-zheng/",
@@ -96,7 +96,7 @@
           "navLabel": "作业",
           "index": true,
           "lastModified": "2026-12-20",
-          "sourceHash": "a36fc63fc7c9376b"
+          "sourceHash": "b0459c1f199cedd5"
         },
         {
           "path": "/scan-guides/document-scanner/",
@@ -107,7 +107,7 @@
           "navLabel": "Document Scanner",
           "index": true,
           "lastModified": "2026-12-20",
-          "sourceHash": "f290e0a959ab194b"
+          "sourceHash": "9cc661ec7d1261ce"
         },
         {
           "path": "/scan-guides/adobe-scan/",
@@ -118,7 +118,7 @@
           "navLabel": "Adobe Scan",
           "index": true,
           "lastModified": "2026-12-20",
-          "sourceHash": "c5d50e74dba0abbc"
+          "sourceHash": "98c5283ce7ad9d7b"
         },
         {
           "path": "/scan-guides/camscanner/",
@@ -129,7 +129,7 @@
           "navLabel": "扫描全能王",
           "index": true,
           "lastModified": "2026-12-20",
-          "sourceHash": "20308ac4a1119dc6"
+          "sourceHash": "95e6f40a8e070788"
         },
         {
           "path": "/scan-guides/jscanify/",
@@ -140,7 +140,7 @@
           "navLabel": "jscanify",
           "index": true,
           "lastModified": "2026-12-20",
-          "sourceHash": "35b993931b3c63c0"
+          "sourceHash": "0eecd8b2399b9720"
         },
         {
           "path": "/scan-guides/scanbot-sdk/",
@@ -151,7 +151,7 @@
           "navLabel": "Scanbot SDK",
           "index": true,
           "lastModified": "2026-12-20",
-          "sourceHash": "bf7094a78508bcf3"
+          "sourceHash": "fad697b8222d6f0e"
         },
         {
           "path": "/contact/",
@@ -228,7 +228,7 @@
           "navLabel": "关于",
           "index": true,
           "lastModified": "2026-12-20",
-          "sourceHash": "42a2d1353df2a689"
+          "sourceHash": "c4af4fce063a8b53"
         },
         {
           "path": "/shouji-saomiao/",

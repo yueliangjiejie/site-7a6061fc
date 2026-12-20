@@ -1245,6 +1245,7 @@ export async function ensureTestTables(database) {
       status TEXT,
       provider_ref TEXT UNIQUE,
       period_end TEXT,
+      status_updated_at TEXT,
       created_at TEXT NOT NULL,
       funnel TEXT
     )`,
@@ -1278,6 +1279,13 @@ export async function ensureTestTables(database) {
     )`,
   ]) {
     await database.prepare(sql).run();
+  }
+  // Preview databases created by an older build predate status_updated_at;
+  // add it idempotently (SQLite errors when the column already exists).
+  try {
+    await database.prepare(`ALTER TABLE ${T("pay_orders")} ADD COLUMN status_updated_at TEXT`).run();
+  } catch {
+    // already there
   }
 }
 
@@ -1435,7 +1443,84 @@ export async function grantTestEvent(database, event) {
   // processed (see finish below). A throw must not leave a marker row, or
   // Waffo's retry would come back dedup:true and the event would be lost.
   const dedupId = `${type}:${eventId}`;
-  const seen = await database.prepare(`SELECT id FROM ${T("webhook_events")} WHERE id = ?`).bind(dedupId).first();
+  const seen = await database.prepare(`SELECT id, processed_at FROM ${T("webhook_events")} WHERE id = ?`).bind(dedupId).first();
+  // ── Replay correction for the old misrecord (orq_rug6r4zkqq): an older
+  // build merged subscription.canceling into past_due. When the SAME verified
+  // canceling delivery replays, the matched order's wrongly written past_due
+  // for the SAME period is corrected to canceling. Guarded before any write;
+  // idempotent (no re-grant, no ledger or counter changes); the existing
+  // dedup marker row is never deleted or altered. If a guard fails the
+  // status is left unchanged and the reason reported.
+  if (seen && type === "subscription.canceling") {
+    const replayRef = String(data.orderId || data.checkoutSessionId || "");
+    const replayOrder = replayRef
+      ? await database
+          .prepare(`SELECT id, status, period_end, status_updated_at FROM ${T("pay_orders")} WHERE provider_ref = ? LIMIT 1`)
+          .bind(replayRef)
+          .first()
+      : null;
+    const replayIdentity = String(data.merchantProvidedBuyerIdentity || "");
+    const replayEmail = String(data.buyerEmail || "");
+    let replayUser = null;
+    if (replayIdentity) {
+      replayUser =
+        (await database.prepare(`SELECT tier FROM ${T("users")} WHERE email = ? ORDER BY created_at LIMIT 1`).bind(replayIdentity).first()) ||
+        (await database.prepare(`SELECT tier FROM ${T("users")} WHERE id = ? LIMIT 1`).bind(replayIdentity).first());
+    }
+    if (!replayUser && replayEmail) {
+      replayUser = await database.prepare(`SELECT tier FROM ${T("users")} WHERE email = ? ORDER BY created_at LIMIT 1`).bind(replayEmail).first();
+    }
+    const replayTier = replayUser ? replayUser.tier ?? null : null;
+    const report = (corrected, reason) =>
+      json({
+        ok: true,
+        test: true,
+        eventType: type,
+        dedup: true,
+        corrected,
+        ...(reason ? { reason } : {}),
+        orderMatched: Boolean(replayOrder),
+        orderStatus: replayOrder ? replayOrder.status ?? null : null,
+        periodEnd: replayOrder ? replayOrder.period_end ?? null : null,
+        tier: replayTier,
+      });
+    if (!replayOrder) return report(false, "order_not_found");
+    // Guard 1: the envelope itself must say the order is canceling.
+    if (String(data.orderStatus ?? "") !== "canceling") return report(false, "order_status_mismatch");
+    // Already corrected → idempotent no-op.
+    if (replayOrder.status === "canceling") return report(false, "already_canceling");
+    // Only the wrongly recorded past_due is corrected; a later legitimate
+    // state (active / paid / canceled / refunded) is never overwritten.
+    if (replayOrder.status !== "past_due") return report(false, "status_not_misrecorded");
+    // Guard 2: period consistency with the order's current period.
+    const replayPeriod = data.currentPeriodEnd || data.subscription?.currentPeriodEnd || data.subscription?.current_period_end;
+    const replayPeriodMs = replayPeriod ? new Date(replayPeriod).getTime() : NaN;
+    if (!Number.isFinite(replayPeriodMs)) return report(false, "period_unverified");
+    const orderPeriodMs = replayOrder.period_end ? new Date(replayOrder.period_end).getTime() : null;
+    if (orderPeriodMs !== null && orderPeriodMs !== replayPeriodMs) return report(false, "period_mismatch");
+    // Guard 3: no newer status change for this order since the original
+    // (misrecording) delivery.
+    const markerMs = new Date(seen.processed_at || 0).getTime();
+    const updatedAtMs = replayOrder.status_updated_at ? new Date(replayOrder.status_updated_at).getTime() : null;
+    if (updatedAtMs !== null && updatedAtMs > markerMs + 1000) return report(false, "newer_status_change");
+    // Correct: canceling only — tier, period_end, ledger and counters
+    // untouched, the original marker left exactly as it is.
+    await database
+      .prepare(`UPDATE ${T("pay_orders")} SET status = 'canceling', status_updated_at = ? WHERE provider_ref = ? AND status = 'past_due'`)
+      .bind(nowIso(), replayRef)
+      .run();
+    return json({
+      ok: true,
+      test: true,
+      eventType: type,
+      dedup: true,
+      corrected: true,
+      orderMatched: true,
+      orderStatus: "canceling",
+      periodEnd: replayOrder.period_end ?? null,
+      tier: replayTier,
+    });
+  }
   if (seen) {
     return json({ ok: true, test: true, dedup: true, eventType: type });
   }
@@ -1576,46 +1661,96 @@ export async function grantTestEvent(database, event) {
     await recordPayEvent("purchase", props);
     return finish({ ok: true, test: true, eventType: type, plan });
   }
+  // Responses from the status events report the actual current orderStatus,
+  // periodEnd and the test user's current tier (non-sensitive) so the owner
+  // can reconcile every delivery (orq_rug6r4zkqq).
+  const statusResponse = async (extra = {}) => {
+    let row = null;
+    for (const ref of [checkoutRef, sessionRef]) {
+      if (!ref || row) continue;
+      row = await database.prepare(`SELECT status, period_end FROM ${T("pay_orders")} WHERE provider_ref = ? LIMIT 1`).bind(ref).first();
+    }
+    const tierRow = user ? await database.prepare(`SELECT tier FROM ${T("users")} WHERE id = ?`).bind(user.id).first() : null;
+    return finish({
+      ok: true,
+      test: true,
+      eventType: type,
+      plan,
+      orderMatched: Boolean(row),
+      orderStatus: row ? row.status ?? null : null,
+      periodEnd: row ? row.period_end ?? null : null,
+      tier: tierRow ? tierRow.tier ?? null : null,
+      ...extra,
+    });
+  };
   if (type === "subscription.canceling" || type === "subscription.past_due" || type === "subscription.recovered" || type === "subscription.uncanceled") {
-    const status = type === "subscription.past_due" || type === "subscription.canceling" ? "past_due" : "active";
+    // Independent per-order status machine (orq_rd5ozba1l0): canceling is its
+    // own state — the current tier and period_end stay exactly as they are;
+    // past_due is written only for actual arrears (the envelope's
+    // data.orderStatus must agree); uncanceled/recovered return the order to
+    // active. Every write is pinned to THIS order by its provider refs —
+    // never by user across orders.
+    const expectedOrderStatus = type === "subscription.canceling" ? "canceling" : type === "subscription.past_due" ? "past_due" : null;
+    if (expectedOrderStatus && data.orderStatus != null && String(data.orderStatus) !== expectedOrderStatus) {
+      return statusResponse({ ignored: "order_status_mismatch" });
+    }
+    const status = type === "subscription.past_due" ? "past_due" : type === "subscription.canceling" ? "canceling" : "active";
     for (const ref of [checkoutRef, sessionRef]) {
       if (!ref) continue;
-      await database.prepare(`UPDATE ${T("pay_orders")} SET status = ? WHERE provider_ref = ? AND status != 'refunded'`).bind(status, ref).run();
+      await database
+        .prepare(`UPDATE ${T("pay_orders")} SET status = ?, status_updated_at = ? WHERE provider_ref = ? AND status IN ('active', 'past_due', 'canceling')`)
+        .bind(status, nowIso(), ref)
+        .run();
     }
     if (status === "active" && user) await database.prepare(`UPDATE ${T("users")} SET tier = 'pro' WHERE id = ?`).bind(user.id).run();
-    return finish({ ok: true, test: true, eventType: type, plan });
+    return statusResponse();
   }
   if (type === "subscription.canceled") {
-    if (user) {
-      await database
-        .prepare(`UPDATE ${T("pay_orders")} SET status = 'canceled' WHERE user_id = ? AND plan = ? AND status IN ('active', 'past_due')`)
-        .bind(user.id, plan || "pro")
+    // Terminal state, per order — never a cross-order sweep by user: pinned
+    // by this order's provider refs; only when the envelope carries no order
+    // reference at all does the buyer's single most recent open order of the
+    // same plan take it. canceling is an open state a cancel finalizes.
+    let canceledRows = 0;
+    for (const ref of [checkoutRef, sessionRef]) {
+      if (!ref) continue;
+      const r = await database
+        .prepare(`UPDATE ${T("pay_orders")} SET status = 'canceled', status_updated_at = ? WHERE provider_ref = ? AND status IN ('active', 'past_due', 'canceling')`)
+        .bind(nowIso(), ref)
         .run();
-      await database.prepare(`UPDATE ${T("users")} SET tier = 'free' WHERE id = ?`).bind(user.id).run();
+      canceledRows += r.meta?.changes ?? 0;
     }
-    return finish({ ok: true, test: true, eventType: type, plan });
+    if (canceledRows === 0 && !checkoutRef && !sessionRef && user) {
+      await database
+        .prepare(`UPDATE ${T("pay_orders")} SET status = 'canceled', status_updated_at = ? WHERE id = (SELECT id FROM ${T("pay_orders")} WHERE user_id = ? AND plan = ? AND status IN ('active', 'past_due', 'canceling') ORDER BY created_at DESC LIMIT 1)`)
+        .bind(nowIso(), user.id, plan || "pro")
+        .run();
+    }
+    if (user) await database.prepare(`UPDATE ${T("users")} SET tier = 'free' WHERE id = ?`).bind(user.id).run();
+    return statusResponse();
   }
   if (type === "refund.succeeded") {
-    if (user) {
-      let refunded = 0;
-      for (const ref of [checkoutRef, sessionRef]) {
-        if (!ref) continue;
-        const r = await database
-          .prepare(`UPDATE ${T("pay_orders")} SET status = 'refunded' WHERE provider_ref = ? AND user_id = ? AND status IN ('active', 'past_due', 'canceled')`)
-          .bind(ref, user.id)
-          .run();
-        refunded += r.meta?.changes ?? 0;
-      }
-      if (refunded === 0) {
-        await database
-          .prepare(`UPDATE ${T("pay_orders")} SET status = 'refunded' WHERE user_id = ? AND plan = ? AND status IN ('active', 'past_due', 'canceled')`)
-          .bind(user.id, plan || "pro")
-          .run();
-      }
-      await database.prepare(`UPDATE ${T("users")} SET tier = 'free' WHERE id = ?`).bind(user.id).run();
+    // Refund, per order, from any open state or a terminal cancel (active /
+    // past_due / canceled / canceling): pinned by provider refs; the
+    // user+plan fallback (only when the envelope has no refs) takes the
+    // single most recent matching order, never a cross-order sweep.
+    let refundedRows = 0;
+    for (const ref of [checkoutRef, sessionRef]) {
+      if (!ref) continue;
+      const r = await database
+        .prepare(`UPDATE ${T("pay_orders")} SET status = 'refunded', status_updated_at = ? WHERE provider_ref = ? AND status IN ('active', 'past_due', 'canceled', 'canceling')`)
+        .bind(nowIso(), ref)
+        .run();
+      refundedRows += r.meta?.changes ?? 0;
     }
+    if (refundedRows === 0 && !checkoutRef && !sessionRef && user) {
+      await database
+        .prepare(`UPDATE ${T("pay_orders")} SET status = 'refunded', status_updated_at = ? WHERE id = (SELECT id FROM ${T("pay_orders")} WHERE user_id = ? AND plan = ? AND status IN ('active', 'past_due', 'canceled', 'canceling') ORDER BY created_at DESC LIMIT 1)`)
+        .bind(nowIso(), user.id, plan || "pro")
+        .run();
+    }
+    if (user) await database.prepare(`UPDATE ${T("users")} SET tier = 'free' WHERE id = ?`).bind(user.id).run();
     await recordPayEvent("refund", { plan, amount_usd: amountUsd });
-    return finish({ ok: true, test: true, eventType: type, plan });
+    return statusResponse();
   }
   return finish({ ok: true, test: true, eventType: type, plan });
 }

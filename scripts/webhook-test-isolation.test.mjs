@@ -240,7 +240,16 @@ const ok = (name) => {
     ...envelope({ eventType: "refund.succeeded", eventId: "evt_test_006" }),
     data: { ...orderCompleted.data, orderId: "ord_waffo_123", refundedAmount: "3.99" },
   });
-  assert.deepEqual(refund, { ok: true, test: true, eventType: "refund.succeeded", plan: "pro" });
+  assert.deepEqual(refund, {
+    ok: true,
+    test: true,
+    eventType: "refund.succeeded",
+    plan: "pro",
+    orderMatched: true,
+    orderStatus: "refunded",
+    periodEnd: "2030-01-31T00:00:00.000Z",
+    tier: "free",
+  });
   const refunded = await db.prepare("SELECT status FROM test_pay_orders").first();
   assert.equal(refunded.status, "refunded");
   assert.equal(await countWhere(db, "test_shipsites_events", "name = 'refund'"), 1);
@@ -585,6 +594,230 @@ const ok = (name) => {
   assert.equal(retried.dedup, undefined);
   assert.equal(await countOf(healthy, "test_pay_orders"), 1, "retry after failure is granted, not swallowed by dedup");
   ok("processing failure leaves no dedup marker; provider retry re-processes and grants");
+}
+
+// 14. Independent canceling state machine (orq_rd5ozba1l0). A real Waffo
+// subscription.canceling envelope carries data.orderStatus = "canceling" and
+// data.currentPeriodEnd on the matched test order: the order becomes
+// canceling — NOT past_due — with the current Pro tier and period_end
+// preserved; past_due only for actual arrears; uncanceled/recovered return
+// to active; canceled/refund.succeeded are terminal, reachable from
+// canceling too; and no status event ever changes another order of the same
+// user.
+{
+  const db = fakeD1();
+  await grant(db, orderCompleted); // ord_waffo_123 → active / pro / 2030-01-31
+  await grant(db, {
+    ...orderCompleted,
+    eventId: "evt_second_order",
+    data: { ...orderCompleted.data, orderId: "ord_waffo_456", checkoutSessionId: "cs_test_456" },
+  });
+  const canceling = await grant(db, {
+    ...envelope({ eventType: "subscription.canceling", eventId: "evt_cancel_real" }),
+    data: {
+      ...orderCompleted.data,
+      orderId: "ord_waffo_123",
+      orderStatus: "canceling",
+      currentPeriodEnd: "2027-01-20",
+    },
+  });
+  assert.equal(canceling.orderStatus, "canceling", "canceling must not be merged into past_due");
+  assert.equal(canceling.orderMatched, true);
+  assert.equal(canceling.periodEnd, "2030-01-31T00:00:00.000Z", "period_end preserved");
+  assert.equal(canceling.tier, "pro", "canceling keeps the current tier");
+  let row = await db.prepare("SELECT status, period_end FROM test_pay_orders WHERE provider_ref = 'ord_waffo_123'").first();
+  assert.equal(row.status, "canceling");
+  assert.equal(row.period_end, "2030-01-31T00:00:00.000Z");
+  row = await db.prepare("SELECT status FROM test_pay_orders WHERE provider_ref = 'ord_waffo_456'").first();
+  assert.equal(row.status, "active", "no cross-order change by user");
+  assert.equal((await db.prepare("SELECT tier FROM test_users").first()).tier, "pro");
+
+  // past_due only for actual arrears; tier untouched.
+  const arrears = await grant(db, {
+    ...envelope({ eventType: "subscription.past_due", eventId: "evt_pd_real" }),
+    data: {
+      ...orderCompleted.data,
+      orderId: "ord_waffo_123",
+      orderStatus: "past_due",
+      currentPeriodEnd: "2027-01-20",
+    },
+  });
+  assert.equal(arrears.orderStatus, "past_due");
+  assert.equal(arrears.tier, "pro", "past_due does not change the tier");
+  assert.equal((await db.prepare("SELECT tier FROM test_users").first()).tier, "pro");
+
+  // uncanceled → active, tier pro.
+  const uncancel = await grant(db, {
+    ...envelope({ eventType: "subscription.uncanceled", eventId: "evt_uncancel" }),
+    data: { ...orderCompleted.data, orderId: "ord_waffo_123" },
+  });
+  assert.equal(uncancel.orderStatus, "active");
+  assert.equal(uncancel.tier, "pro");
+
+  // recovered from past_due → active.
+  await grant(db, {
+    ...envelope({ eventType: "subscription.past_due", eventId: "evt_pd_2" }),
+    data: { ...orderCompleted.data, orderId: "ord_waffo_123", orderStatus: "past_due" },
+  });
+  const recovered = await grant(db, {
+    ...envelope({ eventType: "subscription.recovered", eventId: "evt_recovered" }),
+    data: { ...orderCompleted.data, orderId: "ord_waffo_123" },
+  });
+  assert.equal(recovered.orderStatus, "active");
+
+  // canceled finalizes a canceling order (compat with the canceling state).
+  await grant(db, {
+    ...envelope({ eventType: "subscription.canceling", eventId: "evt_cancel_2" }),
+    data: { ...orderCompleted.data, orderId: "ord_waffo_123", orderStatus: "canceling" },
+  });
+  const canceledFromCanceling = await grant(db, {
+    ...envelope({ eventType: "subscription.canceled", eventId: "evt_canceled_2" }),
+    data: { ...orderCompleted.data, orderId: "ord_waffo_123" },
+  });
+  assert.equal(canceledFromCanceling.orderStatus, "canceled");
+  assert.equal((await db.prepare("SELECT tier FROM test_users").first()).tier, "free");
+  assert.equal(
+    (await db.prepare("SELECT status FROM test_pay_orders WHERE provider_ref = 'ord_waffo_456'").first()).status,
+    "active",
+    "second order never touched by the same user's status events"
+  );
+
+  // refund.succeeded from canceling → refunded.
+  const dbR = fakeD1();
+  await grant(dbR, orderCompleted);
+  await grant(dbR, {
+    ...envelope({ eventType: "subscription.canceling", eventId: "evt_cancel_r0" }),
+    data: { ...orderCompleted.data, orderId: "ord_waffo_123", orderStatus: "canceling" },
+  });
+  const refundFromCanceling = await grant(dbR, {
+    ...envelope({ eventType: "refund.succeeded", eventId: "evt_refund_canceling" }),
+    data: { ...orderCompleted.data, orderId: "ord_waffo_123", refundedAmount: "3.99" },
+  });
+  assert.equal(refundFromCanceling.orderStatus, "refunded");
+  assert.equal((await dbR.prepare("SELECT status FROM test_pay_orders").first()).status, "refunded");
+
+  // An envelope whose data contradicts the event type is not trusted: no
+  // status is written from it.
+  const dbG = fakeD1();
+  await grant(dbG, orderCompleted);
+  const mismatch = await grant(dbG, {
+    ...envelope({ eventType: "subscription.canceling", eventId: "evt_cancel_guard" }),
+    data: { ...orderCompleted.data, orderId: "ord_waffo_123", orderStatus: "past_due" },
+  });
+  assert.equal(mismatch.ignored, "order_status_mismatch");
+  assert.equal((await dbG.prepare("SELECT status FROM test_pay_orders").first()).status, "active");
+
+  ok("canceling state machine: canceling independent (tier+period preserved), past_due arrears only, recovered/uncanceled → active, canceled/refunded terminal incl. from canceling, never cross-order");
+}
+
+// 15. Replay correction of the old misrecord (orq_rug6r4zkqq). An older build
+// merged subscription.canceling into past_due; when the SAME verified
+// canceling delivery replays, the matched order's wrongly recorded past_due
+// for the SAME period is corrected to canceling — guarded (data.orderStatus,
+// period consistency with the order's current period, no newer status
+// change), idempotent (no re-grant, no ledger/order counter change), and the
+// original dedup marker is never deleted or altered.
+{
+  const T0 = "2026-12-25T10:00:00.000Z";
+  const seedMisrecord = async (db2, eventId, updatedAt = T0) => {
+    await grant(db2, orderCompleted); // active / pro / period_end 2030-01-31
+    await db2
+      .prepare("UPDATE test_pay_orders SET status = 'past_due', status_updated_at = ? WHERE provider_ref = 'ord_waffo_123'")
+      .bind(updatedAt)
+      .run();
+    await db2
+      .prepare("INSERT INTO test_webhook_events (id, processed_at) VALUES (?, ?)")
+      .bind(`subscription.canceling:${eventId}`, T0)
+      .run();
+  };
+  const replayEvent = (eventId, over = {}) => ({
+    ...envelope({ eventType: "subscription.canceling", eventId }),
+    data: {
+      ...orderCompleted.data,
+      orderId: "ord_waffo_123",
+      orderStatus: "canceling",
+      currentPeriodEnd: "2030-01-31T00:00:00Z",
+      ...over,
+    },
+  });
+
+  // The corrected replay itself.
+  const db = fakeD1();
+  await seedMisrecord(db, "evt_replay_fix");
+  const markerBefore = await db
+    .prepare("SELECT processed_at FROM test_webhook_events WHERE id = 'subscription.canceling:evt_replay_fix'")
+    .first();
+  const corrected = await grant(db, replayEvent("evt_replay_fix"));
+  assert.equal(corrected.dedup, true);
+  assert.equal(corrected.corrected, true);
+  assert.equal(corrected.orderMatched, true);
+  assert.equal(corrected.orderStatus, "canceling");
+  assert.equal(corrected.periodEnd, "2030-01-31T00:00:00.000Z");
+  assert.equal(corrected.tier, "pro", "correction neither re-grants nor downgrades");
+  const fixedRow = await db.prepare("SELECT status, period_end FROM test_pay_orders WHERE provider_ref = 'ord_waffo_123'").first();
+  assert.equal(fixedRow.status, "canceling");
+  assert.equal(fixedRow.period_end, "2030-01-31T00:00:00.000Z", "period preserved");
+  // Idempotent: no ledger row, no second grant, no funnel/counter change,
+  // exactly the original dedup marker with its original processed_at.
+  assert.equal(await countOf(db, "test_payment_ledger"), 0);
+  assert.equal(await countOf(db, "test_users"), 1);
+  assert.equal(await countWhere(db, "test_shipsites_events", "name = 'purchase'"), 1);
+  assert.equal(await countOf(db, "test_webhook_events"), 2, "exactly the two original markers (order.completed + canceling), never deleted or duplicated");
+  const markerAfter = await db
+    .prepare("SELECT processed_at FROM test_webhook_events WHERE id = 'subscription.canceling:evt_replay_fix'")
+    .first();
+  assert.equal(markerAfter.processed_at, markerBefore.processed_at);
+  // Replaying again now the order is canceling → idempotent no-op.
+  const again = await grant(db, replayEvent("evt_replay_fix"));
+  assert.equal(again.corrected, false);
+  assert.equal(again.reason, "already_canceling");
+  assert.equal((await db.prepare("SELECT status FROM test_pay_orders WHERE provider_ref = 'ord_waffo_123'").first()).status, "canceling");
+
+  // Guards, each on a fresh misrecord: every failure leaves the status
+  // unchanged, touches no ledger and leaves the dedup marker untouched.
+  const guards = [
+    ["envelope does not claim canceling", replayEvent("evt_replay_g1", { orderStatus: "past_due" }), "order_status_mismatch"],
+    ["period inconsistent with the order", replayEvent("evt_replay_g2", { currentPeriodEnd: "2029-01-20" }), "period_mismatch"],
+    [
+      "period missing",
+      replayEvent("evt_replay_g3", { currentPeriodEnd: undefined, subscription: undefined }),
+      "period_unverified",
+    ],
+    ["newer status change recorded", replayEvent("evt_replay_g4"), "newer_status_change"],
+  ];
+  for (const [name, ev, reason] of guards) {
+    const dbG = fakeD1();
+    const updatedAt = reason === "newer_status_change" ? "2026-12-25T11:00:00.000Z" : T0;
+    await seedMisrecord(dbG, ev.eventId, updatedAt);
+    const res = await grant(dbG, ev);
+    assert.equal(res.corrected, false, name);
+    assert.equal(res.reason, reason, name);
+    const row = await dbG.prepare("SELECT status FROM test_pay_orders WHERE provider_ref = 'ord_waffo_123'").first();
+    assert.equal(row.status, "past_due", `${name}: status left unchanged`);
+    assert.equal(await countWhere(dbG, "test_webhook_events", "id LIKE 'subscription.canceling:%'"), 1, `${name}: canceling marker untouched`);
+    assert.equal(await countOf(dbG, "test_payment_ledger"), 0, `${name}: no ledger write`);
+    assert.equal(await countOf(dbG, "test_users"), 1, `${name}: no user created`);
+  }
+
+  // A later legitimate state is never overwritten by the replay.
+  const dbA = fakeD1();
+  await seedMisrecord(dbA, "evt_replay_g5");
+  await dbA.prepare("UPDATE test_pay_orders SET status = 'active' WHERE provider_ref = 'ord_waffo_123'").run();
+  const laterState = await grant(dbA, replayEvent("evt_replay_g5"));
+  assert.equal(laterState.corrected, false);
+  assert.equal(laterState.reason, "status_not_misrecorded");
+  assert.equal((await dbA.prepare("SELECT status FROM test_pay_orders WHERE provider_ref = 'ord_waffo_123'").first()).status, "active");
+
+  // Unknown orderId → reported unmatched, nothing written.
+  const dbU = fakeD1();
+  await seedMisrecord(dbU, "evt_replay_g6");
+  const unmatched = await grant(dbU, replayEvent("evt_replay_g6", { orderId: "ord_unknown_1" }));
+  assert.equal(unmatched.orderMatched, false);
+  assert.equal(unmatched.corrected, false);
+  assert.equal(unmatched.reason, "order_not_found");
+  assert.equal(await countWhere(dbU, "test_webhook_events", "id LIKE 'subscription.canceling:%'"), 1);
+
+  ok("replay correction: same verified canceling corrects a same-period misrecorded past_due to canceling, idempotent, guards report, marker untouched");
 }
 
 console.log(`\n${passed} contract tests passed (test_-table isolation enforced by query trap).`);

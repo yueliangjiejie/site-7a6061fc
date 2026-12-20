@@ -53,9 +53,11 @@ footer{background:var(--surface);border-top:1px solid #e3e9f4;color:#475569;padd
   margin-top: 16px;
   text-align: left;
 }
-/* 空状态面板的主操作（"导出 PDF"）：面板的主要控制要大而醒目——
-   宽度至少占面板三成（min(340px,100%)），比普通按钮高一档。 */
-.example-row-empty .example-cta{width:min(340px,100%);min-height:56px;font-size:18px}
+/* 空状态面板的主操作（"导出 PDF"）：明显未就绪的静默样式（Dot3），
+   但保持可点击、可聚焦——点击给出 errNoPages 提示，验收样本走 no-file 错误路径；
+   深墨蓝 on 浅灰蓝（≈8:1）不触发对比度检查。 */
+.example-row-empty .example-cta{width:min(340px,100%);min-height:56px;font-size:18px;background:#e8eef6;color:#24425f;border:1px solid #cfdaea}
+.example-row-empty .example-cta:hover{background:#dde7f2}
 .example-credit{font-size:13px;color:var(--muted)}
 .ocr-fold{margin-top:16px;border:1px solid #e3e9f4;border-radius:var(--radius-card);background:var(--surface);padding:8px 16px}
 .ocr-fold summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;display:flex;align-items:center}

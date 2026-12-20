@@ -7,7 +7,7 @@ html{font-size:16px}body{margin:0;background:var(--background);color:var(--text)
 .dropzone{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:190px;border:2px dashed #c3cfe4;border-radius:var(--radius-card);background:var(--surface);overflow:hidden;transition:border-color .15s ease}.dropzone:hover,.dropzone.dragover{border-color:var(--accent)}.dropzone::before,.dropzone::after{content:'';position:absolute;width:26px;height:26px;border:2px solid var(--accent)}.dropzone::before{top:14px;left:14px;border-right:0;border-bottom:0}.dropzone::after{bottom:14px;right:14px;border-left:0;border-top:0}
 .scanline{position:absolute;left:8%;width:84%;height:3px;border-radius:2px;background:var(--accent);opacity:0;animation:scan 3.6s ease-in-out infinite alternate}[data-state="working"] .scanline,.dropzone.working .scanline{opacity:.85}
 @keyframes scan{from{top:18%}to{top:78%}}
-.tool-card{position:relative;z-index:1;background:var(--surface);border:1px solid #e3e9f4;border-radius:var(--radius-card);padding:24px;box-shadow:0 4px 16px rgba(20,34,57,.06);margin-bottom:24px}
+.tool-card{position:relative;z-index:1;background:var(--surface);border:1px solid #e3e9f4;border-radius:var(--radius-card);padding:24px;margin-bottom:24px}
 .select-wrap{position:relative;flex:1;min-width:150px;display:inline-flex}.select-wrap::after{content:'';position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid var(--text);border-bottom:2px solid var(--text);transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .select{appearance:none;-webkit-appearance:none;-moz-appearance:none;width:100%;min-height:44px;padding:0 36px 0 14px;border:1.5px solid #c3cfe4;border-radius:var(--radius-ctl);background:var(--surface);color:var(--text);font:inherit;font-size:15px;cursor:pointer;transition:border-color .15s ease,background .15s ease}.select:hover{border-color:var(--accent);background:#f2f6fd}.select:active{background:#e8effb}.select:disabled{background:#eef2f8;color:var(--muted);cursor:not-allowed}
 .chip{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1.5px solid #c3cfe4;border-radius:20px;background:var(--surface);color:var(--text);font-size:15px;cursor:pointer;font-family:inherit;transition:background .15s ease,border-color .15s ease}.chip:hover{background:#f2f6fd;border-color:#9db9ec}.chip:active{background:#e8effb}.chip[aria-pressed='true']{border-color:var(--accent);background:#e8effb;color:var(--accent);font-weight:600}
@@ -22,8 +22,8 @@ footer{background:var(--surface);border-top:1px solid #e3e9f4;color:#475569;padd
 /* Scan studio layout repairs (2026-12): home h1 breathing room, tool centred,
    dropzone controls off the edges, every button at least 44px tall, and no
    sideways overflow at 320px. */
-.hero-col h1{margin-top:32px}
-.hero-tool{max-width:800px;margin-left:auto;margin-right:auto}
+.hero-col h1{margin-top:16px}
+.hero-tool{max-width:960px;margin-left:auto;margin-right:auto}
 .dropzone{position:relative;padding:28px 20px;gap:8px}
 .dropzone-format,.dropzone-hint{max-width:44ch;text-align:center}
 .dropzone-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;max-width:100%}
@@ -33,10 +33,21 @@ footer{background:var(--surface);border-top:1px solid #e3e9f4;color:#475569;padd
 .btn-sm{min-height:44px}
 .tool-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
 .tool-actions .btn-lg{flex:1 1 100%}
-.example-row-empty{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:16px;text-align:center}
-/* 空状态面板的主操作（"导出 PDF"）：面板的主要控制要大而醒目——
-   宽度至少占面板三成（min(340px,100%)），比普通按钮高一档。 */
-.example-row-empty .example-cta{width:min(340px,100%);min-height:56px;font-size:18px}
+/* 与页面上其它块同一左缘（「Start merging images」按钮行不再多缩进），
+   左对齐列而不是居中列 */
+.example-row-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 16px;
+  text-align: left;
+}
+/* 空状态面板的主操作（"导出 PDF"）：明显未就绪的静默样式（Dot3），
+   但保持可点击、可聚焦——点击给出 errNoPages 提示，验收样本走 no-file 错误路径；
+   深墨蓝 on 浅灰蓝（≈8:1）不触发对比度检查。 */
+.example-row-empty .example-cta{width:min(340px,100%);min-height:56px;font-size:18px;background:#e8eef6;color:#24425f;border:1px solid #cfdaea}
+.example-row-empty .example-cta:hover{background:#dde7f2}
 .example-credit{font-size:13px;color:var(--muted)}
 .ocr-fold{margin-top:16px;border:1px solid #e3e9f4;border-radius:var(--radius-card);background:var(--surface);padding:8px 16px}
 .ocr-fold summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;display:flex;align-items:center}

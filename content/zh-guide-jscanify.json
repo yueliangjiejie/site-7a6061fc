@@ -45,19 +45,19 @@
             "evidenceRefs": [
               "ev_099"
             ],
-            "sourceUrl": "https://medevel.com/jscanify-document-scanner"
+            "sourceUrl": "https://github.com/puffinsoft/jscanify"
           },
           {
             "cells": [
               "当前版本",
-              "1.4.3"
+              "1.4.3（npm 最新版，2026-07-20 发布；官方仓库 master 的 package.json 同为 1.4.3）"
             ],
             "status": "working",
             "recordKey": "js-version",
             "evidenceRefs": [
               "ev_098"
             ],
-            "sourceUrl": "https://github.com/puffinsoft/jscanify/blob/master/package.json"
+            "sourceUrl": "https://registry.npmjs.org/jscanify"
           },
           {
             "cells": [

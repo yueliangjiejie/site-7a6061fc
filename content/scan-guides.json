@@ -296,9 +296,11 @@
           "name": "Scan PDF Online"
         },
         "url": "https://site.example/scan-guides/",
-        "mainEntityOfPage": "https://site.example/scan-guides/"
+        "mainEntityOfPage": "https://site.example/scan-guides/",
+        "datePublished": "2026-12-07"
       }
     ]
   },
-  "dateModified": "2026-12-20"
+  "dateModified": "2026-12-20",
+  "datePublished": "2026-12-07"
 }

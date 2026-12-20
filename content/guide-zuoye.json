@@ -284,7 +284,7 @@
     },
     {
       "question": "Can homework PDFs be turned back into images?",
-      "answer": "In the homework case you almost never need to: multi-page homework is merged into one PDF to hand in, and every page's layout and order stay fixed (Adobe explains the PDF format [here](https://www.adobe.com/acrobat/about-pdf.html)). Only if a teacher asks for one page as a photo, or a platform accepts images only, hand in that single JPG — just pick JPG at export; no need to build a PDF and convert it back."
+      "answer": "In the homework case you almost never need to: multi-page homework is merged into one PDF to hand in, and every page's layout and order stay fixed (Adobe explains the PDF format [here](https://www.adobe.com/acrobat/online/merge-pdf.html)). Only if a teacher asks for one page as a photo, or a platform accepts images only, hand in that single JPG — just pick JPG at export; no need to build a PDF and convert it back."
     },
     {
       "question": "Hand homework in as color or black-and-white?",

@@ -13,6 +13,7 @@
   "sections": [
     {
       "id": "at-a-glance",
+      "anchors": ["capabilities"],
       "title": "At a glance: the decision differences vs the open-source library jscanify",
       "body": "The two review pages divide the work: the jscanify review page covers the open-source library's own capabilities and limits, while this page answers only the selection question — under what circumstances a commercial SDK earns a place on the procurement list. For detailed facts on the jscanify side, [this site's jscanify review page](/scan-guides/jscanify/) is the reference; below, only the things a decision turns on are placed side by side.",
       "table": {

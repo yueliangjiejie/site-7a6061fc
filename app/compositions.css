@@ -938,6 +938,23 @@ li {
   box-shadow: none;
 }
 
+/* 手机横滚修复（第5轮，375px 实证 scrollWidth=621）：.prose-col 为 343px，
+   但子项 .prose-section 在 flex 里 min-width:auto、被表格 min-width 撑到 605px。
+   这三个块作为正文列的子项永远收缩到容器宽（box-sizing + min-width:0），
+   宽表格在 .table-wrap 内自己横滑；桌面容器宽度规则、手机数据标签重排、
+   非正文表格与工具宽度均不受影响。禁止给 body/html 隐藏溢出。 */
+.prose-section,
+.prose-section-wrap,
+.table-wrap {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  max-width: min(100%, var(--measure, 60ch));
+}
+.table-wrap {
+  overflow-x: auto;
+}
+
 /* Dot2: 对照表（≥3 列，如价格页 Where the plans differ）在手机上按行重排
    成带可见字段名的纵向比较列表：每行一张、字段名来自 data-label，
    thead 保留在 DOM 里仅视觉隐藏（表格语义与原始数据不变，无需横滑就能

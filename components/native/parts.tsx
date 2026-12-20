@@ -73,6 +73,7 @@ export function FaqList({ faq }: { faq: { question: string; answer: string }[] }
 /** A reading section: title, prose body, optional item list. */
 export function ProseSection({
   id,
+  anchors,
   title,
   body,
   items,
@@ -80,6 +81,8 @@ export function ProseSection({
   children,
 }: {
   id?: string;
+  /** Extra anchor ids the same section answers (old inbound links stay). */
+  anchors?: string[];
   title: string;
   body?: string;
   items?: { title: string; body: string }[];
@@ -89,6 +92,9 @@ export function ProseSection({
   const Heading = level === 2 ? "h2" : "h3";
   return (
     <section id={id} className="prose-section">
+      {anchors?.map((a) => (
+        <span key={a} id={a} aria-hidden="true" />
+      ))}
       <Heading>{title}</Heading>
       {body ? (
         <p>

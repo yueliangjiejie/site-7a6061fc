@@ -56,6 +56,8 @@ export type PageVideo = { src: string; title: string };
 
 export type PageSection = {
   id: string;
+  /** Extra anchor ids the same section answers; the primary id stays. */
+  anchors?: string[];
   title: string;
   body: string;
   items?: { title: string; body: string }[];

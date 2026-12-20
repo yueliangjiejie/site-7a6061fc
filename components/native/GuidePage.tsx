@@ -12,7 +12,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 function Section({ s, language }: { s: PageSection; language?: string }) {
   return (
     <section className="prose-section">
-      <ProseSection id={s.id} title={s.title} body={s.body} items={s.items} />
+      <ProseSection id={s.id} anchors={s.anchors} title={s.title} body={s.body} items={s.items} />
       {s.steps ? (
         <ol className="steps-list">
           {s.steps.map((step) => (

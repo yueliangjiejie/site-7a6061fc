@@ -17,6 +17,24 @@ type ShipsiteWindow = Window & {
 };
 
 const landingKey = "ss_landing";
+// The measurement kit's visit id, kept in sessionStorage under "shipsite_sid"
+// (lib/shipsite-events.ts): 16 hex while the visit is fresh, "" in aggregate
+// mode or after 30 idle minutes. Read-only here — the kit creates and renews
+// it; this helper only carries it on the site's own posts.
+const SID_KEY = "shipsite_sid";
+const SID_IDLE_MS = 30 * 60_000;
+
+function visitSid(): string {
+  try {
+    const kept = JSON.parse(window.sessionStorage.getItem(SID_KEY) || "null") as
+      | { id?: string; at?: number }
+      | null;
+    const age = Date.now() - Number(kept?.at);
+    return kept?.id && /^[0-9a-f]{16}$/.test(kept.id) && age >= 0 && age < SID_IDLE_MS ? kept.id : "";
+  } catch {
+    return "";
+  }
+}
 
 /** The visit's entrance path, kept for the checkout event's props.landing. */
 export function landingPath(): string | undefined {
@@ -46,7 +64,7 @@ export function track(name: string, props: EventProps = {}) {
     /* a broken analytics platform never blocks the tool */
   }
   try {
-    const body = JSON.stringify({ name, path, props });
+    const body = JSON.stringify({ name, path, props, sid: visitSid() });
     if (typeof navigator !== "undefined" && navigator.sendBeacon) {
       navigator.sendBeacon("/api/_site/events", new Blob([body], { type: "application/json" }));
     } else {

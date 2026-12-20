@@ -256,6 +256,8 @@ async function events(request, env) {
   }
   const path = String(body.path || "").slice(0, 300);
   const visitor = visitorKey(request);
+  // The kit's visit id: 16 hex only after session consent, absent otherwise.
+  const sid = typeof body.sid === "string" && /^[0-9a-f]{1,64}$/.test(body.sid) ? body.sid : null;
   try {
     const database = await db(env);
     const recent = await database
@@ -264,8 +266,8 @@ async function events(request, env) {
       .first();
     if ((recent?.n ?? 0) >= 300) return json({ error: "rate_limited" }, 429);
     await database
-      .prepare("INSERT INTO shipsite_events (id, name, path, visitor_key, props, occurred_at) VALUES (?, ?, ?, ?, ?, ?)")
-      .bind(randomId("evt_"), body.name, path, visitor, props, nowIso())
+      .prepare("INSERT INTO shipsite_events (id, name, path, visitor_key, sid, props, occurred_at) VALUES (?, ?, ?, ?, ?, ?, ?)")
+      .bind(randomId("evt_"), body.name, path, visitor, sid, props, nowIso())
       .run();
     if (Math.random() < 0.05) {
       await database

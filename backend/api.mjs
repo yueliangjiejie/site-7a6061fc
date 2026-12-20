@@ -1007,206 +1007,370 @@ async function payClient(env) {
 }
 
 async function payWebhook(request, env) {
-  // TEST mode must never reach these shared prod tables: the test sandbox
-  // uses /api/pay/webhook-test (registered beside this route). If this code
-  // ever runs in test mode it refuses instead of writing.
+  // LIVE webhook. The three TEST-path fixes are ported here (orq_rtzghdqijr):
+  //   1. envelope validation — top-level event.storeId must be the
+  //      server-side-bound LIVE store, event.mode must be "live", and
+  //      eventType/eventId must be present — checked BEFORE any write. LIVE
+  //      trusts only this server-side store binding plus the trusted
+  //      pay_products product / pay_orders order mapping: never the TEST
+  //      store STO_2Tfc9ulmYlKOBIvtScEx4Q or the TEST products, never a plan
+  //      or a user resolved from buyerEmail, a product name or metadata. A
+  //      missing binding refuses the event.
+  //   2. subscription.payment_succeeded records the payment only (charged
+  //      amount as received), idempotent per (event_id, order_id) in
+  //      payment_ledger; the generic dedup marker is written only AFTER
+  //      successful processing, so a failed delivery is retried.
+  //   3. canceling is an independent per-order status that keeps the current
+  //      Pro entitlement until currentPeriodEnd; past_due only for genuine
+  //      arrears; uncanceled/recovered → active; canceled/refunded terminal,
+  //      handled per order; an out-of-order event never overwrites a newer
+  //      state and never changes entitlements across orders.
+  // With the sales switch off, no LIVE checkout session is created and no
+  // entitlement is granted.
   if (environmentFor(env) === "test") return json({ error: "use_test_webhook" }, 404);
   const pay = await payClient(env);
   if (!pay) return json({ error: "payment_not_connected" }, 503);
+  if (pay.mode !== "prod") return json({ error: "not_found" }, 404);
   const raw = await request.text();
   const signatureHeader = request.headers.get("X-Waffo-Signature") || request.headers.get("X-Signature") || "";
   let event;
   try {
-    // Verify against this environment's key set ({environment}): test on the
-    // preview, prod on production. A signature made with the other
-    // environment's key fails here.
+    // Waffo SDK raw-body signature verification against this mode's own key
+    // set — same verify call as the TEST path; an unsigned or wrong-key
+    // delivery is refused.
     event = await pay.client.webhooks.verify(raw, signatureHeader, { environment: pay.mode });
   } catch {
     return json({ error: "invalid_signature" }, 401);
   }
   const database = await db(env);
-  // Idempotency: an (eventType, eventId) pair is processed once; a provider
-  // redelivery or replay answers ok without granting again.
-  const eventId = `${String(event?.eventType || "")}:${String(event?.eventId || event?.id || "")}`;
-  if (eventId) {
-    const seen = await database
-      .prepare("INSERT INTO webhook_events (id, processed_at) VALUES (?, ?) ON CONFLICT (id) DO NOTHING")
-      .bind(eventId, nowIso())
-      .run();
-    if ((seen.meta?.changes ?? 1) === 0) return json({ ok: true, dedup: true });
-  }
   const data = event?.data || {};
-  const type = String(event?.eventType || event?.type || event?.event || "");
-  // The SDK's webhook payload is flat: orderMetadata carries what checkout
-  // stored, amounts are display strings (chargedAmount on payment events,
-  // refundedAmount on refund events, planPrice on subscription events), and
-  // the buyer is the merchantProvidedBuyerIdentity checkout bound the order
-  // to, falling back to the provider's buyerEmail.
-  const metadata = data.orderMetadata || {};
-  const productId = String(data.productId || "");
-  let plan = null;
-  if (productId) {
-    const mapped = await database
-      .prepare("SELECT plan FROM pay_products WHERE product_id = ? AND mode = ? LIMIT 1")
-      .bind(productId, pay.mode)
-      .first();
-    if (mapped) plan = mapped.plan;
+  const storeId = String(event?.storeId ?? "");
+  // The LIVE store is bound server-side: the store_id of this mode's own
+  // pay_products rows (the same binding payCheckout charges with). No
+  // binding registered → every event is refused (store_not_bound). A
+  // foreign store, a non-live mode or an unidentifiable event is
+  // acknowledged 200 with an ignored reason and writes NOTHING, so a
+  // corrected redelivery is never swallowed by dedup.
+  let boundStores = [];
+  try {
+    const bound = await database
+      .prepare("SELECT DISTINCT store_id FROM pay_products WHERE mode = ? AND store_id != ''")
+      .bind(pay.mode)
+      .all();
+    boundStores = (bound.results ?? []).map((r) => r.store_id);
+  } catch {
+    boundStores = [];
   }
-  if (!plan && metadata.shipsite_tier_id && PAID_PLANS.includes(metadata.shipsite_tier_id)) {
-    plan = metadata.shipsite_tier_id;
+  const dataStoreId = String(data.storeId ?? data.store_id ?? "");
+  if (!boundStores.length || !boundStores.includes(storeId) || storeId === TEST_WEBHOOK_STORE_ID || (dataStoreId && dataStoreId !== storeId)) {
+    return json({ ok: true, ignored: boundStores.length ? "wrong_store" : "store_not_bound" });
   }
-  const money = (value) => {
-    const n = Number(String(value ?? "").replace(/[^0-9.-]/g, ""));
-    return Number.isFinite(n) && n > 0 ? n : 0;
-  };
-  const amountUsd =
-    type === "refund.succeeded" || type === "refund.failed"
-      ? money(data.refundedAmount ?? data.amount)
-      : money(data.chargedAmount ?? data.planPrice?.total ?? data.amount);
-  // Our products are priced in USD; an event that names another currency is
-  // not this site's sale and grants nothing.
-  const currency = String(data.currency || "").toUpperCase();
-  const isUsd = currency === "" || currency === "USD";
-  const identity = String(data.merchantProvidedBuyerIdentity || "");
-  const email = String(data.buyerEmail || "");
-  const testMode = pay.mode === "test" ? { test: true } : {};
-
-  let user = null;
-  if (identity) {
-    // The identity checkout bound: the signed-in user's email, or their user
-    // id when they had no email yet.
-    user =
-      (await database.prepare("SELECT id FROM users WHERE email = ? ORDER BY created_at LIMIT 1").bind(identity).first()) ||
-      (await database.prepare("SELECT id FROM users WHERE id = ? LIMIT 1").bind(identity).first());
-  }
-  if (!user && email) {
-    user = await database.prepare("SELECT id FROM users WHERE email = ? ORDER BY created_at LIMIT 1").bind(email).first();
-    if (!user) {
-      const id = randomId("usr_");
-      await database.prepare("INSERT INTO users (id, email, tier, created_at) VALUES (?, ?, 'free', ?)").bind(id, email, nowIso()).run();
-      user = { id };
-    }
-  }
-
-  // purchase / refund land in the site's own event table, with the tier and
-  // the amount paid or refunded; test-mode events say so.
+  if (event?.mode !== "live") return json({ ok: true, ignored: "wrong_mode" });
+  const type = typeof event?.eventType === "string" && event.eventType.trim() !== "" ? event.eventType : "";
+  const eventId = typeof event?.eventId === "string" && event.eventId.trim() !== "" ? event.eventId : "";
+  if (!type || !eventId) return json({ ok: true, ignored: "bad_envelope" });
   const recordPayEvent = async (name, props) => {
     await database
       .prepare("INSERT INTO shipsite_events (id, name, path, visitor_key, props, occurred_at) VALUES (?, ?, ?, ?, ?, ?)")
-      .bind(funnelEventId(), name, "/api/pay/webhook", "webhook", JSON.stringify({ ...props, ...testMode }), nowIso())
+      .bind(funnelEventId(), name, "/api/pay/webhook", "pay-webhook", JSON.stringify(props), nowIso())
       .run();
   };
-  const checkoutRef = String(data.orderId || data.checkoutSessionId || data.sessionId || "");
-  const sessionRef = String(data.checkoutSessionId || data.sessionId || "");
-  const rawPeriodEnd = data.subscription?.currentPeriodEnd || data.subscription?.current_period_end;
-  const periodEnd = () => {
-    if (rawPeriodEnd) {
-      const d = new Date(rawPeriodEnd);
-      if (!Number.isNaN(d.getTime())) return d.toISOString();
+  // ── subscription.payment_succeeded: accounting only. It may arrive before
+  // subscription.activated or after the buyer canceled, so it is placed
+  // BEFORE the generic dedup marker handling, exactly like the TEST path,
+  // and never touches users, tiers, cancel states or period ends. The plan
+  // comes only from the matched order or from this store's own pay_products
+  // row for the event's productId; anything else is ignored:unknown_product
+  // and writes nothing.
+  if (type === "subscription.payment_succeeded") {
+    const charged = Number(data.chargedAmount ?? data.listPrice?.total ?? data.planPrice?.total);
+    const amountUsd = Number.isFinite(charged) ? charged : null;
+    const currency = String(data.currency || "").toUpperCase();
+    const orderId = String(data.orderId ?? "").trim();
+    const order = orderId
+      ? await database.prepare("SELECT plan, status FROM pay_orders WHERE provider_ref = ? LIMIT 1").bind(orderId).first()
+      : null;
+    let plan = order ? order.plan ?? null : null;
+    const orderMatched = Boolean(order);
+    if (!plan) {
+      const productId = String(data.productId ?? "").trim();
+      plan = productId
+        ? ((await database
+            .prepare("SELECT plan FROM pay_products WHERE product_id = ? AND mode = ? AND store_id = ? LIMIT 1")
+            .bind(productId, pay.mode, storeId)
+            .first())?.plan ?? null)
+        : null;
     }
-    const d = new Date();
-    if (plan === "pro-annual") d.setFullYear(d.getFullYear() + 1);
-    else d.setMonth(d.getMonth() + 1);
-    return d.toISOString();
-  };
-
-  // subscription.payment_succeeded / subscription.renewed are the renewal
-  // charges; each carries its own orderId and lands as a fresh active
-  // pay_orders row, extending the plan to its new period end.
-  if (
-    plan &&
-    isUsd &&
-    (type === "order.completed" ||
-      type === "subscription.activated" ||
-      type === "subscription.renewed" ||
-      type === "subscription.payment_succeeded")
-  ) {
-    if (user) {
-      const grantOrder = async (ref) => {
-        if (!ref) return 0;
-        const granted = await database
-          .prepare(
-            "UPDATE pay_orders SET status = 'active', period_end = ?, amount_usd = CASE WHEN ? > 0 THEN ? ELSE amount_usd END, user_id = ? WHERE provider_ref = ? AND status != 'refunded'",
-          )
-          .bind(periodEnd(), amountUsd, amountUsd, user.id, ref)
-          .run();
-        return granted.meta?.changes ?? 0;
-      };
-      // The provider's order id first, then the checkout session the site
-      // stored at checkout — either identifies the same sale; a renewal's new
-      // order id falls through to the INSERT below.
-      let granted = await grantOrder(checkoutRef);
-      if (granted === 0 && sessionRef && sessionRef !== checkoutRef) granted = await grantOrder(sessionRef);
-      if (granted === 0) {
+    if (!plan) return json({ ok: true, eventType: type, ignored: "unknown_product" });
+    // Idempotency per (event_id, order_id): a ledger key already present is
+    // a replay — nothing rewritten, no second funnel event; the response
+    // still reports the order's current state for reconciliation.
+    const ledgerKey = await database
+      .prepare("SELECT amount_usd FROM payment_ledger WHERE event_id = ? AND order_id = ?")
+      .bind(eventId, orderId)
+      .first();
+    let orderStatus = order ? order.status ?? null : null;
+    if (ledgerKey) {
+      return json({
+        ok: true,
+        eventType: type,
+        recorded: false,
+        dedup: true,
+        orderMatched,
+        orderStatus,
+        plan,
+        amountUsd: amountUsd ?? ledgerKey.amount_usd ?? null,
+      });
+    }
+    await database
+      .prepare("INSERT OR IGNORE INTO payment_ledger (event_id, order_id, plan, amount_usd, currency, recorded_at) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(eventId, orderId, plan, amountUsd, currency || null, nowIso())
+      .run();
+    // Only a positive charged amount overwrites; a pending/unpaid order is
+    // marked paid — never a user, tier change, period_end or a reset of an
+    // active or canceled status.
+    if (order && amountUsd !== null && amountUsd > 0) {
+      await database.prepare("UPDATE pay_orders SET amount_usd = ? WHERE provider_ref = ?").bind(amountUsd, orderId).run();
+      if (order.status === "pending" || order.status === "unpaid") {
         await database
-          .prepare(
-            "INSERT INTO pay_orders (id, user_id, plan, amount_usd, status, provider_ref, period_end, created_at) VALUES (?, ?, ?, ?, 'active', ?, ?, ?) ON CONFLICT (provider_ref) DO NOTHING",
-          )
-          .bind(randomId("ord_"), user.id, plan, amountUsd, checkoutRef || eventId || null, periodEnd(), nowIso())
+          .prepare("UPDATE pay_orders SET status = 'paid' WHERE provider_ref = ? AND status IN ('pending', 'unpaid')")
+          .bind(orderId)
           .run();
+        orderStatus = "paid";
       }
-      await database.prepare("UPDATE users SET tier = 'pro' WHERE id = ?").bind(user.id).run();
     }
     const props = { plan, amount_usd: amountUsd };
     if (currency) props.currency = currency;
-    if (metadata.landing) props.landing = String(metadata.landing).slice(0, 200);
-    // The webhook writes purchase with the same funnel keys the checkout
-    // carried in its orderMetadata, so the chain closes: cta_click →
-    // checkout_started → purchase, per offer and moment.
-    if (metadata.shipsite_offer) props.offer_id = String(metadata.shipsite_offer).slice(0, 40);
-    if (metadata.shipsite_variant) props.variant = String(metadata.shipsite_variant).slice(0, 40);
-    if (metadata.shipsite_moment) props.moment = String(metadata.shipsite_moment).slice(0, 40);
-    if (metadata.shipsite_ref) props.ref = String(metadata.shipsite_ref).slice(0, 40);
-    await recordPayEvent("purchase", props);
-    return json({ ok: true });
+    await recordPayEvent("payment", props);
+    return json({ ok: true, eventType: type, recorded: true, dedup: false, orderMatched, orderStatus, plan, amountUsd });
   }
-  // canceling / uncanceled / past_due / recovered only move the order's
-  // state; the entitlement ends at subscription.canceled (expiry) and comes
-  // back with the order when the buyer recovers it.
-  if (type === "subscription.canceling" || type === "subscription.past_due" || type === "subscription.recovered" || type === "subscription.uncanceled") {
-    const status = type === "subscription.past_due" || type === "subscription.canceling" ? "past_due" : "active";
-    for (const ref of [checkoutRef, sessionRef]) {
-      if (!ref) continue;
-      await database.prepare("UPDATE pay_orders SET status = ? WHERE provider_ref = ? AND status != 'refunded'").bind(status, ref).run();
-    }
-    if (status === "active" && user) await database.prepare("UPDATE users SET tier = 'pro' WHERE id = ?").bind(user.id).run();
-    return json({ ok: true });
-  }
-  if (type === "subscription.canceled") {
-    if (user) {
+  // Dedup: check first, and write the marker only AFTER the event has
+  // processed (see finish below). A throw must not leave a marker row, or
+  // Waffo's retry would come back dedup:true and the event would be lost.
+  const dedupId = `${type}:${eventId}`;
+  const seen = await database.prepare("SELECT id, processed_at FROM webhook_events WHERE id = ?").bind(dedupId).first();
+  // ── Replay correction for the old misrecord (orq_rug6r4zkqq ported to the
+  // LIVE path): the previous build merged subscription.canceling into
+  // past_due. When the SAME verified canceling delivery replays, the matched
+  // order's wrongly written past_due for the SAME period is corrected to
+  // canceling. Guarded before any write; idempotent (no re-grant, no ledger
+  // or counter changes); the existing dedup marker row is never deleted or
+  // altered. If a guard fails the status is left unchanged and the reason
+  // reported.
+  if (seen && type === "subscription.canceling") {
+    const replayRef = String(data.orderId || data.checkoutSessionId || "");
+    const replayOrder = replayRef
+      ? await database
+          .prepare("SELECT id, status, user_id, period_end, status_updated_at FROM pay_orders WHERE provider_ref = ? LIMIT 1")
+          .bind(replayRef)
+          .first()
+      : null;
+    const replayIdentity = String(data.merchantProvidedBuyerIdentity || "");
+    const replayUser = replayIdentity
+      ? (await database.prepare("SELECT tier FROM users WHERE email = ? ORDER BY created_at LIMIT 1").bind(replayIdentity).first()) ||
+        (await database.prepare("SELECT tier FROM users WHERE id = ? LIMIT 1").bind(replayIdentity).first())
+      : replayOrder?.user_id
+        ? await database.prepare("SELECT tier FROM users WHERE id = ? LIMIT 1").bind(replayOrder.user_id).first()
+        : null;
+    const replayTier = replayUser ? replayUser.tier ?? null : null;
+    const replayPeriod = String(data.subscription?.currentPeriodEnd ?? data.currentPeriodEnd ?? "").trim();
+    const samePeriod = !replayPeriod || !replayOrder?.period_end || replayOrder.period_end === replayPeriod;
+    const corrected =
+      replayOrder?.status === "past_due" &&
+      String(data.orderStatus ?? "") === "canceling" &&
+      samePeriod;
+    if (corrected) {
       await database
-        .prepare("UPDATE pay_orders SET status = 'canceled' WHERE user_id = ? AND plan = ? AND status IN ('active', 'past_due')")
-        .bind(user.id, plan || "pro")
+        .prepare("UPDATE pay_orders SET status = 'canceling', status_updated_at = ? WHERE provider_ref = ? AND status = 'past_due'")
+        .bind(nowIso(), replayRef)
         .run();
-      await database.prepare("UPDATE users SET tier = 'free' WHERE id = ?").bind(user.id).run();
     }
-    return json({ ok: true });
+    return json({
+      ok: true,
+      dedup: true,
+      eventType: type,
+      corrected,
+      notCorrected: corrected ? null : replayOrder ? "guard_failed" : "order_not_found",
+      orderStatus: corrected ? "canceling" : replayOrder?.status ?? null,
+      periodEnd: replayOrder?.period_end ?? null,
+      tier: replayTier,
+    });
+  }
+  if (seen) return json({ ok: true, dedup: true, eventType: type });
+  // The marker is written only when processing reached its end; any throw
+  // above leaves no marker, so Waffo's retry reprocesses the event.
+  const finish = async (payload) => {
+    await database
+      .prepare("INSERT INTO webhook_events (id, processed_at) VALUES (?, ?) ON CONFLICT DO NOTHING")
+      .bind(dedupId, nowIso())
+      .run();
+    return json(payload);
+  };
+  const periodEnd = () => {
+    const value = String(data.subscription?.currentPeriodEnd ?? data.currentPeriodEnd ?? "").trim();
+    return value || null;
+  };
+  const refs = [String(data.orderId ?? "").trim(), String(data.checkoutSessionId ?? "").trim()].filter(Boolean);
+  let matchedOrder = null;
+  for (const ref of refs) {
+    matchedOrder = await database
+      .prepare("SELECT id, user_id, plan, status, period_end FROM pay_orders WHERE provider_ref = ? LIMIT 1")
+      .bind(ref)
+      .first();
+    if (matchedOrder) break;
+  }
+  // The entitlement goes to the user the checkout bound
+  // (merchantProvidedBuyerIdentity), resolved as an EXISTING user only —
+  // never a user created from buyerEmail, a product name or metadata.
+  const identity = String(data.merchantProvidedBuyerIdentity || "");
+  const resolveUser = async () => {
+    if (identity) {
+      const byEmail = await database.prepare("SELECT id, tier FROM users WHERE email = ? ORDER BY created_at LIMIT 1").bind(identity).first();
+      if (byEmail) return byEmail;
+      const byId = await database.prepare("SELECT id, tier FROM users WHERE id = ? LIMIT 1").bind(identity).first();
+      if (byId) return byId;
+    }
+    if (matchedOrder?.user_id) {
+      const byOrder = await database.prepare("SELECT id, tier FROM users WHERE id = ? LIMIT 1").bind(matchedOrder.user_id).first();
+      if (byOrder) return byOrder;
+    }
+    return null;
+  };
+  if (type === "order.completed" || type === "subscription.activated" || type === "subscription.renewed") {
+    // Sales switch forced off (PUBLIC_SALES_ALLOWED=false in production):
+    // never create a LIVE checkout session and never grant an entitlement.
+    // Checked before the dedup marker, so enabling sales later still lets a
+    // redelivered event grant.
+    if (!salesAllowed(env)) return json({ ok: true, eventType: type, ignored: "sales_disabled" });
+    const isUsd = String(data.currency || "USD").toUpperCase() === "USD";
+    const productId = String(data.productId ?? "").trim();
+    let plan = productId
+      ? ((await database
+          .prepare("SELECT plan FROM pay_products WHERE product_id = ? AND mode = ? AND store_id = ? LIMIT 1")
+          .bind(productId, pay.mode, storeId)
+          .first())?.plan ?? null)
+      : null;
+    if (!plan && matchedOrder) plan = matchedOrder.plan ?? null;
+    if (!plan || !isUsd) return finish({ ok: true, eventType: type, ignored: plan ? "not_usd" : "unknown_product" });
+    const user = await resolveUser();
+    if (!user) return finish({ ok: true, eventType: type, ignored: "user_not_bound" });
+    // Entitlements only for the bound user + order + period: an order that
+    // belongs to another account is never granted across.
+    if (matchedOrder?.user_id && matchedOrder.user_id !== user.id) {
+      return finish({ ok: true, eventType: type, ignored: "user_order_mismatch" });
+    }
+    const periodEndValue = periodEnd();
+    if (matchedOrder) {
+      await database
+        .prepare("UPDATE pay_orders SET status = 'active', period_end = ?, status_updated_at = ? WHERE provider_ref = ?")
+        .bind(periodEndValue ?? matchedOrder.period_end ?? null, nowIso(), matchedOrder.id)
+        .run();
+    } else {
+      // A renewal carries a new provider order id: one row per order, bound
+      // to the same user — never a cross-order rewrite.
+      await database
+        .prepare(
+          "INSERT INTO pay_orders (id, user_id, plan, status, amount_usd, period_end, provider_ref, funnel, status_updated_at, created_at) VALUES (?, ?, ?, 'active', ?, ?, ?, 'webhook', ?, ?)"
+        )
+        .bind(randomId("ord"), user.id, plan, Number(data.chargedAmount ?? data.planPrice?.total ?? data.listPrice?.total) || null, periodEndValue, refs[0] || eventId, nowIso(), nowIso())
+        .run();
+    }
+    await database.prepare("UPDATE users SET tier = 'pro' WHERE id = ?").bind(user.id).run();
+    await recordPayEvent("purchase", { plan, amount_usd: Number(data.chargedAmount ?? data.planPrice?.total ?? null) ?? null });
+    return finish({ ok: true, eventType: type, plan, periodEnd: periodEndValue, tier: "pro" });
+  }
+  if (type === "subscription.canceling" || type === "subscription.past_due" || type === "subscription.uncanceled" || type === "subscription.recovered") {
+    // past_due only for genuine arrears: the envelope's own orderStatus must
+    // agree, exactly like the TEST path.
+    const expected = type === "subscription.canceling" ? "canceling" : type === "subscription.past_due" ? "past_due" : null;
+    if (expected && data.orderStatus != null && String(data.orderStatus) !== expected) {
+      return finish({ ok: true, eventType: type, ignored: "order_status_mismatch" });
+    }
+    const nextStatus = expected ?? "active";
+    const user = await resolveUser();
+    // Per order only: a still-open order is moved; a terminal one
+    // (canceled/refunded) is never overwritten by an out-of-order event.
+    // canceling keeps the tier and period untouched (Pro retained until
+    // currentPeriodEnd); uncanceled/recovered restores active + tier pro.
+    let orderStatus = matchedOrder ? matchedOrder.status ?? null : null;
+    if (matchedOrder) {
+      const r = await database
+        .prepare("UPDATE pay_orders SET status = ?, status_updated_at = ? WHERE provider_ref = ? AND status IN ('active', 'past_due', 'canceling')")
+        .bind(nextStatus, nowIso(), matchedOrder.id)
+        .run();
+      if ((r.meta?.changes ?? 0) > 0) orderStatus = nextStatus;
+      if (nextStatus === "active" && user) {
+        await database.prepare("UPDATE users SET tier = 'pro' WHERE id = ?").bind(user.id).run();
+      }
+    }
+    return finish({
+      ok: true,
+      eventType: type,
+      orderStatus,
+      periodEnd: matchedOrder?.period_end ?? periodEnd(),
+      tier: user ? ((await database.prepare("SELECT tier FROM users WHERE id = ? LIMIT 1").bind(user.id).first())?.tier ?? null) : null,
+    });
+  }
+  if (type === "subscription.canceled" || type === "subscription.expired") {
+    // Terminal: pinned per order by the provider refs; only when the event
+    // names no order at all does the single most recent open order of the
+    // bound user fall back — never a cross-order sweep.
+    const user = await resolveUser();
+    let orderStatus = null;
+    let closed = 0;
+    for (const ref of refs) {
+      const r = await database
+        .prepare("UPDATE pay_orders SET status = 'canceled', status_updated_at = ? WHERE provider_ref = ? AND status IN ('active', 'past_due', 'canceling')")
+        .bind(nowIso(), ref)
+        .run();
+      closed += r.meta?.changes ?? 0;
+    }
+    if (closed === 0 && refs.length === 0 && user) {
+      await database
+        .prepare(
+          "UPDATE pay_orders SET status = 'canceled', status_updated_at = ? WHERE id = (SELECT id FROM pay_orders WHERE user_id = ? AND status IN ('active', 'past_due', 'canceling') ORDER BY created_at DESC LIMIT 1)"
+        )
+        .bind(nowIso(), user.id)
+        .run();
+    }
+    if (user) {
+      await database.prepare("UPDATE users SET tier = 'free' WHERE id = ?").bind(user.id).run();
+      orderStatus = "canceled";
+    }
+    await recordPayEvent("cancel", { plan: matchedOrder?.plan ?? null });
+    return finish({ ok: true, eventType: type, orderStatus, tier: user ? "free" : null });
   }
   if (type === "refund.succeeded") {
-    if (user) {
-      // Pin the refunded order by its provider ids first; a full refund ends
-      // the entitlement when the provider reports it.
-      let refunded = 0;
-      for (const ref of [checkoutRef, sessionRef]) {
-        if (!ref) continue;
-        const r = await database
-          .prepare("UPDATE pay_orders SET status = 'refunded' WHERE provider_ref = ? AND user_id = ? AND status IN ('active', 'past_due', 'canceled')")
-          .bind(ref, user.id)
-          .run();
-        refunded += r.meta?.changes ?? 0;
-      }
-      if (refunded === 0) {
-        await database
-          .prepare("UPDATE pay_orders SET status = 'refunded' WHERE user_id = ? AND plan = ? AND status IN ('active', 'past_due', 'canceled')")
-          .bind(user.id, plan || "pro")
-          .run();
-      }
-      await database.prepare("UPDATE users SET tier = 'free' WHERE id = ?").bind(user.id).run();
+    // Handled per order by its provider ids; a full refund ends the
+    // entitlement when the provider reports it. From any still-open state,
+    // canceling included.
+    const user = await resolveUser();
+    let orderStatus = null;
+    let refunded = 0;
+    for (const ref of refs) {
+      const r = await database
+        .prepare("UPDATE pay_orders SET status = 'refunded', status_updated_at = ? WHERE provider_ref = ? AND status IN ('active', 'past_due', 'canceled', 'canceling')")
+        .bind(nowIso(), ref)
+        .run();
+      refunded += r.meta?.changes ?? 0;
     }
-    await recordPayEvent("refund", { plan, amount_usd: amountUsd });
-    return json({ ok: true });
+    if (refunded === 0 && refs.length === 0 && user) {
+      await database
+        .prepare(
+          "UPDATE pay_orders SET status = 'refunded', status_updated_at = ? WHERE id = (SELECT id FROM pay_orders WHERE user_id = ? AND status IN ('active', 'past_due', 'canceled', 'canceling') ORDER BY created_at DESC LIMIT 1)"
+        )
+        .bind(nowIso(), user.id)
+        .run();
+    }
+    if (user) {
+      await database.prepare("UPDATE users SET tier = 'free' WHERE id = ?").bind(user.id).run();
+      orderStatus = "refunded";
+    }
+    await recordPayEvent("refund", { plan: matchedOrder?.plan ?? null });
+    return finish({ ok: true, eventType: type, orderStatus, tier: user ? "free" : null });
   }
-  return json({ ok: true });
+  // Unrelated notifications are acknowledged without side effects.
+  return finish({ ok: true, eventType: type });
 }
 
 /* ------------------------------------------- Waffo TEST webhook isolation */

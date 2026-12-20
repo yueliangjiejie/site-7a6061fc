@@ -75,6 +75,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
+PUBLIC_SALES_ALLOWED = "false"
 NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-340fb799-35e-site-7a6061fc.yueliangjiejie520.workers.dev"
 SHIPSITE_ENVIRONMENT = "production"
 PAYMENT_MODE = "prod"

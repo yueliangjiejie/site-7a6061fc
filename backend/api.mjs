@@ -1007,6 +1007,10 @@ async function payClient(env) {
 }
 
 async function payWebhook(request, env) {
+  // TEST mode must never reach these shared prod tables: the test sandbox
+  // uses /api/pay/webhook-test (registered beside this route). If this code
+  // ever runs in test mode it refuses instead of writing.
+  if (environmentFor(env) === "test") return json({ error: "use_test_webhook" }, 404);
   const pay = await payClient(env);
   if (!pay) return json({ error: "payment_not_connected" }, 503);
   const raw = await request.text();
@@ -1205,6 +1209,236 @@ async function payWebhook(request, env) {
   return json({ ok: true });
 }
 
+/* ------------------------------------------- Waffo TEST webhook isolation */
+
+// The Waffo TEST sandbox is bound to this site's own test store and exactly
+// two products (owner-verified, orq_rz5ki4w5sz). Nothing else — any other
+// product id, or one not resolvable to these — grants nothing.
+const TEST_WEBHOOK_STORE_ID = "STO_2Tfc9ulmYlKOBIvtScEx4Q";
+const TEST_PRODUCT_PLANS = {
+  PROD_46meM1ERykLJdNbMVz8EL7: "pro",
+  PROD_2Y9ggzZMWGKw7H9zZo9dFD: "pro-annual",
+};
+
+// Every table the TEST webhook touches is created and read/written through
+// this helper, so a query physically cannot name an unprefixed prod table:
+// T("users") is always test_users, T("pay_orders") always test_pay_orders.
+const T = (name) => `test_${name}`;
+
+async function ensureTestTables(database) {
+  // Mirrors the prod schemas (migrations/0001–0003), created lazily and
+  // idempotently, in the isolated preview database / test_ tables only.
+  for (const sql of [
+    `CREATE TABLE IF NOT EXISTS ${T("webhook_events")} (id TEXT PRIMARY KEY, processed_at TEXT NOT NULL)`,
+    `CREATE TABLE IF NOT EXISTS ${T("users")} (
+      id TEXT PRIMARY KEY,
+      google_sub TEXT UNIQUE,
+      email TEXT,
+      tier TEXT NOT NULL DEFAULT 'free',
+      created_at TEXT NOT NULL
+    )`,
+    `CREATE TABLE IF NOT EXISTS ${T("pay_orders")} (
+      id TEXT PRIMARY KEY,
+      user_id TEXT,
+      plan TEXT,
+      amount_usd REAL,
+      status TEXT,
+      provider_ref TEXT UNIQUE,
+      period_end TEXT,
+      created_at TEXT NOT NULL,
+      funnel TEXT
+    )`,
+    `CREATE TABLE IF NOT EXISTS ${T("sessions")} (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL,
+      expires_at TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    )`,
+    `CREATE TABLE IF NOT EXISTS ${T("shipsites_events")} (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      path TEXT,
+      visitor_key TEXT,
+      props TEXT,
+      occurred_at TEXT NOT NULL,
+      sid TEXT
+    )`,
+  ]) {
+    await database.prepare(sql).run();
+  }
+}
+
+export async function payWebhookTest(request, env) {
+  // TEST mode only: production never exposes this route, and if an old
+  // preview deploy overwrites this code the endpoint answers not_found
+  // (auto-refuse) instead of falling back to shared-table writes.
+  if (environmentFor(env) !== "test") return json({ error: "not_found" }, 404);
+  const pay = await payClient(env);
+  if (!pay) return json({ error: "payment_not_connected" }, 503);
+  if (pay.mode !== "test") return json({ error: "not_found" }, 404);
+  const raw = await request.text();
+  const signatureHeader = request.headers.get("X-Waffo-Signature") || request.headers.get("X-Signature") || "";
+  let event;
+  try {
+    // Verified exactly like payWebhook, but always against the TEST key set
+    // (PAYMENT_TEST_MERCHANT_ID / PAYMENT_TEST_PRIVATE_KEY): an unsigned or
+    // wrong-key delivery is refused here.
+    event = await pay.client.webhooks.verify(raw, signatureHeader, { environment: "test" });
+  } catch {
+    return json({ error: "invalid_signature" }, 401);
+  }
+  const database = await db(env);
+  return grantTestEvent(database, event);
+}
+
+// The grant logic of payWebhook, mirrored, but every query goes through T()
+// so it cannot drift onto the prod table names. Exported only for the
+// offline contract tests (scripts/webhook-test-isolation.test.mjs).
+export async function grantTestEvent(database, event) {
+  await ensureTestTables(database);
+  const eventId = `${String(event?.eventType || "")}:${String(event?.eventId || event?.id || "")}`;
+  if (eventId) {
+    const seen = await database
+      .prepare(`INSERT INTO ${T("webhook_events")} (id, processed_at) VALUES (?, ?) ON CONFLICT (id) DO NOTHING`)
+      .bind(eventId, nowIso())
+      .run();
+    if ((seen.meta?.changes ?? 1) === 0) {
+      return json({ ok: true, test: true, dedup: true, eventType: String(event?.eventType || "") });
+    }
+  }
+  const data = event?.data || {};
+  const type = String(event?.eventType || event?.type || event?.event || "");
+  const metadata = data.orderMetadata || {};
+  const productId = String(data.productId || "");
+  // The whitelist is the only source of a plan: no product-catalog lookup,
+  // no trust in orderMetadata tiers. An unknown product (or one presented by
+  // another store) grants nothing and writes nothing.
+  const storeId = String(data.storeId || data.store_id || "");
+  const plan = TEST_PRODUCT_PLANS[productId] || null;
+  if (!plan || (storeId && storeId !== TEST_WEBHOOK_STORE_ID)) {
+    return json({ ok: true, test: true, eventType: type, ignored: "unknown_product" });
+  }
+  const money = (value) => {
+    const n = Number(String(value ?? "").replace(/[^0-9.-]/g, ""));
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  };
+  const amountUsd =
+    type === "refund.succeeded"
+      ? money(data.refundedAmount ?? data.amount)
+      : money(data.chargedAmount ?? data.planPrice?.total ?? data.amount);
+  const currency = String(data.currency || "").toUpperCase();
+  const isUsd = currency === "" || currency === "USD";
+  const identity = String(data.merchantProvidedBuyerIdentity || "");
+  const email = String(data.buyerEmail || "");
+
+  let user = null;
+  if (identity) {
+    user =
+      (await database.prepare(`SELECT id FROM ${T("users")} WHERE email = ? ORDER BY created_at LIMIT 1`).bind(identity).first()) ||
+      (await database.prepare(`SELECT id FROM ${T("users")} WHERE id = ? LIMIT 1`).bind(identity).first());
+  }
+  if (!user && email) {
+    user = await database.prepare(`SELECT id FROM ${T("users")} WHERE email = ? ORDER BY created_at LIMIT 1`).bind(email).first();
+    if (!user) {
+      const id = randomId("usr_");
+      await database.prepare(`INSERT INTO ${T("users")} (id, email, tier, created_at) VALUES (?, ?, 'free', ?)`).bind(id, email, nowIso()).run();
+      user = { id };
+    }
+  }
+
+  const recordPayEvent = async (name, props) => {
+    await database
+      .prepare(`INSERT INTO ${T("shipsites_events")} (id, name, path, visitor_key, props, occurred_at) VALUES (?, ?, ?, ?, ?, ?)`)
+      .bind(funnelEventId(), name, "/api/pay/webhook-test", "webhook-test", JSON.stringify({ ...props, test: true }), nowIso())
+      .run();
+  };
+  const checkoutRef = String(data.orderId || data.checkoutSessionId || "");
+  const sessionRef = String(data.checkoutSessionId || "");
+  const rawPeriodEnd = data.subscription?.currentPeriodEnd || data.subscription?.current_period_end;
+  const periodEnd = () => {
+    if (rawPeriodEnd) {
+      const d = new Date(rawPeriodEnd);
+      if (!Number.isNaN(d.getTime())) return d.toISOString();
+    }
+    const d = new Date();
+    if (plan === "pro-annual") d.setFullYear(d.getFullYear() + 1);
+    else d.setMonth(d.getMonth() + 1);
+    return d.toISOString();
+  };
+
+  if (plan && isUsd && (type === "order.completed" || type === "subscription.activated" || type === "subscription.renewed")) {
+    if (user) {
+      const grantOrder = async (ref) => {
+        if (!ref) return 0;
+        const granted = await database
+          .prepare(`UPDATE ${T("pay_orders")} SET status = 'active', period_end = ?, amount_usd = CASE WHEN ? > 0 THEN ? ELSE amount_usd END, user_id = ? WHERE provider_ref = ? AND status != 'refunded'`)
+          .bind(periodEnd(), amountUsd, amountUsd, user.id, ref)
+          .run();
+        return granted.meta?.changes ?? 0;
+      };
+      let granted = await grantOrder(checkoutRef);
+      if (granted === 0 && sessionRef && sessionRef !== checkoutRef) granted = await grantOrder(sessionRef);
+      if (granted === 0) {
+        await database
+          .prepare(`INSERT INTO ${T("pay_orders")} (id, user_id, plan, amount_usd, status, provider_ref, period_end, created_at) VALUES (?, ?, ?, ?, 'active', ?, ?, ?) ON CONFLICT (provider_ref) DO NOTHING`)
+          .bind(randomId("ord_"), user.id, plan, amountUsd, checkoutRef || `event:${eventId}`, periodEnd(), nowIso())
+          .run();
+      }
+      await database.prepare(`UPDATE ${T("users")} SET tier = 'pro' WHERE id = ?`).bind(user.id).run();
+    }
+    const props = { plan, amount_usd: amountUsd };
+    if (currency) props.currency = currency;
+    if (metadata.shipsite_offer) props.offer_id = String(metadata.shipsite_offer).slice(0, 40);
+    if (metadata.shipsite_variant) props.variant = String(metadata.shipsite_variant).slice(0, 40);
+    if (metadata.shipsite_moment) props.moment = String(metadata.shipsite_moment).slice(0, 40);
+    if (metadata.shipsite_ref) props.ref = String(metadata.shipsite_ref).slice(0, 40);
+    await recordPayEvent("purchase", props);
+    return json({ ok: true, test: true, eventType: type, plan });
+  }
+  if (type === "subscription.canceling" || type === "subscription.past_due" || type === "subscription.recovered" || type === "subscription.uncanceled") {
+    const status = type === "subscription.past_due" || type === "subscription.canceling" ? "past_due" : "active";
+    for (const ref of [checkoutRef, sessionRef]) {
+      if (!ref) continue;
+      await database.prepare(`UPDATE ${T("pay_orders")} SET status = ? WHERE provider_ref = ? AND status != 'refunded'`).bind(status, ref).run();
+    }
+    if (status === "active" && user) await database.prepare(`UPDATE ${T("users")} SET tier = 'pro' WHERE id = ?`).bind(user.id).run();
+    return json({ ok: true, test: true, eventType: type, plan });
+  }
+  if (type === "subscription.canceled") {
+    if (user) {
+      await database
+        .prepare(`UPDATE ${T("pay_orders")} SET status = 'canceled' WHERE user_id = ? AND plan = ? AND status IN ('active', 'past_due')`)
+        .bind(user.id, plan || "pro")
+        .run();
+      await database.prepare(`UPDATE ${T("users")} SET tier = 'free' WHERE id = ?`).bind(user.id).run();
+    }
+    return json({ ok: true, test: true, eventType: type, plan });
+  }
+  if (type === "refund.succeeded") {
+    if (user) {
+      let refunded = 0;
+      for (const ref of [checkoutRef, sessionRef]) {
+        if (!ref) continue;
+        const r = await database
+          .prepare(`UPDATE ${T("pay_orders")} SET status = 'refunded' WHERE provider_ref = ? AND user_id = ? AND status IN ('active', 'past_due', 'canceled')`)
+          .bind(ref, user.id)
+          .run();
+        refunded += r.meta?.changes ?? 0;
+      }
+      if (refunded === 0) {
+        await database
+          .prepare(`UPDATE ${T("pay_orders")} SET status = 'refunded' WHERE user_id = ? AND plan = ? AND status IN ('active', 'past_due', 'canceled')`)
+          .bind(user.id, plan || "pro")
+          .run();
+      }
+      await database.prepare(`UPDATE ${T("users")} SET tier = 'free' WHERE id = ?`).bind(user.id).run();
+    }
+    await recordPayEvent("refund", { plan, amount_usd: amountUsd });
+    return json({ ok: true, test: true, eventType: type, plan });
+  }
+  return json({ ok: true, test: true, eventType: type, plan });
+}
+
 /* ---------------------------------------------------------------- router */
 
 export async function handleApi(request, env) {
@@ -1228,6 +1462,9 @@ export async function handleApi(request, env) {
     if (path === "/api/pay/return") return payReturn(request, env);
     if (path === "/api/pay/portal") return payPortal(request, env);
     if (path === "/api/pay/webhook" && method === "POST") return payWebhook(request, env);
+    // The Waffo TEST sandbox callback (preview only; 404 anywhere else).
+    if (path === "/api/pay/webhook-test" && method === "POST") return payWebhookTest(request, env);
+    if (path === "/api/pay/webhook/test" && method === "POST") return payWebhookTest(request, env);
     return json({ error: "not_found" }, 404);
   } catch (error) {
     const detail = String(error?.message || error);

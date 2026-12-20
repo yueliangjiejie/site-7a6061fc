@@ -48,7 +48,7 @@ export default function GuidePage({
             <p className="crumb">
               <a href="/scan-guides/">{t.crumbScanGuides}</a>
               <span aria-hidden="true"> / </span>
-              <span>{content.title}</span>
+              <span>{route.navLabel || content.title}</span>
             </p>
             <h1>{content.h1}</h1>
             <p className="lead">

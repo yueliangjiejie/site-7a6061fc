@@ -4,7 +4,7 @@
 
 /* One reading measure site-wide: ≈55 CJK chars/line at 16px, within 45-90 */
 :root {
-  --measure: 880px;
+  --measure: 70ch;
 }
 
 /* ---------- Chrome ---------- */
@@ -122,10 +122,10 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  max-width: 800px;
+  max-width: 960px;
   margin: 0 auto;
   gap: 16px;
-  padding-top: 40px;
+  padding-top: 24px;
   padding-bottom: 0;
 }
 .hero-col h1 {
@@ -885,11 +885,21 @@ li {
 }
 .table-wrap {
   overflow-x: auto;
+  max-width: 100%;
 }
 .table-wrap table {
   min-width: 560px;
 }
 /* 窄屏上首列（项目名）不再被挤压换行：表头按内容取宽，整表横向滚动 */
+/* B（document-scanner 对照表「Cloud storage」「Multi-page PDF」短表头碎行）：
+   表头永不折行、列给足 9rem 最小宽度；装不下时整表在容器内单独横滑，
+   而不是挤压列宽换行 */
+.table th {
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+  min-width: 9rem;
+}
 .table th:first-child,
 .table tbody td:first-child {
   white-space: nowrap;
@@ -908,6 +918,71 @@ li {
     min-width: 680px;
   }
 }
+/* Dot3: 未选图时导出是明显的禁用态（按钮仍在，点了给 errNoPages 提示）；
+   任何时候都不伪装成可点 */
+.btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  filter: grayscale(0.4);
+  box-shadow: none;
+}
+
+/* Dot2: 对照表（≥3 列，如价格页 Where the plans differ）在手机上按行重排
+   成带可见字段名的纵向比较列表：每行一张、字段名来自 data-label，
+   thead 保留在 DOM 里仅视觉隐藏（表格语义与原始数据不变，无需横滑就能
+   同屏看到 Free 和 Pro 的取值） */
+@media (max-width: 640px) {
+  .table.compare,
+  .table.compare tbody,
+  .table.compare tr,
+  .table.compare th,
+  .table.compare td {
+    display: block;
+    min-width: 0;
+  }
+  .table.compare thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .table.compare tr {
+    padding: 14px 0;
+    border-bottom: 1px solid #e8effb;
+  }
+  .table.compare tr:last-child {
+    border-bottom: 0;
+  }
+  .table.compare th {
+    min-width: 0;
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+  .table.compare td {
+    font-size: 15px;
+    padding: 4px 0;
+  }
+  /* 第一列本身就是字段名，不再给自己加「Difference」标签 */
+  .table.compare td:first-child {
+    font-weight: 600;
+    font-size: 16px;
+  }
+  .table.compare td:first-child::before {
+    content: none;
+  }
+  .table.compare td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+    margin-bottom: 2px;
+  }
+}
+
 .table-wrap caption {
   text-align: left;
   font-size: 14px;

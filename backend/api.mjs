@@ -2035,6 +2035,27 @@ function sanitizeWaffoCheckoutError(e) {
   return { type, code };
 }
 
+/**
+ * The official @waffo/pancake-ts SDK documents the checkoutUrl it returns as
+ * https://pancake.waffo.ai/store/{slug}/checkout/{sessionId}#token={JWT}
+ * (the SDK's own README, checkoutUrl section — the allowlist is derived from
+ * the SDK, not invented). Trust ONLY an absolute https URL on that host;
+ * http, another host, a relative path or garbage is rejected.
+ */
+function safeWaffoCheckoutUrl(raw) {
+  try {
+    const u = new URL(String(raw));
+    return u.protocol === "https:" && u.hostname === "pancake.waffo.ai" ? u : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Escape a value for safe use inside a double-quoted HTML attribute. */
+function escapeHtmlAttr(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
 async function testBillingPage(request, env, notice = "") {
   if (environmentFor(env) !== "test") return json({ error: "not_found" }, 404);
   const session = await testSession(request, env);
@@ -2238,6 +2259,13 @@ async function testBillingCheckout(request, env) {
     return testBillingPage(request, env, `Waffo TEST 错误类型: ${t.type}，错误码: ${t.code}`);
   }
   if (!created?.checkoutUrl) return testBillingPage(request, env, "Waffo TEST 没有返回收银台地址，请稍后再试。");
+  // Trust only the checkout URL the official Waffo SDK just returned; a
+  // malicious or malformed one goes to the existing sanitized error path —
+  // never the raw value, and never a pending order row for it.
+  if (!safeWaffoCheckoutUrl(created.checkoutUrl)) {
+    console.error("[testBillingCheckout] rejected checkout link: untrusted protocol/host");
+    return testBillingPage(request, env, "Waffo TEST 错误类型: checkout_url_rejected，错误码: untrusted_checkout_host");
+  }
   const database = await db(env);
   await ensureTestTables(database);
   await database
@@ -2246,7 +2274,23 @@ async function testBillingCheckout(request, env) {
     )
     .bind(randomId("tord_"), session.user_id, plan, spec.amountUsd, created.sessionId || null, nowIso())
     .run();
-  return new Response(null, { status: 302, headers: { Location: created.checkoutUrl } });
+  // Same-origin 200 interstitial instead of a cross-origin 302: the site CSP
+  // keeps form-action 'self', so the browser blocked the old cross-origin
+  // redirect after this POST. A plain same-page anchor the visitor clicks
+  // keeps every security header intact — zero third-party resources, no
+  // script, no form, no auto redirect. The URL (with its #token fragment)
+  // is attribute-escaped and is never logged, stored or sent to analytics.
+  const label = plan === "pro-annual" ? "Continue to Waffo TEST — $39.99 annually" : "Continue to Waffo TEST — $3.99 monthly";
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Continue to Waffo TEST checkout</title></head><body style="font-family:system-ui,sans-serif;max-width:44em;margin:10vh auto;padding:0 24px;line-height:1.6"><h1 style="font-size:24px">TEST checkout ready</h1><p>Your Waffo TEST checkout session is open. Continue with the link below — there is no automatic redirect.</p><p><a href="${escapeHtmlAttr(created.checkoutUrl)}" rel="noreferrer">${label}</a></p><p style="color:#555;font-size:13px">Preview-only Waffo TEST sandbox. Nothing is charged and no production data is touched.</p><p><a href="/api/test-billing">Back to the test billing page</a></p></body></html>`;
+  return new Response(html, {
+    status: 200,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "no-store",
+      "X-Robots-Tag": "noindex",
+      "Referrer-Policy": "no-referrer",
+    },
+  });
 }
 
 /* ---------------------------------------------------------------- router */

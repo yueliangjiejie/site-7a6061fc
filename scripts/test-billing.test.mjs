@@ -185,9 +185,13 @@ const expect = (cond, name, extra) => (cond ? ok(name) : fail(name, extra));
   );
 }
 
-// ── 6. Monthly button → captured Waffo TEST checkout, pending test_ row. ────
+// ── 6. Monthly button → 200 same-origin interstitial (never a cross-origin
+// 302: the site CSP keeps form-action 'self', so the browser blocked the old
+// redirect after the POST). The anchor trusts ONLY the checkout URL the real
+// SDK just returned (https + pancake.waffo.ai, the host the SDK documents),
+// href-escaped, #token fragment preserved; no script, no form, no auto
+// redirect, no third-party resource; the token never leaves the href.
 {
-  const before = JSON.stringify(await db.prepare("SELECT * FROM test_pay_orders").all());
   const r = await handleApi(
     req("/api/test-billing/checkout?plan=pro", {
       method: "POST",
@@ -195,12 +199,31 @@ const expect = (cond, name, extra) => (cond ? ok(name) : fail(name, extra));
     }),
     baseEnv(),
   );
-  const loc = r.headers.get("location") || "";
+  const html = await r.text();
   const captured = globalThis.__WAFFO_MOCK_LAST_CREATE;
   const order = await db.prepare("SELECT * FROM test_pay_orders WHERE provider_ref = 'cs_mock_1'").first();
+  const HREF = 'href="https://pancake.waffo.ai/store/mock-slug/checkout/cs_mock_1?v=1&amp;src=mock#token=tok_mock_1"';
+  const headersOk =
+    r.status === 200 &&
+    (r.headers.get("content-type") || "").startsWith("text/html") &&
+    (r.headers.get("cache-control") || "").includes("no-store") &&
+    (r.headers.get("x-robots-tag") || "").includes("noindex") &&
+    (r.headers.get("referrer-policy") || "") === "no-referrer" &&
+    !r.headers.get("location");
+  const htmlOk =
+    html.includes(HREF) &&
+    html.includes(">Continue to Waffo TEST — $3.99 monthly</a>") &&
+    html.includes('content="noindex"') &&
+    !html.includes("<script") &&
+    !html.includes("<form") &&
+    !html.includes("<link") &&
+    !html.includes("<img") &&
+    !html.toLowerCase().includes("http-equiv") &&
+    !html.includes("&src=mock") &&
+    (html.match(/tok_mock_1/g) || []).length === 1;
   const okAll =
-    r.status === 302 &&
-    loc === "https://sandbox.waffo.example/c/cs_mock_1#token=tok_mock_1" &&
+    headersOk &&
+    htmlOk &&
     captured &&
     captured.req.productId === PRO_MONTHLY &&
     captured.req.buyerIdentity === "tusr_1" &&
@@ -214,8 +237,55 @@ const expect = (cond, name, extra) => (cond ? ok(name) : fail(name, extra));
     order.user_id === "tusr_1" &&
     order.plan === "pro" &&
     Number(order.amount_usd) === 3.99 &&
-    order.status === "pending";
-  expect(okAll, "checkout 302 → TEST checkoutUrl; captured req binds PRO_MONTHLY/buyer/successUrl; pending test_pay_orders row", JSON.stringify({ loc, req: captured?.req, order: order && { status: order.status, amt: order.amount_usd } }));
+    order.status === "pending" &&
+    !JSON.stringify(order).includes("tok_mock_1");
+  expect(
+    okAll,
+    "checkout → 200 text/html interstitial (no-store/noindex/no-referrer) with an escaped same-host anchor keeping #token; captured req binds PRO_MONTHLY/buyer/successUrl; pending test_pay_orders row without the token",
+    JSON.stringify({ status: r.status, order: order && { status: order.status, amt: order.amount_usd } }),
+  );
+}
+
+// ── 6c. A non-https checkout URL from the provider is rejected on the
+// sanitized error path: no raw URL or token echoed, no pending order left. ───
+{
+  globalThis.__WAFFO_MOCK_CHECKOUT_URL = "http://pancake.waffo.ai/store/mock-slug/checkout/cs_badproto";
+  const r = await handleApi(
+    req("/api/test-billing/checkout?plan=pro", { method: "POST", headers: cookie("test_session", "sid_1") }),
+    baseEnv(),
+  );
+  const html = await r.text();
+  const pending = await db.prepare("SELECT COUNT(*) AS n FROM test_pay_orders WHERE provider_ref = 'cs_badproto'").first();
+  const okAll =
+    r.status === 200 &&
+    html.includes("Waffo TEST 错误类型") &&
+    !html.includes("cs_badproto") &&
+    !html.includes("tok_mock_1") &&
+    !r.headers.get("location") &&
+    pending.n === 0;
+  globalThis.__WAFFO_MOCK_CHECKOUT_URL = undefined;
+  expect(okAll, "non-https checkout URL → sanitized error page, no raw URL/token, no pending order", `status=${r.status} pending=${pending.n}`);
+}
+
+// ── 6d. A wrong-host checkout URL is rejected the same way. ─────────────────
+{
+  globalThis.__WAFFO_MOCK_CHECKOUT_URL = "https://evil.example/checkout/cs_badhost";
+  const r = await handleApi(
+    req("/api/test-billing/checkout?plan=pro", { method: "POST", headers: cookie("test_session", "sid_1") }),
+    baseEnv(),
+  );
+  const html = await r.text();
+  const pending = await db.prepare("SELECT COUNT(*) AS n FROM test_pay_orders WHERE provider_ref = 'cs_badhost'").first();
+  const okAll =
+    r.status === 200 &&
+    html.includes("Waffo TEST 错误类型") &&
+    !html.includes("evil.example") &&
+    !html.includes("cs_badhost") &&
+    !html.includes("tok_mock_1") &&
+    !r.headers.get("location") &&
+    pending.n === 0;
+  globalThis.__WAFFO_MOCK_CHECKOUT_URL = undefined;
+  expect(okAll, "wrong-host checkout URL → sanitized error page, no raw URL/token, no pending order", `status=${r.status} pending=${pending.n}`);
 }
 
 // ── 6b. Regression: BOTH plans pass the REAL SDK's authenticated create()
@@ -387,8 +457,20 @@ const expect = (cond, name, extra) => (cond ? ok(name) : fail(name, extra));
   );
 }
 
+// ── 13. No credentials, tokens or raw checkout URLs in captured traffic. ────
+{
+  const post = globalThis.__WAFFO_MOCK_LAST_POST;
+  const create = globalThis.__WAFFO_MOCK_LAST_CREATE;
+  const blob = JSON.stringify([post?.body, create?.req]);
+  expect(
+    !blob.includes("tok_mock_1") && !blob.includes("PRIVATE KEY") && !blob.includes("tok_evil"),
+    "captured SDK transport bodies and built requests carry no token and no private key",
+    blob.slice(0, 80),
+  );
+}
+
 console.log(
-  `\n${passed} test-billing entry tests passed (production 404s, test_ isolation trap active on every statement, captured TEST checkout, signed grant, canceling kept).`,
+  `\n${passed} test-billing entry tests passed (production 404s, test_ isolation trap active on every statement, captured TEST checkout returning a same-origin 200 interstitial with a validated pancake.waffo.ai anchor, signed grant, canceling kept).`,
 );
 if (process.exitCode) {
   console.error("FAILURES PRESENT");

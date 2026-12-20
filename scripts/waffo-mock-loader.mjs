@@ -53,7 +53,7 @@ class WaffoPancake extends Real.WaffoPancake {
       }
       return {
         status: 200,
-        data: { sessionId: "cs_mock_1", checkoutUrl: "https://sandbox.waffo.example/c/cs_mock_1", expiresAt: "2030-01-01T00:00:00Z" },
+        data: { sessionId: "cs_mock_1", checkoutUrl: globalThis.__WAFFO_MOCK_CHECKOUT_URL ?? "https://pancake.waffo.ai/store/mock-slug/checkout/cs_mock_1?v=1&src=mock", expiresAt: "2030-01-01T00:00:00Z" },
       };
     };
     // Capture the FULL built request (what the page passes to create()),

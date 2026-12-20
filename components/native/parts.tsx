@@ -121,9 +121,12 @@ export function CopyTable({
   language?: string;
 }) {
   const zh = (language ?? "").toLowerCase().startsWith("zh");
+  // 对照类表格（≥3 列）在手机上按行重排为带可见字段名的纵向列表（table.compare），
+  // 表格语义与原始数据不变；两列规格表保持整表横滑。
+  const compare = table.columns.length >= 3;
   return (
     <div className="table-wrap">
-      <table className="table">
+      <table className={compare ? "table compare" : "table"}>
         {table.caption ? (
           <caption>
             {table.caption}
@@ -158,7 +161,7 @@ export function CopyTable({
             return (
               <tr key={i}>
                 {row.cells.map((cell, j) => (
-                  <td key={j}>
+                  <td key={j} data-label={compare ? table.columns[j] : undefined}>
                     {cell}
                     {j === row.cells.length - 1 && source ? (
                       <span className="row-source">

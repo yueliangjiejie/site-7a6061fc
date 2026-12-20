@@ -64,7 +64,7 @@ export default function PricingTiers({
     <article className={`tier-card${featured ? " tier-featured" : ""}`} id={featured ? "tier-pro" : undefined}>
       <h2>
         {view.name}
-        {featured ? <span className="tier-tag">{recommendedLabel}</span> : null}
+        {featured ? null : null}
       </h2>
       <p className="tier-price">
         <span className="price-big">{view.priceBig}</span>

@@ -592,7 +592,7 @@ export default function ScanStudio({ language }: { language: string }) {
             <span className="guide-frame" data-guide-frame={preset === "passport" ? "td3" : "off"} aria-hidden="true" />
             {preset === "passport" ? <span className="frame-hint">{t.guideFrameHint}</span> : null}
             <span className="dropzone-actions">
-              <label className="choose-file btn btn-secondary">{pages.length > 0 ? t.rechoose : t.chooseFiles}</label>
+              <label className={`choose-file btn ${pages.length === 0 ? "btn-primary" : "btn-secondary"}`}>{pages.length > 0 ? t.rechoose : t.chooseFiles}</label>
                 <input
                   ref={inputRef}
                   type="file"
@@ -719,12 +719,13 @@ export default function ScanStudio({ language }: { language: string }) {
               <button type="button" className="btn btn-secondary btn-sm" data-shipsite-example="" onClick={loadExample}>
                 {t.exampleLoad}
               </button>
-              {/* 空页时的主导出入口：点了走 compose 的 errNoPages 提示，不静默失败。
-                  面板的主操作放大成主按钮（example-cta），不再是小号次要按钮。 */}
+              {/* 未选图时导出是明显的禁用样式（点了仍给 errNoPages 提示，不静默失败）；
+                  只突出「选择图片」这个入口。 */}
               <button
                 type="button"
                 className="btn btn-primary example-cta"
                 data-jtbd-action=""
+                aria-disabled="true"
                 onClick={compose}
               >
                 {t.composeReady}

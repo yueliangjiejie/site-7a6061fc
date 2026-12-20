@@ -17,7 +17,6 @@ const CHROME_STRINGS = {
     menuOpen: "Menu",
     menuClose: "Close",
     menuNavAria: "All pages",
-    otherHeading: "Chinese pages",
     langLabel: "中文",
     langHref: "/zh/",
     langTitle: "Switch to Chinese",
@@ -29,7 +28,6 @@ const CHROME_STRINGS = {
     menuOpen: "菜单",
     menuClose: "关闭",
     menuNavAria: "全部页面",
-    otherHeading: "英文页面",
     langLabel: "English",
     langHref: "/",
     langTitle: "切换到英文",
@@ -81,12 +79,10 @@ export function SiteHeader({
     ...config.nav,
     ...config.footerGroups.flatMap((group) => group.links),
   ];
-  const seen = new Set(menuLinks.map((link) => norm(link.href)));
-  // otherPages may repeat a link the full page list already shows (nav links,
-  // the language switch) — the menu lists every page exactly once.
-  const otherPages = (config.otherPages ?? []).filter(
-    (link) => !seen.has(norm(link.href)),
-  );
+  // One language per menu (owner 2026-12, Dot 1): the menu lists this
+  // language's pages; the paired language switch link is the way to the
+  // other language — the other language's whole link group never expands
+  // inside it.
 
   return (
     <>
@@ -140,19 +136,6 @@ export function SiteHeader({
           <a className="lang-link" href={s.langHref} onClick={() => setOpen(false)}>
             {s.langLabel}
           </a>
-          {otherPages.length > 0 ? (
-            <>
-              <p className="site-menu-heading">{s.otherHeading}</p>
-              {otherPages.map((link) => {
-                const href = link.href.length > 1 && !link.href.endsWith("/") ? `${link.href}/` : link.href;
-                return (
-                  <a key={href} href={href} onClick={() => setOpen(false)}>
-                    {link.label}
-                  </a>
-                );
-              })}
-            </>
-          ) : null}
         </nav>
       ) : null}
     </header>

@@ -14,9 +14,6 @@ export type ChromeConfig = {
    * lists all of them (owner 2026-12: at 375 the menu must reach every page
    * of the site, the price link visible, with real nav/button semantics). */
   pages?: ChromeNavLink[];
-  /** Every page of the other language (owner 2026-12: the phone menu must
-   * reach all 44 pages of the site — 22 per language, price link included). */
-  otherPages?: ChromeNavLink[];
   footerGroups: ChromeFooterGroup[];
   footerNote: string;
 };
@@ -47,7 +44,18 @@ function pagesOf(config: SiteConfig, language: "en" | "zh"): ChromeNavLink[] {
     seen.add(item.href);
     ordered.push(item);
   }
-  return ordered;
+  // The phone menu leads with the tools and the price (owner 2026-12, Dot 1):
+  // scan tool, images-to-PDF, OCR, pricing — then guides and policy pages in
+  // route order. A stable sort keeps that rest in its route order.
+  const MENU_PRIORITY = ["/", "/image-to-pdf/", "/ocr/", "/pricing/"];
+  const menuRank = (href: string) => {
+    const at = MENU_PRIORITY.indexOf(href);
+    return at === -1 ? MENU_PRIORITY.length : at;
+  };
+  return ordered
+    .map((link, index) => ({ link, index }))
+    .sort((a, b) => menuRank(a.link.href) - menuRank(b.link.href) || a.index - b.index)
+    .map((entry) => entry.link);
 }
 
 export function chromeConfigOf(config: SiteConfig): ChromeConfig {
@@ -60,14 +68,12 @@ export function chromeConfigOf(config: SiteConfig): ChromeConfig {
     footerNote?: string | null;
   };
   const language: "en" | "zh" = raw.language === "zh" ? "zh" : "en";
-  const other: "en" | "zh" = language === "zh" ? "en" : "zh";
   return {
     brandName: raw.brandName ?? "Scan PDF Online",
     brandLogo: raw.brandLogo ?? "",
     language,
     nav: Array.isArray(raw.nav) ? raw.nav : [],
     pages: pagesOf(config, language),
-    otherPages: pagesOf(config, other),
     footerGroups: Array.isArray(raw.footerGroups) ? raw.footerGroups : [],
     footerNote: raw.footerNote ?? "",
   };

@@ -1,0 +1,309 @@
+// Offline contract tests for the preview-only TEST billing entry page
+// (/api/test-billing and its google/start | google/callback | checkout |
+// logout routes, owner request orq_r7itovmbht).
+//
+// Run: node --import ./scripts/waffo-mock-loader.mjs scripts/test-billing.test.mjs
+// The loader swaps @waffo/pancake-ts for a stub that captures the checkout
+// call — no real SDK call, no real order, no network.
+//
+// The D1 below is a trap: ANY unprefixed production table (users, sessions,
+// pay_orders, …) touched by these routes throws, so test_-table isolation is
+// proven per statement, not asserted at the end.
+
+import { register } from "node:module";
+import { Database } from "better-sqlite3";
+
+register("./waffo-mock-loader.mjs", import.meta.url);
+const { handleApi, grantTestEvent, ensureTestTables } = await import("../backend/api.mjs");
+
+const PROD_TABLES =
+  /\b(users|sessions|pay_orders|pay_products|payment_ledger|contact_messages|events|webhook_events)\b/;
+
+const TEST_STORE_ID = "STO_2Tfc9ulmYlKOBIvtScEx4Q";
+const PRO_MONTHLY = "PROD_46meM1ERykLJdNbMVz8EL7";
+
+function fakeD1() {
+  const s = new Database(":memory:");
+  const exec = (stmt, args, method) => {
+    if (method === "run") return { meta: { changes: stmt.run(...args).changes } };
+    if (method === "first") return stmt.get(...args) ?? null;
+    return stmt.all(...args);
+  };
+  const wrap = (stmt) => ({
+    run: async () => exec(stmt, [], "run"),
+    first: async () => exec(stmt, [], "first"),
+    all: async () => exec(stmt, [], "all"),
+    bind: (...args) => ({
+      run: async () => exec(stmt, args, "run"),
+      first: async () => exec(stmt, args, "first"),
+      all: async () => exec(stmt, args, "all"),
+    }),
+  });
+  return {
+    prepare(sql) {
+      if (PROD_TABLES.test(sql)) {
+        throw new Error(`TEST PATH TOUCHED UNPREFIXED TABLE: ${sql}`);
+      }
+      return wrap(s.prepare(sql));
+    },
+  };
+}
+
+const db = fakeD1();
+await ensureTestTables(db);
+await db
+  .prepare(
+    "INSERT INTO test_users (id, google_sub, email, tier, created_at) VALUES ('tusr_1','sub_test_1','tester@example.com','free','2026-01-01T00:00:00Z')",
+  )
+  .run();
+await db
+  .prepare(
+    "INSERT INTO test_sessions (id, user_id, expires_at, created_at) VALUES ('sid_1','tusr_1','2030-01-01T00:00:00Z','2026-01-01T00:00:00Z')",
+  )
+  .run();
+
+const ORIGIN = "https://scanpdfonline-preview.example.workers.dev";
+const req = (path, { method = "GET", body, headers = {}, env } = {}) =>
+  new Request(`${ORIGIN}${path}`, {
+    method,
+    body,
+    headers,
+  });
+const json = (o) => JSON.stringify(o);
+const cookie = (name, value) => ({ cookie: `${name}=${value}` });
+
+const baseEnv = () => ({
+  DB: db,
+  PAYMENT_MODE: "test",
+  PAYMENT_TEST_MERCHANT_ID: "MER_Ab1cd2Ef3Gh4Ij5Kl6Mn7Op",
+  PAYMENT_MERCHANT_ID: "MER_Ab1cd2Ef3Gh4Ij5Kl6Mn7Op",
+  PAYMENT_TEST_PRIVATE_KEY:
+    "-----BEGIN PRIVATE KEY-----\nMIIBVAIBADANBgkqhkiG9w0BAQEFAASCAT4wggE6AgEAAkEA0VWf7AK2XcQCLGw0\nAQIDBAUF\n-----END PRIVATE KEY-----\n",
+  GOOGLE_CLIENT_ID: "test-client-id.apps.googleusercontent.com",
+  GOOGLE_CLIENT_SECRET: "test-client-secret",
+});
+
+let passed = 0;
+const ok = (name) => {
+  passed += 1;
+  console.log(`ok ${passed} - ${name}`);
+};
+const fail = (name, extra) => {
+  console.error(`NOT OK - ${name}${extra ? ` :: ${extra}` : ""}`);
+  process.exitCode = 1;
+};
+const expect = (cond, name, extra) => (cond ? ok(name) : fail(name, extra));
+
+// ── 1. Production never exposes any test-billing route. ─────────────────────
+{
+  const env = { ...baseEnv(), DB: fakeD1(), PAYMENT_MODE: "prod", SHIPSITE_ENVIRONMENT: "production" };
+  const page = await handleApi(req("/api/test-billing"), env);
+  const start = await handleApi(req("/api/test-billing/google/start"), env);
+  const checkout = await handleApi(
+    req("/api/test-billing/checkout?plan=pro", { method: "POST", body: json({}), env }),
+    env,
+  );
+  const all404 = [page, start, checkout].every((r) => r.status === 404);
+  const body = page.headers.get("content-type")?.includes("html") ? await page.text() : await page.clone?.text?.().catch?.(() => "");
+  expect(all404, "production (PAYMENT_MODE=prod) refuses page, google/start and checkout with 404", `${page.status}/${start.status}/${checkout.status}`);
+}
+
+// ── 2. Test mode, anonymous: the page renders, noindex, no buy button. ──────
+{
+  const r = await handleApi(req("/api/test-billing"), baseEnv());
+  const html = await r.text();
+  expect(
+    r.status === 200 && html.includes("noindex") && html.includes("/api/test-billing/google/start") && !html.includes("/api/test-billing/checkout"),
+    "test-mode page 200 + noindex + login link, no checkout control while signed out",
+    `status=${r.status}`,
+  );
+}
+
+// ── 3. google/start redirects to Google with the in-site callback. ─────────
+{
+  const r = await handleApi(req("/api/test-billing/google/start"), baseEnv());
+  const loc = r.headers.get("location") || "";
+  const setCookie = r.headers.get("set-cookie") || "";
+  expect(
+    r.status === 302 &&
+      loc.startsWith("https://accounts.google.com") &&
+      loc.includes(encodeURIComponent(`${ORIGIN}/api/test-billing/google/callback`)) &&
+      setCookie.includes("tb_state="),
+    "google/start 302 → accounts.google.com with callback redirect_uri + tb_state cookie",
+    `${r.status} ${loc.slice(0, 80)}`,
+  );
+}
+
+// ── 4. google/callback refuses a state that is not ours. ────────────────────
+{
+  const r = await handleApi(
+    req("/api/test-billing/google/callback?state=attacker&code=x"),
+    baseEnv(),
+  );
+  expect(r.status === 400, "google/callback with forged state → 400", `status=${r.status}`);
+}
+
+// ── 5. Signed-in page shows the test account. ───────────────────────────────
+{
+  const r = await handleApi(req("/api/test-billing", { headers: cookie("test_session", "sid_1") }), baseEnv());
+  const html = await r.text();
+  expect(
+    r.status === 200 &&
+      html.includes("tester@example.com") &&
+      html.includes("月付 $3.99（TEST）") &&
+      html.includes("/api/test-billing/checkout"),
+    "signed-in page shows the test user's email, tier and the TEST monthly button",
+    `status=${r.status}`,
+  );
+}
+
+// ── 6. Monthly button → captured Waffo TEST checkout, pending test_ row. ────
+{
+  const before = JSON.stringify(await db.prepare("SELECT * FROM test_pay_orders").all());
+  const r = await handleApi(
+    req("/api/test-billing/checkout?plan=pro", {
+      method: "POST",
+      headers: { ...cookie("test_session", "sid_1"), "content-type": "application/x-www-form-urlencoded" },
+    }),
+    baseEnv(),
+  );
+  const loc = r.headers.get("location") || "";
+  const captured = globalThis.__WAFFO_MOCK_LAST_CREATE;
+  const order = await db.prepare("SELECT * FROM test_pay_orders WHERE provider_ref = 'cs_mock_1'").first();
+  const okAll =
+    r.status === 302 &&
+    loc === "https://sandbox.waffo.example/c/cs_mock_1" &&
+    captured &&
+    captured.req.productId === PRO_MONTHLY &&
+    captured.req.buyerIdentity === "tusr_1" &&
+    captured.req.priceSnapshot?.amount === "3.99" &&
+    captured.req.priceSnapshot?.currency === "USD" &&
+    captured.req.successUrl === `${ORIGIN}/api/test-billing?returned=1` &&
+    captured.req.metadata?.shipsite_tier_id === "pro" &&
+    order &&
+    order.user_id === "tusr_1" &&
+    order.plan === "pro" &&
+    Number(order.amount_usd) === 3.99 &&
+    order.status === "pending";
+  expect(okAll, "checkout 302 → TEST checkoutUrl; captured req binds PRO_MONTHLY/buyer/successUrl; pending test_pay_orders row", JSON.stringify({ loc, req: captured?.req, order: order && { status: order.status, amt: order.amount_usd } }));
+}
+
+// ── 7. Checkout requires the in-site test session. ──────────────────────────
+{
+  const r = await handleApi(
+    req("/api/test-billing/checkout?plan=pro", { method: "POST" }),
+    baseEnv(),
+  );
+  const loc = r.headers.get("location") || "";
+  expect(
+    (r.status === 302 || r.status === 401) && loc.includes("/api/test-billing/google/start"),
+    "checkout without a test session never starts a checkout (login first)",
+    `status=${r.status} loc=${loc}`,
+  );
+}
+
+// ── 8. Unknown plan is refused. ─────────────────────────────────────────────
+{
+  const r = await handleApi(
+    req("/api/test-billing/checkout?plan=bogus", {
+      method: "POST",
+      headers: { ...cookie("test_session", "sid_1") },
+    }),
+    baseEnv(),
+  );
+  expect(r.status === 400 || r.status === 404, "unknown plan refused (no session/order created)", `status=${r.status}`);
+}
+
+// ── 9. Signed webhook: activated grants Pro to the same account. ────────────
+{
+  const activated = {
+    storeId: TEST_STORE_ID,
+    mode: "test",
+    eventType: "subscription.activated",
+    eventId: "evt_tb_activated_1",
+    data: {
+      storeId: TEST_STORE_ID,
+      productId: PRO_MONTHLY,
+      orderId: "cs_mock_1",
+      checkoutSessionId: "cs_mock_1",
+      currency: "USD",
+      chargedAmount: "3.99",
+      subscription: { currentPeriodEnd: "2027-01-20T00:00:00Z" },
+    },
+  };
+  const grant = await grantTestEvent(db, activated);
+  const user = await db.prepare("SELECT tier FROM test_users WHERE id = 'tusr_1'").first();
+  const order = await db.prepare("SELECT status, period_end FROM test_pay_orders WHERE provider_ref = 'cs_mock_1'").first();
+  const page = await handleApi(req("/api/test-billing", { headers: cookie("test_session", "sid_1") }), baseEnv());
+  const html = await page.text();
+  expect(
+    user?.tier === "pro" && order?.status === "active" && String(order?.period_end || "").startsWith("2027-01-20") && html.includes("2027-01-20"),
+    "signed TEST activated → same test user tier=pro, order active, period_end shown on the page",
+    JSON.stringify({ grant, user, order, onPage: html.includes("2027-01-20") }),
+  );
+}
+
+// ── 10. canceling keeps the period and the tier (independent per-order). ────
+{
+  const canceling = {
+    storeId: TEST_STORE_ID,
+    mode: "test",
+    eventType: "subscription.canceling",
+    eventId: "evt_tb_canceling_1",
+    data: {
+      storeId: TEST_STORE_ID,
+      orderId: "cs_mock_1",
+      orderStatus: "canceling",
+      currentPeriodEnd: "2027-01-20T00:00:00Z",
+    },
+  };
+  await grantTestEvent(db, canceling);
+  const user = await db.prepare("SELECT tier FROM test_users WHERE id = 'tusr_1'").first();
+  const order = await db.prepare("SELECT status, period_end FROM test_pay_orders WHERE provider_ref = 'cs_mock_1'").first();
+  const page = await handleApi(req("/api/test-billing", { headers: cookie("test_session", "sid_1") }), baseEnv());
+  const html = await page.text();
+  expect(
+    user?.tier === "pro" && order?.status === "canceling" && String(order?.period_end || "").startsWith("2027-01-20") && html.includes("已取消续费"),
+    "TEST canceling → order canceling, tier stays pro, current period kept, page says renewal canceled",
+    JSON.stringify({ user, order }),
+  );
+}
+
+// ── 11. The dedicated webhook-test endpoint enforces signature. ─────────────
+{
+  const env = baseEnv();
+  const r = await handleApi(
+    req("/api/pay/webhook-test", {
+      method: "POST",
+      body: JSON.stringify({ storeId: TEST_STORE_ID, mode: "test", eventType: "subscription.activated", eventId: "evt_unsigned", data: {} }),
+      headers: { "content-type": "application/json" },
+    }),
+    env,
+  );
+  const body = await r.text();
+  expect(r.status === 401 && body.includes("invalid_signature"), "unsigned POST /api/pay/webhook-test → 401 invalid_signature", `${r.status} ${body.slice(0, 60)}`);
+}
+
+// ── 12. Logout ends only the test session. ──────────────────────────────────
+{
+  const r = await handleApi(
+    req("/api/test-billing/logout", { method: "POST", headers: cookie("test_session", "sid_1") }),
+    baseEnv(),
+  );
+  const sess = await db.prepare("SELECT COUNT(*) AS n FROM test_sessions WHERE id = 'sid_1'").first();
+  const page = await handleApi(req("/api/test-billing", { headers: cookie("test_session", "sid_1") }), baseEnv());
+  const html = await page.text();
+  expect(
+    (r.status === 302 || r.status === 303) && sess.n === 0 && html.includes("google/start"),
+    "logout deletes the test_sessions row; page back to the signed-out view",
+    `status=${r.status} sessions=${sess.n}`,
+  );
+}
+
+console.log(
+  `\n${passed} test-billing entry tests passed (production 404s, test_ isolation trap active on every statement, captured TEST checkout, signed grant, canceling kept).`,
+);
+if (process.exitCode) {
+  console.error("FAILURES PRESENT");
+  process.exit(1);
+}

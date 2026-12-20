@@ -1329,11 +1329,14 @@ async function payWebhook(request, env) {
     let orderStatus = matchedOrder ? matchedOrder.status ?? null : null;
     if (matchedOrder) {
       const r = await database
-        .prepare("UPDATE pay_orders SET status = ?, status_updated_at = ? WHERE provider_ref = ? AND status IN ('active', 'past_due', 'canceling')")
+        .prepare("UPDATE pay_orders SET status = ?, status_updated_at = ? WHERE id = ? AND status IN ('active', 'past_due', 'canceling')")
         .bind(nextStatus, nowIso(), matchedOrder.id)
         .run();
-      if ((r.meta?.changes ?? 0) > 0) orderStatus = nextStatus;
-      if (nextStatus === "active" && user) {
+      const moved = (r.meta?.changes ?? 0) > 0;
+      if (moved) orderStatus = nextStatus;
+      // Only a row that actually moved may touch the entitlement: 0 rows
+      // changed means no matching order — the tier is never rewritten.
+      if (moved && nextStatus === "active" && user) {
         await database.prepare("UPDATE users SET tier = 'pro' WHERE id = ?").bind(user.id).run();
       }
     }
@@ -1352,10 +1355,12 @@ async function payWebhook(request, env) {
     const user = await resolveUser();
     let orderStatus = null;
     let closed = 0;
-    for (const ref of refs) {
+    if (matchedOrder) {
+      // Pinned by internal id: provider_ref and id are different columns —
+      // binding the id into provider_ref can never match its row.
       const r = await database
-        .prepare("UPDATE pay_orders SET status = 'canceled', status_updated_at = ? WHERE provider_ref = ? AND status IN ('active', 'past_due', 'canceling')")
-        .bind(nowIso(), ref)
+        .prepare("UPDATE pay_orders SET status = 'canceled', status_updated_at = ? WHERE id = ? AND status IN ('active', 'past_due', 'canceling')")
+        .bind(nowIso(), matchedOrder.id)
         .run();
       closed += r.meta?.changes ?? 0;
     }
@@ -1367,12 +1372,20 @@ async function payWebhook(request, env) {
         .bind(nowIso(), user.id)
         .run();
     }
-    if (user) {
-      await database.prepare("UPDATE users SET tier = 'free' WHERE id = ?").bind(user.id).run();
+    // Entitlement only when a row actually closed: a 0-row update is a
+    // no-match (already terminal or another user's order) — the tier and the
+    // reported status stay as they are.
+    if (closed > 0) {
+      if (user) await database.prepare("UPDATE users SET tier = 'free' WHERE id = ?").bind(user.id).run();
       orderStatus = "canceled";
     }
     await recordPayEvent("cancel", { plan: matchedOrder?.plan ?? null });
-    return finish({ ok: true, eventType: type, orderStatus, tier: user ? "free" : null });
+    return finish({
+      ok: true,
+      eventType: type,
+      orderStatus: orderStatus ?? matchedOrder?.status ?? null,
+      tier: user ? ((await database.prepare("SELECT tier FROM users WHERE id = ? LIMIT 1").bind(user.id).first())?.tier ?? null) : null,
+    });
   }
   if (type === "refund.succeeded") {
     // Handled per order by its provider ids; a full refund ends the
@@ -1381,10 +1394,11 @@ async function payWebhook(request, env) {
     const user = await resolveUser();
     let orderStatus = null;
     let refunded = 0;
-    for (const ref of refs) {
+    if (matchedOrder) {
+      // Pinned by internal id (see the canceled branch above).
       const r = await database
-        .prepare("UPDATE pay_orders SET status = 'refunded', status_updated_at = ? WHERE provider_ref = ? AND status IN ('active', 'past_due', 'canceled', 'canceling')")
-        .bind(nowIso(), ref)
+        .prepare("UPDATE pay_orders SET status = 'refunded', status_updated_at = ? WHERE id = ? AND status IN ('active', 'past_due', 'canceled', 'canceling')")
+        .bind(nowIso(), matchedOrder.id)
         .run();
       refunded += r.meta?.changes ?? 0;
     }
@@ -1396,12 +1410,18 @@ async function payWebhook(request, env) {
         .bind(nowIso(), user.id)
         .run();
     }
-    if (user) {
-      await database.prepare("UPDATE users SET tier = 'free' WHERE id = ?").bind(user.id).run();
+    // Entitlement only when a row actually moved (see the canceled branch).
+    if (refunded > 0) {
+      if (user) await database.prepare("UPDATE users SET tier = 'free' WHERE id = ?").bind(user.id).run();
       orderStatus = "refunded";
     }
     await recordPayEvent("refund", { plan: matchedOrder?.plan ?? null });
-    return finish({ ok: true, eventType: type, orderStatus, tier: user ? "free" : null });
+    return finish({
+      ok: true,
+      eventType: type,
+      orderStatus: orderStatus ?? matchedOrder?.status ?? null,
+      tier: user ? ((await database.prepare("SELECT tier FROM users WHERE id = ? LIMIT 1").bind(user.id).first())?.tier ?? null) : null,
+    });
   }
   // Unrelated notifications are acknowledged without side effects.
   return finish({ ok: true, eventType: type });
@@ -1957,6 +1977,233 @@ export async function grantTestEvent(database, event) {
   return finish({ ok: true, test: true, eventType: type, plan });
 }
 
+/* --------------------------------------- preview-only TEST billing entry */
+
+// The preview's end-to-end TEST entry (orq_r7itovmbht): one small HTML page,
+// served only while PAYMENT_MODE=test — production always answers 404
+// not_found on every route below. Google sign-in, sessions, orders and
+// entitlements live entirely in the test_ tables; the prod users / sessions /
+// pay_orders / shipsite_events tables are never read or written here (the
+// offline harness traps any drift, scripts/test-billing.test.mjs).
+
+const TEST_BILLING_PRODUCTS = {
+  pro: { product_id: "PROD_46meM1ERykLJdNbMVz8EL7", store_id: TEST_WEBHOOK_STORE_ID },
+  "pro-annual": { product_id: "PROD_2Y9ggzZMWGKw7H9zZo9dFD", store_id: TEST_WEBHOOK_STORE_ID },
+};
+
+const TEST_PLAN_LABELS = { pro: "Pro 月付 $3.99", "pro-annual": "Pro 年付 $39.99" };
+
+const TEST_ORDER_STATUS = {
+  pending: "待支付",
+  active: "已生效",
+  canceling: "已取消续费（当期保留至到期日）",
+  past_due: "欠费",
+  canceled: "已取消",
+  refunded: "已退款",
+};
+
+async function testBillingPage(request, env, notice = "") {
+  if (environmentFor(env) !== "test") return json({ error: "not_found" }, 404);
+  const session = await testSession(request, env);
+  let orders = [];
+  if (session) {
+    try {
+      const database = await db(env);
+      await ensureTestTables(database);
+      orders = await database
+        .prepare(
+          `SELECT id, plan, amount_usd, status, period_end, provider_ref, status_updated_at, created_at FROM ${T("pay_orders")} WHERE user_id = ? ORDER BY created_at DESC LIMIT 10`,
+        )
+        .bind(session.user_id)
+        .all();
+    } catch {
+      /* the page still renders without the order list */
+    }
+  }
+  const latest = orders[0] || null;
+  const tierText = session ? (session.tier === "pro" ? "Pro（专业版）" : "Free（免费）") : null;
+  const fmtUsd = (n) => (typeof n === "number" ? `$${n.toFixed(2)}` : "—");
+  const statusText = (s) => TEST_ORDER_STATUS[s] || s || "—";
+  const orderRows = orders
+    .map(
+      (o) =>
+        `<tr><td>${o.plan || "—"}</td><td>${fmtUsd(o.amount_usd)}</td><td>${statusText(o.status)}</td><td>${o.period_end || "—"}</td><td>${o.created_at || "—"}</td></tr>`,
+    )
+    .join("");
+  const account = session
+    ? `<p>已登录：${session.email || session.user_id}　当前等级：<strong>${tierText}</strong></p>
+      <p>订阅状态：<strong>${latest ? statusText(latest.status) : "无订单"}</strong>${latest?.period_end ? `　到期日：${latest.period_end}` : ""}${latest?.status_updated_at ? `　状态更新于：${latest.status_updated_at}` : ""}</p>
+      <table border="1" cellpadding="6" style="border-collapse:collapse;font-size:13px"><thead><tr><th>套餐</th><th>金额</th><th>状态</th><th>到期日</th><th>创建时间</th></tr></thead><tbody>${orderRows || '<tr><td colspan="5">暂无订单</td></tr>'}</tbody></table>
+      <h2 style="font-size:18px">购买（Waffo TEST 沙箱）</h2>
+      <form method="post" action="/api/test-billing/checkout?plan=pro" style="margin:8px 0"><button type="submit">月付 $3.99（TEST）</button></form>
+      <form method="post" action="/api/test-billing/checkout?plan=pro-annual" style="margin:8px 0"><button type="submit">年付 $39.99（TEST）</button></form>
+      <form method="post" action="/api/test-billing/logout" style="margin:8px 0"><button type="submit">退出登录</button></form>`
+    : `<p>这是预览专用的 Waffo TEST 端到端入口：请先用 Google 登录（仅写入 test_ 测试表），再点击月付按钮跳转 TEST 收银台。生产环境访问本页一律 404。</p>
+      <p><a href="/api/test-billing/google/start" style="color:#0c6e86">使用 Google 登录（测试账号）</a></p>`;
+  const html = `<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>测试计费入口（预览专用） — 扫描工具</title></head><body style="font-family:system-ui,sans-serif;max-width:44em;margin:10vh auto;padding:0 24px;line-height:1.6"><h1 style="font-size:24px">测试计费入口（预览专用）</h1>${notice ? `<p style="color:#a33">${notice}</p>` : ""}${account}<p style="color:#555;font-size:13px">本页只连接 Waffo TEST 沙箱店铺与两款已知 TEST 商品；登录、订单与权益全部写入 test_ 表，与正式数据完全隔离。</p><p><a href="/" style="color:#0c6e86">回到扫描工具</a></p></body></html>`;
+  return new Response(html, {
+    status: 200,
+    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
+  });
+}
+
+async function testSession(request, env) {
+  const sid = cookieValue(request, "test_session");
+  if (!sid || !env.DB) return null;
+  try {
+    const database = await db(env);
+    await ensureTestTables(database);
+    const row = await database
+      .prepare(
+        `SELECT s.id AS session_id, s.expires_at, u.id AS user_id, u.email, u.tier FROM ${T("sessions")} s JOIN ${T("users")} u ON u.id = s.user_id WHERE s.id = ?`,
+      )
+      .bind(sid)
+      .first();
+    if (!row) return null;
+    if (row.expires_at && new Date(row.expires_at) < new Date()) return null;
+    return row;
+  } catch {
+    return null;
+  }
+}
+
+function testBillingAuthStart(request, env) {
+  if (environmentFor(env) !== "test" || !authConfigured(env)) return json({ error: "not_found" }, 404);
+  const url = new URL(request.url);
+  const next = url.searchParams.get("next") || "/api/test-billing";
+  const state = randomId("tst_");
+  const target =
+    "https://accounts.google.com/o/oauth2/v2/auth?" +
+    new URLSearchParams({
+      client_id: env.GOOGLE_CLIENT_ID,
+      redirect_uri: `${url.origin}/api/test-billing/google/callback`,
+      response_type: "code",
+      scope: "openid email profile",
+      state,
+      prompt: "select_account",
+    }).toString();
+  const headers = new Headers({ Location: target });
+  headers.append("Set-Cookie", `tb_state=${state}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
+  headers.append("Set-Cookie", `tb_next=${encodeURIComponent(next)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
+  return new Response(null, { status: 302, headers });
+}
+
+async function testBillingAuthCallback(request, env) {
+  if (environmentFor(env) !== "test") return json({ error: "not_found" }, 404);
+  if (!authConfigured(env)) return json({ error: "google_not_connected" }, 503);
+  const url = new URL(request.url);
+  const code = url.searchParams.get("code");
+  const state = url.searchParams.get("state");
+  const cookieState = cookieValue(request, "tb_state");
+  if (!code || !state || !cookieState || state !== cookieState) {
+    return new Response("登录状态校验失败，请重新登录。", { status: 400, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  }
+  const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      code,
+      client_id: env.GOOGLE_CLIENT_ID,
+      client_secret: env.GOOGLE_CLIENT_SECRET,
+      redirect_uri: `${url.origin}/api/test-billing/google/callback`,
+      grant_type: "authorization_code",
+    }),
+  });
+  if (!tokenResponse.ok) return new Response("登录失败，请重试。", { status: 502, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  const tokens = await tokenResponse.json().catch(() => ({}));
+  const claims = decodeJwtPayload(tokens.id_token || "");
+  const googleSub = claims.sub;
+  const email = claims.email || "";
+  if (!googleSub) return new Response("登录失败，请重试。", { status: 502, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  const database = await db(env);
+  await ensureTestTables(database);
+  let user = await database.prepare(`SELECT id FROM ${T("users")} WHERE google_sub = ?`).bind(googleSub).first();
+  if (!user) {
+    const id = randomId("tusr_");
+    await database
+      .prepare(`INSERT INTO ${T("users")} (id, google_sub, email, tier, created_at) VALUES (?, ?, ?, 'free', ?)`)
+      .bind(id, googleSub, email, nowIso())
+      .run();
+    user = { id };
+  }
+  const sessionId = randomId("tses_");
+  const expires = new Date(Date.now() + 30 * 24 * 3600 * 1000).toISOString();
+  await database
+    .prepare(`INSERT INTO ${T("sessions")} (id, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)`)
+    .bind(sessionId, user.id, expires, nowIso())
+    .run();
+  const nextRaw = cookieValue(request, "tb_next") || "/api/test-billing";
+  const next = nextRaw.startsWith("/api/test-billing") ? nextRaw : "/api/test-billing";
+  const headers = new Headers({ Location: next });
+  headers.append("Set-Cookie", `test_session=${sessionId}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${30 * 24 * 3600}`);
+  headers.append("Set-Cookie", "tb_state=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0");
+  headers.append("Set-Cookie", "tb_next=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0");
+  return new Response(null, { status: 302, headers });
+}
+
+async function testBillingLogout(request, env) {
+  if (environmentFor(env) !== "test") return json({ error: "not_found" }, 404);
+  const sid = cookieValue(request, "test_session");
+  if (sid && env.DB) {
+    try {
+      await (await db(env)).prepare(`DELETE FROM ${T("sessions")} WHERE id = ?`).bind(sid).run();
+    } catch {
+      /* clearing the cookie below is what matters */
+    }
+  }
+  const headers = new Headers({ Location: "/api/test-billing" });
+  headers.append("Set-Cookie", "test_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0");
+  return new Response(null, { status: 302, headers });
+}
+
+async function testBillingCheckout(request, env) {
+  if (environmentFor(env) !== "test") return json({ error: "not_found" }, 404);
+  const pay = await payClient(env);
+  if (!pay || pay.mode !== "test") return json({ error: "not_found" }, 404);
+  const url = new URL(request.url);
+  const plan = url.searchParams.get("plan") || "pro";
+  const spec = resolvePlan(plan);
+  // The whitelist is the TEST store's own two known products — never
+  // pay_products, which holds the production catalog.
+  const product = TEST_BILLING_PRODUCTS[plan];
+  if (!spec || !product) return json({ error: "unknown_plan" }, 400);
+  const session = await testSession(request, env);
+  if (!session) {
+    const target = encodeURIComponent(`/api/test-billing/checkout?plan=${plan}`);
+    return new Response(null, { status: 302, headers: { Location: `/api/test-billing/google/start?next=${target}` } });
+  }
+  let created;
+  try {
+    const req = buildCheckoutRequest(spec, product, {
+      buyerEmail: session.email || undefined,
+      // The TEST webhook binds events to the test_users row by this exact id
+      // when the provider envelope carries no orderId, so entitlements land
+      // on the same in-site test account even out of order.
+      buyerIdentity: session.user_id,
+      origin: url.origin,
+      projectId: env.SHIPSITE_PROJECT_ID || "",
+      metadata: { test_entry: "1", shipsite_plan: plan },
+    });
+    if (!req) return json({ error: "bad_plan" }, 400);
+    // Return to the test page itself, so the refresh there shows the granted
+    // Pro tier, order status, period end and cancel state.
+    req.successUrl = `${url.origin}/api/test-billing?returned=1`;
+    created = await pay.client.checkout.authenticated.create(req);
+  } catch {
+    return testBillingPage(request, env, "Waffo TEST 收银台暂时不可用，请稍后再试。");
+  }
+  if (!created?.checkoutUrl) return testBillingPage(request, env, "Waffo TEST 没有返回收银台地址，请稍后再试。");
+  const database = await db(env);
+  await ensureTestTables(database);
+  await database
+    .prepare(
+      `INSERT INTO ${T("pay_orders")} (id, user_id, plan, amount_usd, status, provider_ref, created_at) VALUES (?, ?, ?, ?, 'pending', ?, ?)`,
+    )
+    .bind(randomId("tord_"), session.user_id, plan, spec.amountUsd, created.sessionId || null, nowIso())
+    .run();
+  return new Response(null, { status: 302, headers: { Location: created.checkoutUrl } });
+}
+
 /* ---------------------------------------------------------------- router */
 
 export async function handleApi(request, env) {
@@ -1980,6 +2227,14 @@ export async function handleApi(request, env) {
     if (path === "/api/pay/return") return payReturn(request, env);
     if (path === "/api/pay/portal") return payPortal(request, env);
     if (path === "/api/pay/webhook" && method === "POST") return payWebhook(request, env);
+    // The preview-only TEST billing entry (404 anywhere else; see
+    // testBillingPage): its own Google sign-in, sessions, orders and
+    // entitlements, all in the test_ tables.
+    if (path === "/api/test-billing") return testBillingPage(request, env);
+    if (path === "/api/test-billing/google/start") return testBillingAuthStart(request, env);
+    if (path === "/api/test-billing/google/callback") return testBillingAuthCallback(request, env);
+    if (path === "/api/test-billing/logout" && method === "POST") return testBillingLogout(request, env);
+    if (path === "/api/test-billing/checkout" && method === "POST") return testBillingCheckout(request, env);
     // The Waffo TEST sandbox callback (preview only; 404 anywhere else).
     if (path === "/api/pay/webhook-test" && method === "POST") return payWebhookTest(request, env);
     if (path === "/api/pay/webhook/test" && method === "POST") return payWebhookTest(request, env);

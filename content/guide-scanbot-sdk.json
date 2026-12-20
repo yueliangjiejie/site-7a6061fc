@@ -1,6 +1,6 @@
 {
-  "title": "Scanbot SDK Review: A Commercial Document-Scanning SDK - Scan PDF Online",
-  "description": "Scanbot SDK is a commercial document-scanning SDK for enterprises: commercial licensing quoted annually with no public prices, and data processed offline on-device by default. This page clarifies integration cost and selection advice — try the scan quality in your browser first.",
+  "title": "Scanbot SDK Review (2026) – Scan PDF Online",
+  "description": "Scanbot SDK is a commercial SDK: licensing is quoted annually with no public prices and data is processed on-device by default. What integration costs.",
   "h1": "Scanbot SDK Review: A Commercial Document-Scanning SDK",
   "heroText": "Scanbot SDK is a commercial document-scanning SDK for enterprise customers, built around mature capabilities like auto-capture, user guidance, image filters and document quality analysis, with processing done offline on the device by default. This page clarifies who it suits across three angles: licensing and billing, integration cost, and data boundaries.",
   "ctas": [
@@ -142,7 +142,7 @@
       "answer": "By stage: for prototype validation pick the free, open-source jscanify; when scanning becomes a formal product feature and integration speed and technical support matter, Scanbot SDK's commercial license pays off. The decision factors are in the \"At a glance\" section above, and jscanify details are in [this site's review page](/scan-guides/jscanify/)."
     }
   ],
-  "dateModified": "2026-12-12",
+  "dateModified": "2026-12-20",
   "schema": {
     "@context": "https://schema.org",
     "@graph": [

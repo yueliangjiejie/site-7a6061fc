@@ -1,6 +1,6 @@
 {
-  "title": "OCR Online – Extract Text from Images (Free) – Scan PDF Online",
-  "description": "What is OCR? This guide shows how to use a free online scanning tool to extract the text in photos of documents, screenshots and scanned files into copyable text: tips for recognizing Chinese, tables and ID documents, plus the common causes of poor results and how to fix them — all processed locally in your browser, no sign-up, nothing uploaded.",
+  "title": "OCR Online – Extract Text from Images (Free)",
+  "description": "Extract text from photos, screenshots and scans with a free online tool: Chinese recognition tips, tables, IDs, and fixes for poor results.",
   "h1": "OCR: Extract the Text in Images and Scans for Free",
   "heroText": "Extract text from a photo or screenshot in your browser. Copy the result or save a TXT file. No upload or sign-up.",
   "ctas": [
@@ -119,5 +119,6 @@
       "question": "How long does recognizing a passage take?",
       "answer": "It depends on your device's performance and how much text is on the page; we do not promise a specific time. Keep the page open while it works — once recognition finishes on your device, the text appears beside the image."
     }
-  ]
+  ],
+  "dateModified": "2026-12-20"
 }

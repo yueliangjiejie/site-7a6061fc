@@ -1,6 +1,6 @@
 {
-  "title": "Scanbot SDK 评测：商业文档扫描 SDK - 扫描工具",
-  "description": "Scanbot SDK 是面向企业的商业文档扫描 SDK：商业授权按年报价、价格不公开，数据默认在端侧离线处理。本页说清集成成本与选型建议，先在浏览器里试扫描效果。",
+  "title": "Scanbot SDK 评测：集成成本与选型建议",
+  "description": "Scanbot SDK 是面向企业的商业文档扫描 SDK：商业授权按年报价、价格不公开，数据端侧离线处理。本页说清集成成本与选型建议。",
   "h1": "Scanbot SDK 评测：商业文档扫描 SDK",
   "heroText": "Scanbot SDK 是面向企业客户的商业文档扫描 SDK，主打自动拍摄、用户引导、图像滤镜、文档质量分析等成熟能力，默认处理在设备端离线完成。本页从授权计费、集成成本和数据边界三方面说清它适合谁。",
   "ctas": [
@@ -142,7 +142,7 @@
       "answer": "看阶段：做原型验证选免费开源的 jscanify；要把扫描做成正式产品功能、在意集成速度和技术支持时，Scanbot SDK 的商业授权才划算。决策依据见上方「一眼看清」一节，jscanify 的详情见[本站评测页](/zh/scan-guides/jscanify/)。"
     }
   ],
-  "dateModified": "2026-12-12",
+  "dateModified": "2026-12-20",
   "schema": {
     "@context": "https://schema.org",
     "@graph": [

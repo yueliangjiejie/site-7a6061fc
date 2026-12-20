@@ -1,6 +1,6 @@
 {
   "title": "How to Scan Homework into One PDF – Scan PDF Online",
-  "description": "How to scan homework: photograph each page, auto-crop and enhance, merge the pages into one PDF to hand in; tips for clear handwriting and pencil work, free in your browser, no watermark.",
+  "description": "How to scan homework: photograph each page, auto-crop and enhance, merge into one PDF to hand in; handwriting tips, free in your browser, no watermark.",
   "h1": "How to Scan Homework into One PDF",
   "heroText": "The safest format for handing in homework is a single PDF: complete pages, right order, legible writing. This page covers only the homework case — how a homework scan differs from an ID scan, how to shoot page by page without missing one, how to get handwriting and pencil marks clear, how to merge pages in order into one PDF, and which format and size to hand in. Students can turn homework photos into a PDF free in our browser tool: no sign-up, free-tier processing happens in the browser, and page images are not uploaded.",
   "ctas": [
@@ -78,19 +78,39 @@
       ],
       "table": {
         "caption": "The four steps of page-by-page shooting",
-        "columns": ["Stage", "What to do", "What it prevents"],
+        "columns": [
+          "Stage",
+          "What to do",
+          "What it prevents"
+        ],
         "rows": [
           {
-            "cells": ["Before", "Pencil a small number in a page corner; shoot from page 1 to the last in order", "Missing pages, wrong order"]
+            "cells": [
+              "Before",
+              "Pencil a small number in a page corner; shoot from page 1 to the last in order",
+              "Missing pages, wrong order"
+            ]
           },
           {
-            "cells": ["While", "One shot per page; glance at each thumbnail — corners complete, writing readable — before the next", "Blur, cut corners"]
+            "cells": [
+              "While",
+              "One shot per page; glance at each thumbnail — corners complete, writing readable — before the next",
+              "Blur, cut corners"
+            ]
           },
           {
-            "cells": ["Double-sided", "Shoot the back right after the front; the back is a page too", "A missing back side"]
+            "cells": [
+              "Double-sided",
+              "Shoot the back right after the front; the back is a page too",
+              "A missing back side"
+            ]
           },
           {
-            "cells": ["After", "Count shots against pages; reshoot and insert any missing page by its number", "Retakes piled at the end"]
+            "cells": [
+              "After",
+              "Count shots against pages; reshoot and insert any missing page by its number",
+              "Retakes piled at the end"
+            ]
           }
         ]
       }
@@ -144,22 +164,40 @@
       ],
       "table": {
         "caption": "From page-by-page photos to one PDF",
-        "columns": ["Stage", "What happens"],
+        "columns": [
+          "Stage",
+          "What happens"
+        ],
         "rows": [
           {
-            "cells": ["Shoot", "Photograph each homework page; select them in shooting order"]
+            "cells": [
+              "Shoot",
+              "Photograph each homework page; select them in shooting order"
+            ]
           },
           {
-            "cells": ["Enhance", "Auto-crop and enhance each page in the home-page tool"]
+            "cells": [
+              "Enhance",
+              "Auto-crop and enhance each page in the home-page tool"
+            ]
           },
           {
-            "cells": ["Merge", "Combine them into one PDF in order on the image-to-PDF page — free, no watermark"]
+            "cells": [
+              "Merge",
+              "Combine them into one PDF in order on the image-to-PDF page — free, no watermark"
+            ]
           },
           {
-            "cells": ["Check", "Flip through once: numbers run on, content follows; drag any misplaced page back"]
+            "cells": [
+              "Check",
+              "Flip through once: numbers run on, content follows; drag any misplaced page back"
+            ]
           },
           {
-            "cells": ["Export", "Export the PDF with a cover page showing class, name and date"]
+            "cells": [
+              "Export",
+              "Export the PDF with a cover page showing class, name and date"
+            ]
           }
         ]
       }
@@ -193,19 +231,34 @@
       ],
       "table": {
         "caption": "Four checks before sending",
-        "columns": ["Check", "How to pass it"],
+        "columns": [
+          "Check",
+          "How to pass it"
+        ],
         "rows": [
           {
-            "cells": ["Format", "Multi-page as PDF, single page can be JPG; if a format is named, use it"]
+            "cells": [
+              "Format",
+              "Multi-page as PDF, single page can be JPG; if a format is named, use it"
+            ]
           },
           {
-            "cells": ["Size", "Over the attachment cap, re-export at lower clarity; legibility first"]
+            "cells": [
+              "Size",
+              "Over the attachment cap, re-export at lower clarity; legibility first"
+            ]
           },
           {
-            "cells": ["Naming", "Class + name + assignment, e.g. \"Class3-2 Li Ming - Math Week5.pdf\"; not IMG_2043"]
+            "cells": [
+              "Naming",
+              "Class + name + assignment, e.g. \"Class3-2 Li Ming - Math Week5.pdf\"; not IMG_2043"
+            ]
           },
           {
-            "cells": ["Before sending", "Flip the PDF on your phone: opens, page count right, writing readable"]
+            "cells": [
+              "Before sending",
+              "Flip the PDF on your phone: opens, page count right, writing readable"
+            ]
           }
         ]
       }
@@ -248,5 +301,5 @@
     },
     "dateModified": "2026-12-12"
   },
-  "dateModified": "2026-12-12"
+  "dateModified": "2026-12-20"
 }

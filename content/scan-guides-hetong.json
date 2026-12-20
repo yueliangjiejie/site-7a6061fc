@@ -1,6 +1,6 @@
 {
-  "title": "How to Scan a Contract into a Clear PDF – Scan PDF Online",
-  "description": "A complete guide to turning a paper contract into a clear PDF scan with your phone: how to shoot it, crop and straighten edges, sharpen the small print, merge the pages into one PDF, and handle stamped and signed pages — free and watermark-free.",
+  "title": "How to Scan and Sign Contracts – Scan PDF Online",
+  "description": "Turn a paper contract into a clear PDF scan with your phone: shooting, edge cropping, one merged PDF, stamped and signed pages — free, no watermark.",
   "h1": "How to Scan a Contract: A Complete Guide to Turning Phone Photos into a Clear PDF",
   "heroText": "Turning a paper contract into a clear PDF scan with your phone differs from a single-page ID: a contract usually has many pages, every page must be legible, and the page order must stay intact. This page explains in one pass how to shoot a contract, crop and straighten it, sharpen the small print, merge it into a PDF and handle the stamped and signed pages — and you can finish it right in this site's tool and export a watermark-free PDF.",
   "ctas": [
@@ -166,5 +166,6 @@
       "question": "Will a company or office accept a phone-shot contract scan?",
       "answer": "What they accept is image quality. A phone shot with square pages, sharp text on every page and correct page order is no different from a scanner's output; rejections almost always come down to missing pages, blur, glare or wrong order."
     }
-  ]
+  ],
+  "dateModified": "2026-12-20"
 }

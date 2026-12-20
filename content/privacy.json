@@ -1,6 +1,6 @@
 {
   "title": "Privacy Policy - Scan PDF Online",
-  "description": "The Scan PDF Online privacy policy: free scanning and OCR run on your device and files are never uploaded; anything uploaded for cloud pages is used only to produce your result.",
+  "description": "The Scan PDF Online privacy policy: free scanning and OCR run on your device; uploads for cloud processing serve only to produce your result.",
   "h1": "Privacy Policy",
   "heroText": "This policy explains what data Scan PDF Online processes, where it is processed, how long it is kept, and how you can request deletion. Last updated: 2026-12-05.",
   "ctas": [
@@ -55,5 +55,6 @@
       "@type": "Organization",
       "name": "Scan PDF Online"
     }
-  }
+  },
+  "dateModified": "2026-12-20"
 }

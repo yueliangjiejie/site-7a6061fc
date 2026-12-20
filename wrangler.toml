@@ -75,6 +75,9 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
+# Public IndexNow verification key (owner-accounts.md); the Worker serves
+# it only when SHIPSITE_ENVIRONMENT=production.
+INDEXNOW_KEY = "eea11a0d02ae1391b0334799abe5c0fb"
 PUBLIC_SALES_ALLOWED = "false"
 NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-340fb799-35e-site-7a6061fc.yueliangjiejie520.workers.dev"
 SHIPSITE_ENVIRONMENT = "production"

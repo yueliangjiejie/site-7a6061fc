@@ -1,6 +1,6 @@
 {
-  "title": "About Scan PDF Online – who runs it, how it works, where data stays",
-  "description": "Who built Scan PDF Online, how the tool works and where your files stay. A browser-based document scanner: photos and ID documents are processed on your device, never uploaded; the free tier exports watermark-free PDF/JPG with no sign-up, Pro is $3.99/month.",
+  "title": "About Scan PDF Online – Who Runs It & How It Works",
+  "description": "Who built Scan PDF Online, how the tool works: free-tier photos and ID documents are processed on your device, and exports are watermark-free PDF/JPG.",
   "h1": "About Scan PDF Online",
   "heroText": "This page answers three questions: who runs Scan PDF Online, how it works, and where your files go. In short: it is a web tool that scans inside your browser — after you shoot or upload a photo, cropping, straightening, enhancement and export all happen on your own device, and the photos never leave your browser. The reason for building it is direct: people who need to submit a scanned document usually have only a phone, and the apps on the market either stamp a watermark on the export or ask you to upload your ID to an unfamiliar server. We wanted to remove both.",
   "ctas": [
@@ -73,5 +73,6 @@
       "question": "Can the tool verify a document's authenticity or handle government paperwork?",
       "answer": "No, and it does not aim to. The tool only turns the IDs and documents in your hands into a compliant electronic scan; authenticity verification belongs to the statutory authorities, and government and visa procedures should go through their official channels."
     }
-  ]
+  ],
+  "dateModified": "2026-12-20"
 }

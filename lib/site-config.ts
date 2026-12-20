@@ -49,6 +49,10 @@ export type SiteLocale = {
   label: string;
   ogLocale?: string;
   routes: LocaleRoute[];
+  /** The locale's own footer, written in the locale's language; falls back
+   * to the primary footer with nav labels projected per link. */
+  footerGroups?: { title: string; links: { label: string; href: string }[] }[];
+  footerNote?: string | null;
 };
 
 export type VisualSystem = {

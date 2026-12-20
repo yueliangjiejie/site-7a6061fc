@@ -1,6 +1,6 @@
 {
   "title": "Document Scanner App Review (2026) – Scan PDF Online",
-  "description": "Document Scanner review: fully open source and free, with automatic edge cropping, perspective correction, OCR and multi-page PDF export; item-by-item comparison with Adobe Scan and CamScanner.",
+  "description": "Document Scanner review: open source, free, with edge cropping, perspective correction, OCR and PDF export — compared with Adobe Scan and CamScanner.",
   "h1": "Document Scanner Review",
   "heroText": "Document Scanner is a fully open-source, free Android scanning app: automatic edge detection, perspective correction, OCR and multi-page PDF all come with no paywall, installed from Google Play or F-Droid. This page checks its promises feature by feature, compares it with Adobe Scan and CamScanner, and gives each need a basis for choosing.",
   "ctas": [
@@ -171,5 +171,6 @@
       "@type": "Organization",
       "name": "Scan PDF Online"
     }
-  }
+  },
+  "dateModified": "2026-12-20"
 }

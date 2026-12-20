@@ -78,7 +78,8 @@ export default function NotFound() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         {/* A 404 is never indexable; links on it still are. */}
         <meta name="robots" content="noindex, follow" />
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="icon" href="/favicon.svg?v=20261220blue" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261220blue" />
         {/* Next serializes this tree into every page's React data, so the
             recipe is linked as the same cached file PageRenderer links
             (Beat Maker, 2026-11-18). The page's look is the site's; its
@@ -90,7 +91,7 @@ export default function NotFound() {
             groups, painted by app/frame.css and the site's app/globals.css (Key Finder, 2026-12-11: a bare
             <header> and an unstyled list). The site may render its own SiteHeader and SiteFooter here instead. */}
         <Header
-          brand={<Brand name={siteConfig.brandName} logo={siteConfig.brandLogo ? <img src={siteConfig.brandLogo} alt="" width={28} height={28} /> : null} />}
+          brand={<Brand name={siteConfig.brandName} logo={siteConfig.brandLogo ? <img src={`${siteConfig.brandLogo}?v=20261220blue`} alt="" width={28} height={28} /> : null} />}
           menuLabel={copy.menu}
           links={links.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
         />

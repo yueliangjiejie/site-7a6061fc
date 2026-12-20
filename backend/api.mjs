@@ -1252,6 +1252,13 @@ async function payWebhook(request, env) {
       : null;
     if (!plan && matchedOrder) plan = matchedOrder.plan ?? null;
     if (!plan || !isUsd) return finish({ ok: true, eventType: type, ignored: plan ? "not_usd" : "unknown_product" });
+    // Terminal states are newer than any activation: an out-of-order
+    // activated/renewed never resurrects a canceled or refunded order and
+    // never re-grants an entitlement over it (per order, pinned by provider
+    // refs — never across orders).
+    if (matchedOrder && (matchedOrder.status === "canceled" || matchedOrder.status === "refunded")) {
+      return finish({ ok: true, eventType: type, ignored: "order_terminal" });
+    }
     const user = await resolveUser();
     if (!user) return finish({ ok: true, eventType: type, ignored: "user_not_bound" });
     // Entitlements only for the bound user + order + period: an order that

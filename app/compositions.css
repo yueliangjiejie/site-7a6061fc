@@ -948,13 +948,6 @@ li {
     clip: rect(0 0 0 0);
     white-space: nowrap;
   }
-  /* 表变 block 后，table-caption 不再依附表格排版，会塌成一字宽：
-     caption 恢复普通块级、占满整行（四个对照表页的 390 挤碎 caption 同源） */
-  .table.compare caption {
-    display: block;
-    width: 100%;
-    min-width: 0;
-  }
   .table.compare tr {
     padding: 14px 0;
     border-bottom: 1px solid #e8effb;

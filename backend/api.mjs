@@ -708,7 +708,7 @@ async function productIdFor(env, plan, mode) {
 }
 
 function salesAllowed(env) {
-  return String(env.PUBLIC_SALES_ALLOWED ?? "true").toLowerCase() === "true";
+  return String(env.PUBLIC_SALES_ALLOWED ?? "false").toLowerCase() === "true";
 }
 
 /* The selling funnel: a data-shipsite-cta CTA's link arrives at this route
@@ -1224,15 +1224,18 @@ async function payWebhook(request, env) {
   // never a user created from buyerEmail, a product name or metadata.
   const identity = String(data.merchantProvidedBuyerIdentity || "");
   const resolveUser = async () => {
-    if (identity) {
-      const byEmail = await database.prepare("SELECT id, tier FROM users WHERE email = ? ORDER BY created_at LIMIT 1").bind(identity).first();
-      if (byEmail) return byEmail;
-      const byId = await database.prepare("SELECT id, tier FROM users WHERE id = ? LIMIT 1").bind(identity).first();
-      if (byId) return byId;
-    }
+    // Entitlements bind only to an existing binding (finding 2, orq_rtzghdqijr):
+    // the user the matched order belongs to, or the user a verifiable signed
+    // checkout identity names by id. A buyer email is never authorization —
+    // an email that matches no existing binding resolves to no user at all:
+    // no lookup, no new order, no new account, nothing granted.
     if (matchedOrder?.user_id) {
       const byOrder = await database.prepare("SELECT id, tier FROM users WHERE id = ? LIMIT 1").bind(matchedOrder.user_id).first();
       if (byOrder) return byOrder;
+    }
+    if (identity) {
+      const byId = await database.prepare("SELECT id, tier FROM users WHERE id = ? LIMIT 1").bind(identity).first();
+      if (byId) return byId;
     }
     return null;
   };
@@ -1267,11 +1270,21 @@ async function payWebhook(request, env) {
       return finish({ ok: true, eventType: type, ignored: "user_order_mismatch" });
     }
     const periodEndValue = periodEnd();
+    // The row is located by its internal id — matchedOrder was found by its
+    // provider refs, so the id is what names it (an internal id is never a
+    // provider_ref). The status guard keeps a late same-period
+    // activated/renewed from overwriting canceling, and terminal
+    // canceled/refunded orders are excluded outright. meta.changes decides
+    // the grant: with 0 rows changed nothing else is written anywhere.
+    let orderUpdated = false;
     if (matchedOrder) {
-      await database
-        .prepare("UPDATE pay_orders SET status = 'active', period_end = ?, status_updated_at = ? WHERE provider_ref = ?")
+      const updated = await database
+        .prepare(
+          "UPDATE pay_orders SET status = 'active', period_end = ?, status_updated_at = ? WHERE id = ? AND status IN ('pending', 'paid', 'unpaid', 'past_due', 'active')"
+        )
         .bind(periodEndValue ?? matchedOrder.period_end ?? null, nowIso(), matchedOrder.id)
         .run();
+      orderUpdated = (updated.meta?.changes ?? 0) > 0;
     } else {
       // A renewal carries a new provider order id: one row per order, bound
       // to the same user — never a cross-order rewrite.
@@ -1281,10 +1294,24 @@ async function payWebhook(request, env) {
         )
         .bind(randomId("ord"), user.id, plan, Number(data.chargedAmount ?? data.planPrice?.total ?? data.listPrice?.total) || null, periodEndValue, refs[0] || eventId, nowIso(), nowIso())
         .run();
+      orderUpdated = true;
+    }
+    if (!orderUpdated) {
+      // 0 rows changed: the order is canceling or otherwise not updatable —
+      // no tier write, nothing granted; the response says so.
+      return finish({
+        ok: true,
+        eventType: type,
+        ignored: "order_not_updatable",
+        orderUpdated: false,
+        orderStatus: matchedOrder?.status ?? null,
+        periodEnd: matchedOrder?.period_end ?? periodEndValue,
+        tier: user?.tier ?? null,
+      });
     }
     await database.prepare("UPDATE users SET tier = 'pro' WHERE id = ?").bind(user.id).run();
     await recordPayEvent("purchase", { plan, amount_usd: Number(data.chargedAmount ?? data.planPrice?.total ?? null) ?? null });
-    return finish({ ok: true, eventType: type, plan, periodEnd: periodEndValue, tier: "pro" });
+    return finish({ ok: true, eventType: type, plan, periodEnd: periodEndValue, tier: "pro", orderUpdated: true });
   }
   if (type === "subscription.canceling" || type === "subscription.past_due" || type === "subscription.uncanceled" || type === "subscription.recovered") {
     // past_due only for genuine arrears: the envelope's own orderStatus must
@@ -1750,25 +1777,28 @@ export async function grantTestEvent(database, event) {
   const currency = String(data.currency || "").toUpperCase();
   const isUsd = currency === "" || currency === "USD";
   const identity = String(data.merchantProvidedBuyerIdentity || "");
-  const email = String(data.buyerEmail || "");
-
-  let user = null;
-  if (identity) {
-    user =
-      (await database.prepare(`SELECT id FROM ${T("users")} WHERE email = ? ORDER BY created_at LIMIT 1`).bind(identity).first()) ||
-      (await database.prepare(`SELECT id FROM ${T("users")} WHERE id = ? LIMIT 1`).bind(identity).first());
-  }
-  if (!user && email) {
-    user = await database.prepare(`SELECT id FROM ${T("users")} WHERE email = ? ORDER BY created_at LIMIT 1`).bind(email).first();
-    if (!user) {
-      const id = randomId("usr_");
-      await database.prepare(`INSERT INTO ${T("users")} (id, email, tier, created_at) VALUES (?, ?, 'free', ?)`).bind(id, email, nowIso()).run();
-      user = { id };
-    }
-  }
-
   const checkoutRef = String(data.orderId || data.checkoutSessionId || "");
   const sessionRef = String(data.checkoutSessionId || "");
+
+  // Entitlements bind only to an existing binding (finding 2, orq_rtzghdqijr):
+  // the user the matched test order belongs to, or an existing user the
+  // checkout identity names by id. A buyer email is never authorization —
+  // no lookup by email, never a user created from an email, and nothing
+  // granted for an identity that matches no existing binding.
+  let user = null;
+  for (const ref of [checkoutRef, sessionRef]) {
+    if (!ref || user) continue;
+    const orderRow = await database
+      .prepare(`SELECT user_id FROM ${T("pay_orders")} WHERE provider_ref = ? LIMIT 1`)
+      .bind(ref)
+      .first();
+    if (orderRow?.user_id) {
+      user = await database.prepare(`SELECT id FROM ${T("users")} WHERE id = ? LIMIT 1`).bind(orderRow.user_id).first();
+    }
+  }
+  if (!user && identity) {
+    user = await database.prepare(`SELECT id FROM ${T("users")} WHERE id = ? LIMIT 1`).bind(identity).first();
+  }
   const rawPeriodEnd =
     data.currentPeriodEnd || data.subscription?.currentPeriodEnd || data.subscription?.current_period_end;
   const periodEnd = () => {
@@ -1789,14 +1819,15 @@ export async function grantTestEvent(database, event) {
   // (orq_rxirp7dy7g). Unrecognized events ([TEST] Webhook Verification
   // included) fall through to a plain acknowledgement and grant nothing.
   if (type === "subscription.payment_succeeded") {
-    if (user) {
-      for (const ref of [checkoutRef, sessionRef]) {
-        if (!ref) continue;
-        await database
-          .prepare(`UPDATE ${T("pay_orders")} SET amount_usd = CASE WHEN ? > 0 THEN ? ELSE amount_usd END WHERE provider_ref = ?`)
-          .bind(amountUsd, amountUsd, ref)
-          .run();
-      }
+    // Accounting only, pinned to this order's provider refs and never gated
+    // on a resolved user (orq_rhiem2w1oz): an order with no user binding yet
+    // still records its charge.
+    for (const ref of [checkoutRef, sessionRef]) {
+      if (!ref) continue;
+      await database
+        .prepare(`UPDATE ${T("pay_orders")} SET amount_usd = CASE WHEN ? > 0 THEN ? ELSE amount_usd END WHERE provider_ref = ?`)
+        .bind(amountUsd, amountUsd, ref)
+        .run();
     }
     const props = { plan, amount_usd: amountUsd };
     if (currency) props.currency = currency;

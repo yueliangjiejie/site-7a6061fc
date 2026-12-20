@@ -68,6 +68,11 @@ export default function VsCamScannerPage({
               <Rich text={content.heroText} />
             </p>
             <CtaRow ctas={content.ctas} routes={config.routes} />
+            {content.dateModified ? (
+              <p className="example-credit">
+                <time dateTime={content.dateModified}>{t.lastChecked}: {content.dateModified}</time>
+              </p>
+            ) : null}
           </div>
           <div className="prose-col">
             {content.sections.map((s) => (

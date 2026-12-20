@@ -14,7 +14,7 @@
     {
       "id": "at-a-glance",
       "title": "At a glance",
-      "body": "The table combines facts from the official repository documentation and third-party comparison pages.",
+      "body": "The table combines facts from the official repository documentation and third-party comparison pages. The version listed below is the upstream library's own (1.4.3 on npm); this site's free tool uses its own in-browser pipeline and does not bundle jscanify.",
       "table": {
         "caption": "jscanify core facts",
         "columns": [

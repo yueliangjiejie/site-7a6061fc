@@ -38,7 +38,7 @@
     {
       "id": "verified-differences",
       "title": "Verified differences",
-      "body": "The table lists the two products' confirmed differences item by item, with source and verification date noted on each row. The conclusion first: if your task is turning paper documents into clean scans and exporting a PDF, both do it; the differences are where files go, whether you install anything, and whether you pay.",
+      "body": "The table lists the two products' confirmed differences item by item, with a source noted on each row. The conclusion first: if your task is turning paper documents into clean scans and exporting a PDF, both do it; the differences are where files go, whether you install anything, and whether you pay.",
       "table": {
         "caption": "Item-by-item comparison: Scan PDF Online vs CamScanner",
         "columns": [

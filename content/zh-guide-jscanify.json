@@ -33,7 +33,6 @@
               "ev_097",
               "ev_100"
             ],
-            "observedAt": "2026-12-05",
             "sourceUrl": "https://github.com/puffinsoft/jscanify"
           },
           {
@@ -46,7 +45,6 @@
             "evidenceRefs": [
               "ev_099"
             ],
-            "observedAt": "2026-12-05",
             "sourceUrl": "https://medevel.com/jscanify-document-scanner"
           },
           {
@@ -59,7 +57,6 @@
             "evidenceRefs": [
               "ev_098"
             ],
-            "observedAt": "2026-12-05",
             "sourceUrl": "https://github.com/puffinsoft/jscanify/blob/master/package.json"
           },
           {
@@ -74,7 +71,6 @@
               "ev_085",
               "ev_102"
             ],
-            "observedAt": "2026-12-05",
             "sourceUrl": "https://github.com/puffinsoft/jscanify"
           },
           {
@@ -87,7 +83,6 @@
             "evidenceRefs": [
               "ev_085"
             ],
-            "observedAt": "2026-12-05",
             "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/"
           },
           {
@@ -100,11 +95,9 @@
             "evidenceRefs": [
               "ev_085"
             ],
-            "observedAt": "2026-12-05",
             "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/"
           }
-        ],
-        "lastCheckedAt": "2026-12-05"
+        ]
       }
     },
     {

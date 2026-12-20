@@ -32,7 +32,6 @@
             "evidenceRefs": [
               "ev_086"
             ],
-            "observedAt": "2026-12-05",
             "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
           },
           {
@@ -45,7 +44,6 @@
             "evidenceRefs": [
               "ev_086"
             ],
-            "observedAt": "2026-12-05",
             "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
           },
           {
@@ -59,7 +57,6 @@
               "ev_109",
               "ev_114"
             ],
-            "observedAt": "2026-12-05",
             "sourceUrl": "https://www.camscanner.com/zh/faq"
           },
           {
@@ -72,7 +69,6 @@
             "evidenceRefs": [
               "ev_109"
             ],
-            "observedAt": "2026-12-05",
             "sourceUrl": "https://www.camscanner.com/zh"
           },
           {
@@ -85,11 +81,9 @@
             "evidenceRefs": [
               "ev_108"
             ],
-            "observedAt": "2026-12-05",
             "sourceUrl": "https://m.onlinedown.net/soft/585912.htm"
           }
-        ],
-        "lastCheckedAt": "2026-12-05"
+        ]
       }
     },
     {

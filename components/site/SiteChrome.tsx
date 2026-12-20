@@ -76,10 +76,17 @@ export function SiteHeader({
 
   // The phone menu lists every page of the site's current language (nav
   // links first), price link included — owner 2026-12.
+  const norm = (href: string) => (href.length > 1 && !href.endsWith("/") ? `${href}/` : href);
   const menuLinks = config.pages ?? [
     ...config.nav,
     ...config.footerGroups.flatMap((group) => group.links),
   ];
+  const seen = new Set(menuLinks.map((link) => norm(link.href)));
+  // otherPages may repeat a link the full page list already shows (nav links,
+  // the language switch) — the menu lists every page exactly once.
+  const otherPages = (config.otherPages ?? []).filter(
+    (link) => !seen.has(norm(link.href)),
+  );
 
   return (
     <>
@@ -133,10 +140,10 @@ export function SiteHeader({
           <a className="lang-link" href={s.langHref} onClick={() => setOpen(false)}>
             {s.langLabel}
           </a>
-          {(config.otherPages?.length ?? 0) > 0 ? (
+          {otherPages.length > 0 ? (
             <>
               <p className="site-menu-heading">{s.otherHeading}</p>
-              {config.otherPages!.map((link) => {
+              {otherPages.map((link) => {
                 const href = link.href.length > 1 && !link.href.endsWith("/") ? `${link.href}/` : link.href;
                 return (
                   <a key={href} href={href} onClick={() => setOpen(false)}>

@@ -1,5 +1,5 @@
 {
-  "title": "Scan PDF Online – Turn Photos Into Clean PDFs",
+  "title": "扫描工具 - Scan PDF Online – Turn Photos Into Clean PDFs",
   "description": "Scan documents online for free. Crop photos and save a multi-page PDF or JPG in your browser, with no sign-up or watermark.",
   "dateModified": "2026-12-17",
   "h1": "Scan PDF Online",
@@ -27,7 +27,7 @@
     {
       "id": "how-it-works",
       "title": "A scan in four steps",
-      "body": "From photo to export in four steps, entirely inside your browser.",
+      "body": "From photo to export in four steps, entirely inside your browser. In Chinese search results the same tool is listed as 扫描工具 — this scanner under its Chinese name.",
       "steps": [
         {
           "title": "Shoot or upload pictures",
@@ -77,7 +77,7 @@
       "items": [
         {
           "title": "Submitting an ID scan",
-          "body": "Offices, employers and schools often ask for a scanned ID. Use the size guide on the ID-card page to shoot a compliant format: [ID card scan guide](/scan-guides/shenfen-zheng/)."
+          "body": "Offices, employers and schools often ask for a scanned ID. Use the size guide on the ID-card page to shoot a compliant format: [ID card scan guide](/scan-guides/shenfen-zheng/). Those guides are written in Chinese, because most visitors arrive searching 扫描工具 plus the document task they need."
         },
         {
           "title": "Reimbursement receipts",
@@ -104,14 +104,14 @@
         },
         {
           "title": "Merge images into a PDF",
-          "body": "Have photos that only need combining — no crop or enhancement? Use the plain [image-to-PDF converter](/image-to-pdf/)."
+          "body": "Have photos that only need combining — no crop or enhancement? Use the plain [image-to-PDF converter](/image-to-pdf/). The exported file is the open PDF standard defined by [ISO 32000-2](https://www.iso.org/standard/75839.html), so it opens in any PDF reader."
         }
       ]
     },
     {
       "id": "compare",
       "title": "How it compares with installing an app",
-      "body": "If you are choosing between scanning apps, we have listed the feature, price, watermark and privacy differences between this site and CamScanner item by item: [comparison page](/vs-camscanner/). Detailed reviews of the major apps are collected in the [scanning guides](/scan-guides/) — read them before you commit."
+      "body": "If you are choosing between scanning apps, we have listed the feature, price, watermark and privacy differences between this site and CamScanner item by item: [comparison page](/vs-camscanner/). Detailed reviews of the major apps are collected in the [scanning guides](/scan-guides/) — read them before you commit. In Chinese reviews the same matchup reads 扫描工具 vs 扫描全能王, and it weighs the same feature, price and privacy points."
     },
     {
       "id": "start-now",

@@ -49,8 +49,7 @@
               "专业版云端识别会把你的文件发送到网站的服务器"
             ],
             "status": "working",
-            "recordKey": "pricing-lane",
-            "observedAt": "2026-12-05"
+            "recordKey": "pricing-lane"
           },
           {
             "cells": [
@@ -59,8 +58,7 @@
               "购买时创建账号"
             ],
             "status": "working",
-            "recordKey": "pricing-signin",
-            "observedAt": "2026-12-05"
+            "recordKey": "pricing-signin"
           },
           {
             "cells": [
@@ -69,8 +67,7 @@
               "每月 300 页"
             ],
             "status": "working",
-            "recordKey": "pricing-quota",
-            "observedAt": "2026-12-05"
+            "recordKey": "pricing-quota"
           },
           {
             "cells": [
@@ -79,8 +76,7 @@
               "按月或按年"
             ],
             "status": "working",
-            "recordKey": "pricing-billing",
-            "observedAt": "2026-12-05"
+            "recordKey": "pricing-billing"
           }
         ]
       }

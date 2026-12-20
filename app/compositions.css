@@ -191,6 +191,10 @@
   grid-template-columns: 1fr;
   gap: 24px;
 }
+/* Full-width cards still hold their reading text to the page's one measure */
+.step h3, .step p, .case h3, .case p {
+  max-width: var(--measure);
+}
 .step {
   background: var(--surface);
   border-radius: var(--radius-card);
@@ -889,6 +893,20 @@ li {
 .table th:first-child,
 .table tbody td:first-child {
   white-space: nowrap;
+}
+/* 390 实改（对照表「Cloud storage」「Multi-page PDF」两列 66/64px 碎字）：
+   表内恢复正常断词（只在空格/连字符处断行，body 的 overflow-wrap:anywhere
+   不再进入单元格），窄屏整表横向滚动、列按内容取自然宽度 */
+.table th,
+.table td {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+@media (max-width: 480px) {
+  .table-wrap table {
+    min-width: 680px;
+  }
 }
 .table-wrap caption {
   text-align: left;

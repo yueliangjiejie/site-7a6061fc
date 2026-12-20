@@ -32,7 +32,7 @@
       "title": "同类应用逐项对比",
       "body": "下表按各应用官方页与公开对比资料核对的功能与价格，云存储列是商业应用与开源应用差别最大的一项。",
       "table": {
-        "caption": "Document Scanner 与主流扫描应用对比（2026-12-05 核对）",
+        "caption": "Document Scanner 与主流扫描应用对比",
         "columns": [
           "应用",
           "许可",
@@ -53,7 +53,6 @@
             ],
             "status": "working",
             "recordKey": "document-scanner",
-            "observedAt": "2026-12-05",
             "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
           },
           {
@@ -67,7 +66,6 @@
             ],
             "status": "working",
             "recordKey": "adobe-scan",
-            "observedAt": "2026-12-05",
             "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
           },
           {
@@ -81,7 +79,6 @@
             ],
             "status": "working",
             "recordKey": "camscanner",
-            "observedAt": "2026-11-23",
             "sourceUrl": "https://play.google.com/store/apps/details?id=com.intsig.camscanner"
           },
           {
@@ -95,7 +92,6 @@
             ],
             "status": "working",
             "recordKey": "jscanify",
-            "observedAt": "2026-12-05",
             "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/"
           },
           {
@@ -109,11 +105,9 @@
             ],
             "status": "working",
             "recordKey": "scanbot-sdk",
-            "observedAt": "2026-12-05",
             "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/"
           }
-        ],
-        "lastCheckedAt": "2026-12-05"
+        ]
       }
     },
     {

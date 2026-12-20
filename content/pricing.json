@@ -49,8 +49,7 @@
               "Pro cloud recognition sends your file to this site's server"
             ],
             "status": "working",
-            "recordKey": "pricing-lane",
-            "observedAt": "2026-12-05"
+            "recordKey": "pricing-lane"
           },
           {
             "cells": [
@@ -59,8 +58,7 @@
               "An account is created at purchase"
             ],
             "status": "working",
-            "recordKey": "pricing-signin",
-            "observedAt": "2026-12-05"
+            "recordKey": "pricing-signin"
           },
           {
             "cells": [
@@ -69,8 +67,7 @@
               "300 pages per month"
             ],
             "status": "working",
-            "recordKey": "pricing-quota",
-            "observedAt": "2026-12-05"
+            "recordKey": "pricing-quota"
           },
           {
             "cells": [
@@ -79,8 +76,7 @@
               "Monthly or yearly"
             ],
             "status": "working",
-            "recordKey": "pricing-billing",
-            "observedAt": "2026-12-05"
+            "recordKey": "pricing-billing"
           }
         ]
       }

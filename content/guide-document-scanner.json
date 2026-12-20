@@ -32,7 +32,7 @@
       "title": "Item-by-item comparison with similar apps",
       "body": "The table below checks each app's features and prices against its official pages and public comparison material; cloud storage is the column where commercial and open-source apps differ most.",
       "table": {
-        "caption": "Document Scanner vs mainstream scanning apps (checked 2026-12-05)",
+        "caption": "Document Scanner vs mainstream scanning apps",
         "columns": [
           "App",
           "License",
@@ -53,7 +53,6 @@
             ],
             "status": "working",
             "recordKey": "document-scanner",
-            "observedAt": "2026-12-05",
             "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
           },
           {
@@ -67,7 +66,6 @@
             ],
             "status": "working",
             "recordKey": "adobe-scan",
-            "observedAt": "2026-12-05",
             "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
           },
           {
@@ -81,7 +79,6 @@
             ],
             "status": "working",
             "recordKey": "camscanner",
-            "observedAt": "2026-11-23",
             "sourceUrl": "https://play.google.com/store/apps/details?id=com.intsig.camscanner"
           },
           {
@@ -95,7 +92,6 @@
             ],
             "status": "working",
             "recordKey": "jscanify",
-            "observedAt": "2026-12-05",
             "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/"
           },
           {
@@ -109,11 +105,9 @@
             ],
             "status": "working",
             "recordKey": "scanbot-sdk",
-            "observedAt": "2026-12-05",
             "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/"
           }
-        ],
-        "lastCheckedAt": "2026-12-05"
+        ]
       }
     },
     {

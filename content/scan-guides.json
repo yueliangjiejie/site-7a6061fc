@@ -51,7 +51,6 @@
             ],
             "status": "working",
             "recordKey": "document-scanner",
-            "observedAt": "2026-12-05",
             "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
           },
           {
@@ -63,7 +62,6 @@
             ],
             "status": "working",
             "recordKey": "adobe-scan",
-            "observedAt": "2026-12-05",
             "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
           },
           {
@@ -75,7 +73,6 @@
             ],
             "status": "working",
             "recordKey": "camscanner",
-            "observedAt": "2026-12-05",
             "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
           },
           {
@@ -87,7 +84,6 @@
             ],
             "status": "working",
             "recordKey": "jscanify",
-            "observedAt": "2026-12-05",
             "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/"
           },
           {
@@ -99,11 +95,9 @@
             ],
             "status": "working",
             "recordKey": "scanbot-sdk",
-            "observedAt": "2026-12-05",
             "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/"
           }
-        ],
-        "lastCheckedAt": "2026-12-05"
+        ]
       }
     },
     {
@@ -163,8 +157,7 @@
             "evidenceRefs": [
               "ev_048"
             ],
-            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/",
-            "observedAt": "2026-12-07T05:21:07.857Z"
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
           },
           {
             "cells": [
@@ -178,8 +171,7 @@
             "evidenceRefs": [
               "ev_048"
             ],
-            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/",
-            "observedAt": "2026-12-07T05:21:07.857Z"
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
           },
           {
             "cells": [
@@ -193,8 +185,7 @@
             "evidenceRefs": [
               "ev_048"
             ],
-            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/",
-            "observedAt": "2026-12-07T05:21:07.857Z"
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
           },
           {
             "cells": [
@@ -208,8 +199,7 @@
             "evidenceRefs": [
               "ev_075"
             ],
-            "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/",
-            "observedAt": "2026-12-07T05:21:07.857Z"
+            "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/"
           },
           {
             "cells": [
@@ -223,8 +213,7 @@
             "evidenceRefs": [
               "ev_075"
             ],
-            "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/",
-            "observedAt": "2026-12-07T05:21:07.857Z"
+            "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/"
           },
           {
             "cells": [
@@ -238,8 +227,7 @@
             "evidenceRefs": [
               "ev_048"
             ],
-            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/",
-            "observedAt": "2026-12-07T05:21:07.857Z"
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
           },
           {
             "cells": [
@@ -253,8 +241,7 @@
             "evidenceRefs": [
               "ev_048"
             ],
-            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/",
-            "observedAt": "2026-12-07T05:21:07.857Z"
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
           },
           {
             "cells": [
@@ -268,11 +255,9 @@
             "evidenceRefs": [
               "ev_048"
             ],
-            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/",
-            "observedAt": "2026-12-07T05:21:07.857Z"
+            "sourceUrl": "https://erweng.com/posts/scanner-tools-comparison/"
           }
-        ],
-        "lastCheckedAt": "2026-12-07T05:21:07.857Z"
+        ]
       }
     }
   ],

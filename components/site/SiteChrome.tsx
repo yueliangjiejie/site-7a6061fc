@@ -6,7 +6,7 @@
 // app/compositions.css. Chrome wording follows the page language the
 // renderer passes in (ChromeConfig.language), never the visitor's browser.
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ChromeConfig } from "./chrome-config";
 
 const CHROME_STRINGS = {
@@ -16,6 +16,8 @@ const CHROME_STRINGS = {
     homeAria: "Scan PDF Online home",
     menuOpen: "Menu",
     menuClose: "Close",
+    menuNavAria: "All pages",
+    otherHeading: "Chinese pages",
     langLabel: "中文",
     langHref: "/zh/",
     langTitle: "Switch to Chinese",
@@ -26,6 +28,8 @@ const CHROME_STRINGS = {
     homeAria: "Scan PDF Online 首页",
     menuOpen: "菜单",
     menuClose: "关闭",
+    menuNavAria: "全部页面",
+    otherHeading: "英文页面",
     langLabel: "English",
     langHref: "/",
     langTitle: "切换到英文",
@@ -47,7 +51,42 @@ export function SiteHeader({
   const pathname = currentPath ?? routePathname ?? "/";
   const current = normalize(pathname);
   const [open, setOpen] = useState(false);
+  const menuBtnRef = useRef<HTMLButtonElement | null>(null);
+  const menuRef = useRef<HTMLElement | null>(null);
   const s = CHROME_STRINGS[config.language === "zh" ? "zh" : "en"];
+
+  // Focus management: opening moves focus to the first menu link, Escape
+  // closes and returns focus to the menu button, a route change closes it.
+  useEffect(() => {
+    setOpen(false);
+  }, [current]);
+
+  useEffect(() => {
+    if (!open) return;
+    menuRef.current?.querySelector("a")?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuBtnRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  // The phone menu lists every page of the site's current language (nav
+  // links first), price link included — owner 2026-12.
+  const norm = (href: string) => (href.length > 1 && !href.endsWith("/") ? `${href}/` : href);
+  const menuLinks = config.pages ?? [
+    ...config.nav,
+    ...config.footerGroups.flatMap((group) => group.links),
+  ];
+  const seen = new Set(menuLinks.map((link) => norm(link.href)));
+  // otherPages may repeat a link the full page list already shows (nav links,
+  // the language switch) — the menu lists every page exactly once.
+  const otherPages = (config.otherPages ?? []).filter(
+    (link) => !seen.has(norm(link.href)),
+  );
 
   return (
     <>
@@ -78,6 +117,7 @@ export function SiteHeader({
         </nav>
         <button
           type="button"
+          ref={menuBtnRef}
           className="menu-btn"
           aria-expanded={open}
           aria-controls="site-menu"
@@ -87,25 +127,33 @@ export function SiteHeader({
         </button>
       </div>
       {open ? (
-        <div id="site-menu" className="site-menu">
-          {config.nav.map((link) => (
-            <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
-              {link.label}
-            </a>
-          ))}
+        <nav id="site-menu" ref={menuRef} className="site-menu" aria-label={s.menuNavAria}>
+          {menuLinks.map((link) => {
+            const href = link.href.length > 1 && !link.href.endsWith("/") ? `${link.href}/` : link.href;
+            const isCurrent = current === href;
+            return (
+              <a key={href} href={href} aria-current={isCurrent ? "page" : undefined} onClick={() => setOpen(false)}>
+                {link.label}
+              </a>
+            );
+          })}
           <a className="lang-link" href={s.langHref} onClick={() => setOpen(false)}>
             {s.langLabel}
           </a>
-          {config.footerGroups.flatMap((group) =>
-            group.links
-              .filter((link) => !config.nav.some((n) => n.href === link.href))
-              .map((link) => (
-                <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
-                  {link.label}
-                </a>
-              ))
-          )}
-        </div>
+          {otherPages.length > 0 ? (
+            <>
+              <p className="site-menu-heading">{s.otherHeading}</p>
+              {otherPages.map((link) => {
+                const href = link.href.length > 1 && !link.href.endsWith("/") ? `${link.href}/` : link.href;
+                return (
+                  <a key={href} href={href} onClick={() => setOpen(false)}>
+                    {link.label}
+                  </a>
+                );
+              })}
+            </>
+          ) : null}
+        </nav>
       ) : null}
     </header>
     </>

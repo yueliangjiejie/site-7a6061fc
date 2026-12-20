@@ -31,7 +31,6 @@
             ],
             "status": "working",
             "recordKey": "scanbot-sdk",
-            "observedAt": "2026-12-05",
             "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/"
           },
           {
@@ -42,7 +41,6 @@
             ],
             "status": "working",
             "recordKey": "scanbot-sdk",
-            "observedAt": "2026-12-05",
             "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/"
           },
           {
@@ -53,7 +51,6 @@
             ],
             "status": "working",
             "recordKey": "scanbot-sdk",
-            "observedAt": "2026-12-05",
             "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/"
           },
           {
@@ -64,7 +61,6 @@
             ],
             "status": "working",
             "recordKey": "scanbot-sdk",
-            "observedAt": "2026-12-05",
             "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/"
           },
           {
@@ -75,11 +71,9 @@
             ],
             "status": "working",
             "recordKey": "scanbot-sdk",
-            "observedAt": "2026-12-05",
             "sourceUrl": "https://scanbot.io/scanbot-document-scanner-sdk-vs-jscanify/"
           }
-        ],
-        "lastCheckedAt": "2026-12-05"
+        ]
       }
     },
     {

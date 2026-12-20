@@ -479,6 +479,8 @@ export default function ScanStudio({ language }: { language: string }) {
       failed(t.ocrFailed);
       return;
     }
+    // 一页真实送去云端识别并被处理（HTTP 2xx），才记一次 cloud_ocr_page。
+    track("cloud_ocr_page", { tool: "scan-enhance-ocr", pages: 1, bytes: ocrFile.size });
     let text = "";
     try {
       const data = (await res.json()) as { text?: string };

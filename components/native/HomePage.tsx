@@ -7,6 +7,7 @@ import { chromeConfigOf } from "../site/chrome-config";
 import ScanStudio from "./ScanStudio";
 import { FaqList, Rich } from "./parts";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { imageDerivatives } from "@/lib/images";
 import type { NativeRouteProps } from "./registry";
 import type { PageSection } from "@/lib/content";
 
@@ -19,6 +20,29 @@ const CASE_IMAGES: { src: string; altZh: string; altEn: string }[] = [
   { src: "/images/homework-page.jpg", altZh: "手写作业本的一页", altEn: "A page of handwritten homework" },
   { src: "/images/paper-stack.jpg", altZh: "一叠纸质合同文件", altEn: "A stack of paper contracts" },
 ];
+
+// Responsive use-case image: avif/webp sources from the build's derived
+// manifest, the original jpg as fallback. Width/height keep the layout stable
+// (aspect-ratio); sizes matches .case figure img's 420px column.
+function CaseImage({ src, alt }: { src: string; alt: string }) {
+  const d = imageDerivatives(src);
+  if (!d) return <img src={src} alt={alt} loading="lazy" />;
+  return (
+    <picture>
+      {d.sources.map((s) => (
+        <source key={s.type} type={s.type} srcSet={s.srcSet} sizes="(min-width: 472px) 420px, 92vw" />
+      ))}
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        width={d.width}
+        height={d.height}
+        style={{ height: "auto" }}
+      />
+    </picture>
+  );
+}
 
 function Section({ s, language }: { s: PageSection; language?: string }) {
   return (
@@ -49,7 +73,7 @@ function Section({ s, language }: { s: PageSection; language?: string }) {
                   <div className="case" key={item.title}>
                     {img ? (
                       <figure>
-                        <img src={img.src} alt={alt} loading="lazy" />
+                        <CaseImage src={img.src} alt={alt} />
                       </figure>
                     ) : null}
                     <h3>{item.title}</h3>

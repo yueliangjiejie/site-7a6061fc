@@ -4,7 +4,7 @@
 
 /* One reading measure site-wide: ≈55 CJK chars/line at 16px, within 45-90 */
 :root {
-  --measure: 70ch;
+  --measure: 60ch;
 }
 
 /* ---------- Chrome ---------- */
@@ -32,7 +32,6 @@
 }
 .nav {
   background: var(--surface);
-  border-bottom: 1px solid #e3e9f4;
 }
 .nav-inner {
   display: flex;
@@ -172,17 +171,29 @@
 }
 .section-inner.narrow {
   max-width: var(--measure);
+  margin-inline: auto;
 }
 .section-inner > h2 {
   max-width: var(--measure);
+  margin-inline: auto;
 }
 .section-body {
   color: var(--muted);
   max-width: var(--measure);
+  margin-inline: auto;
 }
 .section-intro {
   color: var(--muted);
   max-width: var(--measure);
+  margin-inline: auto;
+}
+/* Page-level prose blocks share the one measure, centred in the container */
+.page-head,
+.lead,
+.prose-section,
+.prose-section-wrap,
+.prose-col {
+  margin-inline: auto;
 }
 .steps-grid,
 .privacy-grid {
@@ -997,8 +1008,13 @@ li {
 }
 details.faq,
 .faq details {
-  border-bottom: 1px solid #e8effb;
   padding: 16px 0;
+}
+/* The kit paints a hairline above/below every bare <details> (frame.css);
+   the FAQ keeps its rows apart with padding and the summary's weight alone. */
+details[id^="faq-"] {
+  border-block: 0;
+  box-shadow: none;
 }
 .faq summary {
   font-size: 16px;

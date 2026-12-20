@@ -265,7 +265,7 @@ async function events(request, env) {
       .bind(visitor, new Date(Date.now() - 15 * 60 * 1000).toISOString())
       .first();
     if ((recent?.n ?? 0) >= 300) return json({ error: "rate_limited" }, 429);
-    await database
+    const inserted = await database
       .prepare("INSERT INTO shipsite_events (id, name, path, visitor_key, sid, props, occurred_at) VALUES (?, ?, ?, ?, ?, ?, ?)")
       .bind(randomId("evt_"), body.name, path, visitor, sid, props, nowIso())
       .run();
@@ -275,7 +275,17 @@ async function events(request, env) {
         .bind(new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString())
         .run();
     }
+    // Test environment only: this one event's own INSERT outcome, so the
+    // acceptance run can prove the event was written. No db detail, identity
+    // or event content comes back with it; production keeps the old { ok }.
+    if (environmentFor(env) === "test") {
+      const recorded = inserted?.meta?.changes === 1;
+      return json({ ok: recorded, recorded });
+    }
   } catch {
+    if (environmentFor(env) === "test") {
+      return json({ ok: false, recorded: false });
+    }
     /* the page must never break because analytics could not be stored */
   }
   return json({ ok: true });

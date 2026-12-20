@@ -64,7 +64,7 @@
   "faq": [
     {
       "question": "Does an ID card scan have to be A4?",
-      "answer": "Not necessarily — it depends on the recipient. Most online submission systems preview at A4 by default, so exporting at A4 ratio is the safest choice; where the original ratio is explicitly required, keep the card's own landscape ratio."
+      "answer": "Not necessarily — it depends on the recipient. Most online submission systems preview at A4 by default, so exporting at A4 ratio is the safest choice. When a recipient takes the bare card image instead, give it enough resolution to zoom: an ID card is 85.6 × 54 mm, so export at 300 dpi or more — about 1011 × 638 pixels — and check that size before you send the file."
     },
     {
       "question": "Black-and-white or color?",

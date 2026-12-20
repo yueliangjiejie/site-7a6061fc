@@ -209,7 +209,9 @@
 .step {
   background: var(--surface);
   border-radius: var(--radius-card);
-  padding: 24px;
+  /* No horizontal padding: card text reads from the same content edge as the
+     page's other blocks, while the surface band still carries the card look. */
+  padding: 24px 0;
   display: flex;
   flex-direction: column;
   gap: 10px;

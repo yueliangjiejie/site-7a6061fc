@@ -11,7 +11,14 @@
 // proven per statement, not asserted at the end.
 
 import { register } from "node:module";
-import { Database } from "better-sqlite3";
+
+let Database;
+try {
+  Database = (await import("better-sqlite3")).default;
+} catch {
+  console.error("better-sqlite3 not available (dev dependency)");
+  process.exit(2);
+}
 
 register("./waffo-mock-loader.mjs", import.meta.url);
 const { handleApi, grantTestEvent, ensureTestTables } = await import("../backend/api.mjs");
@@ -27,7 +34,10 @@ function fakeD1() {
   const exec = (stmt, args, method) => {
     if (method === "run") return { meta: { changes: stmt.run(...args).changes } };
     if (method === "first") return stmt.get(...args) ?? null;
-    return stmt.all(...args);
+    // Real D1 `.all()` returns the envelope { success, meta, results }, never
+    // a bare array — the fake must match the official interface or every test
+    // here hides the exact class of bug this suite exists to catch (1101).
+    return { success: true, meta: {}, results: stmt.all(...args) };
   };
   const wrap = (stmt) => ({
     run: async () => exec(stmt, [], "run"),
@@ -151,8 +161,9 @@ const expect = (cond, name, extra) => (cond ? ok(name) : fail(name, extra));
     r.status === 200 &&
       html.includes("tester@example.com") &&
       html.includes("月付 $3.99（TEST）") &&
-      html.includes("/api/test-billing/checkout"),
-    "signed-in page shows the test user's email, tier and the TEST monthly button",
+      html.includes("/api/test-billing/checkout") &&
+      html.includes("暂无订单"),
+    "signed-in page with ZERO orders renders 200 with the empty-state row (real-D1 `.results` envelope, no throw)",
     `status=${r.status}`,
   );
 }
@@ -241,6 +252,11 @@ const expect = (cond, name, extra) => (cond ? ok(name) : fail(name, extra));
     "signed TEST activated → same test user tier=pro, order active, period_end shown on the page",
     JSON.stringify({ grant, user, order, onPage: html.includes("2027-01-20") }),
   );
+  expect(
+    page.status === 200 && html.includes("已生效") && !html.includes("待支付"),
+    "ACTIVE order renders 200 with status 已生效 and no longer shows 待支付",
+    `status=${page.status}`,
+  );
 }
 
 // ── 10. canceling keeps the period and the tier (independent per-order). ────
@@ -266,6 +282,11 @@ const expect = (cond, name, extra) => (cond ? ok(name) : fail(name, extra));
     user?.tier === "pro" && order?.status === "canceling" && String(order?.period_end || "").startsWith("2027-01-20") && html.includes("已取消续费"),
     "TEST canceling → order canceling, tier stays pro, current period kept, page says renewal canceled",
     JSON.stringify({ user, order }),
+  );
+  expect(
+    page.status === 200 && html.includes("已取消续费（当期保留至到期日）") && html.includes("2027-01-20"),
+    "CANCELING order renders 200 with the full canceling status label and the kept period end",
+    `status=${page.status}`,
   );
 }
 

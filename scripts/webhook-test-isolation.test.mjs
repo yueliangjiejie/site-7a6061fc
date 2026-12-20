@@ -44,7 +44,9 @@ function fakeD1() {
   const exec = (stmt, args, method) => {
     if (method === "run") return { meta: { changes: stmt.run(...args).changes } };
     if (method === "first") return stmt.get(...args) ?? null;
-    return stmt.all(...args);
+    // Real D1 `.all()` returns { success, meta, results } — the fake must
+    // match, so backend code that reads `.results` stays honest here.
+    return { success: true, meta: {}, results: stmt.all(...args) };
   };
   const wrap = (stmt) => ({
     run: async () => exec(stmt, [], "run"),
@@ -103,6 +105,41 @@ const ok = (name) => {
   console.log(`ok ${passed} - ${name}`);
 };
 
+// Mirror exactly what testBillingCheckout writes on a real preview checkout:
+// a test_users row created at checkout time plus a pending test_pay_orders row
+// bound to that user and keyed by provider_ref (the Waffo order id).
+// grantTestEvent may only bind a webhook to a user THROUGH such a
+// checkout-created order — never through buyerEmail — so every fixture that
+// expects a grant must seed these rows first; fixtures without a seed stay
+// zero-row on purpose (rejection and response-only cases).
+const seedCheckout = async (
+  db,
+  {
+    plan = "pro",
+    amount = 3.99,
+    providerRef = "ord_waffo_123",
+    periodEnd = null,
+    userId = "usr_test_1",
+    email = "buyer@example.com",
+  } = {}
+) => {
+  // grantTestTables is idempotent; grantTestEvent creates the test_ tables
+  // itself, but a fixture that seeds rows BEFORE calling it needs them to
+  // exist already.
+  await ensureTestTables(db);
+  const now = new Date().toISOString();
+  await db
+    .prepare("INSERT OR IGNORE INTO test_users (id, email, tier, created_at) VALUES (?, ?, 'free', ?)")
+    .bind(userId, email, now)
+    .run();
+  await db
+    .prepare(
+      "INSERT INTO test_pay_orders (id, user_id, plan, amount_usd, status, provider_ref, period_end, created_at, funnel) VALUES (?, ?, ?, ?, 'pending', ?, ?, ?, 'checkout')"
+    )
+    .bind(providerRef, userId, plan, amount, providerRef, periodEnd, now)
+    .run();
+};
+
 // 1. Production never exposes the test routes (auto-refuse, not fallback).
 {
   const env = { PAYMENT_MODE: "prod", SHIPSITE_ENVIRONMENT: "production" };
@@ -141,6 +178,7 @@ const ok = (name) => {
 // 4. Grant logic on the isolated test_ tables only.
 {
   const db = fakeD1();
+  await seedCheckout(db);
   const res = await grant(db, orderCompleted);
   assert.deepEqual(res, { ok: true, test: true, eventType: "order.completed", plan: "pro" });
   const user = await db.prepare("SELECT id, email, tier FROM test_users").first();
@@ -165,6 +203,7 @@ const ok = (name) => {
 // 5. Replay of the same event → dedup, no second grant.
 {
   const db = fakeD1();
+  await seedCheckout(db);
   await grant(db, orderCompleted);
   const res = await grant(db, orderCompleted);
   assert.deepEqual(res, { ok: true, test: true, dedup: true, eventType: "order.completed" });
@@ -206,6 +245,7 @@ const ok = (name) => {
 // 8. Annual product maps to pro-annual with a ~1 year period.
 {
   const db = fakeD1();
+  await seedCheckout(db, { plan: "pro-annual", amount: 39.99 });
   const res = await grant(db, {
     ...orderCompleted,
     eventId: "evt_test_004",
@@ -229,6 +269,7 @@ const ok = (name) => {
 // 9. Cancel and refund downgrade only inside the test tables.
 {
   const db = fakeD1();
+  await seedCheckout(db);
   await grant(db, orderCompleted);
   const cancel = await grant(db, {
     ...envelope({ eventType: "subscription.canceled", eventId: "evt_test_005" }),
@@ -346,9 +387,10 @@ const ok = (name) => {
   assert.equal(first.orderMatched, false, "payment may arrive before the order exists");
   assert.equal(first.orderStatus, null);
   // Exactly one ledger row, keyed by the payment event, with the real charge.
-  const ledger = await db
+  const ledgerRes = await db
     .prepare("SELECT event_id, order_id, plan, amount_usd, currency FROM test_payment_ledger")
     .all();
+  const ledger = ledgerRes.results ?? [];
   assert.equal(ledger.length, 1);
   assert.deepEqual(ledger[0], {
     event_id: "evt_oos_1",
@@ -374,8 +416,12 @@ const ok = (name) => {
   // Payment BEFORE activation: the later granting event still grants as
   // usual, and the earlier accounting did not pre-grant anything.
   const db2 = fakeD1();
+  // A real checkout creates the user + pending order first; the webhook
+  // binds entitlements through that order, never from the buyer email.
+  await seedCheckout(db2, { providerRef: "ord_test_oos1" });
   assert.equal((await grant(db2, oos)).recorded, true);
-  assert.equal(await countOf(db2, "test_users"), 0, "payment before activation must not create users");
+  assert.equal(await countOf(db2, "test_users"), 1, "payment before activation must not create users");
+  assert.equal((await db2.prepare("SELECT tier FROM test_users").first()).tier, "free", "payment alone must not change the tier");
   const activatedAfter = await grant(db2, {
     ...orderCompleted,
     eventId: "evt_oos_act",
@@ -388,6 +434,7 @@ const ok = (name) => {
 
   // Payment AFTER cancel: accounting lands, cancel status stays canceled.
   const db3 = fakeD1();
+  await seedCheckout(db3);
   await grant(db3, orderCompleted); // ord_waffo_123 → active, pro
   await grant(db3, {
     ...envelope({ eventType: "subscription.canceled", eventId: "evt_oos_cancel" }),
@@ -470,6 +517,10 @@ const ok = (name) => {
 // 11. No productId: strict TEST-only mapping by the FULL tuple (orq_rbn1rbr1rl).
 {
   const db = fakeD1();
+  // Grants bind through checkout-created orders (never the buyer email):
+  // seed the two checkouts the tuple events settle.
+  await seedCheckout(db, { plan: "pro-annual", amount: 39.99, providerRef: "ord_evt_tuple_y1", userId: "usr_tuple_1", email: "tuple@example.com" });
+  await seedCheckout(db, { providerRef: "ord_evt_tuple_m1", userId: "usr_tuple_1", email: "tuple@example.com" });
   const tupleEvent = (eventId, over) =>
     envelope({
       eventType: "subscription.activated",
@@ -530,6 +581,7 @@ const ok = (name) => {
 // 12. subscription.payment_succeeded only records — never re-extends or re-grants.
 {
   const db = fakeD1();
+  await seedCheckout(db, { providerRef: "ord_waffo_9" });
   const activated = envelope({
     eventType: "subscription.activated",
     eventId: "evt_pay_1",
@@ -582,6 +634,7 @@ const ok = (name) => {
 // 13. A processing failure leaves NO dedup marker, so Waffo's retry re-processes.
 {
   const sabotaged = fakeD1();
+  await seedCheckout(sabotaged);
   const safePrepare = sabotaged.prepare.bind(sabotaged);
   sabotaged.prepare = (sql) => {
     if (sql.includes("SET tier")) throw new Error("simulated processing failure");
@@ -592,6 +645,7 @@ const ok = (name) => {
   assert.equal(await countOf(sabotaged, "test_webhook_events"), 0, "a throw must not leave a dedup marker row");
   // The same eventId delivered again (to a healthy worker) processes fully.
   const healthy = fakeD1();
+  await seedCheckout(healthy);
   const retried = await grant(healthy, failing);
   assert.equal(retried.plan, "pro");
   assert.equal(retried.dedup, undefined);
@@ -609,6 +663,8 @@ const ok = (name) => {
 // user.
 {
   const db = fakeD1();
+  await seedCheckout(db);
+  await seedCheckout(db, { providerRef: "ord_waffo_456" });
   await grant(db, orderCompleted); // ord_waffo_123 → active / pro / 2030-01-31
   await grant(db, {
     ...orderCompleted,
@@ -687,6 +743,7 @@ const ok = (name) => {
 
   // refund.succeeded from canceling → refunded.
   const dbR = fakeD1();
+  await seedCheckout(dbR);
   await grant(dbR, orderCompleted);
   await grant(dbR, {
     ...envelope({ eventType: "subscription.canceling", eventId: "evt_cancel_r0" }),
@@ -702,6 +759,7 @@ const ok = (name) => {
   // An envelope whose data contradicts the event type is not trusted: no
   // status is written from it.
   const dbG = fakeD1();
+  await seedCheckout(dbG);
   await grant(dbG, orderCompleted);
   const mismatch = await grant(dbG, {
     ...envelope({ eventType: "subscription.canceling", eventId: "evt_cancel_guard" }),
@@ -723,6 +781,7 @@ const ok = (name) => {
 {
   const T0 = "2026-12-25T10:00:00.000Z";
   const seedMisrecord = async (db2, eventId, updatedAt = T0) => {
+    await seedCheckout(db2); // user + pending checkout order for ord_waffo_123
     await grant(db2, orderCompleted); // active / pro / period_end 2030-01-31
     await db2
       .prepare("UPDATE test_pay_orders SET status = 'past_due', status_updated_at = ? WHERE provider_ref = 'ord_waffo_123'")
@@ -877,7 +936,8 @@ function prodD1({ seed = true, failOnce } = {}) {
   const exec = (stmt, args, method) => {
     if (method === "run") return { meta: { changes: stmt.run(...args).changes } };
     if (method === "first") return stmt.get(...args) ?? null;
-    return stmt.all(...args);
+    // Official D1 interface: `.all()` returns { success, meta, results }.
+    return { success: true, meta: {}, results: stmt.all(...args) };
   };
   const wrap = (stmt) => ({
     run: async () => exec(stmt, [], "run"),

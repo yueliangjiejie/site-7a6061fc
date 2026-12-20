@@ -1003,7 +1003,8 @@ async function payClient(env) {
   const merchantId = mode === "test" ? env.PAYMENT_TEST_MERCHANT_ID : env.PAYMENT_MERCHANT_ID;
   const privateKey = mode === "test" ? env.PAYMENT_TEST_PRIVATE_KEY : env.PAYMENT_PRIVATE_KEY;
   if (!merchantId || !privateKey) return null;
-  return { client: new WaffoPancake({ merchantId, privateKey, environment: mode }), mode };
+  const client = new WaffoPancake({ merchantId, privateKey, environment: mode });
+  return { client, mode };
 }
 
 async function payWebhook(request, env) {
@@ -1763,8 +1764,30 @@ export async function grantTestEvent(database, event) {
     const n = Number(value);
     return Number.isFinite(n) ? Math.round(n * 100) : NaN;
   };
+  // Status/refund events (canceling / past_due / uncanceled / recovered /
+  // canceled / refund) name an existing order by its provider ref and carry
+  // no product: their plan comes from that matched order, and the product
+  // whitelist — which gates grants — must never swallow the status change
+  // behind unknown_product.
+  const STATUS_EVENT_TYPES = new Set([
+    "subscription.canceling",
+    "subscription.past_due",
+    "subscription.uncanceled",
+    "subscription.recovered",
+    "subscription.canceled",
+    "refund.succeeded",
+  ]);
+  const isStatusEvent = STATUS_EVENT_TYPES.has(type);
+  const checkoutRef = String(data.orderId || data.checkoutSessionId || "");
+  const sessionRef = String(data.checkoutSessionId || "");
   let plan = null;
-  if (productId) {
+  if (isStatusEvent) {
+    for (const ref of [checkoutRef, sessionRef]) {
+      if (!ref || plan) continue;
+      const row = await database.prepare(`SELECT plan FROM ${T("pay_orders")} WHERE provider_ref = ? LIMIT 1`).bind(ref).first();
+      if (row?.plan) plan = row.plan;
+    }
+  } else if (productId) {
     plan = TEST_PRODUCT_PLANS[productId] || null;
     if (!plan) {
       return finish({ ok: true, test: true, eventType: type, ignored: "unknown_product" });
@@ -1797,8 +1820,6 @@ export async function grantTestEvent(database, event) {
   const currency = String(data.currency || "").toUpperCase();
   const isUsd = currency === "" || currency === "USD";
   const identity = String(data.merchantProvidedBuyerIdentity || "");
-  const checkoutRef = String(data.orderId || data.checkoutSessionId || "");
-  const sessionRef = String(data.checkoutSessionId || "");
 
   // Entitlements bind only to an existing binding (finding 2, orq_rtzghdqijr):
   // the user the matched test order belongs to, or an existing user the
@@ -2010,12 +2031,15 @@ async function testBillingPage(request, env, notice = "") {
     try {
       const database = await db(env);
       await ensureTestTables(database);
-      orders = await database
+      // Real D1 `.all()` returns { success, meta, results } — read the row
+      // array from .results so the page never maps an envelope object.
+      const query = await database
         .prepare(
           `SELECT id, plan, amount_usd, status, period_end, provider_ref, status_updated_at, created_at FROM ${T("pay_orders")} WHERE user_id = ? ORDER BY created_at DESC LIMIT 10`,
         )
         .bind(session.user_id)
         .all();
+      orders = query.results ?? [];
     } catch {
       /* the page still renders without the order list */
     }
@@ -2189,7 +2213,10 @@ async function testBillingCheckout(request, env) {
     // Pro tier, order status, period end and cancel state.
     req.successUrl = `${url.origin}/api/test-billing?returned=1`;
     created = await pay.client.checkout.authenticated.create(req);
-  } catch {
+  } catch (e) {
+    // Never swallow silently: the real error goes to the Worker logs so the
+    // 1101-class failures stay diagnosable, while the visitor keeps a page.
+    console.error("[testBillingCheckout]", e?.stack || e);
     return testBillingPage(request, env, "Waffo TEST 收银台暂时不可用，请稍后再试。");
   }
   if (!created?.checkoutUrl) return testBillingPage(request, env, "Waffo TEST 没有返回收银台地址，请稍后再试。");

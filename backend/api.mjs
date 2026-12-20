@@ -1296,27 +1296,73 @@ export async function payWebhookTest(request, env) {
 // offline contract tests (scripts/webhook-test-isolation.test.mjs).
 export async function grantTestEvent(database, event) {
   await ensureTestTables(database);
-  const eventId = `${String(event?.eventType || "")}:${String(event?.eventId || event?.id || "")}`;
-  if (eventId) {
-    const seen = await database
-      .prepare(`INSERT INTO ${T("webhook_events")} (id, processed_at) VALUES (?, ?) ON CONFLICT (id) DO NOTHING`)
-      .bind(eventId, nowIso())
-      .run();
-    if ((seen.meta?.changes ?? 1) === 0) {
-      return json({ ok: true, test: true, dedup: true, eventType: String(event?.eventType || "") });
-    }
-  }
   const data = event?.data || {};
-  const type = String(event?.eventType || event?.type || event?.event || "");
+  // ── Envelope validation, BEFORE any write (orq_rykvy281bl). The real Waffo
+  // envelope carries storeId and mode at the TOP LEVEL of the event, not
+  // inside data (docs.waffo.ai/zh/api-reference/webhooks). A missing or
+  // foreign store, a missing or non-test mode, or an unidentifiable event is
+  // acknowledged 200 with an ignored reason and writes nothing — so a later
+  // corrected delivery is never swallowed by dedup.
+  const storeId = String(event?.storeId ?? "");
+  const dataStoreId = String(data.storeId ?? data.store_id ?? "");
+  if (storeId !== TEST_WEBHOOK_STORE_ID || (dataStoreId && dataStoreId !== TEST_WEBHOOK_STORE_ID)) {
+    return json({ ok: true, test: true, ignored: "wrong_store" });
+  }
+  if (event?.mode !== "test") return json({ ok: true, test: true, ignored: "wrong_mode" });
+  const type = typeof event?.eventType === "string" && event.eventType.trim() !== "" ? event.eventType : "";
+  const eventId = typeof event?.eventId === "string" && event.eventId.trim() !== "" ? event.eventId : "";
+  if (!type || !eventId) return json({ ok: true, test: true, ignored: "bad_envelope" });
+  // Dedup: check first, and write the marker only AFTER the event has
+  // processed (see finish below). A throw must not leave a marker row, or
+  // Waffo's retry would come back dedup:true and the event would be lost.
+  const dedupId = `${type}:${eventId}`;
+  const seen = await database.prepare(`SELECT id FROM ${T("webhook_events")} WHERE id = ?`).bind(dedupId).first();
+  if (seen) {
+    return json({ ok: true, test: true, dedup: true, eventType: type });
+  }
+  const finish = async (payload) => {
+    await database
+      .prepare(`INSERT INTO ${T("webhook_events")} (id, processed_at) VALUES (?, ?) ON CONFLICT (id) DO NOTHING`)
+      .bind(dedupId, nowIso())
+      .run();
+    return json(payload);
+  };
   const metadata = data.orderMetadata || {};
-  const productId = String(data.productId || "");
-  // The whitelist is the only source of a plan: no product-catalog lookup,
-  // no trust in orderMetadata tiers. An unknown product (or one presented by
-  // another store) grants nothing and writes nothing.
-  const storeId = String(data.storeId || data.store_id || "");
-  const plan = TEST_PRODUCT_PLANS[productId] || null;
-  if (!plan || (storeId && storeId !== TEST_WEBHOOK_STORE_ID)) {
-    return json({ ok: true, test: true, eventType: type, ignored: "unknown_product" });
+  const productName = String(data.productName ?? "").trim();
+  const productId = String(data.productId ?? "").trim();
+  // The whitelist is the only source of a plan from a product id: no
+  // product-catalog lookup, no trust in orderMetadata tiers. Real Waffo
+  // subscription data does not guarantee productId (orq_rbn1rbr1rl), so an
+  // absent id may map strictly in TEST only — by ALL of the exact
+  // productName, a billingPeriod consistent with the plan, currency USD and
+  // planPrice.total. Never the name alone, never arbitrary
+  // orderMetadata/productMetadata.
+  const priceCents = (value) => {
+    const n = Number(value);
+    return Number.isFinite(n) ? Math.round(n * 100) : NaN;
+  };
+  let plan = null;
+  if (productId) {
+    plan = TEST_PRODUCT_PLANS[productId] || null;
+    if (!plan) {
+      return finish({ ok: true, test: true, eventType: type, ignored: "unknown_product" });
+    }
+  } else {
+    const tuple =
+      productName === "Scan PDF Online Pro — Monthly"
+        ? { plan: "pro", period: "monthly", cents: 399 }
+        : productName === "Scan PDF Online Pro — Annual"
+          ? { plan: "pro-annual", period: "yearly", cents: 3999 }
+          : null;
+    if (
+      !tuple ||
+      String(data.billingPeriod ?? "").trim().toLowerCase() !== tuple.period ||
+      String(data.currency ?? "").toUpperCase() !== "USD" ||
+      priceCents(data.planPrice?.total) !== tuple.cents
+    ) {
+      return finish({ ok: true, test: true, eventType: type, ignored: "unknown_product" });
+    }
+    plan = tuple.plan;
   }
   const money = (value) => {
     const n = Number(String(value ?? "").replace(/[^0-9.-]/g, ""));
@@ -1354,7 +1400,8 @@ export async function grantTestEvent(database, event) {
   };
   const checkoutRef = String(data.orderId || data.checkoutSessionId || "");
   const sessionRef = String(data.checkoutSessionId || "");
-  const rawPeriodEnd = data.subscription?.currentPeriodEnd || data.subscription?.current_period_end;
+  const rawPeriodEnd =
+    data.currentPeriodEnd || data.subscription?.currentPeriodEnd || data.subscription?.current_period_end;
   const periodEnd = () => {
     if (rawPeriodEnd) {
       const d = new Date(rawPeriodEnd);
@@ -1366,6 +1413,27 @@ export async function grantTestEvent(database, event) {
     return d.toISOString();
   };
 
+  // subscription.payment_succeeded is accounting/dedup only: record the
+  // charge against the existing test order and the funnel, but never
+  // re-extend period_end or re-grant the tier — the entitlement belongs to
+  // subscription.activated / subscription.renewed / order.completed
+  // (orq_rxirp7dy7g). Unrecognized events ([TEST] Webhook Verification
+  // included) fall through to a plain acknowledgement and grant nothing.
+  if (type === "subscription.payment_succeeded") {
+    if (user) {
+      for (const ref of [checkoutRef, sessionRef]) {
+        if (!ref) continue;
+        await database
+          .prepare(`UPDATE ${T("pay_orders")} SET amount_usd = CASE WHEN ? > 0 THEN ? ELSE amount_usd END WHERE provider_ref = ?`)
+          .bind(amountUsd, amountUsd, ref)
+          .run();
+      }
+    }
+    const props = { plan, amount_usd: amountUsd };
+    if (currency) props.currency = currency;
+    await recordPayEvent("payment", props);
+    return finish({ ok: true, test: true, eventType: type, plan, recorded: true });
+  }
   if (plan && isUsd && (type === "order.completed" || type === "subscription.activated" || type === "subscription.renewed")) {
     if (user) {
       const grantOrder = async (ref) => {
@@ -1381,7 +1449,7 @@ export async function grantTestEvent(database, event) {
       if (granted === 0) {
         await database
           .prepare(`INSERT INTO ${T("pay_orders")} (id, user_id, plan, amount_usd, status, provider_ref, period_end, created_at) VALUES (?, ?, ?, ?, 'active', ?, ?, ?) ON CONFLICT (provider_ref) DO NOTHING`)
-          .bind(randomId("ord_"), user.id, plan, amountUsd, checkoutRef || `event:${eventId}`, periodEnd(), nowIso())
+          .bind(randomId("ord_"), user.id, plan, amountUsd, checkoutRef || dedupId, periodEnd(), nowIso())
           .run();
       }
       await database.prepare(`UPDATE ${T("users")} SET tier = 'pro' WHERE id = ?`).bind(user.id).run();
@@ -1393,7 +1461,7 @@ export async function grantTestEvent(database, event) {
     if (metadata.shipsite_moment) props.moment = String(metadata.shipsite_moment).slice(0, 40);
     if (metadata.shipsite_ref) props.ref = String(metadata.shipsite_ref).slice(0, 40);
     await recordPayEvent("purchase", props);
-    return json({ ok: true, test: true, eventType: type, plan });
+    return finish({ ok: true, test: true, eventType: type, plan });
   }
   if (type === "subscription.canceling" || type === "subscription.past_due" || type === "subscription.recovered" || type === "subscription.uncanceled") {
     const status = type === "subscription.past_due" || type === "subscription.canceling" ? "past_due" : "active";
@@ -1402,7 +1470,7 @@ export async function grantTestEvent(database, event) {
       await database.prepare(`UPDATE ${T("pay_orders")} SET status = ? WHERE provider_ref = ? AND status != 'refunded'`).bind(status, ref).run();
     }
     if (status === "active" && user) await database.prepare(`UPDATE ${T("users")} SET tier = 'pro' WHERE id = ?`).bind(user.id).run();
-    return json({ ok: true, test: true, eventType: type, plan });
+    return finish({ ok: true, test: true, eventType: type, plan });
   }
   if (type === "subscription.canceled") {
     if (user) {
@@ -1412,7 +1480,7 @@ export async function grantTestEvent(database, event) {
         .run();
       await database.prepare(`UPDATE ${T("users")} SET tier = 'free' WHERE id = ?`).bind(user.id).run();
     }
-    return json({ ok: true, test: true, eventType: type, plan });
+    return finish({ ok: true, test: true, eventType: type, plan });
   }
   if (type === "refund.succeeded") {
     if (user) {
@@ -1434,9 +1502,9 @@ export async function grantTestEvent(database, event) {
       await database.prepare(`UPDATE ${T("users")} SET tier = 'free' WHERE id = ?`).bind(user.id).run();
     }
     await recordPayEvent("refund", { plan, amount_usd: amountUsd });
-    return json({ ok: true, test: true, eventType: type, plan });
+    return finish({ ok: true, test: true, eventType: type, plan });
   }
-  return json({ ok: true, test: true, eventType: type, plan });
+  return finish({ ok: true, test: true, eventType: type, plan });
 }
 
 /* ---------------------------------------------------------------- router */

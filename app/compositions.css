@@ -5,6 +5,14 @@
 /* One reading measure site-wide: ≈55 CJK chars/line at 16px, within 45-90 */
 :root {
   --measure: 60ch;
+  /* Spacing scale (values from Shipsite's layout kit scale, app/frame.css).
+     The kit sheet is not linked on this site's pages, and the site's own rules
+     consume these tokens, so they are defined here: --ss-related spaces
+     paragraphs, --ss-group clusters, --ss-section separates same-level
+     sections — one token each, not per-page ad-hoc margins. */
+  --ss-related: clamp(0.75rem, 0.6107rem + 0.5714vw, 1.125rem);
+  --ss-group: clamp(1.5rem, 1.2214rem + 1.1429vw, 2.25rem);
+  --ss-section: clamp(3rem, 2.4429rem + 2.2857vw, 4.5rem);
 }
 
 /* ---------- Chrome ---------- */
@@ -267,6 +275,30 @@
 .case p {
   color: var(--muted);
   font-size: 15px;
+}
+/* Wide screens: the card's own photo sits beside the prose (text at the
+   reading measure in column 1, figure in column 2), so no case card leaves
+   an empty right half; narrow screens keep the stacked order. */
+@media (min-width: 901px) {
+  .case {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(auto, 420px);
+    column-gap: 32px;
+    align-items: start;
+  }
+  .case > figure {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+  .case > h3 {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .case > p {
+    grid-column: 1;
+    grid-row: 2;
+  }
 }
 @media (max-width: 900px) {
   .section {
@@ -1169,6 +1201,10 @@ details[id^="faq-"] {
   max-width: 1120px;
   margin: var(--ss-section) auto 0;
   padding: 0 24px;
+}
+/* Preflight zeroes paragraph margins; space stacked paragraphs from the scale */
+.tool-return p + p {
+  margin-top: var(--ss-related);
 }
 
 /* Home reads shorter: tighter section rhythm (other pages keep the default) */

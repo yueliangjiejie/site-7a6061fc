@@ -594,6 +594,18 @@
   font-size: 14px;
   color: var(--muted);
 }
+/* 识别前的检查清单：紧贴卡片下方的一条短列表 */
+.ocr-checklist {
+  margin: 16px 0 0;
+  padding-left: 20px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: var(--measure);
+}
+.ocr-checklist li {
+  margin-top: 4px;
+}
 .ocr-actions {
   display: flex;
   flex-wrap: wrap;

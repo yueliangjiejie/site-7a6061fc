@@ -5,7 +5,7 @@
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { chromeConfigOf } from "../site/chrome-config";
 import type { Route, SiteConfig } from "@/lib/site-config";
-import type { PageContent, PageSection } from "@/lib/content";
+import { resolveHref, type PageContent, type PageSection } from "@/lib/content";
 import { Rich, CtaRow, FaqList } from "./parts";
 import { uiStringsFor } from "@/lib/ui-strings";
 import OcrCard from "./OcrCard";
@@ -47,13 +47,25 @@ export default function OcrPage({
         <div className="container">
           <div className="page-head">
             <h1>{content.h1}</h1>
+            {content.toolHint ? (
+              <p className="tool-hint">
+                <Rich text={content.toolHint} />
+              </p>
+            ) : null}
             <p className="lead">
               <Rich text={content.heroText} />
             </p>
             <CtaRow ctas={content.ctas} routes={config.routes} />
           </div>
           <div id="ocr-tool">
-            <OcrCard language={config.language} />
+            <OcrCard language={config.language} heading={content.toolTitle} />
+            {content.toolChecks && content.toolChecks.length > 0 ? (
+              <ol className="ocr-checklist">
+                {content.toolChecks.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ol>
+            ) : null}
           </div>
           <div className="prose-col">
             {content.sections.map((s) => (
@@ -61,13 +73,24 @@ export default function OcrPage({
             ))}
             {content.faq && content.faq.length > 0 ? (
               <section className="prose-section" id="faq">
-                <h2>{t.faqTitle}</h2>
+                <h2>{content.faqTitle || t.faqTitle}</h2>
                 <FaqList faq={content.faq} />
               </section>
             ) : null}
-            <p className="tool-return">
-              <a href="#ocr-tool">{t.ocrReturnLine}</a>
-            </p>
+            {content.endLinks && content.endLinks.length > 0 ? (
+              <p className="tool-return">
+                {content.endLinks.map((link, index) => (
+                  <span key={link.href}>
+                    {index > 0 ? " · " : null}
+                    <a href={resolveHref(link.href, config.routes)}>{link.label}</a>
+                  </span>
+                ))}
+              </p>
+            ) : (
+              <p className="tool-return">
+                <a href="#ocr-tool">{t.ocrReturnLine}</a>
+              </p>
+            )}
           </div>
         </div>
       </main>

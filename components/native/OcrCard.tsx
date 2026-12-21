@@ -58,7 +58,7 @@ async function imageCanvas(file: Blob): Promise<HTMLCanvasElement> {
   }
 }
 
-export default function OcrCard({ language }: { language: string }) {
+export default function OcrCard({ language, heading }: { language: string; heading?: string }) {
   const t = uiStringsFor(language);
   const [phase, setPhase] = useState<Phase>("idle");
   const [chosen, setChosen] = useState<{ name: string; size: number } | null>(null);
@@ -200,7 +200,7 @@ export default function OcrCard({ language }: { language: string }) {
       data-operation="tool-spec"
       data-state={phase}
     >
-      <h2 className="ocr-heading">{t.ocrTitle}</h2>
+      <h2 className="ocr-heading">{heading ?? t.ocrTitle}</h2>
       <div className="ocr-input-col">
         <label
           className={`dropzone dropzone-slim${dragOver ? " is-over" : ""}${chosen ? " has-file" : ""}`}

@@ -8,6 +8,7 @@ import type { Route, SiteConfig } from "@/lib/site-config";
 import type { PageContent, PageSection } from "@/lib/content";
 import { Rich, CtaRow, FaqList, ProseSection, CopyTable } from "./parts";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { resolveHref } from "@/lib/content";
 
 function Section({ s, language }: { s: PageSection; language?: string }) {
   return (
@@ -76,13 +77,27 @@ export default function GuidePage({
             ))}
             {content.faq && content.faq.length > 0 ? (
               <section className="prose-section" id="faq">
-                <h2>{t.faqTitle}</h2>
+                <h2>{content.faqTitle || t.faqTitle}</h2>
                 <FaqList faq={content.faq} />
               </section>
             ) : null}
-            <p className="tool-return">
-              <a href="/#scan-tool">{t.toolReturnGuideLine}</a>
-            </p>
+            {content.endLinks && content.endLinks.length > 0 ? (
+              <div className="tool-return">
+                {content.endText ? <p><Rich text={content.endText} /></p> : null}
+                <p>
+                  {content.endLinks.map((link, index) => (
+                    <span key={link.href}>
+                      {index > 0 ? " · " : null}
+                      <a href={resolveHref(link.href, config.routes)}>{link.label}</a>
+                    </span>
+                  ))}
+                </p>
+              </div>
+            ) : (
+              <p className="tool-return">
+                <a href="/#scan-tool">{t.toolReturnGuideLine}</a>
+              </p>
+            )}
           </div>
         </div>
       </main>

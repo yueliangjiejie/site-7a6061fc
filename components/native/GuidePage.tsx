@@ -5,14 +5,47 @@
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { chromeConfigOf } from "../site/chrome-config";
 import type { Route, SiteConfig } from "@/lib/site-config";
-import type { PageContent, PageSection } from "@/lib/content";
+import type { PageContent } from "@/lib/content";
+import type { CSSProperties } from "react";
 import { Rich, CtaRow, FaqList, ProseSection, CopyTable } from "./parts";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { resolveHref } from "@/lib/content";
+import { resolveHref, type PageSection } from "@/lib/content";
+import { imageDerivatives } from "@/lib/images";
+
+// A guide section's own figure, read beside the prose instead of dropped
+// (avif/webp sources from the build's derived manifest, jpg fallback).
+function GuideFigure({ image }: { image: NonNullable<PageSection["image"]> }) {
+  const d = imageDerivatives(image.src);
+  const img = d ? (
+    <picture>
+      {d.sources.map((src) => (
+        <source key={src.type} type={src.type} srcSet={src.srcSet} sizes="(min-width: 472px) 26rem, 92vw" />
+      ))}
+      <img src={image.src} alt={image.alt} loading="lazy" width={d.width} height={d.height} style={{ height: "auto" }} />
+    </picture>
+  ) : (
+    <img src={image.src} alt={image.alt} loading="lazy" />
+  );
+  return (
+    <figure className="media-figure">
+      {img}
+      {image.caption ? <figcaption>{image.caption}</figcaption> : null}
+      {image.credit || image.sourceUrl ? (
+        <figcaption className="example-credit">
+          {image.sourceUrl ? (
+            <a href={image.sourceUrl}>{image.credit || image.sourceUrl}</a>
+          ) : (
+            image.credit
+          )}
+        </figcaption>
+      ) : null}
+    </figure>
+  );
+}
 
 function Section({ s, language }: { s: PageSection; language?: string }) {
-  return (
-    <section className="prose-section">
+  const body = (
+    <>
       <ProseSection id={s.id} anchors={s.anchors} title={s.title} body={s.body} items={s.items} />
       {s.steps ? (
         <ol className="steps-list">
@@ -34,6 +67,17 @@ function Section({ s, language }: { s: PageSection; language?: string }) {
         </ol>
       ) : null}
       {s.table ? <CopyTable table={s.table} language={language} /> : null}
+    </>
+  );
+  if (!s.image) return <section className="prose-section-wrap">{body}</section>;
+  // Section with a figure: the kit's sidebar puts the picture beside the prose
+  // (no empty right half); below the kit's stack breakpoint it falls back under.
+  return (
+    <section className="prose-section-wrap prose-media">
+      <div className="ss-sidebar" data-direction="rtl" style={{ "--sidebar-target": "26rem" } as CSSProperties}>
+        <GuideFigure image={s.image} />
+        <div className="prose-media-body">{body}</div>
+      </div>
     </section>
   );
 }

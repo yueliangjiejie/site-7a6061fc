@@ -52,7 +52,25 @@
     {
       "id": "batch",
       "title": "Filing many at once: how batch scanning saves time",
-      "body": "People who file expenses at month end often start at a dozen invoices. In the tool on this site's homepage, select all the invoice photos at once, auto-cropping corrects each one, a single enhancement pass is applied, then they merge into one export — one scanned PDF file to hand in, all processed in the browser with no sign-up. For plans that cover very large monthly volumes, see [Pro pricing](/pricing/). Contracts and invoices often go together at reimbursement time; for the contract side see [how to scan a contract](/scan-guides/hetong/). For the full shoot-and-merge workflow on a phone, see [how to scan documents with your phone](/shouji-saomiao/).",
+      "body": "People who file expenses at month end often start at a dozen invoices. The tool on this site's homepage takes the whole batch in one pass:",
+      "items": [
+        {
+          "title": "One pass, one PDF",
+          "body": "Select all the invoice photos at once — auto-cropping corrects each one, a single enhancement pass is applied, then they merge into one export: one scanned PDF file to hand in, all processed in the browser with no sign-up."
+        },
+        {
+          "title": "Very large monthly volumes",
+          "body": "Plans that cover them: see [Pro pricing](/pricing/)."
+        },
+        {
+          "title": "Contracts travel with invoices",
+          "body": "They often go together at reimbursement time; see [how to scan a contract](/scan-guides/hetong/)."
+        },
+        {
+          "title": "Shooting on a phone",
+          "body": "The full shoot-and-merge workflow: [how to scan documents with your phone](/shouji-saomiao/)."
+        }
+      ],
       "image": {
         "src": "/images/invoice-paper.jpg",
         "alt": "Invoices and expense documents spread on a desk, ready to organize",
@@ -69,7 +87,7 @@
     },
     {
       "question": "When are black-and-white copies acceptable?",
-      "answer": "Submit both special and regular VAT invoices in color; the colors on the deduction copy are part of authenticity checks. Use black and white only if your organization explicitly allows it."
+      "answer": "Only if your organization explicitly allows it. Special and regular VAT invoices otherwise go in color, because the colors on the deduction copy are one of the things finance checks when it verifies an invoice is genuine."
     },
     {
       "question": "What if a receipt photographs poorly when I scan receipts for reimbursement?",

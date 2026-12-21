@@ -36,8 +36,8 @@
       "body": "The export stage decides how usable the file is when finance gets it. Three things done well is enough.",
       "items": [
         {
-          "title": "Merge multiple invoices into one PDF",
-          "body": "Combine all invoices from one reimbursement into a single PDF, ordered like the expense form. Given a dozen loose image files or one clearly named PDF, finance prefers the latter."
+          "title": "Combine one reimbursement's invoices into a single PDF",
+          "body": "Gather every expense invoice scan into one PDF for reimbursement, ordered the way finance reads it: the expense form first, then the invoices in the same order as the amounts on the form. Given a dozen loose image files or one clearly named PDF, finance prefers the latter."
         },
         {
           "title": "Use color for VAT invoices",
@@ -61,22 +61,34 @@
       }
     }
   ],
+  "faqTitle": "Common questions about scanning invoices for reimbursement",
   "faq": [
     {
-      "question": "What if finance rejects phone-shot invoices?",
-      "answer": "First work out which requirement failed: most rejections are blur or an invoice code cropped off. Re-export after auto-cropping and enhancement; if \"scanner-made scans\" are still demanded, ask whether a sharp color photo version is accepted — many organizations simply have not updated their requirements."
+      "question": "Why does finance reject scanned invoices for reimbursement?",
+      "answer": "Three reasons cover most rejections: blur in the invoice code, the total or the stamp; a part of the invoice cropped off; and invoices merged in an order that does not match the expense form. It is usually not that the invoice is fake but that the scan is unreadable. Re-export after auto-cropping and enhancement; if \"scanner-made scans\" are still demanded, ask whether a sharp color photo version is accepted — many organizations simply have not updated their requirements."
     },
     {
-      "question": "Can a faded thermal receipt still be used?",
-      "answer": "A faded thermal receipt cannot be rescued by photographing. Ask the merchant to reprint it, or photocopy the receipt onto A4 paper and scan that; a photocopy is usually accepted more readily than a photo of the faded original — confirm with finance first."
+      "question": "When are black-and-white copies acceptable?",
+      "answer": "Submit both special and regular VAT invoices in color; the colors on the deduction copy are part of authenticity checks. Use black and white only if your organization explicitly allows it."
     },
     {
-      "question": "Should the invoices and the expense form go in one PDF?",
-      "answer": "Follow your organization's rules. The common pattern is the expense form first, then the invoices, merged into one PDF — one page per form or per invoice, ordered to match the amounts on the form."
+      "question": "What if a receipt photographs poorly when I scan receipts for reimbursement?",
+      "answer": "Thermal receipts fade and photograph poorly, and a faded one cannot be rescued by photographing it again. Ask the merchant to reprint it, or photocopy the receipt onto A4 paper and scan that — a photocopy is usually accepted more readily than a photo of the faded original. Confirm with finance first."
     },
     {
       "question": "Export as PDF or send images?",
       "answer": "Send a PDF. Images get compressed in chat apps and the amounts and invoice codes blur; a PDF keeps its export sharpness and the invoice order never scrambles."
+    }
+  ],
+  "endText": "For the scanning itself, use this site's image-to-PDF scan tool: select the invoice photos, each one is auto-cropped, a single enhancement pass sharpens it, and they merge in expense-form order into one watermark-free PDF — entirely in the browser, nothing is uploaded.",
+  "endLinks": [
+    {
+      "label": "Open the scan tool, shoot and export →",
+      "href": "/#scan-tool"
+    },
+    {
+      "label": "Invoice photo to PDF for expenses",
+      "href": "/image-to-pdf/"
     }
   ],
   "schema": {
@@ -88,5 +100,5 @@
       "name": "Scan PDF Online"
     }
   },
-  "dateModified": "2026-12-20"
+  "dateModified": "2026-12-21"
 }

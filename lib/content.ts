@@ -84,6 +84,8 @@ export type PageContent = {
   faqTitle?: string;
   /** Closing links after the FAQ; falls back to the on-page tool-return anchor. */
   endLinks?: PageCta[];
+  /** One short sentence above the closing links describing the tool this page hands off to. */
+  endText?: string;
   /** Per-page heading for the tool card; falls back to the shared ui string. */
   toolTitle?: string;
   /** Short pre-recognition checklist items shown directly below the tool card. */
@@ -205,6 +207,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
     toolHint: page.toolHint ? sanitizeProse(page.toolHint) : page.toolHint,
     faqTitle: page.faqTitle ? sanitizeHeading(page.faqTitle) : page.faqTitle,
     endLinks: page.endLinks,
+    endText: page.endText ? sanitizeProse(page.endText) : page.endText,
     toolTitle: page.toolTitle ? sanitizeHeading(page.toolTitle) : page.toolTitle,
     toolChecks: page.toolChecks,
   };

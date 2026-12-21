@@ -2,7 +2,7 @@
   "title": "Document Scanner 评测：开源免费扫描应用",
   "description": "Document Scanner 评测：开源免费、支持自动裁边、透视校正、OCR文字识别与多页 PDF 导出；与 Adobe Scan、扫描全能王逐项对比。",
   "h1": "Document Scanner 评测",
-  "heroText": "Document Scanner 是一款完全开源免费的 Android 扫描应用：自动边缘检测、视角校正、OCR文字识别、多页 PDF 都不设付费墙，从 Google Play 或 F-Droid 安装。",
+  "heroText": "Document Scanner 是一款完全开源免费的 Android 扫描应用，从 Google Play 或 F-Droid 安装。",
   "ctas": [
     {
       "label": "在浏览器里试免费扫描",

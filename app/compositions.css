@@ -829,7 +829,7 @@
 }
 /* 每步一张卡：编号大而醒目、标题短、说明在下，一列列扫得过来
    （不再是四条各三十几字、开头加粗的字墙） */
-.steps-list li {
+.steps-list > li {
   background: var(--surface);
   border-radius: var(--radius-card);
   padding: 20px 24px;
@@ -838,7 +838,7 @@
   grid-template-columns: 44px 1fr;
   column-gap: 16px;
 }
-.steps-list li::before {
+.steps-list > li::before {
   content: counter(step, decimal-leading-zero);
   grid-row: 1 / span 2;
   font-size: 28px;
@@ -846,14 +846,37 @@
   line-height: 1.1;
   color: var(--accent);
 }
-.steps-list li h3 {
+.steps-list > li h3 {
   margin: 0 0 6px;
   font-size: 17px;
 }
-.steps-list li p {
+.steps-list > li p {
   margin: 0;
   color: var(--muted);
   font-size: 15px;
+}
+/* 步骤说明拆成短要点：每条一句、圆点缩进，卡片能一眼扫完 */
+.steps-list > li .step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.step-points {
+  margin: 0;
+  padding: 0 0 0 18px;
+  list-style: disc;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.step-points li::marker {
+  color: var(--accent);
+}
+.step-points a {
+  color: var(--accent);
 }
 
 /* 标题在词组间断行，正文段落避免孤行（reading rhythm；lead 不 balance：

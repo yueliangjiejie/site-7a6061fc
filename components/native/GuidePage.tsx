@@ -17,8 +17,17 @@ function Section({ s, language }: { s: PageSection; language?: string }) {
         <ol className="steps-list">
           {s.steps.map((step) => (
             <li key={step.title}>
-              <h3>{step.title}</h3>
-              <p><Rich text={step.body} /></p>
+              <div className="step-body">
+                <h3>{step.title}</h3>
+                {step.body ? <p><Rich text={step.body} /></p> : null}
+                {step.points && step.points.length > 0 ? (
+                  <ul className="step-points">
+                    {step.points.map((point) => (
+                      <li key={point}><Rich text={point} /></li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
             </li>
           ))}
         </ol>

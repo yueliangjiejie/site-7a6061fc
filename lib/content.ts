@@ -78,6 +78,16 @@ export type PageContent = {
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
+  /** One short tool hint rendered directly under the H1 (OcrPage). */
+  toolHint?: string;
+  /** Per-page FAQ small heading; falls back to the shared ui string. */
+  faqTitle?: string;
+  /** Closing links after the FAQ; falls back to the on-page tool-return anchor. */
+  endLinks?: PageCta[];
+  /** Per-page heading for the tool card; falls back to the shared ui string. */
+  toolTitle?: string;
+  /** Short pre-recognition checklist items shown directly below the tool card. */
+  toolChecks?: string[];
   schema?: Record<string, unknown>;
   hero?: PageImage;
   gallery?: PageImage[];
@@ -192,6 +202,11 @@ export function sanitizePageContent(page: PageContent): PageContent {
         : section.table,
     })),
     faq: page.faq?.map((item) => ({ question: sanitizeHeading(item.question), answer: sanitizeProse(item.answer) })),
+    toolHint: page.toolHint ? sanitizeProse(page.toolHint) : page.toolHint,
+    faqTitle: page.faqTitle ? sanitizeHeading(page.faqTitle) : page.faqTitle,
+    endLinks: page.endLinks,
+    toolTitle: page.toolTitle ? sanitizeHeading(page.toolTitle) : page.toolTitle,
+    toolChecks: page.toolChecks,
   };
 }
 

@@ -1144,6 +1144,12 @@ details[id^="faq-"] {
   color: var(--muted);
   margin-top: 10px;
 }
+/* A closed row's answer keeps no layout box: the browser leaves its slotted
+   content measurable, and that phantom box sat 0px on the next section's
+   first paragraph (fapiao guide, 2026-12). display:none holds until open. */
+.faq details:not([open]) > :not(summary) {
+  display: none;
+}
 .crumbs {
   font-size: 14px;
   color: var(--muted);

@@ -811,17 +811,49 @@
 }
 .prose-section {
   max-width: var(--measure);
-  margin-top: 48px;
+  margin-top: var(--ss-section);
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 .prose-section-wrap {
   max-width: var(--measure);
-  margin-top: 56px;
+  margin-top: var(--ss-section);
   display: flex;
   flex-direction: column;
   gap: 20px;
+}
+/* The wrap is the spaced unit; its inner ProseSection adds no second margin,
+   so every same-level pair sits exactly one --ss-section apart. */
+.prose-section-wrap > .prose-section {
+  margin-top: 0;
+}
+/* Section with a figure: the picture takes the empty right half beside the
+   prose instead of stacking under it (full container width, prose at measure). */
+.prose-section-wrap.prose-media {
+  max-width: none;
+}
+.prose-media-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: var(--measure);
+}
+.media-figure {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.media-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-card);
+}
+.media-figure figcaption {
+  color: var(--muted);
+  font-size: 13px;
 }
 .prose-section h2,
 .prose-section-wrap h2 {
@@ -831,7 +863,7 @@
   max-width: var(--measure);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 0;
 }
 .steps-list {
   margin: 0;
@@ -1135,7 +1167,7 @@ details[id^="faq-"] {
 }
 .tool-return {
   max-width: 1120px;
-  margin: 48px auto 0;
+  margin: var(--ss-section) auto 0;
   padding: 0 24px;
 }
 

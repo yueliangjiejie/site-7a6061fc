@@ -76,8 +76,13 @@ function Section({ s, language }: { s: PageSection; language?: string }) {
                         <CaseImage src={img.src} alt={alt} />
                       </figure>
                     ) : null}
-                    <h3>{item.title}</h3>
-                    <p><Rich text={item.body} /></p>
+                    {/* Title and body share one cell: on wide screens the photo
+                       sits beside one centred text block, so no short block is
+                       stretched beside the tall photo column (column-void). */}
+                    <div className="case-text">
+                      <h3>{item.title}</h3>
+                      <p><Rich text={item.body} /></p>
+                    </div>
                   </div>
                 );
               })}

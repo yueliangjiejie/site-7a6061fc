@@ -261,6 +261,11 @@
   flex-direction: column;
   gap: 8px;
 }
+.case-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
 .case figure {
   margin: 0;
 }
@@ -278,26 +283,26 @@
 }
 /* Wide screens: the card's own photo sits beside the prose (text at the
    reading measure in column 1, figure in column 2), so no case card leaves
-   an empty right half; narrow screens keep the stacked order. */
+   an empty right half. Title and body share one centred cell so no short
+   block is stretched beside the tall photo column (no column void).
+   Narrow screens keep the stacked order. */
 @media (min-width: 901px) {
   .case {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(auto, 420px);
     column-gap: 32px;
-    align-items: start;
+    align-items: center;
   }
   .case > figure {
     grid-column: 2;
-    grid-row: 1 / span 2;
+    grid-row: 1;
     align-self: center;
   }
-  .case > h3 {
+  .case > .case-text {
     grid-column: 1;
     grid-row: 1;
-  }
-  .case > p {
-    grid-column: 1;
-    grid-row: 2;
+    align-self: center;
+    max-width: var(--measure);
   }
 }
 @media (max-width: 900px) {

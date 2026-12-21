@@ -18,15 +18,29 @@
       "steps": [
         {
           "title": "Place it on a dark, flat surface",
-          "body": "Put the ID card on a dark desk or a sheet of dark paper so its edges separate clearly from the background and automatic cropping cuts accurately. Avoid reflective glass or light tablecloths. A dark notebook cover or a sheet of dark construction paper works; lay the card completely flat — a corner riding up on a card holder reads as a missing corner once cropped. Apple's scanning guide for iPhone and iPad covers the same corner-and-edge framing: [Scan documents on your iPhone or iPad](https://support.apple.com/en-us/108963)."
+          "body": "Put the ID card on a dark desk or a sheet of dark paper so its edges separate clearly from the background and automatic cropping cuts accurately.",
+          "points": [
+            "Avoid reflective glass or light tablecloths; a dark notebook cover or a sheet of dark construction paper works.",
+            "Lay the card completely flat — a corner riding up on a card holder reads as a missing corner once cropped.",
+            "Apple's scanning guide for iPhone and iPad covers the same corner-and-edge framing: [Scan documents on your iPhone or iPad](https://support.apple.com/en-us/108963)."
+          ]
         },
         {
           "title": "Shoot straight down, not from far away",
-          "body": "Keep the phone parallel to the card and shoot from directly above, lens 10–15 cm away. The card should fill most of the frame with all four edges visible. Tap the card on the screen to lock focus before shooting and take two or three shots in a row; keep the one where every character is crisp instead of trusting the first."
+          "body": "Keep the phone parallel to the card and shoot from directly above, lens 10–15 cm away.",
+          "points": [
+            "The card should fill most of the frame with all four edges visible.",
+            "Tap the card on the screen to lock focus before shooting and take two or three shots in a row.",
+            "Keep the one where every character is crisp instead of trusting the first."
+          ]
         },
         {
           "title": "Avoid glare and shadows",
-          "body": "Turn off lights that hit the card and let the light come from the side. Glare on the chip side is the most common reason ID card scans get sent back — reshoot from another angle and keep a spare. If the chip side keeps throwing a white spot whatever the angle, hold a sheet of plain paper above the card to soften the light, or shoot under a diffuse ceiling light rather than a desk lamp."
+          "body": "Turn off lights that hit the card and let the light come from the side.",
+          "points": [
+            "Glare on the chip side is the most common reason ID card scans get sent back — reshoot from another angle and keep a spare.",
+            "If the chip side keeps throwing a white spot whatever the angle, hold a sheet of plain paper above the card to soften the light, or shoot under a diffuse ceiling light rather than a desk lamp."
+          ]
         }
       ]
     },
@@ -52,7 +66,25 @@
     {
       "id": "use-the-tool",
       "title": "Produce the scan right in the tool",
-      "body": "In the free tool on this site's homepage, the ID card photos you shoot or select are auto-cropped, perspective-corrected and enhanced in the browser, then exported as a PDF or JPG — watermark-free, no sign-up, all on your device. To merge the front and back into one page, combine them in order on the image-to-PDF page. Onboarding packets often need a contract scan besides the ID card; see [how to scan a contract](/scan-guides/hetong/). For the full shooting, merging and naming workflow, see [how to scan documents with your phone](/shouji-saomiao/). For organizing large batches of document pages at once, see [Pro pricing](/pricing/).",
+      "body": "In the free tool on this site's homepage, the ID card photos you shoot or select are auto-cropped, perspective-corrected and enhanced in the browser, then exported as a PDF or JPG — watermark-free, no sign-up, all on your device.",
+      "items": [
+        {
+          "title": "Merge front and back into one page",
+          "body": "To merge the front and back into one page, combine them in order on the image-to-PDF page."
+        },
+        {
+          "title": "Onboarding packets: add a contract scan",
+          "body": "Onboarding packets often need a contract scan besides the ID card; see [how to scan a contract](/scan-guides/hetong/)."
+        },
+        {
+          "title": "The full shooting-to-naming workflow",
+          "body": "For the full shooting, merging and naming workflow, see [how to scan documents with your phone](/shouji-saomiao/)."
+        },
+        {
+          "title": "Organizing large batches of pages",
+          "body": "For organizing large batches of document pages at once, see [Pro pricing](/pricing/)."
+        }
+      ],
       "image": {
         "src": "/images/id-photo.jpg",
         "alt": "Checking an ID card and other documents next to a desktop file",

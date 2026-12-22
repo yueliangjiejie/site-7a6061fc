@@ -6,6 +6,19 @@
 // components/site/AnalyticsTags.tsx), and sent to the site's own Worker at
 // /api/_site/events. Props carry short facts only (a format, a plan id, a
 // page count) — never what the visitor typed or uploaded.
+//
+// Automated browsers (QA, the owner's isolated acceptance runs — the same
+// automated() check the measurement kit makes in lib/shipsite-events.ts) are
+// kept out of the real aggregates: every event they report carries
+// probe: 1 on the site's own first-party record and is never forwarded to a
+// third-party analytics platform. A real visitor keeps the original
+// attributes, and both the third-party forwarding and the first-party post
+// happen only while the privacy switch allows reporting (mayReport:
+// aggregate mode honours DNT/GPC, session mode honours the visitor's
+// consent). sendBeacon returning false (queue full, body too large) falls
+// back to one keepalive fetch — never two sends of the same event.
+
+import { automated, mayReport } from "./shipsite-events";
 
 type EventProps = Record<string, string | number | boolean | undefined>;
 
@@ -51,23 +64,37 @@ export function track(name: string, props: EventProps = {}) {
   const w = window as ShipsiteWindow;
   const path = window.location.pathname;
   const at = new Date().toISOString();
+  // Automated browsers (QA, the owner's isolated acceptance runs) are marked
+  // on the site's own first-party record and never forwarded to a third
+  // party; a real visitor keeps the original attributes.
+  const probe = automated();
+  const reported: EventProps = probe ? { ...props, probe: 1 } : props;
   w.__shipsiteEvents = w.__shipsiteEvents || [];
-  w.__shipsiteEvents.push({ name, path, at, props });
+  w.__shipsiteEvents.push({ name, path, at, props: reported });
+  // The privacy switch gates everything the visitor's browser sends out:
+  // aggregate mode honours DNT/GPC, session mode honours consent.
+  if (!mayReport()) return;
   try {
-    if (w.gtag) w.gtag("event", name, props);
-    if (w.plausible) w.plausible(name, { props });
-    if (w.clarity) {
-      w.clarity("event", name);
-      w.clarity("set", "funnel_step", name);
+    if (!probe) {
+      if (w.gtag) w.gtag("event", name, reported);
+      if (w.plausible) w.plausible(name, { props: reported });
+      if (w.clarity) {
+        w.clarity("event", name);
+        w.clarity("set", "funnel_step", name);
+      }
     }
   } catch {
     /* a broken analytics platform never blocks the tool */
   }
+  // The site's own first-party post: sendBeacon, and only when it reports
+  // failure (false) one keepalive fetch — never two sends of one event.
   try {
-    const body = JSON.stringify({ name, path, props, sid: visitSid() });
+    const body = JSON.stringify({ name, path, props: reported, sid: visitSid() });
+    let sent = false;
     if (typeof navigator !== "undefined" && navigator.sendBeacon) {
-      navigator.sendBeacon("/api/_site/events", new Blob([body], { type: "application/json" }));
-    } else {
+      sent = navigator.sendBeacon("/api/_site/events", new Blob([body], { type: "application/json" }));
+    }
+    if (!sent) {
       void fetch("/api/_site/events", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

@@ -154,7 +154,7 @@
     },
     {
       "question": "Can the same job be done in a browser instead of an app?",
-      "answer": "Yes. The free tool on our home page does cropping, correction, enhancement and export in the browser, watermark-free; to extract the text of pages you have shot, see [OCR](/ocr/); for handling many pages at once, see [Pro pricing](/pricing/)."
+      "answer": "Yes. The free tool on our home page does cropping, correction, enhancement and export in the browser, watermark-free; to extract the text of pages you have shot, see [OCR](/ocr/). Batch scanning is free too and runs locally, limited only by your device's memory — for very large batches, split them into several passes."
     }
   ],
   "schema": {

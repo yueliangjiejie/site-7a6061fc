@@ -108,12 +108,13 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product",
+        "@type": "Service",
         "name": "Scan PDF Online Pro",
         "description": "The paid plan of the online document scanner: cloud processing quota, watermark-free PDF/JPG output.",
-        "brand": {
-          "@type": "Brand",
-          "name": "Scan PDF Online"
+        "provider": {
+          "@type": "Organization",
+          "name": "Scan PDF Online",
+          "url": "https://scanpdfonline.org"
         },
         "offers": [
           {

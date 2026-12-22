@@ -103,18 +103,18 @@
         },
         {
           "title": "Cases not worth buying",
-          "body": "An individual occasionally scanning one document, or someone only verifying scan quality: use the free browser tool first — the conclusion is just as reliable and the cost is zero."
+          "body": "An individual occasionally scanning one document: use this site's free tool — it does the actual scanning with no license. This site's output is not a way to judge the SDK itself; Scanbot SDK's quality and fit are evaluated through the official 7-day trial."
         }
       ]
     },
     {
       "id": "try-first",
-      "title": "Trial path: test the scan quality in your browser first",
-      "body": "To evaluate the SDK itself, go through official channels: a 7-day self-service trial license, no login or email, and it runs as soon as it is wired into a project. But if all you are judging is whether the scan quality is worth the license, install nothing yet — open [this site's browser scanning tool](/#scan-tool), photograph a real document, and see the finished quality of cropping, correction and enhancement on the spot. The same kind of on-device processing can be tested right in the browser; test it, then decide whether to build scanning into your product.",
+      "title": "Trial path: evaluate the SDK through the official 7-day trial",
+      "body": "To evaluate the SDK itself, go through official channels: a 7-day self-service trial license, no login or email, and it runs as soon as it is wired into a project — the trial's results are what procurement and scan-quality decisions should rest on. This site's browser scanning tool only does the actual scanning of real documents; its output is not evidence for judging Scanbot SDK procurement or scan quality.",
       "items": [
         {
-          "title": "Want to test the quality right after the evaluation",
-          "body": "To test the quality immediately, measure it with the site's browser scanning tool: open [the browser scanning tool](/#scan-tool), photograph a real document, and see the finished quality of automatic cropping, perspective correction and enhancement on the spot, then decide whether to build scanning into your product."
+          "title": "Just need a document scanned",
+          "body": "To scan a real document — not to evaluate the SDK — open [the browser scanning tool](/#scan-tool) and the automatic cropping, perspective correction and enhancement run on the spot. For judging the SDK itself, the official 7-day trial is the measure, not this site's output."
         }
       ]
     }
@@ -122,7 +122,7 @@
   "faq": [
     {
       "question": "Can individual users use Scanbot SDK?",
-      "answer": "You can trial it: the official 7-day self-service trial license needs no login or email. But it is an enterprise-licensed product, and an individual who just wants to scan one document should not take this route — trying the [browser scanning tool](/#scan-tool) free first is the better fit."
+      "answer": "You can trial it: the official 7-day self-service trial license needs no login or email — evaluate the SDK through that trial. But it is an enterprise-licensed product, and an individual who just wants a document scanned does not need it: the free [browser scanning tool](/#scan-tool) does the actual scanning."
     },
     {
       "question": "Is Scanbot SDK data uploaded?",
@@ -153,7 +153,7 @@
           "name": "Scan PDF Online"
         },
         "url": "https://site.example/scan-guides/scanbot-sdk/",
-        "dateModified": "2026-12-12"
+        "dateModified": "2026-12-20"
       },
       {
         "@type": "FAQPage",

@@ -69,8 +69,8 @@
       "body": "In the free tool on this site's homepage, the ID card photos you shoot or select are auto-cropped, perspective-corrected and enhanced in the browser, then exported as a PDF or JPG — watermark-free, no sign-up, all on your device.",
       "items": [
         {
-          "title": "Merge front and back into one page",
-          "body": "To merge the front and back into one page, combine them in order on the image-to-PDF page."
+          "title": "Front and back: one image per page",
+          "body": "Every image becomes its own page: export the front and the back as two images, then merge them front-first on the image-to-PDF page into one two-page PDF. If both sides must share one page, arrange and compose them onto a single page outside the tool first, then import that composed page."
         },
         {
           "title": "Onboarding packets: add a contract scan",
@@ -82,7 +82,7 @@
         },
         {
           "title": "Organizing large batches of pages",
-          "body": "For organizing large batches of document pages at once, see [Pro pricing](/pricing/)."
+          "body": "Batch scanning on this site is free and runs locally in the browser, limited only by your device's memory; for very large batches, split them into several passes and export one PDF per pass."
         }
       ],
       "image": {
@@ -108,7 +108,7 @@
     },
     {
       "question": "How do I put both sides into the same PDF?",
-      "answer": "Export the front and back as two images in the homepage tool, then merge them front-first on the image-to-PDF page into one PDF. If both sides must share one page, arrange them onto a single page in the scanning tool before exporting."
+      "answer": "In this tool every image becomes its own page: export the front and the back as two images, then merge them front-first on the image-to-PDF page into one two-page PDF. The tool cannot place both sides on one page by itself — if both sides must share one page, arrange and compose them onto a single page outside the tool first, then import that composed page and export it."
     },
     {
       "question": "What should the file name be?",

@@ -145,7 +145,7 @@
     },
     {
       "question": "Among CamScanner alternatives, which are free and watermark-free?",
-      "answer": "This site is one: free to use, PDF and JPG exports without watermark, no registration; when you only need to merge existing images, the [image-to-PDF tool](/image-to-pdf/) is free too. Open-source apps like Document Scanner also take the free route — reviews in the [scanning guides](/scan-guides/)."
+      "answer": "This site is one: free to use, PDF and JPG exports without watermark, no registration; when you only need to merge existing images, the [image-to-PDF tool](/image-to-pdf/) is free too. Open-source apps like Document Scanner also take the free route — reviews in the [scanning guides](/scan-guides/), including our [jscanify review](/scan-guides/jscanify/)."
     }
   ],
   "schema": {
@@ -197,7 +197,7 @@
             "name": "Among CamScanner alternatives, which are free and watermark-free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "This site is free and watermark-free; open-source apps like Document Scanner also take the free route."
+              "text": "This site is free and watermark-free; open-source apps like Document Scanner and jscanify also take the free route."
             }
           }
         ]

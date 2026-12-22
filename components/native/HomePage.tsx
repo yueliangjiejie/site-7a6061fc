@@ -115,6 +115,11 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         <SiteHeader config={chrome} />
         <div className="container hero-col">
           <h1>{content.h1}</h1>
+          {content.toolHint ? (
+            <p className="tool-hint">
+              <Rich text={content.toolHint} />
+            </p>
+          ) : null}
           <p className="lede"><Rich text={content.heroText} /></p>
           <div className="hero-tool" id="scan-tool">
             <ScanStudio language={config.language} />

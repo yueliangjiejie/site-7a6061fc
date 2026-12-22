@@ -117,7 +117,7 @@
         },
         {
           "title": "Exports watermarked by another app",
-          "body": "Another scanning app's free tier stamped its watermark on the export, which most organizations reject. Fix: re-merge and re-export with this site's image-to-PDF tool — the exported PDF carries no watermark."
+          "body": "Another scanning app's free tier stamped its watermark on the export, which most organizations reject. Fix: re-merge and re-export with this site's image-to-PDF tool — the exported PDF carries no watermark. For a scanner app that stays watermark-free by design, see our [jscanify review](/scan-guides/jscanify/)."
         }
       ]
     }

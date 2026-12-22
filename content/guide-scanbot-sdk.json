@@ -37,7 +37,7 @@
           {
             "cells": [
               "Trial",
-              "7-day self-service trial license, no login or email required",
+              "Self-service trial license, no login or email required",
               "Run the official demo directly in the browser"
             ],
             "status": "working",
@@ -95,7 +95,7 @@
     {
       "id": "who-it-is-for",
       "title": "Who it suits, who it does not",
-      "body": "If you are adding scanning to your own product, Scanbot SDK is a commercial option worth serious evaluation: the 7-day trial needs no login or email, so run the evaluation through before procurement. If you just want to turn one document into a scan, its enterprise positioning is the long way round: [Scan PDF Online](/) turns the same kind of on-device processing into a ready page — open it and get automatic cropping, correction and enhancement, and [export a watermark-free multi-page PDF](/image-to-pdf/).",
+      "body": "If you are adding scanning to your own product, Scanbot SDK is a commercial option worth serious evaluation: the official trial needs no login or email, so run the evaluation through before procurement. If you just want to turn one document into a scan, its enterprise positioning is the long way round: [Scan PDF Online](/) turns the same kind of on-device processing into a ready page — open it and get automatic cropping, correction and enhancement, and [export a watermark-free multi-page PDF](/image-to-pdf/).",
       "items": [
         {
           "title": "Teams worth buying it",
@@ -103,7 +103,7 @@
         },
         {
           "title": "Cases not worth buying",
-          "body": "An individual occasionally scanning one document: use this site's free tool — it does the actual scanning with no license. This site's output is not a way to judge the SDK itself; Scanbot SDK's quality and fit are evaluated through the official 7-day trial."
+          "body": "An individual occasionally scanning one document: use this site's free tool — it does the actual scanning with no license. This site's output is not a way to judge the SDK itself; Scanbot SDK's quality and fit are evaluated through the official trial."
         }
       ]
     },
@@ -114,7 +114,7 @@
       "items": [
         {
           "title": "Just need a document scanned",
-          "body": "To scan a real document — not to evaluate the SDK — open [the browser scanning tool](/#scan-tool) and the automatic cropping, perspective correction and enhancement run on the spot. For judging the SDK itself, the official 7-day trial is the measure, not this site's output."
+          "body": "To scan a real document — not to evaluate the SDK — open [the browser scanning tool](/#scan-tool) and the automatic cropping, perspective correction and enhancement run on the spot. For judging the SDK itself, the official trial is the measure, not this site's output."
         }
       ]
     }
@@ -122,7 +122,7 @@
   "faq": [
     {
       "question": "Can individual users use Scanbot SDK?",
-      "answer": "You can trial it: the official 7-day self-service trial license needs no login or email — evaluate the SDK through that trial. But it is an enterprise-licensed product, and an individual who just wants a document scanned does not need it: the free [browser scanning tool](/#scan-tool) does the actual scanning."
+      "answer": "You can trial it: the official self-service trial license needs no login or email — evaluate the SDK through that trial. But it is an enterprise-licensed product, and an individual who just wants a document scanned does not need it: the free [browser scanning tool](/#scan-tool) does the actual scanning."
     },
     {
       "question": "Is Scanbot SDK data uploaded?",
@@ -163,7 +163,7 @@
             "name": "Can individual users use Scanbot SDK?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can trial it: the official 7-day self-service trial license needs no login or email. But it is an enterprise-licensed product, and an individual who just wants to scan one document should not take this route."
+              "text": "You can trial it: the official self-service trial license needs no login or email. But it is an enterprise-licensed product, and an individual who just wants to scan one document should not take this route."
             }
           },
           {

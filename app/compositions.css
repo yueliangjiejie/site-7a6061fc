@@ -836,7 +836,9 @@
   flex-direction: column;
   gap: 12px;
   margin-bottom: 40px;
-  max-width: var(--measure);
+  /* Long desktop main titles get room for two lines; the lead keeps the
+     reading measure, and on phones this is simply 100% — font sizes unchanged. */
+  max-width: min(100%, 900px);
 }
 .page-head h1 {
   margin: 0;
@@ -934,7 +936,7 @@
 .steps-list > li p {
   margin: 0;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 16px;
 }
 /* 步骤说明拆成短要点：每条一句、圆点缩进，卡片能一眼扫完 */
 .steps-list > li .step-body {
@@ -951,7 +953,7 @@
   flex-direction: column;
   gap: 6px;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 16px;
 }
 .step-points li::marker {
   color: var(--accent);
@@ -1192,7 +1194,7 @@ details[id^="faq-"] {
 }
 .guide-card p {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16px;
   max-width: 52em;
 }
 

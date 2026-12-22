@@ -56,7 +56,7 @@
       "items": [
         {
           "title": "Verify it: no upload request appears",
-          "body": "Open your browser's developer tools (F12, then the Network tab) and press \"Try a sample\": the only request is an ordinary static download of the sample image itself. Load your own photos instead and you will see no upload request at all — only the optional Pro cloud text recognition ever sends a file."
+          "body": "Open your browser's developer tools (F12, then the Network tab) and press \"Try a sample\": the only request is an ordinary static download of the sample image itself. Load your own photos and the free steps still run the same way, on your device — only the Pro plan's cloud text recognition sends page images to a server."
         },
         {
           "title": "Verify it: the export carries no watermark",

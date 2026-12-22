@@ -266,7 +266,25 @@
     {
       "id": "faq-scope",
       "title": "FAQ: the essentials of homework-photos-to-PDF",
-      "body": "Everything on this page serves the homework case, and following it through gets the set handed in: handwriting and pencil come clear with side light and contrast (see [how to get handwriting and pencil clear](#handwriting)); a dozen-plus pages are shot in page order, then the order is checked in the merge list and misplaced pages dragged back (see [shooting page by page](#shoot-steps) and [merging homework into one PDF](#merge-export)); the teacher's red-pen corrections are kept as they are, never erased by shooting or cropping; and before handing in, run the format, size and naming checks (see [format and size rules when handing homework in](#submit-format)). You do not need to memorize the steps: in [the scanner tool on our home page](/) you shoot or upload, auto-crop and enhance, merge in order and export — free. The choices that apply to every scanning job, like shooting distance and color vs black-and-white, are collected in [the scanning guides index](/scan-guides/); to first learn the acceptance standard and the whole workflow, start with [how to scan documents with your phone](/shouji-saomiao/)."
+      "body": "Everything on this page serves the homework case, and following it through gets the set handed in. You do not need to memorize the steps: in [the scanner tool on our home page](/) you shoot or upload, auto-crop and enhance, merge in order and export — free. The choices that apply to every scanning job, like shooting distance and color vs black-and-white, are collected in [the scanning guides index](/scan-guides/); to first learn the acceptance standard and the whole workflow, start with [how to scan documents with your phone](/shouji-saomiao/). Four things get the set handed in:",
+      "steps": [
+        {
+          "title": "Handwriting comes clear",
+          "body": "Handwriting and pencil come clear with side light and contrast — see [how to get handwriting and pencil clear](#handwriting)."
+        },
+        {
+          "title": "Pages shot and merged in order",
+          "body": "A dozen-plus pages are shot in page order, then the order is checked in the merge list and misplaced pages dragged back — see [shooting page by page](#shoot-steps) and [merging homework into one PDF](#merge-export)."
+        },
+        {
+          "title": "Corrections stay",
+          "body": "The teacher's red-pen corrections are kept as they are, never erased by shooting or cropping."
+        },
+        {
+          "title": "Hand-in checks run",
+          "body": "Before handing in, run the format, size and naming checks — see [format and size rules when handing homework in](#submit-format)."
+        }
+      ]
     }
   ],
   "faq": [

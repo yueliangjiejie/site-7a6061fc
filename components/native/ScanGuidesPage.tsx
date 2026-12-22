@@ -50,6 +50,18 @@ export default function ScanGuidesPage({
             <section className="guide-cards" id={docList.id}>
               <h2>{docList.title}</h2>
               {docList.body ? <p className="section-intro"><Rich text={docList.body} /></p> : null}
+              {docList.steps ? (
+                <ol className="steps-list">
+                  {docList.steps.map((step) => (
+                    <li key={step.title}>
+                      <div className="step-body">
+                        <h3>{step.title}</h3>
+                        {step.body ? <p><Rich text={step.body} /></p> : null}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
               <ul className="guide-card-grid">
                 {docList.items?.map((item) => {
                   const href = firstHref(item.body);

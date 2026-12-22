@@ -42,15 +42,25 @@
     {
       "id": "sample-walkthrough",
       "title": "A worked example: run the sample document",
-      "body": "You can watch the whole pipeline happen on a real document before you touch your own files. Press \"Try a sample\" in the tool above: it loads a public-domain sample page — a scan of the United States Declaration of Independence — and runs it through exactly the four steps in the table above, ending in a PDF saved to your device. Two things worth checking while it runs:",
+      "body": "Press \"Try a sample\" in the tool above: it loads a public-domain sample page — a scan of the United States Declaration of Independence — and runs it through exactly the four steps in the table above, ending in a PDF saved to your device. What each step does, and what you can check while it runs:",
+      "table": {
+        "caption": "The sample run, step by step",
+        "columns": ["Step", "What happens", "What you can check"],
+        "rows": [
+          { "cells": ["Try a sample", "The public-domain Declaration of Independence page loads into the tool", "One static download of the sample image itself appears in the Network tab"] },
+          { "cells": ["Auto-crop and straighten", "Edge detection and perspective correction run inside the browser", "No upload request appears"] },
+          { "cells": ["Enhance", "Contrast and sharpness are raised on your device", "No upload request appears"] },
+          { "cells": ["Export", "A PDF or JPG is written to your device", "The file opens clean — no logo, stamp or banner anywhere"] }
+        ]
+      },
       "items": [
         {
           "title": "Verify it: no upload request appears",
-          "body": "Open your browser's developer tools (F12, then the Network tab) and press \"Try a sample\". The only request the sample makes is an ordinary static download of the sample image itself — nothing posts your image data to a server. Load your own photos instead and you will see no upload request at all: cropping, correction, enhancement and export all run locally, and only the optional Pro cloud text recognition ever sends a file."
+          "body": "Open your browser's developer tools (F12, then the Network tab) and press \"Try a sample\": the only request is an ordinary static download of the sample image itself. Load your own photos instead and you will see no upload request at all — only the optional Pro cloud text recognition ever sends a file."
         },
         {
           "title": "Verify it: the export carries no watermark",
-          "body": "Export the sample as JPG or PDF and open the file: the corners and the centre are clean, with no logo, stamp or banner anywhere on the page. What lands on your device is exactly the enhanced image — the free export adds nothing to it."
+          "body": "Export the sample as JPG or PDF and open the file: corners and centre are clean — the free export adds nothing to the image."
         }
       ]
     },

@@ -14,7 +14,29 @@
     {
       "id": "doc-type-list",
       "title": "Find the method by document type",
-      "body": "Different documents have different requirements: IDs must be complete, sharp and undistorted; receipts need every printed field readable; homework needs the page order intact and handwriting clear. If you are new to what makes a scan acceptable, read [how to scan documents with a phone](/shouji-saomiao/) first. To compare tools before choosing, read the [Document Scanner review](/scan-guides/document-scanner/), the [CamScanner review](/scan-guides/camscanner/) or our [feature-by-feature comparison](/vs-camscanner/) with it. Whatever the document, an acceptable scan shows the same four marks: all four corners inside the frame, text still sharp when you zoom in, the page neither stretched nor keystoned, and no glare over a critical field. If a shot fails one of these, reshoot it before export instead of trying to fix it afterwards — that one habit removes most rejections. Each guide below states the pass bar for its material and points to the tool step that produces it.",
+      "body": "Different documents have different requirements: IDs must be complete, sharp and undistorted; receipts need every printed field readable; homework needs the page order intact and handwriting clear. If you are new to what makes a scan acceptable, read [how to scan documents with a phone](/shouji-saomiao/) first. To compare tools before choosing, read the [Document Scanner review](/scan-guides/document-scanner/), the [CamScanner review](/scan-guides/camscanner/) or our [feature-by-feature comparison](/vs-camscanner/) with it. Whatever the document, an acceptable scan shows the same four marks — check each before export. Each guide below states the pass bar for its material and points to the tool step that produces it.",
+      "steps": [
+        {
+          "title": "All four corners inside the frame",
+          "body": ""
+        },
+        {
+          "title": "Text still sharp when you zoom in",
+          "body": ""
+        },
+        {
+          "title": "The page neither stretched nor keystoned",
+          "body": ""
+        },
+        {
+          "title": "No glare over a critical field",
+          "body": ""
+        },
+        {
+          "title": "Reshoot, don't retouch",
+          "body": "If a shot fails one of these, reshoot it before export instead of trying to fix it afterwards — that one habit removes most rejections."
+        }
+      ],
       "items": [
         {
           "title": "ID card scans",

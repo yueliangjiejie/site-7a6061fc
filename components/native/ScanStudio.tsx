@@ -814,12 +814,14 @@ export default function ScanStudio({ language }: { language: string }) {
               </div>
             ) : null}
             {/* 等待/处理时刻的软性升级提示（strat-c1d22972）：处理进行中的一行小字，
-                链到 /pricing/（免费首发无结账控件），结果时刻的强卡片保持不变。 */}
+                链到 /pricing/（免费首发无结账控件）；结果时刻（下方）在免费首发、
+                正式销售未开期间只显示本地导出成功提示与「即将上线」价格入口，
+                不再出现可立即升级/扣费或云 OCR 已可用的文案。 */}
             {working ? (
               <p className="wait-offer-line" data-shipsite-paywall="" data-shipsite-moment="wait" data-shipsite-offer="pro">
                 {t.waitOfferLine}
                 <a href="/pricing/" data-shipsite-cta="" data-shipsite-moment="wait" data-shipsite-offer="pro">
-                  {t.resultOfferButton}
+                  {t.waitOfferLink}
                 </a>
               </p>
             ) : null}
@@ -843,8 +845,10 @@ export default function ScanStudio({ language }: { language: string }) {
                     : [t.passportReady(exportInfo.pages), t.sizeNote(exportInfo.kb)].join(" · ")}
               </p>
             ) : null}
-            {/* 结果时刻的专业版卡：免费导出保持原样，卡片出现在导出结果之下，
-                不移动工具自己的导出控件；moment 槽位保证此时刻只有这一张付费卡。 */}
+            {/* 结果时刻（免费首发、正式销售未开）：本地免费导出成功提示 +
+                「专业版即将上线」价格页入口；无 bullets/terms/workaround，
+                卡片出现在导出结果之下，不移动工具自己的导出控件；
+                moment 槽位保证此时刻只有这一张付费卡。 */}
             {pages.length > 0 ? (
               <>
             {/* 挽回提醒（orq_rvt91l01kb）：回访且上次点了购买未付款的访客，先看到一行提醒。 */}

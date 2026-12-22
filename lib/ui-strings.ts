@@ -143,6 +143,7 @@ export type UiStrings = {
   resultOfferTerms: string;
   resultOfferWorkaround: string;
   waitOfferLine: string;
+  waitOfferLink: string;
   exampleLoad: string;
   creditPre: string;
   itpCreditPre: string;
@@ -313,16 +314,14 @@ const zh: UiStrings = {
   freeCta: "免费开始",
   saveYearly: "比月付省 17%",
   portalLabel: "管理或取消订阅",
-  resultOfferTitle: "扫描完成 —— 升级云端高精度英文识别",
-  resultOfferBullets: [
-    "云端高精度英文识别，每月 300 页",
-    "可复制、可编辑的文本与 TXT 导出",
-    "票据数字、日期与排版逐字保留",
-  ],
-  resultOfferButton: "升级专业版 — $3.99/月",
-  resultOfferTerms: "按月计费 $3.99/月；也可选年付 $39.99，折合每月约 $3.33。",
-  resultOfferWorkaround: "免费扫描继续可用：裁边、增强与 PDF 合成仍在浏览器内完成，无需付费。",
+  // 免费首发、正式销售未开：结果区只报本地导出成功，价格入口只写"即将上线"。
+  resultOfferTitle: "扫描完成。可在上方导出 PDF 或 JPG。",
+  resultOfferBullets: [],
+  resultOfferButton: "专业版即将上线 · 查看方案详情",
+  resultOfferTerms: "",
+  resultOfferWorkaround: "",
   waitOfferLine: "处理进行中，请稍候。等待时也可以了解：专业版每月 300 页云端高精度英文识别，票据与合同逐字转写。",
+  waitOfferLink: "升级专业版 — $3.99/月",
   exampleLoad: "试试示例",
   creditPre: "示例图片：《独立宣言》扫描件与林肯像，来自 ",
   itpCreditPre: "示例图片来自 ",
@@ -495,16 +494,16 @@ const en: UiStrings = {
   freeCta: "Start free",
   saveYearly: "Save 17% versus monthly",
   portalLabel: "Manage or cancel your plan",
-  resultOfferTitle: "Scan done — upgrade to high-accuracy English cloud OCR",
-  resultOfferBullets: [
-    "High-accuracy English cloud OCR, 300 pages a month",
-    "Editable, copyable text and TXT export",
-    "Numbers, dates and layout kept verbatim on receipts",
-  ],
-  resultOfferButton: "Upgrade to Pro — $3.99/month",
-  resultOfferTerms: "Billed monthly at $3.99; or yearly at $39.99, about $3.33 a month.",
-  resultOfferWorkaround: "Free scanning keeps working: crop, enhance and PDF export stay in your browser, nothing to pay.",
+  // Free-first launch, official sales not open yet: the result area reports the
+  // local export success only; the pricing entry says "coming soon", never an
+  // immediate upgrade, charge or cloud-OCR-now claim.
+  resultOfferTitle: "Your scan is ready. Export your PDF or JPG above.",
+  resultOfferBullets: [],
+  resultOfferButton: "Pro coming soon · View plan details",
+  resultOfferTerms: "",
+  resultOfferWorkaround: "",
   waitOfferLine: "Still processing — one moment. While you wait: Pro adds 300 pages/month of high-accuracy English cloud OCR, with verbatim transcription of receipts and contracts.",
+  waitOfferLink: "Upgrade to Pro — $3.99/month",
   exampleLoad: "Try a sample",
   creditPre: "Sample images: a scan of the Declaration of Independence and a Lincoln portrait, from ",
   itpCreditPre: "Sample images from ",

@@ -1,7 +1,7 @@
 {
   "title": "Scan PDF Online – Turn Photos Into Clean PDFs",
   "description": "Scan documents online for free. Crop photos and save a multi-page PDF or JPG in your browser, with no sign-up or watermark.",
-  "dateModified": "2026-12-17",
+  "dateModified": "2026-12-20",
   "h1": "Scan PDF Online",
   "heroText": "Crop, straighten and combine photos into a PDF.",
   "toolHint": "Browser scanning on this site: snap or upload → auto-crop → perspective correction → enhance → export watermark-free multi-page PDF/JPG, all processed locally",
@@ -28,34 +28,21 @@
     {
       "id": "how-to-scan-pdf",
       "title": "How to scan a document into a PDF",
-      "body": "Open this page on your phone or computer, photograph the document, or pick photos you already have — there is no sign-in and nothing to install. The scanner finds the paper's edges, straightens a shot taken at an angle, and enhances the page so the background turns white and the text turns dark. You then export a multi-page PDF or a JPG that carries no watermark, and because every step of the scan runs in your browser, the images are never uploaded while you scan."
+      "body": "Open this page on your phone or computer, photograph the document or pick photos you already have — no sign-in, nothing to install, and because every step runs in your browser, the images are never uploaded while you scan.",
+      "table": {
+        "columns": ["Step", "What happens"],
+        "rows": [
+          { "cells": ["Shoot or upload", "Open your phone camera and shoot directly, or pick existing photos from your gallery or computer; add several pages in one go."] },
+          { "cells": ["Edges found automatically", "The tool detects the paper's outline and keeps your hand, the desk and the shadows out of the frame; adjust the edges by hand if the detection misses."] },
+          { "cells": ["Perspective corrected", "A page shot at an angle is pulled back to face you; the four corners can be dragged for fine tuning, so the text no longer looks skewed."] },
+          { "cells": ["Enhanced and exported", "Enhancement whitens the background and deepens the text, then you save a watermark-free multi-page PDF or a single-page JPG straight to your device."] }
+        ]
+      }
     },
     {
       "id": "sample-walkthrough",
       "title": "A worked example: run the sample document",
-      "body": "You can watch every step happen on a real document before you touch your own files. Press \"Try a sample\" in the tool above: it loads a public-domain sample page — a scan of the United States Declaration of Independence — and runs it through exactly the same pipeline your own photos take. Here is what you will see, step by step:",
-      "steps": [
-        {
-          "title": "The sample loads",
-          "body": "The sample image appears in the tool's page list as if you had shot it yourself — the same buttons, the same settings, and no account asked for."
-        },
-        {
-          "title": "The edges are found automatically",
-          "body": "The tool detects the paper's outline in the photo and crops away everything around it — the desk, the background — so only the page remains."
-        },
-        {
-          "title": "Perspective is corrected",
-          "body": "The photographed page is pulled back to face you, so text lines run straight instead of converging toward one edge."
-        },
-        {
-          "title": "The page is enhanced",
-          "body": "The background is whitened and the lettering deepened — the step that turns a camera photo into something that reads like a scan."
-        },
-        {
-          "title": "The scan is exported",
-          "body": "Export a PDF (or a JPG for a single page) and the file is saved straight to your device; there is no server step in the export."
-        }
-      ],
+      "body": "You can watch the whole pipeline happen on a real document before you touch your own files. Press \"Try a sample\" in the tool above: it loads a public-domain sample page — a scan of the United States Declaration of Independence — and runs it through exactly the four steps in the table above, ending in a PDF saved to your device. Two things worth checking while it runs:",
       "items": [
         {
           "title": "Verify it: no upload request appears",
@@ -64,34 +51,6 @@
         {
           "title": "Verify it: the export carries no watermark",
           "body": "Export the sample as JPG or PDF and open the file: the corners and the centre are clean, with no logo, stamp or banner anywhere on the page. What lands on your device is exactly the enhanced image — the free export adds nothing to it."
-        }
-      ]
-    },
-    {
-      "id": "back-to-the-tool",
-      "title": "Now try your own document",
-      "body": "The sample has shown the whole path — crop, correct, enhance, export — so go back to the tool at the top of the page and give it the document in your hand."
-    },
-    {
-      "id": "how-it-works",
-      "title": "A scan in four steps",
-      "body": "From photo to export in four steps, entirely inside your browser.",
-      "steps": [
-        {
-          "title": "Shoot or upload pictures",
-          "body": "Open your phone camera and shoot directly, or pick existing photos from your gallery or computer. You can add several pages in one go."
-        },
-        {
-          "title": "Edges found automatically",
-          "body": "The tool detects the paper's outline and keeps your hand, the desk and the shadows out of the frame; adjust the edges by hand if the detection misses."
-        },
-        {
-          "title": "Perspective corrected",
-          "body": "A page shot at an angle is pulled back to face you. The four corners can be dragged for fine tuning, so the text no longer looks skewed."
-        },
-        {
-          "title": "Enhanced and exported",
-          "body": "Enhancement whitens the background and deepens the text, then you export a watermark-free multi-page PDF or a single-page JPG and save it straight to your device."
         }
       ]
     },
@@ -145,26 +104,18 @@
       "id": "go-further",
       "title": "Go further",
       "body": "Need text out of a scan, or a plain image-to-PDF merge without the scan cleanup? Both tools run in the browser too.",
-      "items": [
-        {
-          "title": "Extract text with OCR",
-          "body": "Recognise text in scanned pages and export it alongside the PDF. Basic recognition runs locally; see the [OCR tool](/ocr/)."
-        },
-        {
-          "title": "Merge images into a PDF",
-          "body": "Have photos that only need combining — no crop or enhancement? Use the plain [image-to-PDF converter](/image-to-pdf/)."
-        }
-      ]
+      "table": {
+        "columns": ["Need", "Tool"],
+        "rows": [
+          { "cells": ["Recognise text in scanned pages and export it alongside the PDF. Basic recognition runs locally.", "[OCR tool](/ocr/)"] },
+          { "cells": ["Photos that only need combining, with no crop or enhancement.", "[Image-to-PDF converter](/image-to-pdf/)"] }
+        ]
+      }
     },
     {
       "id": "compare",
       "title": "How it compares with installing an app",
       "body": "If you are choosing between scanning apps, we have listed the feature, price, watermark and privacy differences between this site and CamScanner item by item: [comparison page](/vs-camscanner/). Detailed reviews of the major apps are collected in the [scanning guides](/scan-guides/) — read them before you commit."
-    },
-    {
-      "id": "start-now",
-      "title": "Scan now",
-      "body": "If the document is at hand, go back to the tool at the top of this page and try one shot."
     }
   ],
   "faq": [

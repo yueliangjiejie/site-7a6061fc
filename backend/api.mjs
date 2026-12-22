@@ -86,7 +86,7 @@ async function getSession(request, env) {
       /* fall through to the site's own session */
     }
   }
-  const sid = cookieValue(request, "session");
+  const sid = cookieValue(request, "shipsite_session");
   if (!sid) return null;
   try {
     const row = await env.DB
@@ -566,13 +566,38 @@ function authConfigured(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 }
 
-function authStart(request, env) {
+async function authStart(request, env) {
   if (!authConfigured(env)) {
     return json({ error: "google_not_connected", state: "google_auth_not_configured" }, 503);
   }
   const url = new URL(request.url);
-  const next = url.searchParams.get("next") || "/";
+  const next = url.searchParams.get("returnTo") || url.searchParams.get("next") || "/";
   const state = randomId("st_");
+  // The browser proof is a cookie the browser keeps across attempts, so two
+  // starts in two tabs share one proof while each keeps its own state row —
+  // a second start can never overwrite the first attempt's binding. The
+  // per-attempt state itself lives only in auth_states, not in a cookie.
+  const proof = cookieValue(request, "g_bp") || randomId("bp_");
+  const expiresAt = new Date(Date.now() + 600 * 1000).toISOString();
+  const database = await db(env);
+  const insertAttempt =
+    "INSERT INTO auth_states (state, browser_proof, next, expires_at, created_at) VALUES (?, ?, ?, ?, ?)";
+  try {
+    await database.prepare(insertAttempt).bind(state, proof, next, expiresAt, nowIso()).run();
+  } catch {
+    // A fresh database may not have run migration 0005 yet: create the
+    // table, then retry the insert once before giving up.
+    try {
+      await database
+        .prepare(
+          "CREATE TABLE IF NOT EXISTS auth_states (state TEXT PRIMARY KEY, browser_proof TEXT NOT NULL, next TEXT NOT NULL DEFAULT '/', expires_at TEXT NOT NULL, created_at TEXT NOT NULL)"
+        )
+        .run();
+      await database.prepare(insertAttempt).bind(state, proof, next, expiresAt, nowIso()).run();
+    } catch {
+      return json({ error: "auth_store_unavailable" }, 503);
+    }
+  }
   const target =
     "https://accounts.google.com/o/oauth2/v2/auth?" +
     new URLSearchParams({
@@ -584,8 +609,7 @@ function authStart(request, env) {
       prompt: "select_account",
     }).toString();
   const headers = new Headers({ Location: target });
-  headers.append("Set-Cookie", `g_state=${state}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
-  headers.append("Set-Cookie", `g_next=${encodeURIComponent(next)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
+  headers.append("Set-Cookie", `g_bp=${proof}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
   return new Response(null, { status: 302, headers });
 }
 
@@ -600,15 +624,59 @@ function decodeJwtPayload(idToken) {
   }
 }
 
+// Identify the account from a successful token exchange. Primary: the
+// userinfo endpoint with the access token — it works whether Google issued a
+// JWT or an opaque id_token, and this is the order Google documents. If it
+// is unavailable, fall back to the claims signed inside the id_token.
+async function verifyIdentity(tokens) {
+  try {
+    const response = await fetch("https://openidconnect.googleapis.com/v1/userinfo", {
+      headers: { authorization: `Bearer ${tokens.access_token || ""}` },
+    });
+    if (response.ok) {
+      const info = await response.json().catch(() => ({}));
+      if (info && info.sub) return info;
+    }
+  } catch {
+    /* fall through to the id_token claims */
+  }
+  return decodeJwtPayload(tokens.id_token || "");
+}
+
 async function authCallback(request, env) {
   if (!authConfigured(env)) return json({ error: "google_not_connected" }, 503);
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
   const state = url.searchParams.get("state");
-  const cookieState = cookieValue(request, "g_state");
-  if (!code || !state || !cookieState || state !== cookieState) {
-    return new Response("登录状态校验失败，请重新登录。", { status: 400, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  const proof = cookieValue(request, "g_bp");
+  const bad = new Response("登录状态校验失败，请重新登录。", { status: 400, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  if (url.searchParams.get("error")) {
+    return new Response("登录已取消，请重新发起登录。", { status: 400, headers: { "Content-Type": "text/plain; charset=utf-8" } });
   }
+  if (!code || !state || !proof) return bad;
+  const database = await db(env);
+  // Consume this attempt atomically BEFORE exchanging the code: the guarded
+  // DELETE passes for exactly one callback — even when two tabs replay the
+  // same state — and only while that tab's own browser proof matches and the
+  // attempt is still inside its 600-second window.
+  let attempt = null;
+  try {
+    attempt = await database
+      .prepare("SELECT next FROM auth_states WHERE state = ? AND browser_proof = ? AND expires_at > ?")
+      .bind(state, proof, nowIso())
+      .first();
+  } catch {
+    attempt = null;
+  }
+  if (attempt) {
+    const consumed = await database
+      .prepare("DELETE FROM auth_states WHERE state = ? AND browser_proof = ? AND expires_at > ?")
+      .bind(state, proof, nowIso())
+      .run();
+    if (!consumed.meta || consumed.meta.changes !== 1) attempt = null;
+  }
+  if (!attempt) return bad;
+  const next = attempt.next;
   const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -624,11 +692,10 @@ async function authCallback(request, env) {
     return new Response("登录失败，请重试。", { status: 502, headers: { "Content-Type": "text/plain; charset=utf-8" } });
   }
   const tokens = await tokenResponse.json().catch(() => ({}));
-  const claims = decodeJwtPayload(tokens.id_token || "");
+  const claims = await verifyIdentity(tokens);
   const googleSub = claims.sub;
   const email = claims.email || "";
   if (!googleSub) return new Response("登录失败，请重试。", { status: 502, headers: { "Content-Type": "text/plain; charset=utf-8" } });
-  const database = await db(env);
   let user = await database.prepare("SELECT id FROM users WHERE google_sub = ?").bind(googleSub).first();
   if (!user) {
     const id = randomId("usr_");
@@ -644,22 +711,20 @@ async function authCallback(request, env) {
     .prepare("INSERT INTO sessions (id, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)")
     .bind(sessionId, user.id, expires, nowIso())
     .run();
-  const next = cookieValue(request, "g_next") || "/";
   const headers = new Headers({ Location: next.startsWith("/") ? next : "/" });
-  headers.append("Set-Cookie", `session=${sessionId}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${30 * 24 * 3600}`);
-  headers.append("Set-Cookie", "g_state=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0");
-  headers.append("Set-Cookie", "g_next=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0");
+  headers.append("Set-Cookie", `shipsite_session=${sessionId}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${30 * 24 * 3600}`);
+  headers.append("Set-Cookie", `shipsite_session_hint=1; Path=/; SameSite=Lax; Max-Age=${30 * 24 * 3600}`);
   return new Response(null, { status: 302, headers });
 }
 
 async function authMe(request, env) {
   const session = await getSession(request, env);
-  if (!session) return json({ user: { email: null, tier: "free" } });
-  return json({ user: { email: session.email, tier: session.tier || "free" } });
+  if (!session) return json({ signedIn: false, user: { email: null, tier: "free" } }, 401);
+  return json({ signedIn: true, user: { email: session.email, tier: session.tier || "free" } });
 }
 
 async function authLogout(request, env) {
-  const sid = cookieValue(request, "session");
+  const sid = cookieValue(request, "shipsite_session");
   if (sid && env.DB) {
     try {
       await (await db(env)).prepare("DELETE FROM sessions WHERE id = ?").bind(sid).run();
@@ -667,14 +732,13 @@ async function authLogout(request, env) {
       /* clearing the cookie below is what matters for the visitor */
     }
   }
-  return new Response(JSON.stringify({ ok: true }), {
-    status: 200,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "no-store",
-      "Set-Cookie": "session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0",
-    },
+  const headers = new Headers({
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store",
   });
+  headers.append("Set-Cookie", "shipsite_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0");
+  headers.append("Set-Cookie", "shipsite_session_hint=; Path=/; SameSite=Lax; Max-Age=0");
+  return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
 }
 
 /* ------------------------------------------------------------------- pay */
@@ -2134,11 +2198,35 @@ async function testSession(request, env) {
   }
 }
 
-function testBillingAuthStart(request, env) {
+// Same binding scheme as the main Google sign-in: the per-attempt state
+// lives only in auth_states (never in a cookie a second start could
+// overwrite), is bound to this browser's own tb_bp proof, expires within
+// 600 seconds, and is consumed atomically before the code exchange.
+async function testBillingAuthStart(request, env) {
   if (environmentFor(env) !== "test" || !authConfigured(env)) return json({ error: "not_found" }, 404);
   const url = new URL(request.url);
-  const next = url.searchParams.get("next") || "/api/test-billing";
+  const nextRaw = url.searchParams.get("next") || "/api/test-billing";
+  const next = nextRaw.startsWith("/api/test-billing") ? nextRaw : "/api/test-billing";
   const state = randomId("tst_");
+  const proof = cookieValue(request, "tb_bp") || randomId("tbp_");
+  const expiresAt = new Date(Date.now() + 600 * 1000).toISOString();
+  const database = await db(env);
+  const insertAttempt =
+    "INSERT INTO auth_states (state, browser_proof, next, expires_at, created_at) VALUES (?, ?, ?, ?, ?)";
+  try {
+    await database.prepare(insertAttempt).bind(state, proof, next, expiresAt, nowIso()).run();
+  } catch {
+    try {
+      await database
+        .prepare(
+          "CREATE TABLE IF NOT EXISTS auth_states (state TEXT PRIMARY KEY, browser_proof TEXT NOT NULL, next TEXT NOT NULL DEFAULT '/', expires_at TEXT NOT NULL, created_at TEXT NOT NULL)"
+        )
+        .run();
+      await database.prepare(insertAttempt).bind(state, proof, next, expiresAt, nowIso()).run();
+    } catch {
+      return json({ error: "auth_store_unavailable" }, 503);
+    }
+  }
   const target =
     "https://accounts.google.com/o/oauth2/v2/auth?" +
     new URLSearchParams({
@@ -2150,8 +2238,7 @@ function testBillingAuthStart(request, env) {
       prompt: "select_account",
     }).toString();
   const headers = new Headers({ Location: target });
-  headers.append("Set-Cookie", `tb_state=${state}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
-  headers.append("Set-Cookie", `tb_next=${encodeURIComponent(next)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
+  headers.append("Set-Cookie", `tb_bp=${proof}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
   return new Response(null, { status: 302, headers });
 }
 
@@ -2161,10 +2248,30 @@ async function testBillingAuthCallback(request, env) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
   const state = url.searchParams.get("state");
-  const cookieState = cookieValue(request, "tb_state");
-  if (!code || !state || !cookieState || state !== cookieState) {
-    return new Response("登录状态校验失败，请重新登录。", { status: 400, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  const proof = cookieValue(request, "tb_bp");
+  const bad = new Response("登录状态校验失败，请重新登录。", { status: 400, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  if (!code || !state || !proof) return bad;
+  const database = await db(env);
+  // Consume the attempt atomically BEFORE the code exchange: the guarded
+  // DELETE passes for exactly one callback of this state, and only for the
+  // tab whose own tb_bp proof matches, inside the 600-second window.
+  let attempt = null;
+  try {
+    attempt = await database
+      .prepare("SELECT next FROM auth_states WHERE state = ? AND browser_proof = ? AND expires_at > ?")
+      .bind(state, proof, nowIso())
+      .first();
+  } catch {
+    attempt = null;
   }
+  if (attempt) {
+    const consumed = await database
+      .prepare("DELETE FROM auth_states WHERE state = ? AND browser_proof = ? AND expires_at > ?")
+      .bind(state, proof, nowIso())
+      .run();
+    if (!consumed.meta || consumed.meta.changes !== 1) attempt = null;
+  }
+  if (!attempt) return bad;
   const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -2178,11 +2285,10 @@ async function testBillingAuthCallback(request, env) {
   });
   if (!tokenResponse.ok) return new Response("登录失败，请重试。", { status: 502, headers: { "Content-Type": "text/plain; charset=utf-8" } });
   const tokens = await tokenResponse.json().catch(() => ({}));
-  const claims = decodeJwtPayload(tokens.id_token || "");
+  const claims = await verifyIdentity(tokens);
   const googleSub = claims.sub;
   const email = claims.email || "";
   if (!googleSub) return new Response("登录失败，请重试。", { status: 502, headers: { "Content-Type": "text/plain; charset=utf-8" } });
-  const database = await db(env);
   await ensureTestTables(database);
   let user = await database.prepare(`SELECT id FROM ${T("users")} WHERE google_sub = ?`).bind(googleSub).first();
   if (!user) {
@@ -2199,12 +2305,10 @@ async function testBillingAuthCallback(request, env) {
     .prepare(`INSERT INTO ${T("sessions")} (id, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)`)
     .bind(sessionId, user.id, expires, nowIso())
     .run();
-  const nextRaw = cookieValue(request, "tb_next") || "/api/test-billing";
-  const next = nextRaw.startsWith("/api/test-billing") ? nextRaw : "/api/test-billing";
+  const next = attempt.next || "/api/test-billing";
   const headers = new Headers({ Location: next });
   headers.append("Set-Cookie", `test_session=${sessionId}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${30 * 24 * 3600}`);
-  headers.append("Set-Cookie", "tb_state=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0");
-  headers.append("Set-Cookie", "tb_next=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0");
+  headers.append("Set-Cookie", "tb_bp=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0");
   return new Response(null, { status: 302, headers });
 }
 

@@ -168,7 +168,7 @@ export function CopyTable({
               <tr key={i}>
                 {row.cells.map((cell, j) => (
                   <td key={j} data-label={compare ? table.columns[j] : undefined}>
-                    {cell}
+                    <Rich text={cell} />
                     {j === row.cells.length - 1 && source ? (
                       <span className="row-source">
                         {" "}

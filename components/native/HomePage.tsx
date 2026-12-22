@@ -1,11 +1,11 @@
-// The home page: the tool in its approved first screen (light band, centred
-// h1 with one sentence above the tool card), then the page's sections in
-// content order. Every string this file writes itself is branched by language
+// The home page: the tool in its approved first screen (light band, the tool
+// directly under the centred h1, the lead sentence below the tool), then the
+// page's sections in content order. Every string this file writes itself is branched by language
 // via uiStringsFor; page copy stays in content/*.json.
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { chromeConfigOf } from "../site/chrome-config";
 import ScanStudio from "./ScanStudio";
-import { FaqList, Rich } from "./parts";
+import { CopyTable, FaqList, Rich } from "./parts";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { imageDerivatives } from "@/lib/images";
 import type { NativeRouteProps } from "./registry";
@@ -50,13 +50,11 @@ function Section({ s, language }: { s: PageSection; language?: string }) {
       <div className="container section-inner">
         <h2>{s.title}</h2>
         {s.body ? <p className="section-body"><Rich text={s.body} /></p> : null}
+        {s.table ? <CopyTable table={s.table} language={language} /> : null}
         {s.steps ? (
           <div className="steps-grid">
-            {s.steps.map((step, i) => (
+            {s.steps.map((step) => (
               <div className="step" key={step.title}>
-                <span className="step-num" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
                 <h3>{step.title}</h3>
                 <p><Rich text={step.body} /></p>
               </div>
@@ -91,7 +89,6 @@ function Section({ s, language }: { s: PageSection; language?: string }) {
             <div className="privacy-grid">
               {s.items.map((item) => (
                 <div className="step" key={item.title}>
-                  <span className="step-mark" aria-hidden="true">✓</span>
                   <h3>{item.title}</h3>
                   <p><Rich text={item.body} /></p>
                 </div>
@@ -115,15 +112,18 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         <SiteHeader config={chrome} />
         <div className="container hero-col">
           <h1>{content.h1}</h1>
+          {/* HeroTool order: the tool holds the first screen directly under the
+             one-line headline; the pipeline hint and the lead sit below it,
+             moved, not cut. */}
+          <div className="hero-tool" id="scan-tool">
+            <ScanStudio language={config.language} />
+          </div>
           {content.toolHint ? (
             <p className="tool-hint">
               <Rich text={content.toolHint} />
             </p>
           ) : null}
           <p className="lede"><Rich text={content.heroText} /></p>
-          <div className="hero-tool" id="scan-tool">
-            <ScanStudio language={config.language} />
-          </div>
         </div>
       </div>
       <main id="main" className="after home">

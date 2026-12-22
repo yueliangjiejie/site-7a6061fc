@@ -7,13 +7,13 @@
   "sections": [
     {
       "id": "clause-1",
-      "title": "How to cancel a subscription",
-      "body": "Payments are handled by a hosted payment provider; the site never touches or stores your card details, and prices plus any applicable taxes are shown at checkout. Subscriptions are prepaid for the period you choose and renew automatically until you cancel. You can cancel at any time in your account; after cancelling there are no further charges, and the benefits of the paid period remain until that period ends. Refunds: within 14 days of a charge, if you have not used the allowance that payment included, you can request a full refund through the site's contact details; used periods or allowances are not refunded, except where the law says otherwise. If a site fault leaves paid features unusable, you can request a pro-rata refund. Nothing here limits the rights consumer protection law gives you where you live."
-    },
-    {
-      "id": "clause-2",
-      "title": "Refund policy",
-      "body": "Payments are handled by a hosted payment provider; the site never touches or stores your card details, and prices plus any applicable taxes are shown at checkout. Subscriptions are prepaid for the period you choose and renew automatically until you cancel. You can cancel at any time in your account; after cancelling there are no further charges, and the benefits of the paid period remain until that period ends. Refunds: within 14 days of a charge, if you have not used the allowance that payment included, you can request a full refund through the site's contact details; used periods or allowances are not refunded, except where the law says otherwise. If a site fault leaves paid features unusable, you can request a pro-rata refund. Nothing here limits the rights consumer protection law gives you where you live."
+   "title": "How to cancel a subscription",
+   "body": "Payments are handled by a hosted payment provider; the site never touches or stores your card details, and prices plus any applicable taxes are shown at checkout. Subscriptions are prepaid for the period you choose and renew automatically until you cancel. You can cancel at any time in your account; after cancelling there are no further charges, and the benefits of the paid period remain until that period ends."
+  },
+  {
+   "id": "clause-2",
+   "title": "Refund policy",
+   "body": "Within 14 days of a charge, if you have not used the allowance that payment included, you can request a full refund through the site's contact details. Used periods or allowances are not refunded, except where the law says otherwise. If a site fault leaves paid features unusable, you can request a pro-rata refund of the unused part. Nothing here limits the rights consumer protection law gives you where you live."
     },
     {
       "id": "non-affiliation",

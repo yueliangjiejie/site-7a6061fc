@@ -48,20 +48,33 @@
       "id": "export-rules",
       "title": "Aspect ratio and both-sides requirements at export",
       "body": "Most organizations receiving scans have explicit paper and page requirements; check the list before exporting and pass on the first try. The checks below take under a minute and cover what reviewers actually reject scans for; run them in order, and when one fails, the fix is a reshoot, not an export tweak.",
-      "items": [
-        {
-          "title": "Aspect ratio",
-          "body": "With no special instruction, export at A4 ratio with the ID card centered and margins all around. Where the original ratio is required, keep the card's own landscape ratio without stretching. Exporting at A4 with the card centered also leaves margin for the recipient's stamp or note; stretching a shot until the card fills the page is the fastest way to look like a doctored scan."
-        },
-        {
-          "title": "Both sides on one page",
-          "body": "The common requirement is front on top and back below on the same page; some organizations want each side on its own page. Confirm which one they want before deciding to merge into one page or keep two. When both sides share one page, keep a clear gap between them so no character from one side touches the other — reviewers zoom in, and a merged page that reads as one card gets queried."
-        },
-        {
-          "title": "Orientation and sharpness",
-          "body": "Text must sit straight, and the portrait, address and expiry date must be readable when zoomed on screen. Reshoot anything blurred, corner-cut or warped — do not count on export to fix it. Check the portrait photo and the smallest line on the card — the validity period — at 200% zoom; when those two pass, the rest of the card passes with them."
-        }
-      ]
+      "table": {
+        "caption": "Export checks",
+        "columns": [
+          "Check",
+          "How to pass it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Aspect ratio",
+              "With no special instruction, export at A4 ratio with the ID card centered and margins all around. Where the original ratio is required, keep the card's own landscape ratio without stretching. Exporting at A4 with the card centered also leaves margin for the recipient's stamp or note; stretching a shot until the card fills the page is the fastest way to look like a doctored scan."
+            ]
+          },
+          {
+            "cells": [
+              "Both sides on one page",
+              "The common requirement is front on top and back below on the same page; some organizations want each side on its own page. Confirm which one they want before deciding to merge into one page or keep two. When both sides share one page, keep a clear gap between them so no character from one side touches the other — reviewers zoom in, and a merged page that reads as one card gets queried."
+            ]
+          },
+          {
+            "cells": [
+              "Orientation and sharpness",
+              "Text must sit straight, and the portrait, address and expiry date must be readable when zoomed on screen. Reshoot anything blurred, corner-cut or warped — do not count on export to fix it. Check the portrait photo and the smallest line on the card — the validity period — at 200% zoom; when those two pass, the rest of the card passes with them."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "use-the-tool",

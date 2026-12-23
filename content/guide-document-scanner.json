@@ -114,24 +114,39 @@
       "id": "who-fits",
       "title": "Which one fits which need",
       "body": "No app wins every scenario; choose by what you are scanning.",
-      "items": [
-        {
-          "title": "Just scans, no subscription",
-          "body": "For this need, Document Scanner is the pick: the trade-offs are an interface less polished than commercial apps, and no advanced features such as handwritten annotation or image-to-Word."
-        },
-        {
-          "title": "Scans that follow your devices",
-          "body": "Adobe Scan's 5GB of free cloud storage syncs scans between phone and computer; choose it if signing in with an Adobe account is acceptable."
-        },
-        {
-          "title": "Annotation, Word conversion, signing",
-          "body": "CamScanner's feature set is the most complete (handwritten annotation, image-to-Word and signing are all included), but advanced features require a subscription and free space is limited; if subscriptions matter to you, try it before deciding."
-        },
-        {
-          "title": "A tool in the browser, not an app",
-          "body": "This site's scanning tool does edge cropping, correction, enhancement and PDF assembly on a web page, with no sign-up; use it when an app cannot be installed or you would rather not install one."
-        }
-      ]
+      "table": {
+        "caption": "Pick by need",
+        "columns": [
+          "Need",
+          "How to decide"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Just scans, no subscription",
+              "For this need, Document Scanner is the pick: the trade-offs are an interface less polished than commercial apps, and no advanced features such as handwritten annotation or image-to-Word."
+            ]
+          },
+          {
+            "cells": [
+              "Scans that follow your devices",
+              "Adobe Scan's 5GB of free cloud storage syncs scans between phone and computer; choose it if signing in with an Adobe account is acceptable."
+            ]
+          },
+          {
+            "cells": [
+              "Annotation, Word conversion, signing",
+              "CamScanner's feature set is the most complete (handwritten annotation, image-to-Word and signing are all included), but advanced features require a subscription and free space is limited; if subscriptions matter to you, try it before deciding."
+            ]
+          },
+          {
+            "cells": [
+              "A tool in the browser, not an app",
+              "This site's scanning tool does edge cropping, correction, enhancement and PDF assembly on a web page, with no sign-up; use it when an app cannot be installed or you would rather not install one."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "closing",

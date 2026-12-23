@@ -119,49 +119,50 @@
       "id": "handwriting",
       "title": "How to get handwriting and pencil clear (contrast and light)",
       "body": "The quality of a handwritten homework scan is mostly decided at the shoot: enhancement can patch, not rescue. Two rules carry it — enough contrast, and light that does not fight the ink.",
-      "items": [
-        {
-          "title": "Light from the side",
-          "body": "A lamp straight overhead casts a hand shadow across the paper; move it to the side. While shooting, keep your own shadow off the page you are shooting."
-        },
-        {
-          "title": "Pencil needs contrast",
-          "body": "Auto enhancement raises contrast, but it cannot rescue strokes that were too light to begin with. Review before shooting: darken the key steps with pencil and reshoot, or rewrite them in a darker pen."
-        },
-        {
-          "title": "Lay the paper flat",
-          "body": "Shooting a curled notebook gives dark shadows and warped lines of text. Flatten it first and hold the page edge with your fingers — not on the writing."
-        },
-        {
-          "title": "A dark sheet underneath",
-          "body": "Homework paper is thin; the desk grain and the next page's writing show through. Put a dark sheet under the page: auto edge-cropping is more accurate and the back side stops interfering."
-        }
-      ],
       "image": {
         "src": "/images/homework-page.jpg",
         "alt": "A child lays a finished homework notebook flat on a wooden desk ready to photograph",
         "credit": "Yan Krukau via Pexels",
         "sourceUrl": "https://www.pexels.com/photo/a-kid-holding-a-notebook-on-a-wooden-desk-8617992/"
+      },
+      "table": {
+        "caption": "Rules for sharp handwriting",
+        "columns": [
+          "Rule",
+          "How to do it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Light from the side",
+              "A lamp straight overhead casts a hand shadow across the paper; move it to the side. While shooting, keep your own shadow off the page you are shooting."
+            ]
+          },
+          {
+            "cells": [
+              "Pencil needs contrast",
+              "Auto enhancement raises contrast, but it cannot rescue strokes that were too light to begin with. Review before shooting: darken the key steps with pencil and reshoot, or rewrite them in a darker pen."
+            ]
+          },
+          {
+            "cells": [
+              "Lay the paper flat",
+              "Shooting a curled notebook gives dark shadows and warped lines of text. Flatten it first and hold the page edge with your fingers — not on the writing."
+            ]
+          },
+          {
+            "cells": [
+              "A dark sheet underneath",
+              "Homework paper is thin; the desk grain and the next page's writing show through. Put a dark sheet under the page: auto edge-cropping is more accurate and the back side stops interfering."
+            ]
+          }
+        ]
       }
     },
     {
       "id": "merge-export",
       "title": "Merging homework pages into one PDF and checking the order",
       "body": "Merging many pages into one PDF is the core move: merge in shooting order, then check the page order once before exporting.",
-      "items": [
-        {
-          "title": "Our scanner tool",
-          "body": "Shoot homework page by page → auto-crop and enhance → merge into one PDF in order and export. Enhance each page in the tool on our home page, then merge them into one PDF on the image-to-PDF page — free, no watermark."
-        },
-        {
-          "title": "Check the order after merging",
-          "body": "Flip through once: the numbers run on and the content follows (page 3 continues page 2's problem). If a page is out of place, drag it back in the merge list before exporting."
-        },
-        {
-          "title": "Add a cover page",
-          "body": "Put class, name and date on the first page. When a teacher receives dozens of sets, the one with a cover is not mistaken for someone else's."
-        }
-      ],
       "table": {
         "caption": "From page-by-page photos to one PDF",
         "columns": [
@@ -190,13 +191,13 @@
           {
             "cells": [
               "Check",
-              "Flip through once: numbers run on, content follows; drag any misplaced page back"
+              "Flip through once: the numbers run on and the content follows (page 3 continues page 2's problem). If a page is out of place, drag it back in the merge list before exporting."
             ]
           },
           {
             "cells": [
               "Export",
-              "Export the PDF with a cover page showing class, name and date"
+              "Put class, name and date on the first page. When a teacher receives dozens of sets, the one with a cover is not mistaken for someone else's."
             ]
           }
         ]
@@ -211,24 +212,6 @@
       "id": "submit-format",
       "title": "Format and size rules when handing homework in",
       "body": "The last mile before handing in is where things break: wrong format, a file too large to send, a file name that matches no one. Run through these before you send. If your class collects work through Google Classroom, its own student help page covers handing in a file there: [Turn in an assignment](https://support.google.com/edu/classroom/answer/6020285?hl=en).",
-      "items": [
-        {
-          "title": "Format",
-          "body": "Multi-page homework goes as PDF: no reordering, no second compression by the platform; single-page homework can go as JPG. If the teacher or platform names a format, use theirs."
-        },
-        {
-          "title": "Size",
-          "body": "Chat apps, email and class groups all cap attachment size; a file of tens of megabytes will not go through. Check the size after export and, if it is over, re-export at lower clarity — legible writing beats a small file."
-        },
-        {
-          "title": "Naming",
-          "body": "Class plus name plus assignment, e.g. \"Class3-2 Li Ming - Math Week5.pdf\" — never the camera default like IMG_2043."
-        },
-        {
-          "title": "Self-check before sending",
-          "body": "Flip the PDF once on your phone: it opens, the page count is right, the writing is readable — then send."
-        }
-      ],
       "table": {
         "caption": "Four checks before sending",
         "columns": [
@@ -239,25 +222,25 @@
           {
             "cells": [
               "Format",
-              "Multi-page as PDF, single page can be JPG; if a format is named, use it"
+              "Multi-page homework goes as PDF: no reordering, no second compression by the platform; single-page homework can go as JPG. If the teacher or platform names a format, use theirs."
             ]
           },
           {
             "cells": [
               "Size",
-              "Over the attachment cap, re-export at lower clarity; legibility first"
+              "Chat apps, email and class groups all cap attachment size; a file of tens of megabytes will not go through. Check the size after export and, if it is over, re-export at lower clarity — legible writing beats a small file."
             ]
           },
           {
             "cells": [
               "Naming",
-              "Class + name + assignment, e.g. \"Class3-2 Li Ming - Math Week5.pdf\"; not IMG_2043"
+              "Class plus name plus assignment, e.g. \"Class3-2 Li Ming - Math Week5.pdf\" — never the camera default like IMG_2043."
             ]
           },
           {
             "cells": [
               "Before sending",
-              "Flip the PDF on your phone: opens, page count right, writing readable"
+              "Flip the PDF once on your phone: it opens, the page count is right, the writing is readable — then send."
             ]
           }
         ]

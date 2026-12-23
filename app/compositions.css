@@ -183,17 +183,14 @@
 }
 .section-inner > h2 {
   max-width: var(--measure);
-  margin-inline: auto;
 }
 .section-body {
   color: var(--muted);
   max-width: var(--measure);
-  margin-inline: auto;
 }
 .section-intro {
   color: var(--muted);
   max-width: var(--measure);
-  margin-inline: auto;
 }
 /* Page-level prose blocks share the one measure, centred in the container */
 .page-head,
@@ -951,7 +948,7 @@
   list-style: disc;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 16px;
   color: var(--muted);
   font-size: 16px;
 }

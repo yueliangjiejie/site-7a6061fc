@@ -121,7 +121,7 @@
     },
     {
       "question": "How do I put both sides into the same PDF?",
-      "answer": "In this tool every image becomes its own page: export the front and the back as two images, then merge them front-first on the image-to-PDF page into one two-page PDF. The tool cannot place both sides on one page by itself — if both sides must share one page, arrange and compose them onto a single page outside the tool first, then import that composed page and export it."
+      "answer": "Yes, as two pages — see \u201cFront and back: one image per page\u201d above for the steps. In short: the tool gives every image its own page, so export both sides and merge them front-first into one PDF; only a single shared page has to be composed outside the tool first."
     },
     {
       "question": "What should the file name be?",

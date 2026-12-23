@@ -34,48 +34,76 @@
       "id": "export-rules",
       "title": "Exporting: organize it the way finance can check",
       "body": "The export stage decides how usable the file is when finance gets it. Three things done well is enough.",
-      "items": [
-        {
-          "title": "Combine one reimbursement's invoices into a single PDF",
-          "body": "Gather every expense invoice scan into one PDF for reimbursement, ordered the way finance reads it: the expense form first, then the invoices in the same order as the amounts on the form. Given a dozen loose image files or one clearly named PDF, finance prefers the latter."
-        },
-        {
-          "title": "Use color for VAT invoices",
-          "body": "Submit both special and regular VAT invoices in color; the colors on the deduction copy are part of authenticity checks. Use black and white only if your organization explicitly allows it."
-        },
-        {
-          "title": "Name files so they match the form",
-          "body": "Put the month and the purpose in the file name, e.g. \"March travel invoices.pdf\", so the form, the amounts and the attachments line up at a glance."
-        }
-      ]
+      "table": {
+        "caption": "Export steps for a reimbursement batch",
+        "columns": [
+          "Step",
+          "What to do"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Combine one reimbursement's invoices into a single PDF",
+              "Gather every expense invoice scan into one PDF for reimbursement, ordered the way finance reads it: the expense form first, then the invoices in the same order as the amounts on the form. Given a dozen loose image files or one clearly named PDF, finance prefers the latter."
+            ]
+          },
+          {
+            "cells": [
+              "Use color for VAT invoices",
+              "Submit both special and regular VAT invoices in color; the colors on the deduction copy are part of authenticity checks. Use black and white only if your organization explicitly allows it."
+            ]
+          },
+          {
+            "cells": [
+              "Name files so they match the form",
+              "Put the month and the purpose in the file name, e.g. \"March travel invoices.pdf\", so the form, the amounts and the attachments line up at a glance."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "batch",
       "title": "Filing many at once: how batch scanning saves time",
       "body": "People who file expenses at month end often start at a dozen invoices. The tool on this site's homepage takes the whole batch in one pass:",
-      "items": [
-        {
-          "title": "One pass, one PDF",
-          "body": "Select all the invoice photos at once — auto-cropping corrects each one, a single enhancement pass is applied, then they merge into one export: one scanned PDF file to hand in, all processed in the browser with no sign-up."
-        },
-        {
-          "title": "Very large monthly volumes",
-          "body": "Local batch scanning on this site is free and runs in the browser, limited only by your device's memory. For very large monthly volumes, split the batch into several passes and export one PDF per pass."
-        },
-        {
-          "title": "Contracts travel with invoices",
-          "body": "They often go together at reimbursement time; see [how to scan a contract](/scan-guides/hetong/)."
-        },
-        {
-          "title": "Shooting on a phone",
-          "body": "The full shoot-and-merge workflow: [how to scan documents with your phone](/shouji-saomiao/)."
-        }
-      ],
       "image": {
         "src": "/images/invoice-paper.jpg",
         "alt": "Invoices and expense documents spread on a desk, ready to organize",
         "credit": "kaboompics via Pexels",
         "sourceUrl": "https://www.pexels.com/photo/receipts-and-documents-on-top-of-a-desk-7680681/"
+      },
+      "table": {
+        "caption": "Batch invoice scanning, step by step",
+        "columns": [
+          "Tip",
+          "How it works"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "One pass, one PDF",
+              "Select all the invoice photos at once — auto-cropping corrects each one, a single enhancement pass is applied, then they merge into one export: one scanned PDF file to hand in, all processed in the browser with no sign-up."
+            ]
+          },
+          {
+            "cells": [
+              "Very large monthly volumes",
+              "Local batch scanning on this site is free and runs in the browser, limited only by your device's memory. For very large monthly volumes, split the batch into several passes and export one PDF per pass."
+            ]
+          },
+          {
+            "cells": [
+              "Contracts travel with invoices",
+              "They often go together at reimbursement time; see [how to scan a contract](/scan-guides/hetong/)."
+            ]
+          },
+          {
+            "cells": [
+              "Shooting on a phone",
+              "The full shoot-and-merge workflow: [how to scan documents with your phone](/shouji-saomiao/)."
+            ]
+          }
+        ]
       }
     }
   ],

@@ -77,7 +77,13 @@ export default function AnalyticsTags() {
     }
 
     // Plausible: the src and domain come from the config, never written here.
+    // An https: src only — the try/catch skips a malformed or non-https URL.
     if (tags.plausible?.src) {
+      try {
+        if (new URL(tags.plausible.src).protocol !== "https:") return;
+      } catch {
+        return;
+      }
       const el = load(tags.plausible.src);
       if (el && tags.plausible.domain) {
         el.setAttribute("data-domain", tags.plausible.domain);

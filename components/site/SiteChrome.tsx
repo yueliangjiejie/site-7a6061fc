@@ -122,8 +122,17 @@ export function SiteHeader({
           {open ? s.menuClose : s.menuOpen}
         </button>
       </div>
-      {open ? (
-        <nav id="site-menu" ref={menuRef} className="site-menu" aria-label={s.menuNavAria}>
+      {/* Dot B: the controlled region exists in the initial HTML (the button's
+          aria-controls never points at a node that is not yet rendered). It is
+          closed with the native hidden attribute — display:none, so its links
+          are not tabbable — and shown again by removing it. */}
+        <nav
+          id="site-menu"
+          ref={menuRef}
+          className="site-menu"
+          aria-label={s.menuNavAria}
+          hidden={!open}
+        >
           {menuLinks.map((link) => {
             const href = link.href.length > 1 && !link.href.endsWith("/") ? `${link.href}/` : link.href;
             const isCurrent = current === href;
@@ -137,8 +146,7 @@ export function SiteHeader({
             {s.langLabel}
           </a>
         </nav>
-      ) : null}
-    </header>
+      </header>
     </>
   );
 }

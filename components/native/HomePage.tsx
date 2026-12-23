@@ -44,10 +44,11 @@ function CaseImage({ src, alt }: { src: string; alt: string }) {
   );
 }
 
-function Section({ s, language }: { s: PageSection; language?: string }) {
+function Section({ s, language, aliasId }: { s: PageSection; language?: string; aliasId?: string }) {
   return (
     <section id={s.id} className="section">
       <div className="container section-inner">
+        {aliasId && aliasId !== s.id ? <div id={aliasId} aria-hidden="true" /> : null}
         <h2>{s.title}</h2>
         {s.body ? <p className="section-body"><Rich text={s.body} /></p> : null}
         {s.table ? <CopyTable table={s.table} language={language} /> : null}
@@ -115,6 +116,10 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           {/* HeroTool order: the tool holds the first screen directly under the
              one-line headline; the pipeline hint and the lead sit below it,
              moved, not cut. */}
+          {/* In-page anchors: #start-now and #how-it-works land on the
+             actual scan tool and the actual explanation section (owner
+             orq_r1754yadug). Alias anchors carry no layout. */}
+          <div id="start-now" aria-hidden="true" />
           <div className="hero-tool" id="scan-tool">
             <ScanStudio language={config.language} />
           </div>
@@ -127,8 +132,13 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         </div>
       </div>
       <main id="main" className="after home">
-        {content.sections.map((s) => (
-          <Section key={s.id} s={s} language={config.language} />
+        {content.sections.map((s, i) => (
+          <Section
+            key={s.id}
+            s={s}
+            language={config.language}
+            aliasId={i === 0 ? "how-it-works" : undefined}
+          />
         ))}
         {content.faq && content.faq.length > 0 ? (
           <section id="faq" className="section">

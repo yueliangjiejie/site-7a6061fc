@@ -100,6 +100,11 @@
   border-bottom: 1px solid rgba(14, 107, 92, 0.16);
   padding: 8px 0;
 }
+/* The closed menu uses the native hidden attribute: no display of our own
+   may override it, or its links stay tabbable while invisible. */
+.site-menu[hidden] {
+  display: none;
+}
 .site-menu a {
   padding: 14px 24px;
   color: var(--text);
@@ -312,6 +317,34 @@
 }
 
 /* ---------- Buttons ---------- */
+/* CTA row: links of one group wrap naturally and share the flex line's
+   height (stretch), so a wrapped primary and a short secondary are equal
+   height with a real gap — never two bare inline anchors of 58/44px. */
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 12px;
+}
+.cta-row > .btn,
+.cta-row > .quiet-link-dark {
+  justify-content: center;
+  text-align: center;
+  flex: 1 1 auto;
+  /* Equal height even when the row wraps to two lines: the primary's own
+     min-height is 48px, so the secondary matches it. */
+  min-height: 48px;
+}
+/* Narrow screens: the two CTAs stack, so give the group one equal-height
+   grid — both buttons take the tallest button's height (≥44px tap target,
+   no clipped text at 320px), with the row's own 12px gap between them. */
+@media (max-width: 480px) {
+  .cta-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-auto-rows: 1fr;
+  }
+}
 .btn {
   display: inline-flex;
   align-items: center;
@@ -951,7 +984,7 @@
   list-style: disc;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
   color: var(--muted);
   font-size: 16px;
 }

@@ -52,10 +52,20 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
+  flex: 0 1 auto;
   color: var(--text);
   font-weight: 700;
   font-size: 17px;
   text-decoration: none;
+}
+/* The brand name never letter-wraps (overflow-wrap:anywhere must not give
+   it a one-character min-content width): when the header row is tight it
+   ellipsizes as one line instead (quality ruler text-squeezed, 390px). */
+.brand span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .brand img {
   border-radius: 8px;
@@ -113,6 +123,12 @@
 @media (max-width: 900px) {
   .menu-btn {
     display: inline-flex;
+  }
+  /* The phone menu (#site-menu) covers every page plus the language link, so
+     the inline nav steps out below the menu breakpoint and the brand keeps
+     its full name on one line (quality ruler text-squeezed, 390px). */
+  .nav-links {
+    display: none;
   }
 }
 

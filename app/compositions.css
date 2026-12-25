@@ -222,8 +222,6 @@
 .section-aside .step h3 {
   font-size: 16px;
 }
-/* The billing-portal line under the tier cards: the one place a subscriber
-   manages or cancels the plan (QA: checkout-manage). */
 /* Code-drawn network panel: the "nothing uploads" claim, shown, not told. */
 .netlog-figure {
   margin: 0 0 12px;
@@ -249,7 +247,9 @@
   color: var(--muted);
   margin: 6px 0 0;
 }
-
+/* The billing-portal line under the tier cards: the one place a subscriber
+   manages or cancels the plan (QA: checkout-manage). */
+.tier-portal {
   margin-top: 20px;
   text-align: center;
   font-size: 15px;

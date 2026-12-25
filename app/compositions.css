@@ -447,6 +447,11 @@
 .tool-result {
   margin-top: 16px;
 }
+/* 示例区里的可核对输出：示例按钮旁边一行自己的摘要（真实测量值，不触发下载）。 */
+.example-result {
+  flex: 1 1 100%;
+  margin-top: 0;
+}
 .scan-pages,
 .thumb-grid {
   display: flex;

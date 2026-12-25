@@ -71,6 +71,9 @@ export default function OcrCard({ language, heading }: { language: string; headi
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [dragOver, setDragOver] = useState(false);
+  // 示例的真实输出：示例图走完客户用的同一条识别管线后置真，示例区里
+  // 由此出现一行可核对的成品摘要（不计入任务统计）。
+  const [sampleRun, setSampleRun] = useState(false);
   const fileRef = useRef<File | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   // 首次交互前空闲时预取识别引擎（约 8 MB，同源托管），让首张小图的识别在秒级完成。
@@ -87,6 +90,9 @@ export default function OcrCard({ language, heading }: { language: string; headi
       const res = await fetch("/examples/doc.jpg");
       const blob = await res.blob();
       pick(new File([blob], "doc.jpg", { type: "image/jpeg" }));
+      // 示例的真实输出：示例图走客户用的同一条识别管线（不计入任务统计），
+      // 识别文本出现在右侧输出面板，示例区里另留一行可核对的摘要。
+      await run({ sample: true });
     } catch {
       /* 网络失败时访客仍可手动选文件 */
     }
@@ -109,6 +115,8 @@ export default function OcrCard({ language, heading }: { language: string; headi
     setError(null);
     setText("");
     setPhase("idle");
+    // 访客自己换图时清掉旧的示例摘要；示例加载本身随后会把示例输出置真。
+    setSampleRun(false);
     if (previewRef.current) URL.revokeObjectURL(previewRef.current);
     const url = URL.createObjectURL(file);
     previewRef.current = url;
@@ -117,7 +125,7 @@ export default function OcrCard({ language, heading }: { language: string; headi
     setChosen({ name: file.name, size: file.size });
   };
 
-  const run = async () => {
+  const run = async (opts?: { sample?: boolean }) => {
     const file = fileRef.current;
     if (!file || working) {
       if (!file) {
@@ -137,7 +145,8 @@ export default function OcrCard({ language, heading }: { language: string; headi
     setError(null);
     setPhase("working");
     setNote(t.ocrLoadingEngine);
-    track("task_start", { tool: "ocr-text", kind: "image" });
+    // 示例运行不进任务统计：示例演示与客户动作分开（示例区有独立标记）。
+    if (!opts?.sample) track("task_start", { tool: "ocr-text", kind: "image" });
     try {
       await getWorker();
       setNote(null);
@@ -145,7 +154,8 @@ export default function OcrCard({ language, heading }: { language: string; headi
       const pageText = await ocrCanvas(await imageCanvas(file));
       setText(pageText);
       setPhase("success");
-      track("task_complete", { tool: "ocr-text", pages: 1 });
+      if (opts?.sample) setSampleRun(true);
+      else track("task_complete", { tool: "ocr-text", pages: 1 });
     } catch {
       setError(t.ocrErrEngine);
       setPhase("error");
@@ -166,6 +176,7 @@ export default function OcrCard({ language, heading }: { language: string; headi
     setPhase("idle");
     setError(null);
     setNote(null);
+    setSampleRun(false);
   };
 
   const copy = async () => {
@@ -252,14 +263,19 @@ export default function OcrCard({ language, heading }: { language: string; headi
           className="btn btn-primary btn-lg"
           data-jtbd-action=""
           aria-disabled={working}
-          onClick={run}
+          onClick={() => run()}
         >
           {working ? t.ocrRecognizing : chosen ? t.ocrStartReady : t.ocrStartIdle}
         </button>
-        <div className="example-row">
-          <button type="button" className="btn btn-secondary btn-sm" data-shipsite-example="" onClick={loadExample}>
+        <div className="example-row" data-product-demo="public-sample">
+          <button type="button" className="btn btn-secondary btn-sm" data-shipsite-example="" data-demo-sample="" onClick={() => loadExample()}>
             {t.exampleLoad}
           </button>
+          {sampleRun ? (
+            <p className="tool-result example-result" data-demo-result="">
+              {t.ocrDone(text.length)}
+            </p>
+          ) : null}
           <p className="example-credit" data-shipsite-example-credit="">
             {t.creditPre}
             <a href="https://commons.wikimedia.org/wiki/Main_Page" target="_blank" rel="noreferrer">

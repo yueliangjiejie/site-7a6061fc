@@ -192,6 +192,65 @@
   color: var(--muted);
   max-width: var(--measure);
 }
+/* Prose beside a landing figure/table: a section body never sits alone in
+   an empty half of the container (desktop-column / column-void). */
+.section-split {
+  display: grid;
+  grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .section-split {
+    grid-template-columns: 1fr;
+  }
+}
+/* Code-drawn diagram figures: the pipeline that runs on the device, and the
+   key facts of the comparison, as things the eye can land on. */
+.flow-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.flow-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.flow-step {
+  background: var(--surface);
+  border: 1.5px solid var(--accent, #0e6b5c);
+  border-radius: var(--radius-ctl, 8px);
+  padding: 8px 12px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.flow-arrow {
+  color: var(--muted);
+  font-weight: 700;
+}
+.key-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.key-chips li {
+  background: var(--surface);
+  border: 1.5px solid var(--accent, #0e6b5c);
+  border-radius: var(--radius-ctl, 8px);
+  padding: 8px 12px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.flow-figure figcaption {
+  color: var(--muted);
+  font-size: 13px;
+}
 /* Page-level prose blocks share the one measure, centred in the container */
 .page-head,
 .lead,
@@ -522,6 +581,18 @@
   gap: 12px;
   align-items: center;
   margin-top: 12px;
+}
+/* The sample control is the panel's main job: big and obvious, built into
+   the panel (≥160px, full-height tap target), with the real output beside it. */
+.example-row > .btn {
+  min-width: 160px;
+  min-height: 44px;
+}
+.example-thumb {
+  width: 88px;
+  height: auto;
+  border-radius: 8px;
+  border: 1.5px solid var(--accent, #0e6b5c);
 }
 .example-credit {
   font-size: 12px;

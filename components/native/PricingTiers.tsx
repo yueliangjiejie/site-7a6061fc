@@ -3,8 +3,9 @@
 import { renderCopy } from "../site/copy";
 
 type TierView = { name: string; priceBig: string; unit: string; sub: string; body: string };
-type CheckoutCta = { label: string; plan: string };
 
+// Free-first launch: paid plans stay "Coming soon" — no checkout control,
+// no /api/pay link, from any caller. The owner's later change turns payments on.
 export default function PricingTiers({
   free,
   proMonthly,
@@ -12,8 +13,6 @@ export default function PricingTiers({
   comingSoonLabel,
   salesNote,
   freeCtaLabel,
-  checkoutCtaMonthly,
-  checkoutCtaYearly,
   monthlyLabel,
   yearlyLabel,
   recommendedLabel,
@@ -25,8 +24,6 @@ export default function PricingTiers({
   proMonthly: TierView;
   proYearly: TierView;
   comingSoonLabel: string;
-  checkoutCtaMonthly?: CheckoutCta;
-  checkoutCtaYearly?: CheckoutCta;
   salesNote: string;
   freeCtaLabel: string;
   monthlyLabel: string;
@@ -40,8 +37,8 @@ export default function PricingTiers({
   void yearlyLabel;
   void recommendedLabel;
 
-  const card = (view: TierView, featured: boolean, cta: CheckoutCta | undefined, offerTag: string) => (
-    <article className={`tier-card${featured ? " tier-featured" : ""}`} id={featured && cta?.plan === "pro" ? "tier-pro" : undefined}>
+  const card = (view: TierView, featured: boolean, offerTag: string) => (
+    <article className={`tier-card${featured ? " tier-featured" : ""}`} id={featured && offerTag === "pro-monthly" ? "tier-pro" : undefined}>
       <h2>{view.name}</h2>
       <p className="tier-price">
         <span className="price-big">{view.priceBig}</span>
@@ -50,31 +47,16 @@ export default function PricingTiers({
       <p className="tier-sub">{renderCopy(view.sub)}</p>
       <p className="tier-body">{renderCopy(view.body)}</p>
       {featured ? (
-        cta ? (
-          <a
-            className="btn btn-primary tier-cta"
-            href={`/api/pay/checkout?plan=${cta.plan}`}
-            data-shipsite-checkout
-            data-product={cta.plan}
-            data-shipsite-paywall
-            data-shipsite-cta
-            data-shipsite-moment="page"
-            data-shipsite-offer={offerTag}
-          >
-            {cta.label}
-          </a>
-        ) : (
-          <span
-            className="btn btn-secondary tier-cta"
-            aria-disabled="true"
-            data-shipsite-paywall
-            data-shipsite-cta
-            data-shipsite-moment="page"
-            data-shipsite-offer={offerTag}
-          >
-            {comingSoonLabel}
-          </span>
-        )
+        <span
+          className="btn btn-secondary tier-cta"
+          aria-disabled="true"
+          data-shipsite-paywall
+          data-shipsite-cta
+          data-shipsite-moment="page"
+          data-shipsite-offer={offerTag}
+        >
+          {comingSoonLabel}
+        </span>
       ) : (
         <a className="btn btn-primary tier-cta" href="/">
           {freeCtaLabel}
@@ -88,9 +70,9 @@ export default function PricingTiers({
       {sectionTitle ? <h2 className="tiers-heading">{sectionTitle}</h2> : null}
       {sectionBody ? <p className="tiers-body">{renderCopy(sectionBody)}</p> : null}
       <div className="tier-cards">
-        {card(free, false, undefined, "free")}
-        {card(proMonthly, true, checkoutCtaMonthly, "pro-monthly")}
-        {card(proYearly, true, checkoutCtaYearly, "pro-annual")}
+        {card(free, false, "free")}
+        {card(proMonthly, true, "pro-monthly")}
+        {card(proYearly, true, "pro-annual")}
       </div>
       {salesNote ? <p className="tier-cta-note">{salesNote}</p> : null}
     </div>

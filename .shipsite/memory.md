@@ -25,7 +25,7 @@ _(none yet)_
 - 2026-12-02 · 销售暂停期间 /pricing/ 的两个 Pro CTA 在 content/pricing.json 里不带 action/product（copy-freeze 里写的 action:"checkout"、product:"pro"/"pro-annual"、provider:"waffo" 是开卖后的形态）；开卖时按 copy-freeze 恢复这三个字段，同时把 lib/site-config.json 的 publicSale — why: free_first_entry_points 要求免费首发时页面上没有可购买的东西；CTA 的 label 与 href 仍是冻结稿原文，渲染结果不变（parts.tsx 本就会过滤 action==="checkout"），只是拿掉会触发检查的结账声明。 (from run_e7612d32-2a8)
 
 ## Open issues
-- 2026-12-22 · 平台QA语言校准（owner orq_r1n4cxxz1u）：英文默认路由以英文文本为目标、/zh/ 路由以中文文本为目标，语言匹配检查按路径区分目标语言；375px 宽的移动菜单要用实际点开/收起来核验链接可见性，不能只看初始折叠态。此项应修平台检测本身，不要向英文页面塞中文、也不要屏蔽/绕过该检查。 — why: Owner 记录的 QA 校准项：此前 56 条「中文策略错配」警告源于语言目标不按路由区分，375px 菜单检测未实际展开面板；照警告改内容会污染英文页面。 (from run_b0762194-b76)
+- 2026-12-25 · QA keeps finding: commerce:free-first-residue:/ — this site launches free first (sign-in and payments are not connected yet), but / still offers a Sign in control (data-shipsite-google-login ×1). Remove them from the pag — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_396cf356-92c-infra-qa)
 
 ## Lessons
 - 2026-12-22 · 平台QA校准（scanpdfonline.org）：语言目标检测按路径区分——英文默认路径用英文目标词，/zh/ 用中文；不得向英文标题写中文或屏蔽/降级检查。375px 移动导航验收以实际点开/收起菜单为准。 — why: 站长指示：QA校准应修平台检测逻辑，而不是改站点内容来迎合误报。 (from dijiang:turn_442c1792f83f4f9dae00)

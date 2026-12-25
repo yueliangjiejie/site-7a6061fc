@@ -115,6 +115,12 @@ export type UiStrings = {
   billingYearly: string;
   billedYearly: (usd: number) => string;
   salesPaused: string;
+  flowSteps: string[];
+  flowCaption: string;
+  keyChips: string[];
+  keyChipsCaption: string;
+  toPdfSteps: string[];
+  toPdfCaption: string;
   comingSoon: string;
   tierFreeSub: string;
   tierProSub: string;
@@ -294,6 +300,12 @@ const zh: UiStrings = {
   billingYearly: "年付",
   billedYearly: (usd) => `按年 ${usd.toFixed(2)} 计费`,
   salesPaused: "订阅入口暂未开放；价格与权益先放在这里，供你参考。",
+  flowSteps: ["载入", "裁边", "校正", "增强", "导出"],
+  flowCaption: "每一步都在你的设备上完成——从载入到导出，没有任何内容发往服务器。",
+  keyChips: ["无需安装", "不占存储空间", "文件不上传"],
+  keyChipsCaption: "浏览器方式的三件事：",
+  toPdfSteps: ["拍摄或选图", "裁边校正", "排列页面", "导出 PDF"],
+  toPdfCaption: "四步都在这一个页面里完成：",
   comingSoon: "即将上线",
   tierFreeSub: "无需注册",
   tierProSub: "随时取消",
@@ -475,6 +487,12 @@ const en: UiStrings = {
   billingYearly: "Yearly",
   billedYearly: (usd) => `Billed ${usd.toFixed(2)} yearly`,
   salesPaused: "Checkout is not open yet — prices and plans are listed for reference.",
+  flowSteps: ["Load", "Crop", "Correct", "Enhance", "Export"],
+  flowCaption: "Every step runs on your device — between load and export nothing is sent to a server.",
+  keyChips: ["Nothing to install", "No storage space", "Files never upload"],
+  keyChipsCaption: "What the browser does instead:",
+  toPdfSteps: ["Shoot or select", "Crop & correct", "Order pages", "Export PDF"],
+  toPdfCaption: "All four steps happen on this one page:",
   comingSoon: "Coming soon",
   tierFreeSub: "No sign-up needed",
   tierProSub: "Cancel anytime",

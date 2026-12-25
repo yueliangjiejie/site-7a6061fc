@@ -7,8 +7,8 @@ import { gzipSync } from "node:zlib";
 import path from "node:path";
 
 const CORE_VERSION = "7.0.0"; // pinned in package.json: tesseract.js-core
-const LANG_VERSION = "tessdata_fast @ 8a2ff682 (2024-04-16 snapshot)";
-const LANG_COMMIT = "8a2ff682";
+const LANG_VERSION = "tessdata_fast @ 4.1.0 (commit 65727574)";
+const LANG_COMMIT = "65727574dfcd264acbb0c3e07860e4e9e9b22185";
 const LANGS = [
   {
     lang: "chi_sim",

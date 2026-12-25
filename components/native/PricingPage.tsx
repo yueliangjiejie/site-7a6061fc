@@ -30,6 +30,9 @@ export default function PricingPage({
   const chrome = chromeConfigOf(config);
   const t = uiStringsFor(chrome.language);
   const zh = chrome.language.toLowerCase().startsWith("zh");
+  // Selling is on only when the owner's selling fields say so; the cards
+  // otherwise keep the honest "coming soon" state.
+  const sellingOn = Boolean(config.publicSalesAllowed && config.runtimeRequirements?.requiresBilling);
   const sentMark = zh ? "。" : ". ";
   const plans = content.sections.find((s) => s.id === "plans");
   const items = (plans?.items ?? []) as Item[];
@@ -94,11 +97,15 @@ export default function PricingPage({
                 body: t.yearlyProBody,
               }}
               comingSoonLabel={t.tierComingSoon}
-              salesNote={t.salesPaused}
+              salesNote={sellingOn ? "" : t.salesPaused}
               freeCtaLabel={content.ctas[0]?.label ?? t.freeCta}
               monthlyLabel={t.billingMonthly}
               yearlyLabel={t.billingYearly}
               recommendedLabel={t.recommended}
+              sellingOn={sellingOn}
+              buyMonthlyLabel={t.buyMonthly}
+              buyYearlyLabel={t.buyYearly}
+              portalLabel={zh ? "管理或取消订阅" : "Manage or cancel your plan"}
             />
           </div>
         </div>

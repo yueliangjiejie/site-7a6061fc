@@ -155,8 +155,8 @@ const expect = (cond, name, extra) => (cond ? ok(name) : fail(name, extra));
     r.status === 302 &&
       loc.startsWith("https://accounts.google.com") &&
       loc.includes(encodeURIComponent(`${ORIGIN}/api/test-billing/google/callback`)) &&
-      setCookie.includes("tb_state="),
-    "google/start 302 → accounts.google.com with callback redirect_uri + tb_state cookie",
+      setCookie.includes("tb_bp="),
+    "google/start 302 → accounts.google.com with callback redirect_uri + tb_bp proof cookie",
     `${r.status} ${loc.slice(0, 80)}`,
   );
 }

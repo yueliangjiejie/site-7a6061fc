@@ -7,6 +7,7 @@
 // renderer passes in (ChromeConfig.language), never the visitor's browser.
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { AccountArea, type AccountAreaLabels } from "../AccountArea";
 import type { ChromeConfig } from "./chrome-config";
 
 const CHROME_STRINGS = {
@@ -52,6 +53,16 @@ export function SiteHeader({
   const menuBtnRef = useRef<HTMLButtonElement | null>(null);
   const menuRef = useRef<HTMLElement | null>(null);
   const s = CHROME_STRINGS[config.language === "zh" ? "zh" : "en"];
+  const zhAccount = config.language === "zh";
+  const accountLabels: AccountAreaLabels = {
+    signIn: zhAccount ? "登录" : "Sign in",
+    comingSoon: zhAccount ? "登录暂未开放" : "Sign-in coming soon",
+    signOut: zhAccount ? "退出登录" : "Sign out",
+    manage: zhAccount ? "管理订阅" : "Manage subscription",
+    upgrade: zhAccount ? "升级" : "Upgrade",
+    account: zhAccount ? "账户" : "Account",
+    plan: (name: string) => (zhAccount ? `套餐：${name}` : `Plan: ${name}`),
+  };
 
   // Focus management: opening moves focus to the first menu link, Escape
   // closes and returns focus to the menu button, a route change closes it.
@@ -111,6 +122,7 @@ export function SiteHeader({
             {s.langLabel}
           </a>
         </nav>
+        <AccountArea labels={accountLabels} />
         <button
           type="button"
           ref={menuBtnRef}
@@ -136,6 +148,7 @@ export function SiteHeader({
           <a className="lang-link" href={s.langHref} onClick={() => setOpen(false)}>
             {s.langLabel}
           </a>
+          <AccountArea layout="list" labels={accountLabels} />
         </nav>
       ) : null}
     </header>

@@ -1127,7 +1127,7 @@ async function payWebhook(request, env) {
   //      state and never changes entitlements across orders.
   // With the sales switch off, no LIVE checkout session is created and no
   // entitlement is granted.
-  if (environmentFor(env) === "test") return json({ error: "use_test_webhook" }, 404);
+  if (environmentFor(env) === "test") return payWebhookTest(request, env);
   const pay = await payClient(env);
   if (!pay) return json({ error: "payment_not_connected" }, 503);
   if (pay.mode !== "prod") return json({ error: "not_found" }, 404);
@@ -2462,7 +2462,6 @@ export async function handleApi(request, env) {
     if (path === "/api/auth/google/callback") return await authCallback(request, env);
     if (path === "/api/auth/me") return await authMe(request, env);
     if (path === "/api/auth/logout" && method === "POST") return await authLogout(request, env);
-    if (path === "/api/pay/waffo-reconcile" && method === "POST") return await reconcileLiveWaffoCatalog(request, env);
     if (path === "/api/pay/status") return await payStatusReport(env);
     if (path === "/api/pay/checkout") return await payCheckout(request, env);
     if (path === "/api/pay/return") return await payReturn(request, env);
@@ -2513,79 +2512,3 @@ async function payStatusReport(env) {
   return json(body, 200);
 }
 
-async function reconcileLiveWaffoCatalog(request, env) {
-  if (!request.headers.get("x-shipsite-probe")) return json({ error: "not_found" }, 404);
-  if (environmentFor(env) !== "prod") return json({ error: "prod_only" }, 403);
-  const pay = await payClient(env);
-  if (!pay) return json({ error: "payment_not_connected" }, 503);
-  const storeId = String(env.WAFFO_STORE_ID || "");
-  const projectId = String(env.SHIPSITE_PROJECT_ID || "");
-  if (!storeId || !projectId) return json({ error: "store_or_project_missing" }, 500);
-  const STORE_Q = "query($id: String!) { store(id: $id) { id status website slug prodEnabled storeWebhooks { url testMode } subscriptionProducts { id status metadata billingPeriod prices { currency priceInfo { amount } } } } }";
-  const readStore = async () => {
-    const r = await pay.client.graphql.query({ query: STORE_Q, variables: { id: storeId } });
-    if (r.errors && r.errors.length) return { error: r.errors.slice(0, 2).map(e => String((e && e.message) || e).slice(0, 160)) };
-    return { store: r.data && r.data.store };
-  };
-  const metaObj = (m) => {
-    if (typeof m === "string") { try { const v = JSON.parse(m); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch { return {}; } }
-    return m && typeof m === "object" && !Array.isArray(m) ? m : {};
-  };
-  const first = await readStore();
-  if (first.error || !first.store) return json({ ok: false, error: first.error || "store_unread" }, 200);
-  const siteOrigin = first.store.website ? (() => { try { return new URL(first.store.website).origin; } catch { return null; } })() : null;
-  if (first.store.id !== storeId || first.store.status !== "active" || first.store.prodEnabled !== true || !siteOrigin || siteOrigin !== new URL(request.url).origin) {
-    return json({ ok: false, error: "store_admission_mismatch", status: first.store.status, prodEnabled: first.store.prodEnabled, website: first.store.website }, 200);
-  }
-  const targets = [
-    { tier: "pro", id: String(env.WAFFO_PRICE_PRO || ""), amount: 3.99, period: "monthly" },
-    { tier: "pro-annual", id: String(env.WAFFO_PRICE_PRO_ANNUAL || ""), amount: 39.99, period: "yearly" },
-  ];
-  const steps = [];
-  let ok = true;
-  for (const t of targets) {
-    const cur = (await readStore()).store?.subscriptionProducts?.find(p => p.id === t.id);
-    if (!cur) { ok = false; steps.push({ tier: t.tier, result: "missing_in_store" }); continue; }
-    const usd = (cur.prices || []).filter(p => p.currency === "USD");
-    const amount = usd.length === 1 ? Number(usd[0].priceInfo?.amount) : NaN;
-    const m = metaObj(cur.metadata);
-    if (amount !== t.amount || cur.billingPeriod !== t.period) {
-      ok = false; steps.push({ tier: t.tier, result: "terms_mismatch", amount, period: cur.billingPeriod }); continue;
-    }
-    if (m.shipsite_project_id && m.shipsite_project_id !== projectId) {
-      ok = false; steps.push({ tier: t.tier, result: "foreign_project_metadata" }); continue;
-    }
-    if (m.shipsite_project_id !== projectId || m.shipsite_tier_id !== t.tier) {
-      try {
-        await pay.client.subscriptionProducts.update({ id: t.id, metadata: { ...m, shipsite_project_id: projectId, shipsite_tier_id: t.tier } });
-      } catch (e) { ok = false; steps.push({ tier: t.tier, result: "update_error", detail: String(e?.message || e).slice(0, 160) }); continue; }
-    }
-    let after = (await readStore()).store?.subscriptionProducts?.find(p => p.id === t.id);
-    if (after && after.status !== "active") {
-      try {
-        await pay.client.subscriptionProducts.updateStatus({ id: t.id, status: "active" });
-      } catch (e) { steps.push({ tier: t.tier, note: "activate_error:" + String(e?.message || e).slice(0, 100) }); }
-      after = (await readStore()).store?.subscriptionProducts?.find(p => p.id === t.id);
-    }
-    const am = metaObj(after?.metadata);
-    const good = after && after.status === "active" && am.shipsite_project_id === projectId && am.shipsite_tier_id === t.tier;
-    if (!good) ok = false;
-    steps.push({ tier: t.tier, id: t.id, verified: Boolean(good), status: after?.status, metadata: am });
-  }
-  const hookUrl = siteOrigin + "/api/pay/webhook";
-  let hooksNow = (await readStore()).store?.storeWebhooks || [];
-  let liveMatch = hooksNow.filter(h => h.testMode === false && h.url === hookUrl);
-  if (liveMatch.length === 0) {
-    const events = ["order.completed", "subscription.activated", "subscription.payment_succeeded", "subscription.renewed", "subscription.canceling", "subscription.uncanceled", "subscription.canceled", "subscription.past_due", "subscription.recovered", "refund.succeeded"];
-    try {
-      await pay.client.webhooks.add({ storeId, channel: "http", url: hookUrl, events, testMode: false });
-    } catch (e) {
-      ok = false;
-      steps.push({ webhook: "add_error", detail: String(e?.message || e).slice(0, 160) });
-    }
-    hooksNow = (await readStore()).store?.storeWebhooks || [];
-    liveMatch = hooksNow.filter(h => h.testMode === false && h.url === hookUrl);
-  }
-  if (liveMatch.length !== 1) ok = false;
-  return json({ ok, steps, liveWebhookCount: liveMatch.length, liveWebhookUrl: hookUrl, totalLiveHooks: hooksNow.filter(h => h.testMode === false).length }, 200);
-}

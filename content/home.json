@@ -26,16 +26,39 @@
   ],
   "sections": [
     {
-      "id": "how-to-scan-pdf",
+      "id": "how-it-works",
       "title": "How to scan a document into a PDF",
       "body": "Open this page on your phone or computer, photograph the document or pick photos you already have — no sign-in, nothing to install, and because every step runs in your browser, the images are never uploaded while you scan.",
       "table": {
-        "columns": ["Step", "What happens"],
+        "columns": [
+          "Step",
+          "What happens"
+        ],
         "rows": [
-          { "cells": ["Shoot or upload", "Open your phone camera and shoot directly, or pick existing photos from your gallery or computer; add several pages in one go."] },
-          { "cells": ["Edges found automatically", "The tool detects the paper's outline and keeps your hand, the desk and the shadows out of the frame; adjust the edges by hand if the detection misses."] },
-          { "cells": ["Perspective corrected", "A page shot at an angle is pulled back to face you; the four corners can be dragged for fine tuning, so the text no longer looks skewed."] },
-          { "cells": ["Enhanced and exported", "Enhancement whitens the background and deepens the text, then you save a watermark-free multi-page PDF or a single-page JPG straight to your device."] }
+          {
+            "cells": [
+              "Shoot or upload",
+              "Open your phone camera and shoot directly, or pick existing photos from your gallery or computer; add several pages in one go."
+            ]
+          },
+          {
+            "cells": [
+              "Edges found automatically",
+              "The tool detects the paper's outline and keeps your hand, the desk and the shadows out of the frame; adjust the edges by hand if the detection misses."
+            ]
+          },
+          {
+            "cells": [
+              "Perspective corrected",
+              "A page shot at an angle is pulled back to face you; the four corners can be dragged for fine tuning, so the text no longer looks skewed."
+            ]
+          },
+          {
+            "cells": [
+              "Enhanced and exported",
+              "Enhancement whitens the background and deepens the text, then you save a watermark-free multi-page PDF or a single-page JPG straight to your device."
+            ]
+          }
         ]
       }
     },
@@ -45,12 +68,40 @@
       "body": "Press \"Try a sample\" in the tool above: it loads a public-domain sample page — a scan of the United States Declaration of Independence — and runs it through exactly the four steps in the table above, ending in a PDF saved to your device. What each step does, and what you can check while it runs:",
       "table": {
         "caption": "The sample run, step by step",
-        "columns": ["Step", "What happens", "What you can check"],
+        "columns": [
+          "Step",
+          "What happens",
+          "What you can check"
+        ],
         "rows": [
-          { "cells": ["Try a sample", "The public-domain Declaration of Independence page loads into the tool", "One static download of the sample image itself appears in the Network tab"] },
-          { "cells": ["Auto-crop and straighten", "Edge detection and perspective correction run inside the browser", "No upload request appears"] },
-          { "cells": ["Enhance", "Contrast and sharpness are raised on your device", "No upload request appears"] },
-          { "cells": ["Export", "A PDF or JPG is written to your device", "The file opens clean — no logo, stamp or banner anywhere"] }
+          {
+            "cells": [
+              "Try a sample",
+              "The public-domain Declaration of Independence page loads into the tool",
+              "One static download of the sample image itself appears in the Network tab"
+            ]
+          },
+          {
+            "cells": [
+              "Auto-crop and straighten",
+              "Edge detection and perspective correction run inside the browser",
+              "No upload request appears"
+            ]
+          },
+          {
+            "cells": [
+              "Enhance",
+              "Contrast and sharpness are raised on your device",
+              "No upload request appears"
+            ]
+          },
+          {
+            "cells": [
+              "Export",
+              "A PDF or JPG is written to your device",
+              "The file opens clean — no logo, stamp or banner anywhere"
+            ]
+          }
         ]
       },
       "items": [
@@ -68,24 +119,38 @@
       "id": "local-processing",
       "title": "Local processing — your files never leave the browser",
       "body": "All of the image processing happens on your own device. Four differences that matter:",
-      "items": [
-        {
-          "title": "Nothing uploads",
-          "body": "Edge detection, correction, enhancement and export all run inside the browser. From the moment an image enters the page to the exported file, it never passes through a server — the mechanics are browser standards: files are read with the [File API](https://developer.mozilla.org/en-US/docs/Web/API/File_API/Using_files_from_web_applications) and exports are written from a canvas with [toBlob](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob), both documented on MDN."
-        },
-        {
-          "title": "No sign-up",
-          "body": "No account, no login, no use counter — open the page and start."
-        },
-        {
-          "title": "No app to install",
-          "body": "Phone scanning needs no download or installation, takes no storage space, and is gone when you close the tab."
-        },
-        {
-          "title": "Text recognition",
-          "body": "Simplified Chinese and English text can be recognised on your device too, with the result returned next to the page image, ready to copy and edit. Higher-accuracy cloud recognition is part of the [Pro plan](/pricing/) — that is the only tier that sends files to a server."
-        }
-      ]
+      "table": {
+        "columns": [
+          "Difference",
+          "What it means"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Nothing uploads",
+              "Edge detection, correction, enhancement and export all run inside the browser. From the moment an image enters the page to the exported file, it never passes through a server — the mechanics are browser standards: files are read with the [File API](https://developer.mozilla.org/en-US/docs/Web/API/File_API/Using_files_from_web_applications) and exports are written from a canvas with [toBlob](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob), both documented on MDN."
+            ]
+          },
+          {
+            "cells": [
+              "No sign-up",
+              "No account, no login, no use counter — open the page and start."
+            ]
+          },
+          {
+            "cells": [
+              "No app to install",
+              "Phone scanning needs no download or installation, takes no storage space, and is gone when you close the tab."
+            ]
+          },
+          {
+            "cells": [
+              "Text recognition",
+              "Simplified Chinese and English text can be recognised on your device too, with the result returned next to the page image, ready to copy and edit. Higher-accuracy cloud recognition is part of the [Pro plan](/pricing/) — that is the only tier that sends files to a server."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "use-cases",
@@ -115,10 +180,23 @@
       "title": "Go further",
       "body": "Need text out of a scan, or a plain image-to-PDF merge without the scan cleanup? Both tools run in the browser too.",
       "table": {
-        "columns": ["Need", "Tool"],
+        "columns": [
+          "Need",
+          "Tool"
+        ],
         "rows": [
-          { "cells": ["Recognise text in scanned pages and export it alongside the PDF. Basic recognition runs locally.", "[OCR tool](/ocr/)"] },
-          { "cells": ["Photos that only need combining, with no crop or enhancement.", "[Image-to-PDF converter](/image-to-pdf/)"] }
+          {
+            "cells": [
+              "Recognise text in scanned pages and export it alongside the PDF. Basic recognition runs locally.",
+              "[OCR tool](/ocr/)"
+            ]
+          },
+          {
+            "cells": [
+              "Photos that only need combining, with no crop or enhancement.",
+              "[Image-to-PDF converter](/image-to-pdf/)"
+            ]
+          }
         ]
       }
     },

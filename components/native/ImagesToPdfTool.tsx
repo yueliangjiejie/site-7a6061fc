@@ -143,7 +143,7 @@ export default function ImagesToPdfTool({ language }: { language: string }) {
   const loadExample = async () => {
     try {
       const files = await Promise.all(
-        ["/examples/pic1.jpg", "/examples/pic2.jpg"].map(async (p, i) => {
+        ["/examples/doc.jpg", "/examples/portrait.jpg"].map(async (p, i) => {
           const res = await fetch(p);
           const blob = await res.blob();
           return new File([blob], `sample-${i + 1}.jpg`, { type: "image/jpeg" });
@@ -329,11 +329,12 @@ export default function ImagesToPdfTool({ language }: { language: string }) {
           <button type="button" className="btn btn-secondary btn-sm" data-shipsite-example="" data-demo-sample="" onClick={loadExample}>
             {t.exampleLoad}
           </button>
-          {sampleResult ? (
-            <p className="tool-result example-result" data-demo-result="">
-              {[t.pagesReady(sampleResult.pages), `A4 ${sampleResult.oriLabel}`, `${t.margin} ${sampleResult.margin}mm`, t.sizeNote(sampleResult.kb)].join(" · ")}
-            </p>
-          ) : null}
+          {/* 示例输出始终可见：运行前是说明，运行后是真实测量值。 */}
+          <p className="tool-result example-result" data-demo-result="">
+            {sampleResult
+              ? [t.pagesReady(sampleResult.pages), `A4 ${sampleResult.oriLabel}`, `${t.margin} ${sampleResult.margin}mm`, t.sizeNote(sampleResult.kb)].join(" · ")
+              : t.exampleHint}
+          </p>
           <p className="example-credit" data-shipsite-example-credit="">
             {t.itpCreditPre}
             <a href="https://commons.wikimedia.org/" target="_blank" rel="noreferrer">

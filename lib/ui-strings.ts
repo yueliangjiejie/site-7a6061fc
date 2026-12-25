@@ -145,6 +145,7 @@ export type UiStrings = {
   waitOfferLine: string;
   waitOfferLink: string;
   exampleLoad: string;
+  exampleHint: string;
   creditPre: string;
   itpCreditPre: string;
   creditLink: string;
@@ -323,6 +324,7 @@ const zh: UiStrings = {
   waitOfferLine: "处理进行中，请稍候。等待时也可以了解：专业版每月 300 页云端高精度英文识别，票据与合同逐字转写。",
   waitOfferLink: "升级专业版 — $3.99/月",
   exampleLoad: "试试示例",
+  exampleHint: "运行示例后，这里会显示实际测得的输出。",
   creditPre: "示例图片：《独立宣言》扫描件与林肯像，来自 ",
   itpCreditPre: "示例图片来自 ",
   creditLink: "Wikimedia Commons",
@@ -505,6 +507,7 @@ const en: UiStrings = {
   waitOfferLine: "Still processing — one moment. While you wait: Pro adds 300 pages/month of high-accuracy English cloud OCR, with verbatim transcription of receipts and contracts.",
   waitOfferLink: "Upgrade to Pro — $3.99/month",
   exampleLoad: "Try a sample",
+  exampleHint: "Run the sample — the measured result appears here.",
   creditPre: "Sample images: a scan of the Declaration of Independence and a Lincoln portrait, from ",
   itpCreditPre: "Sample images from ",
   creditLink: "Wikimedia Commons",

@@ -735,29 +735,27 @@ export default function ScanStudio({ language }: { language: string }) {
             ) : null}
           </div>
 
+          {/* 客户实际操作（选图/导出）与示例演示分开：未选图时导出按钮保持可点，
+              点了给出 errNoPages 提示（验收样例 no-file-error 正是点它得到错误提示），
+              不静默失败；只突出「选择图片」这个入口。 */}
+          {pages.length === 0 && scanPhase !== "working" ? (
+            <div className="tool-actions">
+              <button type="button" className="btn btn-primary btn-lg" data-jtbd-action="" onClick={compose}>
+                {t.composeReady}
+              </button>
+            </div>
+          ) : null}
           {(pages.length === 0 && scanPhase !== "working") || sampleResult ? (
             <div className="example-row" data-product-demo="public-sample">
               <button type="button" className="btn btn-secondary btn-sm" data-shipsite-example="" data-demo-sample="" onClick={loadExample}>
                 {t.exampleLoad}
               </button>
-              {/* 未选图时导出按钮保持可点：点了给出 errNoPages 提示（验收样例
-                  no-file-error 正是点它得到错误提示），不静默失败；
-                  只突出「选择图片」这个入口。 */}
-              {pages.length === 0 ? (
-                <button
-                  type="button"
-                  className="btn btn-primary example-cta"
-                  data-jtbd-action=""
-                  onClick={compose}
-                >
-                  {t.composeReady}
-                </button>
-              ) : null}
-              {sampleResult ? (
-                <p className="tool-result example-result" data-demo-result="">
-                  {[t.pagesReady(sampleResult.pages), `A4 ${sampleResult.oriLabel}`, `${t.margin} ${sampleResult.margin}mm`, t.sizeNote(sampleResult.kb)].join(" · ")}
-                </p>
-              ) : null}
+              {/* 示例输出始终可见：运行前是说明，运行后是真实测量值。 */}
+              <p className="tool-result example-result" data-demo-result="">
+                {sampleResult
+                  ? [t.pagesReady(sampleResult.pages), `A4 ${sampleResult.oriLabel}`, `${t.margin} ${sampleResult.margin}mm`, t.sizeNote(sampleResult.kb)].join(" · ")
+                  : t.exampleHint}
+              </p>
               {usedSample ? (
                 <p className="example-credit" data-shipsite-example-credit="">
                   {t.creditPre}

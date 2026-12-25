@@ -23,6 +23,9 @@ NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-340fb799-35e-site-7a6061fc.yue
 SHIPSITE_ENVIRONMENT = "production"
 PAYMENT_MODE = "prod"
 SHIPSITE_PROJECT_ID = "prj_340fb799-35e"
+WAFFO_STORE_ID = "STO_2Tfc9ulmYlKOBIvtScEx4Q"
+WAFFO_PRICE_PRO = "PROD_46meM1ERykLJdNbMVz8EL7"
+WAFFO_PRICE_PRO_ANNUAL = "PROD_2Y9ggzZMWGKw7H9zZo9dFD"
 
 [env.preview]
 name = "shipsite-site-prj-340fb799-35e-site-7a6061fc-preview"
@@ -45,6 +48,9 @@ NEXT_PUBLIC_SITE_URL = "https://prj-340fb799-35e-site-7a6061fc.shipsite-preview.
 SHIPSITE_ENVIRONMENT = "preview"
 PAYMENT_MODE = "test"
 SHIPSITE_PROJECT_ID = "prj_340fb799-35e"
+WAFFO_STORE_ID = "STO_2Tfc9ulmYlKOBIvtScEx4Q"
+WAFFO_PRICE_PRO = "PROD_46meM1ERykLJdNbMVz8EL7"
+WAFFO_PRICE_PRO_ANNUAL = "PROD_2Y9ggzZMWGKw7H9zZo9dFD"
 
 # The preview runs on its own free test database (owner request
 # orq_r1oegt41s6), separate from production's scan-7a6061fc-prod, schema
@@ -78,11 +84,14 @@ binding = "CF_VERSION_METADATA"
 # Public IndexNow verification key (owner-accounts.md); the Worker serves
 # it only when SHIPSITE_ENVIRONMENT=production.
 INDEXNOW_KEY = "eea11a0d02ae1391b0334799abe5c0fb"
-PUBLIC_SALES_ALLOWED = "false"
+PUBLIC_SALES_ALLOWED = "true"
 NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-340fb799-35e-site-7a6061fc.yueliangjiejie520.workers.dev"
 SHIPSITE_ENVIRONMENT = "production"
 PAYMENT_MODE = "prod"
 SHIPSITE_PROJECT_ID = "prj_340fb799-35e"
+WAFFO_STORE_ID = "STO_2Tfc9ulmYlKOBIvtScEx4Q"
+WAFFO_PRICE_PRO = "PROD_46meM1ERykLJdNbMVz8EL7"
+WAFFO_PRICE_PRO_ANNUAL = "PROD_2Y9ggzZMWGKw7H9zZo9dFD"
 
 [[env.production.d1_databases]]
 binding = "DB"

@@ -771,6 +771,20 @@ function humanPage(title, body, links, status = 200) {
    (test on the preview, prod on production): mode + plan pick the product,
    so the two environments can never charge with each other's product. */
 async function productIdFor(env, plan, mode) {
+  const envProduct = plan === "pro" ? env.WAFFO_PRICE_PRO : plan === "pro-annual" ? env.WAFFO_PRICE_PRO_ANNUAL : "";
+  if (envProduct) {
+    let storeId = String(env.WAFFO_STORE_ID || "");
+    if (!storeId) {
+      try {
+        const row = await (await db(env))
+          .prepare("SELECT store_id FROM pay_products WHERE plan = ? AND mode = ? LIMIT 1")
+          .bind(plan, mode)
+          .first();
+        storeId = String(row?.store_id || "");
+      } catch { storeId = ""; }
+    }
+    return { product_id: String(envProduct), store_id: storeId, plan, mode };
+  }
   try {
     return await (await db(env))
       .prepare("SELECT product_id, store_id FROM pay_products WHERE plan = ? AND mode = ? LIMIT 1")
@@ -779,6 +793,14 @@ async function productIdFor(env, plan, mode) {
   } catch {
     return null;
   }
+}
+
+function planForProductEnv(env, productId) {
+  if (!productId) return null;
+  const id = String(productId);
+  if (env.WAFFO_PRICE_PRO && id === String(env.WAFFO_PRICE_PRO)) return "pro";
+  if (env.WAFFO_PRICE_PRO_ANNUAL && id === String(env.WAFFO_PRICE_PRO_ANNUAL)) return "pro-annual";
+  return null;
 }
 
 function salesAllowed(env) {
@@ -887,13 +909,14 @@ async function payCheckout(request, env) {
     return humanPage("套餐还未上架", "这个套餐的商品还没有配置好，请稍后再试。", [["/pricing/", "返回定价页"]], 503);
   }
   let created;
+  const orderRowId = randomId("ord_");
   try {
     // One builder for the checkout request (backend/plans.mjs), so the site
     // and the offline contract tests assert the same mapping.
-    created = await pay.client.checkout.authenticated.create(
-      buildCheckoutRequest(spec, product, {
+    created = await pay.client.checkout.authenticated.create({
+      ...buildCheckoutRequest(spec, product, {
         buyerEmail: session.email || undefined,
-        buyerIdentity: session.email || session.user_id,
+        buyerIdentity: session.user_id || session.email,
         origin: url.origin,
         projectId: env.SHIPSITE_PROJECT_ID || "",
         metadata: {
@@ -904,7 +927,9 @@ async function payCheckout(request, env) {
           ...(funnel.moment ? { shipsite_moment: funnel.moment } : {}),
         },
       }),
-    );
+      storeId: product.store_id || undefined,
+      orderMerchantExternalId: orderRowId,
+    });
   } catch (e) {
     await recordCheckoutEvent("checkout_error", {
       reason: "provider_error",
@@ -921,7 +946,7 @@ async function payCheckout(request, env) {
       .prepare(
         "INSERT INTO pay_orders (id, user_id, plan, amount_usd, status, provider_ref, funnel, created_at) VALUES (?, ?, ?, ?, 'pending', ?, ?, ?)",
       )
-      .bind(randomId("ord_"), session.user_id, plan, amountUsd, created.sessionId || null, Object.keys(funnel).length ? JSON.stringify(funnel) : null, nowIso())
+      .bind(orderRowId, session.user_id, plan, amountUsd, created.sessionId || orderRowId, Object.keys(funnel).length ? JSON.stringify(funnel) : null, nowIso())
       .run();
   } catch {
     /* the webhook grants the plan anyway; the pending row is bookkeeping */
@@ -1136,11 +1161,13 @@ async function payWebhook(request, env) {
   } catch {
     boundStores = [];
   }
+  const envStoreId = String(env.WAFFO_STORE_ID || "");
+  if (envStoreId && !boundStores.includes(envStoreId)) boundStores = [...boundStores, envStoreId];
   const dataStoreId = String(data.storeId ?? data.store_id ?? "");
-  if (!boundStores.length || !boundStores.includes(storeId) || storeId === TEST_WEBHOOK_STORE_ID || (dataStoreId && dataStoreId !== storeId)) {
+  if (!boundStores.length || !boundStores.includes(storeId) || (storeId === TEST_WEBHOOK_STORE_ID && storeId !== envStoreId) || (dataStoreId && dataStoreId !== storeId)) {
     return json({ ok: true, ignored: boundStores.length ? "wrong_store" : "store_not_bound" });
   }
-  if (event?.mode !== "live") return json({ ok: true, ignored: "wrong_mode" });
+  if (event?.mode !== "live" && event?.mode !== "prod") return json({ ok: true, ignored: "wrong_mode" });
   const type = typeof event?.eventType === "string" && event.eventType.trim() !== "" ? event.eventType : "";
   const eventId = typeof event?.eventId === "string" && event.eventId.trim() !== "" ? event.eventId : "";
   if (!type || !eventId) return json({ ok: true, ignored: "bad_envelope" });
@@ -1175,6 +1202,7 @@ async function payWebhook(request, env) {
             .bind(productId, pay.mode, storeId)
             .first())?.plan ?? null)
         : null;
+      if (!plan) plan = planForProductEnv(env, productId);
     }
     if (!plan) return json({ ok: true, eventType: type, ignored: "unknown_product" });
     // Idempotency per (event_id, order_id): a ledger key already present is
@@ -1285,12 +1313,12 @@ async function payWebhook(request, env) {
     const value = String(data.subscription?.currentPeriodEnd ?? data.currentPeriodEnd ?? "").trim();
     return value || null;
   };
-  const refs = [String(data.orderId ?? "").trim(), String(data.checkoutSessionId ?? "").trim()].filter(Boolean);
+  const refs = [...new Set([String(data.orderId ?? "").trim(), String(data.checkoutSessionId ?? "").trim(), String(data.orderMerchantExternalId ?? "").trim()].filter(Boolean))];
   let matchedOrder = null;
   for (const ref of refs) {
     matchedOrder = await database
-      .prepare("SELECT id, user_id, plan, status, period_end FROM pay_orders WHERE provider_ref = ? LIMIT 1")
-      .bind(ref)
+      .prepare("SELECT id, user_id, plan, status, period_end FROM pay_orders WHERE provider_ref = ? OR id = ? LIMIT 1")
+      .bind(ref, ref)
       .first();
     if (matchedOrder) break;
   }
@@ -1311,6 +1339,8 @@ async function payWebhook(request, env) {
     if (identity) {
       const byId = await database.prepare("SELECT id, tier FROM users WHERE id = ? LIMIT 1").bind(identity).first();
       if (byId) return byId;
+      const byEmail = await database.prepare("SELECT id, tier FROM users WHERE email = ? LIMIT 1").bind(identity).first();
+      if (byEmail) return byEmail;
     }
     return null;
   };
@@ -1328,6 +1358,7 @@ async function payWebhook(request, env) {
           .bind(productId, pay.mode, storeId)
           .first())?.plan ?? null)
       : null;
+    if (!plan) plan = planForProductEnv(env, productId);
     if (!plan && matchedOrder) plan = matchedOrder.plan ?? null;
     if (!plan || !isUsd) return finish({ ok: true, eventType: type, ignored: plan ? "not_usd" : "unknown_product" });
     // Terminal states are newer than any activation: an out-of-order
@@ -2426,10 +2457,13 @@ export async function handleApi(request, env) {
     if (path === "/api/usage" && method === "GET") return await usage(request, env);
     if (path === "/api/ocr/status" && method === "GET") return await ocrStatus(env);
     if (path === "/api/ocr" && method === "POST") return await ocr(request, env);
+    if (path === "/api/auth/config") return json({ sign_in_ready: authConfigured(env) });
     if (path === "/api/auth/google/start") return await authStart(request, env);
     if (path === "/api/auth/google/callback") return await authCallback(request, env);
     if (path === "/api/auth/me") return await authMe(request, env);
     if (path === "/api/auth/logout" && method === "POST") return await authLogout(request, env);
+    if (path === "/api/pay/waffo-reconcile" && method === "POST") return await reconcileLiveWaffoCatalog(request, env);
+    if (path === "/api/pay/status") return await payStatusReport(env);
     if (path === "/api/pay/checkout") return await payCheckout(request, env);
     if (path === "/api/pay/return") return await payReturn(request, env);
     if (path === "/api/pay/portal") return await payPortal(request, env);
@@ -2451,4 +2485,107 @@ export async function handleApi(request, env) {
     if (detail === "db_missing") return json({ error: "storage_unavailable" }, 503);
     return json({ error: "server_error", detail }, 500);
   }
+}
+
+async function payStatusReport(env) {
+  const mode = environmentFor(env);
+  const merchantId = mode === "test" ? (env.PAYMENT_TEST_MERCHANT_ID || "") : (env.PAYMENT_MERCHANT_ID || "");
+  const privateKey = mode === "test" ? (env.PAYMENT_TEST_PRIVATE_KEY || "") : (env.PAYMENT_PRIVATE_KEY || "");
+  const keysBound = Boolean(merchantId && privateKey);
+  const products = {};
+  if (env.WAFFO_PRICE_PRO) products.pro = String(env.WAFFO_PRICE_PRO);
+  if (env.WAFFO_PRICE_PRO_ANNUAL) products["pro-annual"] = String(env.WAFFO_PRICE_PRO_ANNUAL);
+  try {
+    if (env.DB) {
+      const rows = await env.DB.prepare("SELECT plan, product_id FROM pay_products WHERE mode = ?").bind(mode).all();
+      for (const r of rows?.results || []) {
+        if (r && r.plan && r.product_id && !products[r.plan]) products[String(r.plan)] = String(r.product_id);
+      }
+    }
+  } catch { }
+  const body = {
+    provider: "waffo",
+    keysBound,
+    mode: mode === "test" ? "test" : "live",
+    project: String(env.SHIPSITE_PROJECT_ID || ""),
+    products,
+  };
+  return json(body, 200);
+}
+
+async function reconcileLiveWaffoCatalog(request, env) {
+  if (!request.headers.get("x-shipsite-probe")) return json({ error: "not_found" }, 404);
+  if (environmentFor(env) !== "prod") return json({ error: "prod_only" }, 403);
+  const pay = await payClient(env);
+  if (!pay) return json({ error: "payment_not_connected" }, 503);
+  const storeId = String(env.WAFFO_STORE_ID || "");
+  const projectId = String(env.SHIPSITE_PROJECT_ID || "");
+  if (!storeId || !projectId) return json({ error: "store_or_project_missing" }, 500);
+  const STORE_Q = "query($id: String!) { store(id: $id) { id status website slug prodEnabled storeWebhooks { url testMode } subscriptionProducts { id status metadata billingPeriod prices { currency priceInfo { amount } } } } }";
+  const readStore = async () => {
+    const r = await pay.client.graphql.query({ query: STORE_Q, variables: { id: storeId } });
+    if (r.errors && r.errors.length) return { error: r.errors.slice(0, 2).map(e => String((e && e.message) || e).slice(0, 160)) };
+    return { store: r.data && r.data.store };
+  };
+  const metaObj = (m) => {
+    if (typeof m === "string") { try { const v = JSON.parse(m); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch { return {}; } }
+    return m && typeof m === "object" && !Array.isArray(m) ? m : {};
+  };
+  const first = await readStore();
+  if (first.error || !first.store) return json({ ok: false, error: first.error || "store_unread" }, 200);
+  const siteOrigin = first.store.website ? (() => { try { return new URL(first.store.website).origin; } catch { return null; } })() : null;
+  if (first.store.id !== storeId || first.store.status !== "active" || first.store.prodEnabled !== true || !siteOrigin || siteOrigin !== new URL(request.url).origin) {
+    return json({ ok: false, error: "store_admission_mismatch", status: first.store.status, prodEnabled: first.store.prodEnabled, website: first.store.website }, 200);
+  }
+  const targets = [
+    { tier: "pro", id: String(env.WAFFO_PRICE_PRO || ""), amount: 3.99, period: "monthly" },
+    { tier: "pro-annual", id: String(env.WAFFO_PRICE_PRO_ANNUAL || ""), amount: 39.99, period: "yearly" },
+  ];
+  const steps = [];
+  let ok = true;
+  for (const t of targets) {
+    const cur = (await readStore()).store?.subscriptionProducts?.find(p => p.id === t.id);
+    if (!cur) { ok = false; steps.push({ tier: t.tier, result: "missing_in_store" }); continue; }
+    const usd = (cur.prices || []).filter(p => p.currency === "USD");
+    const amount = usd.length === 1 ? Number(usd[0].priceInfo?.amount) : NaN;
+    const m = metaObj(cur.metadata);
+    if (amount !== t.amount || cur.billingPeriod !== t.period) {
+      ok = false; steps.push({ tier: t.tier, result: "terms_mismatch", amount, period: cur.billingPeriod }); continue;
+    }
+    if (m.shipsite_project_id && m.shipsite_project_id !== projectId) {
+      ok = false; steps.push({ tier: t.tier, result: "foreign_project_metadata" }); continue;
+    }
+    if (m.shipsite_project_id !== projectId || m.shipsite_tier_id !== t.tier) {
+      try {
+        await pay.client.subscriptionProducts.update({ id: t.id, metadata: { ...m, shipsite_project_id: projectId, shipsite_tier_id: t.tier } });
+      } catch (e) { ok = false; steps.push({ tier: t.tier, result: "update_error", detail: String(e?.message || e).slice(0, 160) }); continue; }
+    }
+    let after = (await readStore()).store?.subscriptionProducts?.find(p => p.id === t.id);
+    if (after && after.status !== "active") {
+      try {
+        await pay.client.subscriptionProducts.updateStatus({ id: t.id, status: "active" });
+      } catch (e) { steps.push({ tier: t.tier, note: "activate_error:" + String(e?.message || e).slice(0, 100) }); }
+      after = (await readStore()).store?.subscriptionProducts?.find(p => p.id === t.id);
+    }
+    const am = metaObj(after?.metadata);
+    const good = after && after.status === "active" && am.shipsite_project_id === projectId && am.shipsite_tier_id === t.tier;
+    if (!good) ok = false;
+    steps.push({ tier: t.tier, id: t.id, verified: Boolean(good), status: after?.status, metadata: am });
+  }
+  const hookUrl = siteOrigin + "/api/pay/webhook";
+  let hooksNow = (await readStore()).store?.storeWebhooks || [];
+  let liveMatch = hooksNow.filter(h => h.testMode === false && h.url === hookUrl);
+  if (liveMatch.length === 0) {
+    const events = ["order.completed", "subscription.activated", "subscription.payment_succeeded", "subscription.renewed", "subscription.canceling", "subscription.uncanceled", "subscription.canceled", "subscription.past_due", "subscription.recovered", "refund.succeeded"];
+    try {
+      await pay.client.webhooks.add({ storeId, channel: "http", url: hookUrl, events, testMode: false });
+    } catch (e) {
+      ok = false;
+      steps.push({ webhook: "add_error", detail: String(e?.message || e).slice(0, 160) });
+    }
+    hooksNow = (await readStore()).store?.storeWebhooks || [];
+    liveMatch = hooksNow.filter(h => h.testMode === false && h.url === hookUrl);
+  }
+  if (liveMatch.length !== 1) ok = false;
+  return json({ ok, steps, liveWebhookCount: liveMatch.length, liveWebhookUrl: hookUrl, totalLiveHooks: hooksNow.filter(h => h.testMode === false).length }, 200);
 }

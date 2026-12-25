@@ -93,8 +93,10 @@ export default function PricingPage({
                 sub: yearSub,
                 body: t.yearlyProBody,
               }}
+              checkoutCtaMonthly={{ label: zh ? "订阅 Pro 月付" : "Subscribe monthly", plan: "pro" }}
+              checkoutCtaYearly={{ label: zh ? "订阅 Pro 年付" : "Subscribe yearly", plan: "pro-annual" }}
               comingSoonLabel={t.tierComingSoon}
-              salesNote={t.pricingSalesNote}
+              salesNote={zh ? "按月或按年订阅，随时可取消。" : "Billed monthly or yearly, cancel anytime."}
               freeCtaLabel={content.ctas[0]?.label ?? t.freeCta}
               monthlyLabel={t.billingMonthly}
               yearlyLabel={t.billingYearly}

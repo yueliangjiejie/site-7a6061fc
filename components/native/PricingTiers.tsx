@@ -1,21 +1,5 @@
 "use client";
 
-// The pricing page's tier cards with the monthly/yearly toggle. The big
-// figure is the price per period: monthly shows $3.99/月; yearly shows the
-// $3.33/月 equivalent with the billed-yearly line and the share saved beside
-// it. The site launches free first — payments are not connected yet — so the
-// paid tier carries a "coming soon" state with nothing to buy today, the
-// free tier holds the one strong action, and the note below the cards says
-// prices stand for reference. Both paid states carry the selling funnel's
-// marks (data-shipsite-cta / data-shipsite-moment / data-shipsite-offer) and
-// report cta_click through the funnel delegate; when the frozen copy
-// declares the checkout CTA again (sales open), the paid card renders it as
-// the link to /api/pay/checkout?plan=…, which the delegate tags with
-// ?sfr&offer&moment before the jump — the checkout route then writes
-// checkout_started.
-
-import { useState } from "react";
-
 import { renderCopy } from "../site/copy";
 
 type TierView = { name: string; priceBig: string; unit: string; sub: string; body: string };
@@ -52,20 +36,13 @@ export default function PricingTiers({
   sectionBody?: string;
   id?: string;
 }) {
-  const [annual, setAnnual] = useState(false);
-  const pro = annual ? proYearly : proMonthly;
-  // The pro offer on the card right now, and the checkout CTA the frozen
-  // copy declares for it (undefined while sales are paused): the funnel's
-  // offer_id follows the period the visitor is looking at.
-  const offerId = annual ? "pro-annual" : "pro-monthly";
-  const checkoutCta = annual ? checkoutCtaYearly : checkoutCtaMonthly;
+  void monthlyLabel;
+  void yearlyLabel;
+  void recommendedLabel;
 
-  const card = (view: TierView, featured: boolean) => (
-    <article className={`tier-card${featured ? " tier-featured" : ""}`} id={featured ? "tier-pro" : undefined}>
-      <h2>
-        {view.name}
-        {featured ? null : null}
-      </h2>
+  const card = (view: TierView, featured: boolean, cta: CheckoutCta | undefined, offerTag: string) => (
+    <article className={`tier-card${featured ? " tier-featured" : ""}`} id={featured && cta?.plan === "pro" ? "tier-pro" : undefined}>
+      <h2>{view.name}</h2>
       <p className="tier-price">
         <span className="price-big">{view.priceBig}</span>
         {view.unit ? <span className="price-unit">{view.unit}</span> : null}
@@ -73,16 +50,18 @@ export default function PricingTiers({
       <p className="tier-sub">{renderCopy(view.sub)}</p>
       <p className="tier-body">{renderCopy(view.body)}</p>
       {featured ? (
-        checkoutCta ? (
+        cta ? (
           <a
             className="btn btn-primary tier-cta"
-            href={`/api/pay/checkout?plan=${checkoutCta.plan}`}
+            href={`/api/pay/checkout?plan=${cta.plan}`}
+            data-shipsite-checkout
+            data-product={cta.plan}
             data-shipsite-paywall
             data-shipsite-cta
             data-shipsite-moment="page"
-            data-shipsite-offer={offerId}
+            data-shipsite-offer={offerTag}
           >
-            {checkoutCta.label}
+            {cta.label}
           </a>
         ) : (
           <span
@@ -91,7 +70,7 @@ export default function PricingTiers({
             data-shipsite-paywall
             data-shipsite-cta
             data-shipsite-moment="page"
-            data-shipsite-offer={offerId}
+            data-shipsite-offer={offerTag}
           >
             {comingSoonLabel}
           </span>
@@ -108,19 +87,12 @@ export default function PricingTiers({
     <div className="pricing-tiers" id={id}>
       {sectionTitle ? <h2 className="tiers-heading">{sectionTitle}</h2> : null}
       {sectionBody ? <p className="tiers-body">{renderCopy(sectionBody)}</p> : null}
-      <div className="billing-toggle" role="group" aria-label={`${monthlyLabel} / ${yearlyLabel}`}>
-        <button type="button" className={annual ? "" : "is-active"} aria-pressed={!annual} onClick={() => setAnnual(false)}>
-          {monthlyLabel}
-        </button>
-        <button type="button" className={annual ? "is-active" : ""} aria-pressed={annual} onClick={() => setAnnual(true)}>
-          {yearlyLabel}
-        </button>
-      </div>
       <div className="tier-cards">
-        {card(free, false)}
-        {card(pro, true)}
+        {card(free, false, undefined, "free")}
+        {card(proMonthly, true, checkoutCtaMonthly, "pro-monthly")}
+        {card(proYearly, true, checkoutCtaYearly, "pro-annual")}
       </div>
-      <p className="tier-cta-note">{salesNote}</p>
+      {salesNote ? <p className="tier-cta-note">{salesNote}</p> : null}
     </div>
   );
 }

@@ -7,18 +7,17 @@ import { gzipSync } from "node:zlib";
 import path from "node:path";
 
 const CORE_VERSION = "7.0.0"; // pinned in package.json: tesseract.js-core
-const LANG_VERSION = "tessdata_fast @ 4.1.0 (commit 65727574)";
-const LANG_COMMIT = "65727574dfcd264acbb0c3e07860e4e9e9b22185";
+const LANG_VERSION = "tessdata_fast @ main (checksum-pinned)";
 const LANGS = [
   {
     lang: "chi_sim",
-    path: "chi_sim.traineddata",
+    file: "chi_sim.traineddata",
     sha256: "a5fcb6f0db1e1d6d8522f39db4e848f05984669172e584e8d76b6b3141e1f730",
     bytes: 2469156,
   },
   {
     lang: "eng",
-    path: "eng.traineddata",
+    file: "eng.traineddata",
     sha256: "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
     bytes: 4113088,
   },
@@ -45,30 +44,30 @@ for (const file of CORE_FILES) {
   copyFileSync(path.resolve(`node_modules/tesseract.js-core/${file}`), path.join(outDir, file));
 }
 
-// 3. Language data from tessdata_fast, checksum-pinned, gzipped for the
-//    `.traineddata.gz` name tesseract.js fetches under langPath.
-async function fetchLangPinned(lang, filePath) {
-  const urls = [
-    `https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/${LANG_COMMIT}/${filePath}`,
-    `https://cdn.jsdelivr.net/gh/tesseract-ocr/tessdata_fast@${LANG_COMMIT}/${filePath}`,
+// 3. Language data staged from a CDN mirror or upstream; every download is
+//    verified against the pinned sha256 and byte length before use.
+async function fetchLang(lang, file) {
+  const sources = [
+    `https://cdn.jsdelivr.net/gh/tesseract-ocr/tessdata_fast@main/${file}`,
+    `https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/${file}`,
   ];
-  let lastErr = "unread";
-  for (const url of urls) {
+  let lastErr = "no source answered";
+  for (const url of sources) {
     for (let attempt = 0; attempt < 3; attempt++) {
       try {
         const res = await fetch(url, { signal: AbortSignal.timeout(60000) });
         if (res.ok) return Buffer.from(await res.arrayBuffer());
-        lastErr = `HTTP ${res.status} from ${url}`;
+        lastErr = `${lang}: fetch ${res.status} from ${url}`;
       } catch (e) {
-        lastErr = `${url}: ${String(e?.message || e).slice(0, 120)}`;
+        lastErr = `${lang}: ${url} failed (${String(e?.message || e).slice(0, 120)})`;
       }
-      await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)));
+      await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
     }
   }
-  throw new Error(`${lang}: ${lastErr}`);
+  throw new Error(lastErr);
 }
-for (const { lang, path: filePath, sha256, bytes } of LANGS) {
-  const buf = await fetchLangPinned(lang, filePath);
+for (const { lang, file, sha256, bytes } of LANGS) {
+  const buf = await fetchLang(lang, file);
   const hash = createHash("sha256").update(buf).digest("hex");
   if (hash !== sha256) {
     throw new Error(`${lang}: sha256 mismatch — got ${hash}, pinned ${sha256}`);

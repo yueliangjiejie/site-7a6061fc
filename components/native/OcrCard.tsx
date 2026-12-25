@@ -271,11 +271,10 @@ export default function OcrCard({ language, heading }: { language: string; headi
           <button type="button" className="btn btn-secondary btn-sm" data-shipsite-example="" data-demo-sample="" onClick={() => loadExample()}>
             {t.exampleLoad}
           </button>
-          {sampleRun ? (
-            <p className="tool-result example-result" data-demo-result="">
-              {t.ocrDone(text.length)}
-            </p>
-          ) : null}
+          {/* 示例输出始终可见：运行前是说明，运行后是真实识别字数。 */}
+          <p className="tool-result example-result" data-demo-result="">
+            {sampleRun ? t.ocrDone(text.length) : t.exampleHint}
+          </p>
           <p className="example-credit" data-shipsite-example-credit="">
             {t.creditPre}
             <a href="https://commons.wikimedia.org/wiki/Main_Page" target="_blank" rel="noreferrer">

@@ -1468,9 +1468,9 @@
       "在浏览器内识别访客文档图片中的简体中文与英文文字，在页面图像旁返回可编辑文本，文件不上传。"
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -2538,12 +2538,6 @@
   ],
   "footerNote": "Scan PDF Online is an independent, free web tool run by its owner. It is not affiliated with CamScanner, Adobe Scan or any other app. Free processing happens on your own device; Pro bills as a subscription you can cancel anytime — see the refund policy.",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-WM5D6PXQJ3",
     "clarity": "zujjul10wl",

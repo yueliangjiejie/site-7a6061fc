@@ -37,6 +37,8 @@ export default function ImagesToPdfTool({ language }: { language: string }) {
   const [done, setDone] = useState(0);
   const [total, setTotal] = useState(0);
   const [result, setResult] = useState<{ pages: number; kb: number; oriLabel: string; margin: string } | null>(null);
+  // 示例的真实输出：示例加载后用同一条合成管线生成的成品摘要，留在示例区内供访客核对。
+  const [sampleResult, setSampleResult] = useState<{ pages: number; kb: number; oriLabel: string; margin: string } | null>(null);
   const [pdfBlob, setPdfBlob] = useState<Blob | null>(null);
   const [dragOver, setDragOver] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -46,20 +48,22 @@ export default function ImagesToPdfTool({ language }: { language: string }) {
   if (order === "desc") orderedEntries.reverse();
 
   const addFiles = useCallback(
-    async (fileList: FileList | File[]) => {
+    async (fileList: FileList | File[], opts?: { sample?: boolean }) => {
       const list = Array.from(fileList).filter((f) => /image\/(jpeg|png|webp)/.test(f.type));
       if (list.length === 0) {
         setError(t.errUnsupported);
         setPhase("error");
-        return;
+        return [];
       }
       if (list.some((f) => f.size > 30 * 1024 * 1024)) {
         setError(t.errTooLarge);
         setPhase("error");
-        return;
+        return [];
       }
       setError(null);
       setResult(null);
+      // 访客自己上传时清掉旧的示例结果；示例加载时保留它后面的示例输出。
+      if (!opts?.sample) setSampleResult(null);
       setPdfBlob(null);
       setPhase("working");
       track("task_start", { tool: "images-to-pdf", pages: list.length });
@@ -75,13 +79,14 @@ export default function ImagesToPdfTool({ language }: { language: string }) {
           setError(t.errUnsupported);
           setPhase("error");
           setTotal(0);
-          return;
+          return [];
         }
         setDone(i + 1);
       }
       setPhase("success");
       setTotal(0);
       track("task_complete", { tool: "images-to-pdf", pages: added.length });
+      return added;
     },
     [t]
   );
@@ -94,6 +99,7 @@ export default function ImagesToPdfTool({ language }: { language: string }) {
       if (next.length === 0) {
         setPhase("idle");
         setResult(null);
+        setSampleResult(null);
         setPdfBlob(null);
       }
       return next;
@@ -146,7 +152,25 @@ export default function ImagesToPdfTool({ language }: { language: string }) {
       const dt = new DataTransfer();
       files.forEach((f) => dt.items.add(f));
       if (inputRef.current) inputRef.current.files = dt.files;
-      await addFiles(files);
+      const added = await addFiles(files, { sample: true });
+      // 示例的真实输出：示例图走完客户用的同一条合成管线，生成示例 PDF
+      // （不触发下载、不进导出统计），把成品摘要留在示例区里，访客当场
+      // 就能核对「这个工具真的能出结果」。
+      if (added.length > 0) {
+        const bytes = composePdf(
+          added.map((p) => ({ jpeg: p.jpeg, width: p.width, height: p.height })),
+          { marginMm: Number(margin), orientation: orientation as Orientation }
+        );
+        const blob = new Blob([bytes.slice()], { type: "application/pdf" });
+        const kb = Math.max(1, Math.round(blob.size / 1024));
+        setSampleResult({
+          pages: added.length,
+          kb,
+          oriLabel:
+            orientation === "landscape" ? t.oriLandscape : orientation === "portrait" ? t.oriPortrait : t.oriAuto,
+          margin,
+        });
+      }
     } catch {
       /* 示例拉取失败时保持当前状态 */
     }
@@ -301,10 +325,15 @@ export default function ImagesToPdfTool({ language }: { language: string }) {
         ) : null}
         {phase === "success" && result ? <p className="tool-hint">{t.resultNote}</p> : null}
 
-        <div className="example-row">
-          <button type="button" className="btn btn-secondary btn-sm" data-shipsite-example="" onClick={loadExample}>
+        <div className="example-row" data-product-demo="public-sample">
+          <button type="button" className="btn btn-secondary btn-sm" data-shipsite-example="" data-demo-sample="" onClick={loadExample}>
             {t.exampleLoad}
           </button>
+          {sampleResult ? (
+            <p className="tool-result example-result" data-demo-result="">
+              {[t.pagesReady(sampleResult.pages), `A4 ${sampleResult.oriLabel}`, `${t.margin} ${sampleResult.margin}mm`, t.sizeNote(sampleResult.kb)].join(" · ")}
+            </p>
+          ) : null}
           <p className="example-credit" data-shipsite-example-credit="">
             {t.itpCreditPre}
             <a href="https://commons.wikimedia.org/" target="_blank" rel="noreferrer">

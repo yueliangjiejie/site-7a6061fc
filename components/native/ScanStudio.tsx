@@ -132,6 +132,9 @@ export default function ScanStudio({ language }: { language: string }) {
   const [ocrGate, setOcrGate] = useState(false);
   const [dragOver, setDragOver] = useState(false);
   const [usedSample, setUsedSample] = useState(false);
+  // 示例的真实输出：示例图走完客户用的同一条渲染/合成管线后置真，示例区里
+  // 由此出现一行可核对的成品摘要（不触发下载、不进导出统计）。
+  const [sampleResult, setSampleResult] = useState<{ pages: number; kb: number; oriLabel: string; margin: string } | null>(null);
   // 输出设置默认收起为「更多选项」折叠组：常用项只有选图、开始扫描与结果/下载，
   // 这些不常用设置仍在 DOM 中（原生监听兜底不变），访客需要时自行展开。
   const [openMore, setOpenMore] = useState(false);
@@ -177,19 +180,21 @@ export default function ScanStudio({ language }: { language: string }) {
   // 一次新的选择替换当前页面列表：结果始终反映最后放入的这一批文件
   // （同一批里的 change/drop 双事件是幂等的，替换语义天然去重）。
   const addFiles = useCallback(
-    async (fileList: FileList | File[]) => {
+    async (fileList: FileList | File[], opts?: { sample?: boolean }) => {
       const list = Array.from(fileList).filter((f) => /image\/(jpeg|png|webp)/.test(f.type));
       if (list.length === 0) {
         setError(t.errUnsupported);
         setScanPhase("error");
-        return;
+        return [];
       }
       if (list.some((f) => f.size > 30 * 1024 * 1024)) {
         setError(t.errTooLarge);
         setScanPhase("error");
-        return;
+        return [];
       }
       setError(null);
+      // 客户自己放入新文件时清掉示例输出；示例加载本身随后会把示例输出置真。
+      if (!opts?.sample) setSampleResult(null);
       setExportInfo(null);
       setPdfBlob(null);
       setPdfPhase("idle");
@@ -198,7 +203,8 @@ export default function ScanStudio({ language }: { language: string }) {
         return [];
       });
       setScanPhase("working");
-      track("task_start", { tool: "scan-enhance-export", pages: list.length });
+      // 示例运行不进任务统计：示例演示与客户动作分开（示例区有独立标记）。
+      if (!opts?.sample) track("task_start", { tool: "scan-enhance-export", pages: list.length });
       setScanTotal(list.length);
       setScanDone(0);
       const added: RenderedPage[] = [];
@@ -212,13 +218,14 @@ export default function ScanStudio({ language }: { language: string }) {
           setError(t.errUnsupported);
           setScanPhase("error");
           setScanTotal(0);
-          return;
+          return [];
         }
         setScanDone(i + 1);
       }
       setScanPhase("success");
       setScanTotal(0);
-      track("task_complete", { tool: "scan-enhance-export", pages: added.length });
+      if (!opts?.sample) track("task_complete", { tool: "scan-enhance-export", pages: added.length });
+      return added;
     },
     [t]
   );
@@ -233,6 +240,7 @@ export default function ScanStudio({ language }: { language: string }) {
         setPdfPhase("idle");
         setExportInfo(null);
         setPdfBlob(null);
+        setSampleResult(null);
       }
       return next;
     });
@@ -504,8 +512,21 @@ export default function ScanStudio({ language }: { language: string }) {
       const src = preset === "passport" ? "/examples/portrait.jpg" : "/examples/doc.jpg";
       const res = await fetch(src);
       const blob = await res.blob();
-      await addFiles([new File([blob], src.split("/").pop() ?? "example.jpg", { type: "image/jpeg" })]);
+      const added = await addFiles([new File([blob], src.split("/").pop() ?? "example.jpg", { type: "image/jpeg" })], { sample: true });
       setUsedSample(true);
+      // 示例的真实输出：示例页走客户用的同一条 A4 合成管线，生成示例 PDF
+      //（不触发下载、不进导出统计），把成品摘要留在示例区里，访客当场
+      // 就能核对「这个工具真的能出结果」。
+      if (added.length > 0) {
+        const bytes = composePdf(added, { marginMm: Number(margin), orientation: orientation as Orientation });
+        const sampleBlob = new Blob([bytes.slice()], { type: "application/pdf" });
+        setSampleResult({
+          pages: added.length,
+          kb: Math.max(1, Math.round(sampleBlob.size / 1024)),
+          oriLabel: orientation === "landscape" ? t.oriLandscape : orientation === "portrait" ? t.oriPortrait : t.oriAuto,
+          margin,
+        });
+      }
     } catch {
       /* 网络失败时访客仍可手动选文件，不打断 */
     }
@@ -714,22 +735,29 @@ export default function ScanStudio({ language }: { language: string }) {
             ) : null}
           </div>
 
-          {pages.length === 0 && scanPhase !== "working" ? (
-            <div className="example-row example-row-empty">
-              <button type="button" className="btn btn-secondary btn-sm" data-shipsite-example="" onClick={loadExample}>
+          {(pages.length === 0 && scanPhase !== "working") || sampleResult ? (
+            <div className="example-row" data-product-demo="public-sample">
+              <button type="button" className="btn btn-secondary btn-sm" data-shipsite-example="" data-demo-sample="" onClick={loadExample}>
                 {t.exampleLoad}
               </button>
               {/* 未选图时导出按钮保持可点：点了给出 errNoPages 提示（验收样例
                   no-file-error 正是点它得到错误提示），不静默失败；
                   只突出「选择图片」这个入口。 */}
-              <button
-                type="button"
-                className="btn btn-primary example-cta"
-                data-jtbd-action=""
-                onClick={compose}
-              >
-                {t.composeReady}
-              </button>
+              {pages.length === 0 ? (
+                <button
+                  type="button"
+                  className="btn btn-primary example-cta"
+                  data-jtbd-action=""
+                  onClick={compose}
+                >
+                  {t.composeReady}
+                </button>
+              ) : null}
+              {sampleResult ? (
+                <p className="tool-result example-result" data-demo-result="">
+                  {[t.pagesReady(sampleResult.pages), `A4 ${sampleResult.oriLabel}`, `${t.margin} ${sampleResult.margin}mm`, t.sizeNote(sampleResult.kb)].join(" · ")}
+                </p>
+              ) : null}
               {usedSample ? (
                 <p className="example-credit" data-shipsite-example-credit="">
                   {t.creditPre}

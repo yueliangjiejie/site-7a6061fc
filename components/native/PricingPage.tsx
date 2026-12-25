@@ -40,9 +40,8 @@ export default function PricingPage({
   const proItem = items.find((i) => i.title === (zh ? "专业版" : "Pro"));
   const comparison = content.sections.find((s) => s.id === "comparison");
   const other = content.sections.filter((s) => s.id !== "plans" && s.id !== "comparison");
-  const yearItem =
-    ((comparison?.items ?? []) as Item[]).find((i) => i.title === (zh ? "年付怎么算" : "How yearly billing works")) ??
-    items.find((i) => (zh ? false : i.title === "Pro, billed yearly"));
+  // 年付卡片：大字为折算月价 $3.33，副行标注省 16%（对比月付原价）与按年计费 $39.99
+  // （平台 post-launch 项 1/2；本站无任何首年优惠价，月付 $3.99 即原价）。
 
   // Tier views parsed from the approved copy: "…price…，sub。body。"
   const freeSub = freeItem
@@ -55,7 +54,9 @@ export default function PricingPage({
     : "";
   const proSub = before(proRest, sentMark)[0];
   const proBody = before(proRest, sentMark)[1];
-  const yearSub = yearItem ? yearItem.body.split(zh ? "；" : "—").pop() ?? "" : "";
+  // 年付副行（平台 post-launch 项 1/2）：省 16%——对比月付原价 $3.99（本站无首年优惠价，
+  // 3.99×12=47.88，39.99/47.88≈16.5%）；并注明按年计费 $39.99。
+  const yearSub = `${t.saveYearly} · ${t.billedYearly(39.99)}`;
 
 
   return (
@@ -91,8 +92,8 @@ export default function PricingPage({
               }}
               proYearly={{
                 name: t.tierProName,
-                priceBig: "$39.99",
-                unit: t.unitYear,
+                priceBig: "$3.33",
+                unit: t.unitMonth,
                 sub: yearSub,
                 body: t.yearlyProBody,
               }}

@@ -298,7 +298,7 @@ const zh: UiStrings = {
   recommended: "推荐",
   billingMonthly: "月付",
   billingYearly: "年付",
-  billedYearly: (usd) => `按年 ${usd.toFixed(2)} 计费`,
+  billedYearly: (usd) => `按年 $${usd.toFixed(2)} 计费`,
   salesPaused: "订阅入口暂未开放；价格与权益先放在这里，供你参考。",
   flowSteps: ["载入", "裁边", "校正", "增强", "导出"],
   flowCaption: "每一步都在你的设备上完成——从载入到导出，没有任何内容发往服务器。",
@@ -325,7 +325,7 @@ const zh: UiStrings = {
   buyMonthly: "订阅专业版",
   buyYearly: "订阅专业版（年付）",
   freeCta: "免费开始",
-  saveYearly: "比月付省 17%",
+  saveYearly: "比月付原价（$3.99）省 16%",
   portalLabel: "管理或取消订阅",
   // 免费首发、正式销售未开：结果区只报本地导出成功，价格入口只写"即将上线"。
   resultOfferTitle: "扫描完成。可在上方导出 PDF 或 JPG。",
@@ -485,7 +485,7 @@ const en: UiStrings = {
   recommended: "Recommended",
   billingMonthly: "Monthly",
   billingYearly: "Yearly",
-  billedYearly: (usd) => `Billed ${usd.toFixed(2)} yearly`,
+  billedYearly: (usd) => `Billed $${usd.toFixed(2)} yearly`,
   salesPaused: "Checkout is not open yet — prices and plans are listed for reference.",
   flowSteps: ["Load", "Crop", "Correct", "Enhance", "Export"],
   flowCaption: "Every step runs on your device — between load and export nothing is sent to a server.",
@@ -512,7 +512,7 @@ const en: UiStrings = {
   buyMonthly: "Subscribe to Pro",
   buyYearly: "Subscribe to Pro (yearly)",
   freeCta: "Start free",
-  saveYearly: "Save 17% versus monthly",
+  saveYearly: "Save 16% versus the regular monthly price",
   portalLabel: "Manage or cancel your plan",
   // Free-first launch, official sales not open yet: the result area reports the
   // local export success only; the pricing entry says "coming soon", never an

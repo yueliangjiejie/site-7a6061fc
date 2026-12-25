@@ -6,13 +6,16 @@ type TierView = { name: string; priceBig: string; unit: string; sub: string; bod
 
 // Free-first product: the paid cards' call to action is a checkout link when
 // selling is on (site-config selling fields), otherwise the honest
-// "coming soon" state — no checkout control, no /api/pay link.
+// "coming soon" state — no checkout control, no /api/pay checkout link. The
+// billing-portal link below is not checkout: existing subscribers manage or
+// cancel their plan there, at any time.
 export default function PricingTiers({
   free,
   proMonthly,
   proYearly,
   comingSoonLabel,
   salesNote,
+  portalLabel,
   freeCtaLabel,
   monthlyLabel,
   yearlyLabel,
@@ -36,6 +39,7 @@ export default function PricingTiers({
   sellingOn: boolean;
   buyMonthlyLabel: string;
   buyYearlyLabel: string;
+  portalLabel?: string;
   sectionTitle?: string;
   sectionBody?: string;
   id?: string;
@@ -97,6 +101,13 @@ export default function PricingTiers({
         {card(proYearly, true, "pro-annual", "pro-annual", buyYearlyLabel)}
       </div>
       {salesNote ? <p className="tier-cta-note">{salesNote}</p> : null}
+      {portalLabel ? (
+        <p className="tier-portal">
+          <a href="/api/pay/portal" data-shipsite-billing-portal>
+            {portalLabel}
+          </a>
+        </p>
+      ) : null}
     </div>
   );
 }

@@ -205,6 +205,55 @@
     grid-template-columns: 1fr;
   }
 }
+/* The landing aside's cards: compact key checks that fill the split's right
+   half beside the prose (desktop-column / column-void). */
+.hero-anchor {
+  scroll-margin-block-start: var(--space-xl);
+}
+.section-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.section-aside .step {
+  padding: 16px 18px;
+  gap: 6px;
+}
+.section-aside .step h3 {
+  font-size: 16px;
+}
+/* The billing-portal line under the tier cards: the one place a subscriber
+   manages or cancels the plan (QA: checkout-manage). */
+/* Code-drawn network panel: the "nothing uploads" claim, shown, not told. */
+.netlog-figure {
+  margin: 0 0 12px;
+}
+.netlog-figure figcaption {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.netlog-panel {
+  border: 1px solid var(--line, color-mix(in srgb, currentColor 18%, transparent));
+  border-radius: 8px;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  padding: 10px 12px;
+  display: grid;
+  gap: 6px;
+}
+.netlog-row {
+  font: 13px/1.45 var(--font-mono, ui-monospace, monospace);
+}
+.netlog-note {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 6px 0 0;
+}
+
+  margin-top: 20px;
+  text-align: center;
+  font-size: 15px;
+}
 /* Code-drawn diagram figures: the pipeline that runs on the device, and the
    key facts of the comparison, as things the eye can land on. */
 .flow-figure {

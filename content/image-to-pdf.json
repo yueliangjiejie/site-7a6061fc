@@ -16,24 +16,38 @@
       "id": "steps",
       "title": "Four steps from photos to PDF",
       "body": "No app to install, no account to create. Phone shots, screenshots and images you received all work — follow the order below. For complete document-scanning workflows like ID cards, invoices and homework, see [the document scanning guides](/scan-guides/).",
-      "steps": [
-        {
-          "title": "Shoot or select images",
-          "body": "Point your phone at the paper document and take a few photos, or pick images already in your gallery or on your computer. Keep all four paper edges in frame and the light even so automatic cropping is more accurate later."
-        },
-        {
-          "title": "Automatic cropping and correction",
-          "body": "The tool detects the document edges in each photo and straightens the tilted page. The four corners can also be dragged by hand — steadier than auto-detection on a dark desk or wrinkled paper."
-        },
-        {
-          "title": "Reorder, add or remove pages",
-          "body": "Multiple images come in ordered as shot; drag thumbnails to swap them and delete blurred or extra shots. The page order here is the page order of the exported PDF."
-        },
-        {
-          "title": "Export the PDF",
-          "body": "Confirm the page order and export in one tap for a multi-page PDF saved directly on your device. No watermark, no page limit — ready to send to school, work, or an expense system."
-        }
-      ]
+      "table": {
+        "columns": [
+          "Step",
+          "What you do"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Shoot or select images",
+              "Point your phone at the paper document and take a few photos, or pick images already in your gallery or on your computer. Keep all four paper edges in frame and the light even so automatic cropping is more accurate later."
+            ]
+          },
+          {
+            "cells": [
+              "Automatic cropping and correction",
+              "The tool detects the document edges in each photo and straightens the tilted page. The four corners can also be dragged by hand — steadier than auto-detection on a dark desk or wrinkled paper."
+            ]
+          },
+          {
+            "cells": [
+              "Reorder, add or remove pages",
+              "Multiple images come in ordered as shot; drag thumbnails to swap them and delete blurred or extra shots. The page order here is the page order of the exported PDF."
+            ]
+          },
+          {
+            "cells": [
+              "Export the PDF",
+              "Confirm the page order and export in one tap for a multi-page PDF saved directly on your device. No watermark, no page limit — ready to send to school, work, or an expense system."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "batch-and-reorder",
@@ -93,16 +107,26 @@
       "id": "local-processing",
       "title": "Processed locally — images never leave your browser",
       "body": "The whole image-to-PDF process happens in your browser; images never pass through any server.",
-      "items": [
-        {
-          "title": "Privacy guaranteed by the way it processes",
-          "body": "On the free page, photos go from gallery to finished PDF entirely on your own device, and it keeps working offline. Sensitive documents like ID cards, contracts and transcripts never end up sitting on someone else's server. To turn a contract into a scan, see [how to scan a contract](/scan-guides/hetong/)."
-        },
-        {
-          "title": "Upload-and-convert on this page, no account ever",
-          "body": "This page is itself the image-to-PDF tool: add images, drag to reorder, export the PDF — no account or sign-in needed from opening the page to holding the file. Cropping, enhancement and PDF assembly run on the browser's own canvas interface ([MDN: Canvas API](https://developer.mozilla.org/zh-CN/docs/Web/API/Canvas_API)), and the tool at the top of the page is ready to try now."
-        }
-      ]
+      "table": {
+        "columns": [
+          "Point",
+          "What it means"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Privacy guaranteed by the way it processes",
+              "On the free page, photos go from gallery to finished PDF entirely on your own device, and it keeps working offline. Sensitive documents like ID cards, contracts and transcripts never end up sitting on someone else's server. To turn a contract into a scan, see [how to scan a contract](/scan-guides/hetong/)."
+            ]
+          },
+          {
+            "cells": [
+              "Upload-and-convert on this page, no account ever",
+              "This page is itself the image-to-PDF tool: add images, drag to reorder, export the PDF — no account or sign-in needed from opening the page to holding the file. Cropping, enhancement and PDF assembly run on the browser's own canvas interface ([MDN: Canvas API](https://developer.mozilla.org/zh-CN/docs/Web/API/Canvas_API)), and the tool at the top of the page is ready to try now."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "start-now",

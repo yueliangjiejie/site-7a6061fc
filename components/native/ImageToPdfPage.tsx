@@ -10,16 +10,18 @@ import ImagesToPdfTool from "./ImagesToPdfTool";
 
 function Section({ s, language }: { s: PageSection; language?: string }) {
   return (
-    <ProseSection id={s.id} title={s.title} body={s.body} items={s.items}>
-      {s.steps ? (
-        <ol className="steps-list">
-          {s.steps.map((step) => (
-            <li key={step.title}>
-              <h3>{step.title}</h3>
-              <p><Rich text={step.body} /></p>
-            </li>
+    <ProseSection id={s.id} title={s.title} body={s.body}>
+      {s.items && s.items.length > 0 ? (
+        /* Feature notes as a card grid, not one long list: each item scans
+           on its own (plain-list wall). */
+        <div className="privacy-grid">
+          {s.items.map((item) => (
+            <div className="step" key={item.title}>
+              <h3>{item.title}</h3>
+              <p><Rich text={item.body} /></p>
+            </div>
           ))}
-        </ol>
+        </div>
       ) : null}
       {s.table ? <CopyTable table={s.table} language={language} /> : null}
     </ProseSection>

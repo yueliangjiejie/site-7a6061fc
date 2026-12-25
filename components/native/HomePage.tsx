@@ -45,12 +45,62 @@ function CaseImage({ src, alt }: { src: string; alt: string }) {
 }
 
 function Section({ s, language }: { s: PageSection; language?: string }) {
+  const useCases = s.id === "use-cases";
+  const zh = (language ?? "").toLowerCase().startsWith("zh");
+  // A code-drawn "network panel" beside the verify steps: the eye lands on the
+  // claim (nothing is sent) instead of running through text alone.
+  const netLog =
+    s.id === "sample-walkthrough"
+      ? zh
+        ? { title: "本页发出的网络请求", rows: ["（空） — 图片始终留在本设备", "0 字节上传"], note: "处理全程不产生任何上传请求" }
+        : { title: "Network requests this page sends", rows: ["(empty) — images stay on the device", "0 bytes uploaded"], note: "Processing fires no upload request at all" }
+      : null;
+  // Key checks / feature notes sit beside the prose as an aside (like the
+  // table), never stacked alone under an empty right half.
+  const aside =
+    !useCases && s.items ? (
+      <div className="section-aside">
+        {s.items.map((item) => (
+          <div key={item.title}>
+            <div className="step">
+              <h3>{item.title}</h3>
+              <p><Rich text={item.body} /></p>
+            </div>
+            {netLog && /upload|上传|不上传/.test(item.title) ? (
+              <figure className="netlog-figure">
+                <figcaption>{netLog.title}</figcaption>
+                <div className="netlog-panel">
+                  {netLog.rows.map((r) => (
+                    <div className="netlog-row" key={r}>{r}</div>
+                  ))}
+                </div>
+                <p className="netlog-note">{netLog.note}</p>
+              </figure>
+            ) : null}
+          </div>
+        ))}
+      </div>
+    ) : null;
   return (
     <section id={s.id} className="section">
       <div className="container section-inner">
-        <h2>{s.title}</h2>
-        {s.body ? <p className="section-body"><Rich text={s.body} /></p> : null}
-        {s.table ? <CopyTable table={s.table} language={language} /> : null}
+        {s.table || aside ? (
+          <>
+            <div className="section-split">
+              <div>
+                <h2>{s.title}</h2>
+                {s.body ? <p className="section-body"><Rich text={s.body} /></p> : null}
+              </div>
+              {s.table && aside ? aside : s.table ? <CopyTable table={s.table} language={language} /> : aside}
+            </div>
+            {s.table && aside ? <CopyTable table={s.table} language={language} /> : null}
+          </>
+        ) : (
+          <>
+            <h2>{s.title}</h2>
+            {s.body ? <p className="section-body"><Rich text={s.body} /></p> : null}
+          </>
+        )}
         {s.steps ? (
           <div className="steps-grid">
             {s.steps.map((step) => (
@@ -61,40 +111,29 @@ function Section({ s, language }: { s: PageSection; language?: string }) {
             ))}
           </div>
         ) : null}
-        {s.items ? (
-          s.id === "use-cases" ? (
-            <div className="case-grid">
-              {s.items.map((item, i) => {
-                const img = CASE_IMAGES[i];
-                const alt = (language ?? "").toLowerCase().startsWith("zh") ? img.altZh : img.altEn;
-                return (
-                  <div className="case" key={item.title}>
-                    {img ? (
-                      <figure>
-                        <CaseImage src={img.src} alt={alt} />
-                      </figure>
-                    ) : null}
-                    {/* Title and body share one cell: on wide screens the photo
-                       sits beside one centred text block, so no short block is
-                       stretched beside the tall photo column (column-void). */}
-                    <div className="case-text">
-                      <h3>{item.title}</h3>
-                      <p><Rich text={item.body} /></p>
-                    </div>
+        {useCases && s.items ? (
+          <div className="case-grid">
+            {s.items.map((item, i) => {
+              const img = CASE_IMAGES[i];
+              const alt = (language ?? "").toLowerCase().startsWith("zh") ? img.altZh : img.altEn;
+              return (
+                <div className="case" key={item.title}>
+                  {img ? (
+                    <figure>
+                      <CaseImage src={img.src} alt={alt} />
+                    </figure>
+                  ) : null}
+                  {/* Title and body share one cell: on wide screens the photo
+                     sits beside one centred text block, so no short block is
+                     stretched beside the tall photo column (column-void). */}
+                  <div className="case-text">
+                    <h3>{item.title}</h3>
+                    <p><Rich text={item.body} /></p>
                   </div>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="privacy-grid">
-              {s.items.map((item) => (
-                <div className="step" key={item.title}>
-                  <h3>{item.title}</h3>
-                  <p><Rich text={item.body} /></p>
                 </div>
-              ))}
-            </div>
-          )
+              );
+            })}
+          </div>
         ) : null}
       </div>
     </section>
@@ -115,8 +154,12 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           {/* HeroTool order: the tool holds the first screen directly under the
              one-line headline; the pipeline hint and the lead sit below it,
              moved, not cut. */}
-          <div className="hero-tool" id="scan-tool">
-            <ScanStudio language={config.language} />
+          {/* #start-now (frozen in-page anchor) lands at the top of the tool;
+             #scan-tool stays for the closing "back to tool" link. */}
+          <div className="hero-anchor" id="start-now">
+            <div className="hero-tool" id="scan-tool">
+              <ScanStudio language={config.language} />
+            </div>
           </div>
           {content.toolHint ? (
             <p className="tool-hint">

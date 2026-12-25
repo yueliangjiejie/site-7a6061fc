@@ -105,6 +105,7 @@ export default function PricingPage({
               sellingOn={sellingOn}
               buyMonthlyLabel={t.buyMonthly}
               buyYearlyLabel={t.buyYearly}
+              portalLabel={t.portalLabel}
             />
           </div>
         </div>

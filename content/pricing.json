@@ -93,7 +93,7 @@
     },
     {
       "question": "How do I cancel my Pro subscription?",
-      "answer": "Anytime. After cancelling, your Pro quota stays available until the end of the current billing period; after that you are not charged again and no further period begins."
+      "answer": "Anytime, from the \"Manage or cancel your plan\" control on this page: it opens the payment provider's customer portal, where you can cancel or change the payment method. After cancelling, your Pro quota stays available until the end of the current billing period; after that you are not charged again and no further period begins."
     },
     {
       "question": "Can I get a refund?",
@@ -159,7 +159,7 @@
             "name": "How do I cancel my Pro subscription?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Anytime. After cancelling, your Pro quota stays available until the end of the current billing period; after that you are not charged again and no further period begins."
+              "text": "Anytime, from the \"Manage or cancel your plan\" control on this page: it opens the payment provider's customer portal, where you can cancel or change the payment method. After cancelling, your Pro quota stays available until the end of the current billing period; after that you are not charged again and no further period begins."
             }
           },
           {

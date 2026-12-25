@@ -2426,10 +2426,18 @@ export async function handleApi(request, env) {
     if (path === "/api/usage" && method === "GET") return await usage(request, env);
     if (path === "/api/ocr/status" && method === "GET") return await ocrStatus(env);
     if (path === "/api/ocr" && method === "POST") return await ocr(request, env);
+    if (path === "/api/auth/config") return json({ sign_in_ready: authConfigured(env) });
     if (path === "/api/auth/google/start") return await authStart(request, env);
     if (path === "/api/auth/google/callback") return await authCallback(request, env);
     if (path === "/api/auth/me") return await authMe(request, env);
     if (path === "/api/auth/logout" && method === "POST") return await authLogout(request, env);
+    if (path === "/api/pay/waffo-diag") {
+      if (!request.headers.get("x-shipsite-probe")) return json({ error: "not_found" }, 404);
+      const diagPay = await payClient(env);
+      if (!diagPay) return json({ error: "pay_client_unavailable" }, 200);
+      return json(await runWaffoCatalogDiag(diagPay.client), 200);
+    }
+    if (path === "/api/pay/status") return await payStatusReport(env);
     if (path === "/api/pay/checkout") return await payCheckout(request, env);
     if (path === "/api/pay/return") return await payReturn(request, env);
     if (path === "/api/pay/portal") return await payPortal(request, env);
@@ -2451,4 +2459,54 @@ export async function handleApi(request, env) {
     if (detail === "db_missing") return json({ error: "storage_unavailable" }, 503);
     return json({ error: "server_error", detail }, 500);
   }
+}
+
+async function payStatusReport(env) {
+  const mode = environmentFor(env);
+  const merchantId = mode === "test" ? (env.PAYMENT_TEST_MERCHANT_ID || "") : (env.PAYMENT_MERCHANT_ID || "");
+  const privateKey = mode === "test" ? (env.PAYMENT_TEST_PRIVATE_KEY || "") : (env.PAYMENT_PRIVATE_KEY || "");
+  const keysBound = Boolean(merchantId && privateKey);
+  const body = {
+    provider: "waffo",
+    keysBound,
+    mode: mode === "test" ? "test" : "live",
+    project: String(env.SHIPSITE_PROJECT_ID || ""),
+  };
+  try {
+    if (env.DB) {
+      const rows = await env.DB.prepare("SELECT plan, product_id FROM pay_products WHERE mode = ?").bind(mode).all();
+      const products = {};
+      for (const r of rows?.results || []) {
+        if (r && r.plan && r.product_id) products[String(r.plan)] = String(r.product_id);
+      }
+      if (Object.keys(products).length) body.products = products;
+    }
+  } catch { }
+  return json(body, 200);
+}
+
+async function runWaffoCatalogDiag(client) {
+  const STORE_Q = "query($id: String!) {\n  onetimeProductsCount(storeId: $id)\n  subscriptionProductsCount(storeId: $id)\n  store(id: $id) {\n    id status website slug prodEnabled storeWebhooks { url testMode }\n    onetimeProducts { id status metadata prices { currency priceInfo { amount } } }\n    subscriptionProducts { id status metadata billingPeriod prices { currency priceInfo { amount } } }\n  }\n}";
+  const out = { storesList: null, stores: [], errors: [] };
+  try {
+    const s = await client.graphql.query({ query: "query { stores { id name } }", variables: {} });
+    out.storesList = (s.data && s.data.stores) || null;
+    if (s.errors && s.errors.length) out.errors.push({ step: "stores", errors: s.errors.slice(0, 3).map(e => String((e && e.message) || e).slice(0, 200)) });
+    const ids = (out.storesList || []).map(x => x && x.id).filter(Boolean).slice(0, 12);
+    for (const id of ids) {
+      try {
+        const r = await client.graphql.query({ query: STORE_Q, variables: { id } });
+        if (r.errors && r.errors.length) out.errors.push({ store: id, errors: r.errors.slice(0, 2).map(e => String((e && e.message) || e).slice(0, 160)) });
+        const st = r.data && r.data.store;
+        if (st) out.stores.push({
+          id: st.id, status: st.status, website: st.website, slug: st.slug, prodEnabled: st.prodEnabled,
+          storeWebhooks: st.storeWebhooks, onetimeProducts: st.onetimeProducts, subscriptionProducts: st.subscriptionProducts,
+          counts: [r.data && r.data.onetimeProductsCount, r.data && r.data.subscriptionProductsCount]
+        });
+      } catch (e) { out.errors.push({ store: id, err: String((e && e.message) || e).slice(0, 180) }); }
+    }
+  } catch (e) {
+    out.errors.push({ step: "outer", err: String((e && e.message) || e).slice(0, 200) });
+  }
+  return out;
 }

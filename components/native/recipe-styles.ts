@@ -43,6 +43,12 @@ footer{background:var(--surface);border-top:1px solid #e3e9f4;color:#475569;padd
 .btn-sm{min-height:44px}
 .tool-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
 .tool-actions .btn-lg{flex:1 1 100%}
+/* 未就绪（未选页）时的主按钮「Export PDF」是按钮不是横幅：宽屏上不再借
+   flex:1 1 100% 占满整个工具区，收窄成正常按钮宽度；已选页后的导出/下载行
+   与 ≤360px 移动端整行规则（.tool-actions .btn{width:100%}）保持不变。 */
+@media (min-width:901px){
+  .tool-card[data-state="idle"] .tool-actions .btn-lg{flex:0 0 auto;min-width:220px}
+}
 /* 与页面上其它块同一左缘（「Start merging images」按钮行不再多缩进），
    左对齐列而不是居中列 */
 .example-row-empty {
